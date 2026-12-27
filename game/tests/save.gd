@@ -19,6 +19,7 @@ func _initialize() -> void:
 		quit(1)
 		return
 	store_script = load(STORE)
+	_legacy()
 	_round_trip()
 	_damage()
 	_interrupted()
@@ -29,6 +30,41 @@ func _write(path: String, contents: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	check(file != null and file.store_string(contents), "Ghi dữ liệu thử")
 	file.close()
+
+func _legacy() -> void:
+	var temp := DirAccess.create_temp("chill-legacy")
+	var dir := temp.get_current_dir()
+	var store: RefCounted = store_script.new(dir)
+	var s := Session.new(UTC, Callable())
+	s.harvest(ROOT)
+	s.sell(&"carrot", 3)
+	s.buy(&"cabbage_seed", 1)
+	var legacy: Dictionary = store.snapshot(s, HERE, Vector2i.UP, UTC)
+	legacy.version = 1
+	for row: Dictionary in legacy.plots:
+		for field in ["care_day", "rest_seconds", "missed_days"]:
+			row.erase(field)
+	var text := JSON.stringify(legacy)
+	_write(dir.path_join("farm.json"), text)
+	store = store_script.new(dir)
+	check(store.mode == &"ready", "Đọc được v1")
+	if store.mode != &"ready":
+		return
+	var resumed := Session.new(0, Callable())
+	store.restore(resumed)
+	check(resumed.coins == 44 and resumed.items == s.items and resumed.harvest(ROOT) == 0, "Giữ vườn P0-06")
+	var next: Dictionary = store.snapshot(resumed, HERE, Vector2i.UP, UTC + 1)
+	check(next.version == 2 and next.plots[0].get("care_day") == 0, "V1 lên v2 với trạng thái chăm mới")
+	check(FileAccess.get_file_as_string(dir.path_join("farm.json")) == text, "Đọc không tự nâng bản trên đĩa")
+	for pair: Array in [["rest_seconds",14400], ["missed_days",1], ["care_day",2]]:
+		var broken := next.duplicate(true)
+		broken.plots[0][pair[0]] = pair[1]
+		check(not store.commit(broken), "Từ chối dữ liệu vụ sai %s" % pair[0])
+	check(store.commit(next), "Lưu v2 sau khi đọc v1")
+	check(FileAccess.get_file_as_string(dir.path_join("previous.json")) == text, "Giữ nguyên dự phòng v1")
+	_write(dir.path_join("farm.json"), "{")
+	store = store_script.new(dir)
+	check(store.mode == &"recover" and store.commit(store.data, true), "Phục hồi dự phòng v1")
 
 func _round_trip() -> void:
 	var temp := DirAccess.create_temp("chill-save")
@@ -60,7 +96,7 @@ func _round_trip() -> void:
 	check(good.utc == UTC + 60, "Không lùi mốc đã lưu")
 	for pair: Array in [["coins",-1], ["coins",1.5], ["coins",true], ["cell",[0,0]], ["facing",[1,1]],
 			["items",{"unknown":1}], ["items",{"carrot":-2}], ["day",1], ["gate","drain"],
-			["bonus_fish",3], ["offline_seconds_used",28801], ["version",2], ["world","other"],
+			["bonus_fish",3], ["offline_seconds_used",28801], ["version",3], ["world","other"],
 			["plots",null], ["cell",["7",13]], ["gate",false], ["minute",1321], ["items",[]]]:
 		var invalid := good.duplicate(true)
 		invalid[pair[0]] = pair[1]

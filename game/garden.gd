@@ -11,6 +11,8 @@ const PIER := Rect2i(10, 18, 2, 2)
 const DOCK := Rect2i(26, 18, 3, 2)
 const FENCES := [Rect2i(15, 6, 10, 1), Rect2i(15, 16, 10, 1)]
 const BEDS := [Vector2i(16,8), Vector2i(21,8), Vector2i(16,13), Vector2i(21,13)]
+const STAGES := {&"carrot": 1, &"cabbage": 2}
+const SPRING_YIELD := {&"carrot": 3, &"cabbage": 2}
 
 var plots: Dictionary[Vector2i, Plot] = {}
 var targets: Dictionary[Vector2i, String] = {
@@ -54,15 +56,14 @@ func detail(p: Vector2i) -> String:
 	if not plots.has(p):
 		return ""
 	var plot := plots[p]
-	match plot.crop:
-		&"carrot":
-			return "Cà rốt  ·  Đã chín  ·  %d củ" % plot.locked_yield
-		&"cabbage":
-			if plot.locked_yield > 0:
-				return "Bắp cải  ·  Đã chín  ·  %d bắp" % plot.locked_yield
-			var water := "Đủ ẩm" if plot.watered else "Chưa tưới"
-			return "Bắp cải  ·  %s  ·  %d/2" % [water, plot.progress]
-	return "Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới"
+	if plot.crop == &"":
+		return "Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới"
+	var label := "Cà rốt" if plot.crop == &"carrot" else "Bắp cải"
+	if plot.locked_yield > 0:
+		var unit := "củ" if plot.crop == &"carrot" else "bắp"
+		return "%s  ·  Đã chín  ·  %d %s" % [label, plot.locked_yield, unit]
+	var water := "Đủ ẩm" if plot.watered else "Chưa tưới"
+	return "%s  ·  %s  ·  %d/%d" % [label, water, plot.progress, STAGES[plot.crop]]
 
 class Plot:
 	var lowland: bool
@@ -71,12 +72,48 @@ class Plot:
 	var progress := 0
 	var watered := false
 	var locked_yield := 0
+	var rest_seconds := 0
+	var missed_days := 0
+	var care_day := 0
 
 	func _init(is_lowland: bool) -> void:
 		lowland = is_lowland
+
+	func can_sow(day: int, gate: StringName) -> bool:
+		return tilled and crop == &"" and (day == 1 or not lowland or gate == &"drain")
+
+	# Giả sử kết thúc hôm nay với mức chăm hiện tại và chăm đủ các ngày sau.
+	func forecast(day: int, gate: StringName) -> int:
+		if crop == &"" or locked_yield > 0:
+			return locked_yield
+		if day == 2 and lowland and gate == &"":
+			return 0
+		return maxi(1, SPRING_YIELD[crop] - _misses(day, gate))
+
+	func _misses(day: int, gate: StringName) -> int:
+		var neglected := not watered if day == 1 else lowland and gate == &"hold"
+		return mini(2, missed_days + int(neglected and care_day < day))
+
+	func grow_for_day(day: int, gate: StringName) -> bool:
+		if day <= care_day or day > 2 or crop == &"" or locked_yield > 0:
+			return false
+		var amount := forecast(day, gate)
+		if amount == 0:
+			return false
+		missed_days = _misses(day, gate)
+		care_day = day
+		progress += 1
+		watered = false
+		if progress == STAGES[crop]:
+			locked_yield = amount
+			rest_seconds = 0
+		return true
 
 	func clear_crop() -> void:
 		crop = &""
 		progress = 0
 		watered = false
 		locked_yield = 0
+		rest_seconds = 0
+		missed_days = 0
+		care_day = 0

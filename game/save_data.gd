@@ -2,7 +2,7 @@ extends RefCounted
 ## Bản chụp chỉ chứa giá trị JSON. Kiểm tra trọn bản trước khi áp dụng vào phiên.
 const Session := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
-const VERSION := 1
+const VERSION := 2
 const WORLD := "home"
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
@@ -13,7 +13,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		var plot := s.garden.plots[p]
 		plots.append({
 			"cell": [p.x, p.y], "tilled": plot.tilled, "crop": String(plot.crop),
-			"progress": plot.progress, "watered": plot.watered, "locked_yield": plot.locked_yield
+			"progress": plot.progress, "watered": plot.watered, "locked_yield": plot.locked_yield,
+			"rest_seconds": plot.rest_seconds, "missed_days": plot.missed_days, "care_day": plot.care_day
 		})
 	return {
 		"version": VERSION, "world": WORLD, "serial": serial, "utc": maxi(utc, s.last_utc),
@@ -42,6 +43,10 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
 		plot.locked_yield = int(row.locked_yield)
+		# Bản 1 chưa có giờ lẻ và lịch chăm theo vụ.
+		plot.rest_seconds = int(row.get("rest_seconds", 0))
+		plot.missed_days = int(row.get("missed_days", 0))
+		plot.care_day = int(row.get("care_day", 0))
 
 static func point(pair: Array) -> Vector2i:
 	return Vector2i(int(pair[0]), int(pair[1]))
@@ -53,7 +58,7 @@ static func _pair(value: Variant) -> bool:
 	return value is Array and value.size() == 2 and _integer(value[0], -1, 39) and _integer(value[1], -1, 22)
 
 static func valid(d: Dictionary) -> bool:
-	if not _integer(d.get("version"), VERSION, VERSION) or d.get("world") != WORLD:
+	if not _integer(d.get("version"), 1, VERSION) or d.get("world") != WORLD:
 		return false
 	if not _integer(d.get("serial"), 1, SAFE_INT) or not _integer(d.get("utc"), 0, 253402300799):
 		return false
@@ -78,16 +83,28 @@ static func valid(d: Dictionary) -> bool:
 	for row: Variant in d.plots:
 		if not row is Dictionary or not _pair(row.get("cell")) or not layout.plots.erase(point(row.cell)):
 			return false
-		if not _valid_crop(row):
+		if not _valid_crop(row, int(d.version), int(d.day)):
 			return false
 	return true
 
-static func _valid_crop(row: Dictionary) -> bool:
+static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
 	if not row.get("tilled") is bool or not row.get("watered") is bool or row.get("crop") not in ["", "carrot", "cabbage"]:
 		return false
-	var stages := 1 if row.crop == "carrot" else 2
-	if not _integer(row.get("progress"), 0, stages) or not _integer(row.get("locked_yield"), 0, 3 if stages == 1 else 2):
+	var stages: int = Garden.STAGES.get(row.crop, 0)
+	var maximum: int = Garden.SPRING_YIELD.get(row.crop, 0)
+	if not _integer(row.get("progress"), 0, stages) or not _integer(row.get("locked_yield"), 0, maximum):
 		return false
+	if version == 1:
+		if row.has("care_day") or row.has("rest_seconds") or row.has("missed_days"):
+			return false
+	else:
+		var growing: bool = row.crop != "" and row.locked_yield == 0
+		if not _integer(row.get("rest_seconds"), 0, 14399 if growing else 0):
+			return false
+		if not _integer(row.get("care_day"), 0, day if row.progress > 0 else 0):
+			return false
+		if not _integer(row.get("missed_days"), 0, mini(int(row.progress), int(row.care_day))):
+			return false
 	if row.crop == "":
 		return row.progress == 0 and row.locked_yield == 0 and not row.watered
 	return row.tilled and (row.progress == stages) == (row.locked_yield > 0)

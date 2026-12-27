@@ -70,7 +70,7 @@ OOP và SOLID khả thi ở cả hai. Lợi thế thực tế của Godot cho d�
 
 ## 5. Lưu và phục hồi
 
-**Hiện trạng P0-06.** [SaveData](game/save_data.gd) chụp và xác thực dữ liệu phiên bản 1. [SaveStore](game/save_store.gd) đọc, ghi và giữ bản trước. [Cảnh chơi](game/farm.gd) điều phối thử lại, hủy và phục hồi. Chỉ lưu các trường đang có trong phiên. Thêm trường cho gieo trồng, đồng hồ và kết quả ở mốc tương ứng, đồng thời kiểm tra tương thích với bản cũ.
+**Hiện trạng P0-07.** [SaveData](game/save_data.gd) đọc phiên bản 1 và 2. Phiên bản 2 bổ sung `rest_seconds`, `missed_days`, `care_day` theo vụ. Khi đọc bản 1, các trường này nhận 0. [SaveStore](game/save_store.gd) ghi mới phiên bản 2 và có thể khôi phục nguyên bản 1 từ dự phòng. [Cảnh chơi](game/farm.gd) điều phối thử lại, hủy và phục hồi, kể cả khi cuốc, gieo và tưới. Xem [quy tắc sản lượng và giới hạn](P0-07.md).
 
 Dùng [lưu tệp cục bộ của Godot](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) dưới vùng dữ liệu người dùng. Đề xuất một tệp JSON nhỏ có phiên bản và một bản trước, dữ liệu thử tách khỏi tên và vị trí bản chính. Chỉ ghi giá trị cần thiết, không ghi trực tiếp Node, texture hay tham chiếu sống. Kiểm tra kiểu, miền số, 24 mã ô ban đầu duy nhất và quan hệ giữa ngày, hướng nước, lượt thưởng trước khi nhận.
 

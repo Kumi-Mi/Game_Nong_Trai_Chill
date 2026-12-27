@@ -9,6 +9,7 @@ const DIRECTIONS := {
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
 }
 const STEP := 0.25
+const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed"]
 const GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
 const NAMES := {
 	&"carrot": "Cà rốt", &"cabbage": "Bắp cải", &"perch": "Cá rô", &"crucian": "Cá diếc",
@@ -25,6 +26,7 @@ var facing := Vector2i.UP
 var tool := 0
 var panel := ""
 var market_row := -1
+var seed_row := -1
 var quantity := 1
 var notice := ""
 var save_dir := "user://farm"
@@ -71,6 +73,7 @@ func _prompt(title: String, message: String, actions: String) -> void:
 	save_message = message
 	save_actions = actions
 	market_row = -1
+	seed_row = -1
 	_held.clear()
 	notice = ""
 	_refresh()
@@ -153,6 +156,9 @@ func _input(event: InputEvent) -> void:
 		if save_message != "":
 			_save_input(event)
 			_refresh()
+		elif seed_row >= 0:
+			_seed_input(event)
+			_refresh()
 		elif market_row >= 0:
 			_market_input(event)
 			_refresh()
@@ -180,9 +186,13 @@ func _input(event: InputEvent) -> void:
 		tool = 2
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
 		if target() != "":
-			panel = target()
-			if event.is_action_pressed("interact"):
-				_interact(cell + facing)
+			var p := cell + facing
+			if event.is_action_pressed("use_tool") and board.plots.has(p) and tool < 2 and board.plots[p].locked_yield == 0:
+				_work_soil(p)
+			else:
+				panel = target()
+				if event.is_action_pressed("interact"):
+					_interact(p)
 	if panel != "":
 		_held.clear()
 		notice = ""
@@ -192,6 +202,9 @@ func _interact(p: Vector2i) -> void:
 	if p == Garden.MARKET:
 		market_row = 0
 		quantity = 1
+	elif board.plots.has(p) and board.plots[p].can_sow(session.day, session.gate):
+		panel = "Chọn hạt giống"
+		seed_row = 0
 	elif board.plots.has(p) and board.plots[p].locked_yield > 0:
 		var crop := board.plots[p].crop
 		var before := _snapshot()
@@ -199,6 +212,38 @@ func _interact(p: Vector2i) -> void:
 		if amount > 0 and _save(before):
 			panel = ""
 			notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
+			$Ground.queue_redraw()
+
+func _work_soil(p: Vector2i) -> void:
+	var before := _snapshot()
+	var plot := board.plots[p]
+	if tool == 0:
+		if not session.till(p):
+			notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
+			return
+		notice = "Đã xới đất   ·   E để chọn hạt"
+	else:
+		if not session.water(p):
+			notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
+			return
+		notice = "Đã tưới   ·   %s" % NAMES[plot.crop]
+	if _save(before):
+		$Ground.queue_redraw()
+
+func _seed_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("back"):
+		panel = ""
+		seed_row = -1
+	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
+		var step := -1 if event.is_action_pressed("walk_up") else 1
+		seed_row = posmod(seed_row + step, SEED_CHOICES.size())
+	elif event.is_action_pressed("confirm"):
+		var seed: StringName = SEED_CHOICES[seed_row]
+		var before := _snapshot()
+		if session.sow(cell + facing, seed) and _save(before):
+			panel = ""
+			seed_row = -1
+			notice = "Đã gieo   ·   %s" % NAMES[FarmSession.SEEDS[seed]]
 			$Ground.queue_redraw()
 
 func _market_input(event: InputEventKey) -> void:

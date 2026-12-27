@@ -1,6 +1,7 @@
 extends Node2D
 ## Giao diện đọc trạng thái, không thực hiện giao dịch.
 const FarmSession := preload("res://farm_session.gd")
+const Garden := preload("res://garden.gd")
 const FONT := preload("res://art/BeVietnamPro-Bold.ttf")
 const INK := Color("203d34")
 const PAPER := Color("fff6d9")
@@ -55,8 +56,16 @@ func _draw() -> void:
 			draw_rect(Rect2(rect.position + Vector2(x,0),Vector2(4,2)),PAPER)
 			draw_rect(Rect2(rect.position + Vector2(x if x == 0 else 14,0),Vector2(2,4)),PAPER)
 		var heading := "E   " + name_here
-		if farm.board.plots.has(p) and farm.board.plots[p].locked_yield > 0:
-			heading = "E   Thu hoạch"
+		if farm.board.plots.has(p):
+			var plot: Garden.Plot = farm.board.plots[p]
+			if plot.locked_yield > 0:
+				heading = "E   Thu hoạch"
+			elif not plot.tilled:
+				heading = "1 + Space   Cuốc"
+			elif plot.can_sow(farm.session.day, farm.session.gate):
+				heading = "E   Chọn hạt"
+			elif plot.crop != &"" and not plot.watered and farm.session.day == 1:
+				heading = "2 + Space   Tưới"
 		_text(Vector2(12,351), heading, 10, GOLD)
 		_text(Vector2(124,351), farm.board.detail(p), 9, PAPER)
 	else:
@@ -81,6 +90,9 @@ func _modal(p: Vector2i) -> void:
 		_box(Rect2(120,194,400,31), INK, INK)
 		_text(Vector2(136,213), farm.save_actions, 10, PAPER)
 		return
+	if farm.seed_row >= 0:
+		_seed_panel(p)
+		return
 	if farm.market_row >= 0 or farm.panel == "Túi đồ":
 		_goods_panel()
 		return
@@ -96,10 +108,59 @@ func _modal(p: Vector2i) -> void:
 			line = "WASD hoặc phím mũi tên để đi bốn hướng."
 		_:
 			line = farm.board.detail(p)
+			if session.garden.plots.has(p):
+				var plot := session.garden.plots[p]
+				if plot.crop != &"" and plot.locked_yield == 0:
+					var amount := plot.forecast(session.day, session.gate)
+					var unit := "củ" if plot.crop == &"carrot" else "bắp"
+					if amount == 0:
+						status = "Chờ chọn hướng nước tại cống"
+					elif plot.progress + 1 == Garden.STAGES[plot.crop]:
+						status = "Nếu hết ngày lúc này, cây sẽ cho %d %s" % [amount, unit]
+					else:
+						status = "Dự kiến %d %s nếu chăm đủ từ ngày mai" % [amount, unit]
+				elif not plot.tilled:
+					status = "Chọn cuốc bằng phím 1 rồi nhấn Space"
+				elif plot.can_sow(session.day, session.gate):
+					status = "Nhấn E trên luống để chọn hạt giống"
+				elif plot.crop == &"":
+					status = "Cần xả nước trước khi gieo ở bãi thấp"
 	_text(Vector2(199,168), line, 10)
 	_text(Vector2(199,185), status, 9, Color("526854"))
 	_box(Rect2(197,199,246,24), INK, INK)
 	_text(Vector2(239,215), "E   /   Enter   /   Esc      Đóng bảng", 9, PAPER)
+
+func _seed_panel(p: Vector2i) -> void:
+	_box(Rect2(143,84,354,192), PAPER, INK)
+	draw_rect(Rect2(145,86,350,34), INK)
+	draw_texture(BASKET, Vector2(158,95))
+	_text(Vector2(181,108), "Chọn hạt giống", 14, PAPER)
+	_text(Vector2(416,107), farm.board.targets[p], 10, GOLD)
+	_text(Vector2(161,138), "Hạt giống", 9, LEAF)
+	_text(Vector2(258,138), "Trong túi", 9, LEAF)
+	_text(Vector2(317,138), "Số lần lớn", 9, LEAF)
+	_text(Vector2(385,138), "Nếu chăm đủ", 9, LEAF)
+	for i: int in farm.SEED_CHOICES.size():
+		var seed: StringName = farm.SEED_CHOICES[i]
+		var crop: StringName = FarmSession.SEEDS[seed]
+		var stock: int = farm.session.items.get(seed, 0)
+		var y := 144 + i*34
+		if i == farm.seed_row:
+			draw_rect(Rect2(155,y,330,33), Color("ffe198"))
+			draw_rect(Rect2(155,y,3,33), RUST)
+		draw_rect(Rect2(155,y+33,330,1), LINE)
+		_icon(seed, Vector2(164,y+8), 1)
+		_text(Vector2(187,y+20), farm.NAMES[crop], 10)
+		_text(Vector2(271,y+20), str(stock), 11, LEAF if stock else RUST)
+		_text(Vector2(337,y+20), str(Garden.STAGES[crop]), 11)
+		var unit := "củ" if crop == &"carrot" else "bắp"
+		_text(Vector2(408,y+20), "%d %s" % [Garden.SPRING_YIELD[crop], unit], 10)
+	var available: bool = farm.session.items.get(farm.SEED_CHOICES[farm.seed_row], 0) > 0
+	_text(Vector2(161,232), "Mưa đã cấp đủ nước" if farm.session.day == 2 else "Sau khi gieo, chọn bình tưới bằng phím 2 rồi nhấn Space.", 9, LEAF)
+	draw_rect(Rect2(145,243,350,31), INK)
+	_text(Vector2(161,263), "W/S   Chọn hạt", 10, PAPER)
+	_text(Vector2(266,263), "Enter   Gieo 1 hạt" if available else "Hết hạt · Mua ở sạp", 10, GOLD)
+	_text(Vector2(425,263), "Esc   Hủy", 10, PAPER)
 
 func _goods_panel() -> void:
 	_box(Rect2(122,46,396,268), PAPER, INK)

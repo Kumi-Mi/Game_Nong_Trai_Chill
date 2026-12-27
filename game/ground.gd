@@ -197,18 +197,17 @@ func _garden() -> void:
 				_bar(x+1,y+1,15,15,Color("704435") if plot.watered else soil)
 				for k in 9:
 					_bar(x+2+_rand(12),y+2+_rand(13),2,1,Color("f7d78c48") if k%2 else Color("56302866"))
-				if plot.crop == &"carrot":
-					_crop(x,y,3,0)
-				elif plot.crop == &"cabbage":
-					_crop(x,y,2,6)
+				if plot.crop != &"":
+					var stage := 3 if plot.locked_yield > 0 else 1 + plot.progress
+					_crop(x,y,stage,0 if plot.crop == &"carrot" else 6)
 				if plot.locked_yield > 0:
-					_box(x,y-17,16,16,Color("fff1c6"))
-					draw_texture(BASKET,Vector2(x,y-17))
+					_box(x+7,y+1,8,8,Color("fff1c6"))
+					draw_texture_rect(BASKET,Rect2(x+7,y+1,8,8),false)
 				elif plot.watered:
-					draw_circle(Vector2(x+8,y-6),4,Color("25516a"))
-					draw_circle(Vector2(x+8,y-6),3,Color("68d6ee"))
-					_bar(x+7,y-11,2,4,Color("80e3ff"))
-					_bar(x+6,y-7,2,2,Color.WHITE)
+					draw_circle(Vector2(x+12,y+5),3,Color("25516a"))
+					draw_circle(Vector2(x+12,y+5),2,Color("68d6ee"))
+					_bar(x+11,y+1,2,3,Color("80e3ff"))
+					_bar(x+11,y+4,1,1,Color.WHITE)
 
 func _waterfront() -> void:
 	for p in [Vector2i(560,62),Vector2i(582,147),Vector2i(539,267),Vector2i(287,315),Vector2i(97,310)]:
