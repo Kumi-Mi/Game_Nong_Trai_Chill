@@ -64,7 +64,7 @@ godot --path game --debug --profiling --gpu-profile --script res://tests/profile
 
 Các dòng `TIMING` dùng microgiây. `MEM` ghi số đối tượng, node và bộ nhớ theo byte sau mỗi 50 lượt. `SIMULATED_FOCUS` đếm số lần bài đo phải gửi lại tín hiệu nhận tiêu điểm cho cảnh thử. Bỏ các cờ `--debug --profiling --gpu-profile` để đo đối chứng khi không bật profiler.
 
-[Thiết kế game](GDD.md) · [Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Tiến độ](P0.md) · [Kiểm thử trạng thái ban đầu](P0-04.md)
+[Thiết kế game](GDD.md) · [Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Tiến độ P0](P0.md) · [Kế hoạch P1a](P1a.md) · [Kiểm thử trạng thái ban đầu](P0-04.md)
 
 Bản chạy Windows trong `build/`, bản ghép hình trong `P0-02/` và hướng dẫn môi trường riêng của người phát triển chỉ có trên máy cục bộ. Các liên kết tới chúng trong nhật ký phát triển không có tệp đích trên GitHub.
 

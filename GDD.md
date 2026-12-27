@@ -133,6 +133,8 @@ Với từng gói chọn dùng, giữ tên tác giả, URL, ngày lấy, tên t�
 
 Các mục dưới đây là đầu việc cho những giai đoạn sau. P0 vẫn dùng bản thử hai ngày, 24 ô ban đầu và luật G01–G06. Khi tách việc triển khai, đưa cả yêu cầu mới và các ca kiểm tra tương ứng vào cùng mốc. Giá, tỉ lệ, số lượng và thứ tự thử ghi là **đề xuất** cần được cân bằng khi chơi thử.
 
+**Đã chốt ở [P1a-00](P1a.md).** Khi tiếp tục từ kết quả sau đêm 2, tạo bản sao vườn chính sang P1a và chơi từ sáng ngày 3. Giữ nguyên vườn P0 và hai mẫu thử. Không tính lại đêm 2, tự bán rau hoặc cộng thưởng lần nữa.
+
 ### P1a · Lịch bốn mùa
 
 **Một tháng game có 28 ngày, mỗi mùa đúng 7 ngày.** Ngày 1–7 là Xuân, 8–14 là Hạ, 15–21 là Thu, 22–28 là Đông. Hết ngày 28 chuyển sang ngày 1 tháng kế tiếp, mùa Xuân. Quy ước này thay cách gọi chu kỳ 28 ngày là một năm trong các bản cũ.
@@ -156,6 +158,7 @@ Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, di
 
 #### P1a · Ô nào được cào và cách phục hồi cỏ
 
+- **Đã chốt** cho đi xuyên luống, kể cả luống có cây trồng. Cây rừng và công trình vẫn cản đường. Cào có thể lấp mọi luống trống, kể cả 24 ô khởi đầu. Sau khi cỏ mọc lại được cào lại trên đất hợp lệ, giữ nguyên cao độ và lưu vực. 24 là số ô khi tạo vườn, không phải số ô tối thiểu phải duy trì.
 - Chừa **một ô trống theo cả 8 hướng** quanh từng ô thuộc vật cản cố định, kể cả góc chéo. Tính từ mép nhà, khu NPC và quầy, hàng rào, cầu, bến, cống, mặt nước cố định và nền công trình. Bảo vệ đường công cộng và lối tương tác. Dùng diện tích chiếm đất của vật thể, tránh lấy cả phần mái hay tán cây trang trí làm vật cản.
 - Ví dụ, nếu hàng rào nằm ở (15, 6), không được cào (15, 7) hoặc (14, 7). Có thể cào (15, 8) nếu mọi điều kiện khác đều đạt. Các luống được nằm sát nhau. Cây rừng còn đứng phải chặt trước. Nước ngập tạm thời áp dụng luật cống, không tự biến các luống lân cận thành vùng cấm vĩnh viễn.
 - Lấp luống trống bằng cào → hiện **02:00** → cỏ mọc dần → đất cỏ bình thường sau **120 giây thực**, kể cả khi đóng game. Lưu thời điểm hoàn tất, dựng lại giai đoạn mọc cỏ khi mở game. Không tự phục hồi cây rừng, cộng gỗ hoặc trả xu. Độ cao, lưu vực và cấp cải tạo giữ nguyên.
