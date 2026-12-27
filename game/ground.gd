@@ -1,6 +1,7 @@
 extends Node2D
 ## Nền tĩnh chỉ được vẽ lại khi có yêu cầu. Mỗi ô gốc là 16 px.
 const Map := preload("res://garden.gd")
+const Session := preload("res://farm_session.gd")
 const TILES := preload("res://art/tiles.png")
 const PROPS := preload("res://art/props.png")
 const HERO := preload("res://art/farmer.png")
@@ -10,6 +11,7 @@ const WOOD := Color("613833")
 const PINE := Color("203d34")
 var _rng := RandomNumberGenerator.new()
 @onready var board: Map = get_parent().board
+@onready var session: Session = get_parent().session
 
 func _draw() -> void:
 	_rng.seed = 2026
@@ -192,22 +194,52 @@ func _garden() -> void:
 				var x := p.x*16
 				var y := p.y*16
 				var plot := board.plots[p]
-				_bar(x,y,16,16,Color("73442f"))
-				var soil := Color("ad704c") if plot.tilled else Color("c08c5f")
-				_bar(x+1,y+1,15,15,Color("704435") if plot.watered else soil)
+				var surface := plot.surface(session.day, session.gate)
+				var soil := Color("bd8150") if plot.tilled else Color("e0ad70")
+				match surface:
+					&"moist": soil = Color("704435") if plot.tilled else Color("895745")
+					&"pending": soil = Color("9b795c")
+					&"flooded": soil = Color("54afc2")
+				_bar(x,y,16,16,Color("326e8b") if surface == &"flooded" else Color("73442f"))
+				_bar(x+1,y+1,15,15,soil)
 				for k in 9:
-					_bar(x+2+_rand(12),y+2+_rand(13),2,1,Color("f7d78c48") if k%2 else Color("56302866"))
+					var fleck := Color("f7d78c48") if k%2 else Color("56302866")
+					_bar(x+2+_rand(12),y+2+_rand(13),2,1,Color("a0f9ff62") if surface == &"flooded" else fleck)
+				if plot.tilled and plot.crop == &"" and surface != &"flooded":
+					for row in [5,10]:
+						_bar(x+3,y+row,10,2,Color("512e2966"))
+				if surface == &"dry":
+					var crack := x + 3 + (i*3 + j*2) % 7
+					_bar(crack,y+9,1,3,Color("884431"))
+					_bar(crack+1,y+11,3,1,Color("884431"))
+					_bar(crack+3,y+12,1,3,Color("884431"))
+					_bar(crack-1,y+12,2,1,Color("884431"))
 				if plot.crop != &"":
 					var stage := 3 if plot.locked_yield > 0 else 1 + plot.progress
 					_crop(x,y,stage,0 if plot.crop == &"carrot" else 6)
 				if plot.locked_yield > 0:
 					_box(x+7,y+1,8,8,Color("fff1c6"))
 					draw_texture_rect(BASKET,Rect2(x+7,y+1,8,8),false)
-				elif plot.watered:
+				elif surface == &"moist":
 					draw_circle(Vector2(x+12,y+5),3,Color("25516a"))
 					draw_circle(Vector2(x+12,y+5),2,Color("68d6ee"))
 					_bar(x+11,y+1,2,3,Color("80e3ff"))
 					_bar(x+11,y+4,1,1,Color.WHITE)
+				elif surface == &"pending":
+					_bar(x+9,y+2,5,7,WOOD)
+					_bar(x+11,y+3,1,3,Color("ffdc75"))
+					_bar(x+11,y+7,1,1,Color("ffdc75"))
+				if surface == &"flooded":
+					_bar(x+1,y+11,15,5,Color("337ea696"))
+					_bar(x+2,y+12,5,1,Color("d7fffe"))
+					_bar(x+7,y+11,3,1,Color("d7fffe"))
+					_bar(x+10,y+12,4,1,Color("d7fffe"))
+					_bar(x+8,y+14,4,1,Color("7ce2eb"))
+	if session.gate == &"hold":
+		var bank := Map.BANK*16
+		_box(bank.x+5,bank.y+2,6,11,Color("ef5838"))
+		_bar(bank.x+6,bank.y+7,4,3,Color.WHITE)
+		_bar(bank.x+3,bank.y+13,10,1,Color("fff1ad"))
 
 func _waterfront() -> void:
 	for p in [Vector2i(560,62),Vector2i(582,147),Vector2i(539,267),Vector2i(287,315),Vector2i(97,310)]:
@@ -270,6 +302,12 @@ func _waterfront() -> void:
 		_box(x+2,gate.y-9,6,29,Color("bb7441"))
 		_bar(x+3,gate.y-5,4,3,Color("f6c981"))
 	_box(gate.x+4,gate.y-6,32,5,Color("eeb769"))
+	if session.gate == &"hold":
+		for j in 3:
+			_box(gate.x+14,gate.y-1+j*5,20,6,Color("b77a49"))
+	elif session.gate == &"drain":
+		for j in 3:
+			_bar(gate.x+17+j*2,gate.y+3+j*4,12,2,Color("adf6ff"))
 	var pivot := Vector2(gate)+Vector2(9,5)
 	draw_circle(pivot,9,WOOD)
 	draw_circle(pivot,7,Color("ed9940"))

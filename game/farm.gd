@@ -4,6 +4,7 @@ const Garden := preload("res://garden.gd")
 const FarmSession := preload("res://farm_session.gd")
 const SaveStore := preload("res://save_store.gd")
 const SaveData := preload("res://save_data.gd")
+const Rain := preload("res://rain.gd")
 const DIRECTIONS := {
 	&"walk_up": Vector2i.UP, &"walk_right": Vector2i.RIGHT,
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
@@ -33,6 +34,8 @@ var save_dir := "user://farm"
 var save_message := ""
 var save_actions := ""
 var sleep_selected := false
+var hold_selected := false
+var _rain := Rain.new()
 var _store: SaveStore
 var _pending: Dictionary = {}
 var _closing := false
@@ -45,6 +48,9 @@ var _remaining := 0.0
 var _leg := 0
 
 func _ready() -> void:
+	_rain.name = "Rain"
+	add_child(_rain)
+	move_child(_rain, $Overlay.get_index())
 	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir))
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
@@ -178,6 +184,9 @@ func _input(event: InputEvent) -> void:
 		elif panel == board.targets[Garden.HOME]:
 			_home_input(event)
 			_refresh()
+		elif panel == board.targets[Garden.GATE]:
+			_gate_input(event)
+			_refresh()
 		elif seed_row >= 0:
 			_seed_input(event)
 			_refresh()
@@ -209,17 +218,38 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
 		if target() != "":
 			var p := cell + facing
-			if event.is_action_pressed("use_tool") and board.plots.has(p) and tool < 2 and board.plots[p].locked_yield == 0:
+			if event.is_action_pressed("use_tool") and p == Garden.GATE:
+				notice = "Nhấn E để xem cống điều tiết"
+			elif event.is_action_pressed("use_tool") and tool == 2 and session.can_fish(cell, facing):
+				notice = "Điểm câu %s   ·   Chưa mở thả phao" % ("cầu tre" if p == Garden.FISHING else "ruộng")
+			elif event.is_action_pressed("use_tool") and board.plots.has(p) and tool < 2 and board.plots[p].locked_yield == 0:
 				_work_soil(p)
 			else:
 				panel = target()
 				sleep_selected = false
+				hold_selected = false
 				if event.is_action_pressed("interact"):
 					_interact(p)
 	if panel != "":
 		_held.clear()
 		notice = ""
 	_refresh()
+
+func _gate_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("back") or event.is_action_pressed("interact"):
+		panel = ""
+	elif event.is_action_pressed("walk_down"):
+		hold_selected = true
+	elif event.is_action_pressed("walk_up"):
+		hold_selected = false
+	elif event.is_action_pressed("confirm"):
+		panel = ""
+		if session.day != 2 or session.gate != &"":
+			return
+		var before := _snapshot()
+		if session.choose_gate(&"hold" if hold_selected else &"drain") and _save(before):
+			notice = "Đã giữ nước   ·   12 ô ngập, mở bờ câu" if hold_selected else "Đã xả nước   ·   12 ô bãi thấp đủ ẩm"
+			$Ground.queue_redraw()
 
 func _home_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("walk_down"):
@@ -242,7 +272,7 @@ func _end_day() -> void:
 	facing = Vector2i.UP
 	if _save(before):
 		panel = ""
-		notice = "Ngày 2   ·   Mưa lớn, bãi thấp chờ xả nước"
+		notice = "Mưa lớn   ·   Chọn nước ở cống phía đông"
 		$Ground.queue_redraw()
 	else:
 		cell = SaveData.point(before.cell)
@@ -273,7 +303,7 @@ func _work_soil(p: Vector2i) -> void:
 		if not session.till(p):
 			notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
 			return
-		notice = "Đã xới đất   ·   E để chọn hạt"
+		notice = "Đã xới đất   ·   E để chọn hạt" if plot.can_sow(session.day, session.gate) else "Đã xới   ·   Chỉ gieo được khi xả nước"
 	else:
 		if not session.water(p):
 			notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
@@ -333,6 +363,8 @@ func _physics_process(delta: float) -> void:
 	if session.advance_time(delta):
 		_end_day()
 		return
+	if _rain.visible:
+		_rain.advance(session.active_seconds)
 	if minute != session.minute_of_day:
 		$Overlay.queue_redraw()
 	_save_elapsed += delta
@@ -362,6 +394,7 @@ func _step(dir: Vector2i) -> void:
 	_refresh()
 
 func _refresh() -> void:
+	_rain.visible = session.day == 2 and not session.finished
 	if session.finished:
 		panel = "Sáng ngày 3"
 		notice = ""

@@ -4,6 +4,7 @@ const HOME := Vector2i(8, 7)
 const MARKET := Vector2i(7, 12)
 const GATE := Vector2i(31, 13)
 const FISHING := Vector2i(10, 19)
+const BANK := Vector2i(19, 13)
 const COTTAGE := Rect2i(5, 3, 7, 5)
 const STALL := Rect2i(5, 10, 5, 3)
 const WOODS := Rect2i(25, 3, 5, 4)
@@ -47,7 +48,7 @@ func can_walk(p: Vector2i) -> bool:
 			return false
 	return Rect2i(5, 3, 27, 15).has_point(p) or PIER.has_point(p)
 
-func detail(p: Vector2i) -> String:
+func detail(p: Vector2i, moisture: String = "") -> String:
 	match p:
 		HOME: return "Sân nhà  ·  Lịch và nghỉ ngơi"
 		MARKET: return "Quầy rau, cá và hạt giống"
@@ -56,14 +57,16 @@ func detail(p: Vector2i) -> String:
 	if not plots.has(p):
 		return ""
 	var plot := plots[p]
+	var suffix := "" if moisture.is_empty() else "  ·  " + moisture
 	if plot.crop == &"":
-		return "Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới"
+		return ("Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới") + suffix
 	var label := "Cà rốt" if plot.crop == &"carrot" else "Bắp cải"
 	if plot.locked_yield > 0:
 		var unit := "củ" if plot.crop == &"carrot" else "bắp"
-		return "%s  ·  Đã chín  ·  %d %s" % [label, plot.locked_yield, unit]
-	var water := "Đủ ẩm" if plot.watered else "Chưa tưới"
-	return "%s  ·  %s  ·  %d/%d" % [label, water, plot.progress, STAGES[plot.crop]]
+		return "%s  ·  Đã chín  ·  %d %s" % [label, plot.locked_yield, unit] + suffix
+	if moisture.is_empty():
+		moisture = "Đủ ẩm" if plot.watered else "Chưa tưới"
+	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, STAGES[plot.crop]]
 
 class Plot:
 	var lowland: bool
@@ -79,8 +82,16 @@ class Plot:
 	func _init(is_lowland: bool) -> void:
 		lowland = is_lowland
 
+	# Nước trên mặt đất còn phụ thuộc trời mưa, kể cả khi ô không có cây.
+	func surface(day: int, gate: StringName) -> StringName:
+		if day == 1:
+			return &"moist" if watered else &"dry"
+		if not lowland or gate == &"drain":
+			return &"moist"
+		return &"flooded" if gate == &"hold" else &"pending"
+
 	func can_sow(day: int, gate: StringName) -> bool:
-		return tilled and crop == &"" and (day == 1 or not lowland or gate == &"drain")
+		return tilled and crop == &"" and (day == 1 or surface(day, gate) == &"moist")
 
 	# Giả sử kết thúc hôm nay với mức chăm hiện tại và chăm đủ các ngày sau.
 	func forecast(day: int, gate: StringName) -> int:

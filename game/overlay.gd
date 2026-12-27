@@ -12,6 +12,7 @@ const BASKET := preload("res://art/basket.png")
 const RUST := Color("984428")
 const LEAF := Color("356643")
 const LINE := Color("d9c697")
+const MOISTURE := {&"dry": "Đất khô", &"moist": "Đủ ẩm", &"pending": "Chờ chọn nước", &"flooded": "Ngập nước"}
 @onready var farm: Node = get_parent()
 
 func _box(r: Rect2, bg: Color, rim: Color) -> void:
@@ -73,8 +74,13 @@ func _draw() -> void:
 				heading = "E   Chọn hạt"
 			elif plot.crop != &"" and not plot.watered and farm.session.day == 1:
 				heading = "2 + Space   Tưới"
+		var detail := _detail(p)
+		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
+			heading = "Space   Cần tre"
+			if p != Garden.FISHING:
+				detail = "Bờ câu ruộng   ·   " + detail
 		_text(Vector2(12,351), heading, 10, GOLD)
-		_text(Vector2(124,351), _detail(p), 9, PAPER)
+		_text(Vector2(124,351), detail, 9, PAPER)
 	else:
 		_text(Vector2(12,351), "WASD   Di chuyển", 9, PAPER)
 		_text(Vector2(133,351), "E   Xem", 9, GOLD)
@@ -87,11 +93,13 @@ func _draw() -> void:
 	_text(Vector2(550,351), "Esc   Dừng", 9, PAPER)
 
 func _detail(p: Vector2i) -> String:
-	var line: String = farm.board.detail(p)
 	var s: FarmSession = farm.session
-	if s.day == 2 and s.gate == &"" and s.garden.plots.has(p) and s.garden.plots[p].lowland:
-		return line.replace("Chưa tưới", "Chờ xả nước")
-	return line
+	if s.garden.plots.has(p):
+		var surface := s.garden.plots[p].surface(s.day, s.gate)
+		return s.garden.detail(p, MOISTURE[surface])
+	if p == Garden.GATE and s.gate != &"":
+		return "Đã giữ nước   ·   Bãi thấp ngập" if s.gate == &"hold" else "Đã xả nước   ·   Bãi thấp đủ ẩm"
+	return s.garden.detail(p)
 
 func _time_text() -> String:
 	var minute: int = farm.session.minute_of_day
@@ -126,7 +134,8 @@ func _home() -> void:
 	_text(Vector2(384,102), "Ngày %d   ·   %s" % [farm.session.day, _time_text()], 10, GOLD)
 	if last:
 		_text(Vector2(166,137), "Đêm cuối   ·   Ngủ sẽ kết thúc lượt chơi", 11, RUST)
-		_text(Vector2(166,155), "Mở lại chỉ xem kết quả. Rau trên đất sẽ không tự bán.", 10)
+		var tip := "Chưa chọn nước. Ngủ sẽ tự xả và lưu kết quả." if farm.session.gate == &"" else "Mở lại chỉ xem kết quả. Rau trên đất sẽ không tự bán."
+		_text(Vector2(166,155), tip, 10)
 	else:
 		_text(Vector2(166,137), "Dự báo ngày mai   ·   Mưa lớn", 11, LEAF)
 		_text(Vector2(166,155), "Ngủ đến 06:00. Cây chưa chín sẽ lớn thêm một bước.", 10)
@@ -142,6 +151,47 @@ func _home() -> void:
 			_text(Vector2(423,y+19), "Enter", 10, RUST)
 	draw_rect(Rect2(150,247,340,33), INK)
 	_text(Vector2(168,268), "W/S   Chọn         Enter   Xác nhận         Esc   Quay lại", 10, PAPER)
+
+func _gate() -> void:
+	var s: FarmSession = farm.session
+	var choosing := s.day == 2 and s.gate == &""
+	var blue := Color("255871")
+	_box(Rect2(124,49,392,262), PAPER, INK)
+	draw_rect(Rect2(126,51,388,39), INK)
+	_text(Vector2(143,76), "Cống điều tiết", 15, PAPER)
+	_text(Vector2(346,75), "Bãi thấp   ·   Ngày %d" % s.day, 11, GOLD)
+	if not choosing:
+		var held := s.gate == &"hold"
+		var title := "Đã giữ nước" if held else "Đã xả nước"
+		_text(Vector2(143,116), title if s.day == 2 else "Ngày mai mưa lớn", 13, blue)
+		if s.day == 1:
+			_text(Vector2(143,142), "Ngày mai hãy quay lại để chọn hướng nước.", 11)
+			_text(Vector2(143,167), "Xả   ·   Bãi thấp đủ ẩm, có thể gieo hạt.", 11, LEAF)
+			_text(Vector2(143,189), "Giữ   ·   Ngập bãi, giảm sản lượng, mở điểm câu ruộng.", 11, blue)
+			_text(Vector2(143,228), "Hết ngày mưa mà chưa chọn, cống sẽ tự xả.", 10, RUST)
+		else:
+			_text(Vector2(143,144), "12 ô ngập, không thể gieo thêm." if held else "12 ô đủ ẩm, có thể gieo trên luống đã xới.", 11)
+			_text(Vector2(143,169), "Cây đã chín vẫn thu được. Bờ cao luôn đủ ẩm.", 11, LEAF)
+			_text(Vector2(143,199), "Bờ câu ở lối giữa hai bãi thấp, nhìn sang trái." if held else "Điểm câu ở cầu tre vẫn mở.", 11, blue)
+			_text(Vector2(143,237), "Đã chốt đến hết ngày.", 10, RUST)
+	else:
+		var preview := s.gate_preview()
+		_text(Vector2(143,108), "Sản lượng dự kiến trên bãi thấp, gồm cả cây đã chín", 10, LEAF)
+		for i in 2:
+			var y := 117 + i * 47
+			var selected: bool = farm.hold_selected == (i == 1)
+			draw_rect(Rect2(138,y,364,44), Color("ffe198") if selected else Color("fffdf0"))
+			if selected:
+				draw_rect(Rect2(138,y,4,44), RUST)
+			_text(Vector2(152,y+17), "Xả nước" if i == 0 else "Giữ nước", 12, LEAF if i == 0 else blue)
+			_text(Vector2(152,y+34), "Đủ ẩm, có thể gieo   ·   Điểm câu ở cầu tre" if i == 0 else "%d ô ngập, không thể gieo   ·   Thêm bờ câu" % preview.blocked, 10)
+			draw_texture(BASKET, Vector2(445,y+14))
+			_text(Vector2(468,y+28), str(preview.drain if i == 0 else preview.hold), 14)
+		_text(Vector2(143,227), "Giữ nước giảm %d sản phẩm   ·   %d xu nếu bán" % [preview.drain - preview.hold, preview.loss] if preview.loss else "Hai hướng cho sản lượng như nhau", 11, RUST)
+		_text(Vector2(143,245), "Khi mở câu ruộng   ·   2 cá đầu × 5 xu, thưởng tối đa 10 xu", 10, blue)
+		_text(Vector2(143,263), "Chỉ chốt một lần. Nếu chưa chọn, cuối ngày sẽ tự xả.", 10)
+	draw_rect(Rect2(126,276,388,33), INK)
+	_text(Vector2(146,297), "W/S   Chọn        Enter   Chốt        E / Esc   Để sau" if choosing else "E   /   Enter   /   Esc      Đóng bảng", 11, PAPER)
 
 func _results() -> void:
 	var s: FarmSession = farm.session
@@ -180,6 +230,9 @@ func _modal(p: Vector2i) -> void:
 	if farm.panel == farm.board.targets[Garden.HOME]:
 		_home()
 		return
+	if farm.panel == farm.board.targets[Garden.GATE]:
+		_gate()
+		return
 	if farm.seed_row >= 0:
 		_seed_panel(p)
 		return
@@ -209,6 +262,8 @@ func _modal(p: Vector2i) -> void:
 						status = "Nếu hết ngày lúc này, cây sẽ cho %d %s" % [amount, unit]
 					else:
 						status = "Dự kiến %d %s nếu chăm đủ từ ngày mai" % [amount, unit]
+				elif plot.lowland and session.gate == &"hold" and plot.crop == &"":
+					status = "Ngập đến hết ngày, không thể gieo hạt"
 				elif not plot.tilled:
 					status = "Chọn cuốc bằng phím 1 rồi nhấn Space"
 				elif plot.can_sow(session.day, session.gate):

@@ -71,6 +71,37 @@ func end_day(expected_day: int) -> bool:
 		offline_seconds_used = 0
 	return true
 
+func gate_preview() -> Dictionary:
+	var preview := {"drain": 0, "hold": 0, "loss": 0, "blocked": 0}
+	for plot: Garden.Plot in garden.plots.values():
+		if not plot.lowland:
+			continue
+		preview.blocked += 1
+		if plot.crop == &"":
+			continue
+		var drain := plot.forecast(2, &"drain")
+		var hold := plot.forecast(2, &"hold")
+		preview.drain += drain
+		preview.hold += hold
+		preview.loss += (drain - hold) * SELL[plot.crop]
+	return preview
+
+func choose_gate(choice: StringName) -> bool:
+	if not playable or day != 2 or gate != &"" or choice not in [&"drain", &"hold"]:
+		return false
+	gate = choice
+	for plot: Garden.Plot in garden.plots.values():
+		if plot.lowland and plot.crop != &"" and plot.locked_yield == 0:
+			plot.watered = gate == &"drain"
+	return true
+
+func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
+	if not playable or not garden.can_walk(cell) or facing.length_squared() != 1:
+		return false
+	if cell + facing == Garden.FISHING:
+		return true
+	return day == 2 and gate == &"hold" and cell == Garden.BANK and facing == Vector2i.LEFT
+
 func till(cell: Vector2i) -> bool:
 	if not playable or not garden.plots.has(cell):
 		return false

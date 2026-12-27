@@ -1,6 +1,6 @@
 # Nông Trại Chill
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-08 có hai ngày chơi. Bạn có thể gieo cà rốt, tưới, về nhà ngủ rồi thu hoạch và bán ở sạp Dì Mận vào sáng mưa.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-09 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận và chọn xả hoặc giữ nước trong ngày mưa.
 
 **Sau đêm 2, mở lại vườn sẽ chỉ hiện kết quả.** Bản thử này chưa có nút chơi lại. Nếu muốn giữ vườn để thử lại hoặc quay về P0-07, đóng game và sao chép [thư mục lưu](P0-06.md) trước khi chơi.
 
@@ -14,9 +14,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-08 có ha
 
 6. Quay về cửa nhà và nhấn E. Nhấn ↓ rồi Enter để ngủ sớm hoặc Esc để quay lại. Mỗi ngày kéo dài 12 phút hoạt động. Xem [đồng hồ và kết quả](P0-08.md).
 
-Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, đổi ngày, đóng cửa sổ và mỗi 60 giây hoạt động. P0-08 đọc định dạng 1 và 2 rồi ghi định dạng 3 từ lần lưu kế tiếp.
+7. Sáng ngày 2, theo đường ngang giữa vườn sang phải rồi rẽ xuống cống gỗ. Quay về phía cống, nhấn E, dùng ↑/↓ để chọn. Enter chốt một lần. E hoặc Esc để sau. Xem [cống và dấu trạng thái đất](P0-09.md). Bản này chỉ đánh dấu điểm câu, chưa thả phao hay nhận thưởng.
 
-## Kiểm tra P0-08
+Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, đổi ngày, đóng cửa sổ và mỗi 60 giây hoạt động. P0-09 đọc định dạng 1–3 và tiếp tục ghi định dạng 3 như P0-08.
+
+## Kiểm tra P0-09
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -30,9 +32,10 @@ godot --headless --path game --script res://tests/route.gd
 godot --headless --path game --script res://tests/save_flow.gd
 godot --headless --path game --script res://tests/planting.gd
 godot --headless --path game --script res://tests/day_cycle.gd
+godot --headless --path game --script res://tests/water.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả tám phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd` để kiểm tra dấu tưới trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả chín phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd` và `water.gd` để kiểm tra dấu tưới và chuyển động mưa trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 [Thiết kế game](GDD.md) · [Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Tiến độ](P0.md) · [Kiểm thử trạng thái ban đầu](P0-04.md)
 
