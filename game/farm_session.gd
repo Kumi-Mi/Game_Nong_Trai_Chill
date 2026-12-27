@@ -6,6 +6,8 @@ const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const BUY := {&"carrot_seed": 8, &"cabbage_seed": 14}
 const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
 const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
+const FIELD_BONUS := 5
+const FIELD_BONUS_LIMIT := 2
 const MAX_INT := 9223372036854775807
 const START_MINUTE := 6 * 60
 const DAY_SECONDS := 720
@@ -149,7 +151,14 @@ func finish_cast() -> StringName:
 	var stock: int = items.get(fish, 0)
 	if stock >= MAX_INT:
 		return &"full"
+	# Điểm thả được giữ suốt lượt, kể cả khi đồng hồ đã chạm 22 giờ.
+	var rewarded := completed.field and bonus_fish < FIELD_BONUS_LIMIT
+	if rewarded and coins > MAX_INT - FIELD_BONUS:
+		return &"wallet_full"
 	items[fish] = stock + 1
+	if rewarded:
+		bonus_fish += 1
+		coins += FIELD_BONUS
 	if completed.guided:
 		pier_taught = true
 	return fish

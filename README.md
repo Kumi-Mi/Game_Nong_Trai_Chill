@@ -1,8 +1,8 @@
 # Nông Trại Chill
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-11 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để câu thêm ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-12 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-11 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại vườn chỉ hiện kết quả. Bản thử chưa có nút chơi lại.
+**Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-12 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại vườn chỉ hiện kết quả. Bản thử chưa có nút chơi lại.
 
 ## Chạy từ mã nguồn
 
@@ -20,9 +20,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-11 có ha
 
 9. Câu ngay từ ngày 1 ở cầu tre phía nam sạp. Chọn 3, nhấn rồi nhả Space. Chờ phao chìm và nhấn lại trong 1,5 giây. Esc hủy, Tab tạm dừng để xem túi. Xem [hướng dẫn câu ở cả hai điểm](P0-11.md).
 
+10. Ngày 2, chọn Giữ nước để câu ở bờ ruộng. Hai con đầu ở đây thưởng 5 xu mỗi con. Cá vẫn vào túi, có thể bán cho Dì Mận với giá 8 xu mỗi con. Xem [cách nhận thưởng và mua lại hạt khi hết xu](P0-12.md).
+
 Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Nếu đang câu, lần ghi định kỳ đợi lượt câu kết thúc.
 
-## Kiểm tra P0-11
+## Kiểm tra P0-12
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 

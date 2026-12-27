@@ -1,5 +1,5 @@
 extends SceneTree
-## G05, KT09. Dùng giờ và hai kết quả câu cố định trước khi thử ngẫu nhiên.
+## G05, KT02, KT04, KT07, KT09. Thử giờ và kết quả cố định trước khi thử ngẫu nhiên.
 const Session := preload("res://farm_session.gd")
 const FARM := preload("res://farm.tscn")
 const PIER := Vector2i(10,18)
@@ -33,6 +33,11 @@ func _run() -> void:
 		_rules(s)
 		_field(Session.new(UTC, _roll))
 		_ticks(Session.new(UTC, _roll))
+		_from_zero()
+		_field_day(false)
+		_field_day(true)
+		_mixed_spots()
+		_reward_retry()
 	var probe: Node = FARM.instantiate()
 	check(probe.has_method("_resolve_cast"), "Cảnh chưa nhận kết quả câu")
 	probe.free()
@@ -96,14 +101,20 @@ func _field(s: RefCounted) -> void:
 	s.cast_line(BANK, Vector2i.LEFT)
 	s.line.advance(2.0)
 	s.line.hook()
-	check(s.finish_cast() == &"crucian" and not s.pier_taught and s.coins == 40, "Cá ruộng không dùng hướng dẫn cầu")
+	check(s.finish_cast() == &"crucian" and not s.pier_taught and s.coins == 45, "Cá ruộng được thưởng, không dùng hướng dẫn cầu")
+	check(s.finish_cast() == &"" and s.bonus_fish == 1 and s.coins == 45, "Không nhận thưởng hai lần cho một cá")
+	s.coins = Session.MAX_INT - 4
+	s.cast_line(BANK, Vector2i.LEFT)
+	s.line.advance(2.0)
+	s.line.hook()
+	check(s.finish_cast() == &"wallet_full" and s.coins == Session.MAX_INT - 4 and s.bonus_fish == 1 and s.items[&"crucian"] == 1, "Không tràn ví hoặc nhận lẻ cá khi ví đầy")
 	s.advance_time(720.0)
 	check(not s.cast_line(PIER, Vector2i.DOWN), "Không mở lượt mới sau 22 giờ")
 
-func _open(dir: String) -> Node:
+func _open(dir: String, now: int = UTC) -> Node:
 	var scene: Node = FARM.instantiate()
 	scene.save_dir = dir
-	scene.utc_now = func() -> int: return UTC
+	scene.utc_now = func() -> int: return now
 	scene.session.random_int = _roll
 	root.add_child(scene)
 	scene.set_physics_process(false)
@@ -125,6 +136,128 @@ func _key(code: Key, down: bool, echo := false) -> void:
 func _press(code: Key) -> void:
 	_key(code,true)
 	_key(code,false)
+
+func _bank(scene: Node) -> void:
+	scene.cell = BANK
+	scene.facing = Vector2i.LEFT
+	_press(KEY_3)
+
+func _catch(scene: Node, kind: int) -> void:
+	species = kind
+	_press(KEY_SPACE)
+	scene._physics_process(2.0)
+	_press(KEY_SPACE)
+
+func _shop(scene: Node, row: int) -> void:
+	scene.cell = Vector2i(7,13)
+	scene.facing = Vector2i.UP
+	_press(KEY_E)
+	for i in row:
+		_press(KEY_DOWN)
+
+func _from_zero() -> void:
+	for kind in [0,1]:
+		var temp := DirAccess.create_temp("chill-zero")
+		var scene := _open(temp.get_current_dir())
+		scene.session.coins = 0
+		scene.session.items.clear()
+		_pier(scene)
+		_catch(scene, kind)
+		var fish := &"perch" if kind == 0 else &"crucian"
+		check(scene.session.coins == 0 and scene.session.items.get(fish) == 1, "KT02 câu miễn phí từ túi trống")
+		_shop(scene, 2 + kind)
+		_press(KEY_RIGHT)
+		_press(KEY_ENTER)
+		_press(KEY_ESCAPE)
+		check(scene.session.items.get(fish) == 1 and scene.session.coins == 0, "Không bán quá số cá")
+		_shop(scene, 2 + kind)
+		_press(KEY_ENTER)
+		check(scene.session.items.is_empty() and scene.session.coins == 8, "KT02 bán một cá ở sạp")
+		_shop(scene, 4)
+		_press(KEY_ENTER)
+		scene.free()
+		scene = _open(temp.get_current_dir())
+		check(scene.session.coins == 0 and scene.session.items == {&"carrot_seed": 1}, "KT02 mở lại đủ một hạt")
+		scene.free()
+
+func _field_day(rest: bool) -> void:
+	var temp := DirAccess.create_temp("chill-field")
+	var dir := temp.get_current_dir()
+	var scene := _open(dir)
+	scene._physics_process(720.0)
+	scene.session.choose_gate(&"hold")
+	_bank(scene)
+	_catch(scene, 0)
+	check(scene.session.coins == 45 and scene.session.bonus_fish == 1 and scene.notice.contains("+5 xu"), "Cá đầu cộng 5 xu và báo thưởng")
+	var now := UTC
+	if rest:
+		scene.free()
+		now += 14400
+		scene = _open(dir, now)
+		check(scene.session.gate == &"hold" and scene.session.coins == 45 and scene.session.bonus_fish == 1, "KT07 giữ lượt qua 4 giờ")
+		_bank(scene)
+	_catch(scene, 1)
+	check(scene.session.coins == 50 and scene.session.bonus_fish == 2, "Hai loài dùng chung hạn mức")
+	_catch(scene, 0)
+	check(not scene.notice.contains("+5 xu") and scene.session.coins == 50, "Cá thứ ba không có thưởng")
+	scene.cell = Vector2i(8,8)
+	scene.facing = Vector2i.UP
+	_press(KEY_E)
+	_press(KEY_DOWN)
+	_press(KEY_ENTER)
+	scene.free()
+	scene = _open(dir, now)
+	var s: RefCounted = scene.session
+	check(s.finished and s.coins == 50 and s.bonus_fish == 2 and s.items.get(&"perch") == 2 and s.items.get(&"crucian") == 1, "KT04 và KT07 đủ 3 cá, 50 xu sau ngủ và tải")
+	check(s.garden.plots[Vector2i(16,13)].locked_yield + s.garden.plots[Vector2i(17,13)].locked_yield == 2, "Hai bắp cải, không phạt lại")
+	scene.free()
+
+func _mixed_spots() -> void:
+	var temp := DirAccess.create_temp("chill-spots")
+	var dir := temp.get_current_dir()
+	var scene := _open(dir)
+	scene._physics_process(720.0)
+	scene.session.choose_gate(&"hold")
+	_bank(scene)
+	_catch(scene, 1)
+	_press(KEY_SPACE)
+	_press(KEY_ESCAPE)
+	_press(KEY_SPACE)
+	_press(KEY_SPACE)
+	_pier(scene)
+	_catch(scene, 1)
+	_shop(scene, 3)
+	_press(KEY_RIGHT)
+	_press(KEY_ENTER)
+	scene.free()
+	scene = _open(dir)
+	check(scene.session.bonus_fish == 1 and scene.session.coins == 61 and not scene.session.items.has(&"crucian"), "Hủy, hụt, cầu và bán hai cá không đổi lượt thưởng")
+	_bank(scene)
+	_catch(scene, 0)
+	check(scene.session.coins == 66 and scene.session.bonus_fish == 2, "Sau bán và tải chỉ còn một lần thưởng")
+	scene.free()
+
+func _reward_retry() -> void:
+	var temp := DirAccess.create_temp("chill-bonus-save")
+	var dir := temp.get_current_dir()
+	var blocker := dir.path_join("farm.json.tmp")
+	var scene := _open(dir)
+	scene._physics_process(720.0)
+	scene.session.choose_gate(&"hold")
+	_bank(scene)
+	check(DirAccess.make_dir_recursive_absolute(blocker) == OK, "Chặn ghi cá ruộng")
+	_catch(scene, 0)
+	check(scene.save_message != "" and scene.session.coins == 40 and scene.session.bonus_fish == 0 and not scene.session.items.has(&"perch"), "Hoàn tác cá, ví, lượt khi lỗi ghi")
+	check(DirAccess.remove_absolute(blocker) == OK, "Gỡ chặn")
+	_press(KEY_ENTER)
+	_press(KEY_ENTER)
+	check(scene.session.coins == 45 and scene.session.bonus_fish == 1 and scene.session.items.get(&"perch") == 1, "Thử lại đúng một lần")
+	scene.session.active_seconds = 719.9
+	_catch(scene, 0)
+	scene.free()
+	scene = _open(dir)
+	check(scene.session.finished and scene.session.coins == 50 and scene.session.bonus_fish == 2 and scene.session.items.get(&"perch") == 2, "Cá thưởng đúng 22 giờ ghi cùng kết quả")
+	scene.free()
 
 func _controls() -> void:
 	var temp := DirAccess.create_temp("chill-pier")
@@ -268,4 +401,18 @@ func _visual() -> void:
 	var left := Rect2i(112 * scale_px,290 * scale_px,40 * scale_px,40 * scale_px)
 	var side := root.get_texture().get_image()
 	check(side.get_region(left).get_data() != waiting.get_region(left).get_data(), "Nhìn trái ở mép cầu thì thả phao về bên trái")
+	_press(KEY_ESCAPE)
+	scene._physics_process(720.0)
+	scene.session.choose_gate(&"hold")
+	_bank(scene)
+	var counter := Rect2i(405 * scale_px,195 * scale_px,79 * scale_px,16 * scale_px)
+	_press(KEY_SPACE)
+	await RenderingServer.frame_post_draw
+	var first := root.get_texture().get_image().get_region(counter)
+	scene._physics_process(2.0)
+	_press(KEY_SPACE)
+	_press(KEY_SPACE)
+	await RenderingServer.frame_post_draw
+	var second := root.get_texture().get_image().get_region(counter)
+	check(first.get_data() != second.get_data(), "Bảng câu ruộng cập nhật số lượt thưởng còn lại")
 	scene.free()

@@ -60,6 +60,7 @@ func _other_goods(s: RefCounted) -> void:
 		s.coins = 0
 		s.items.clear()
 		s.items[fish] = 1
+		_check(not s.sell(fish, 2) and s.coins == 0 and s.items[fish] == 1, "Từ chối bán thiếu cá")
 		_check(s.sell(fish, 1) and s.coins == 8 and s.items.is_empty(), "Bán một cá được 8 xu")
 		_check(s.buy(&"carrot_seed", 1) and s.coins == 0 and s.items.get(&"carrot_seed") == 1, "Mua vừa đủ tiền")
 		_check(s.bonus_fish == 0, "Bán cá không phát thưởng câu")

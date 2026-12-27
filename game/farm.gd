@@ -323,7 +323,13 @@ func _resolve_cast() -> void:
 		&"late": notice = "Cá đã tuột mất   ·   Giật sớm hơn nhé"
 		&"cancel": notice = "Đã thu cần"
 		&"full": notice = "Túi không còn chỗ cho loại cá này"
-		_: notice = "Đã câu được   ·   %s  ×  1" % NAMES[result]
+		&"wallet_full": notice = "Ví đầy   ·   Chưa nhận cá và tiền thưởng"
+		_:
+			if session.bonus_fish > before.bonus_fish:
+				notice = "%s × 1   ·   Thưởng +%d xu   ·   Ví %d xu" % [
+					NAMES[result], FarmSession.FIELD_BONUS, session.coins]
+			else:
+				notice = "Đã câu được   ·   %s  ×  1" % NAMES[result]
 	if not session.playable:
 		# Bản lưu không có trạng thái 22 giờ dở dang. Ghi cá và đổi ngày cùng lúc.
 		_end_day(before, notice)

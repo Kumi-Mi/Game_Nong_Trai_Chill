@@ -146,6 +146,9 @@ func _fishing(line: FishingCast) -> void:
 	_text(Vector2(x+10,y+15), "BỜ RUỘNG" if line.field else "CẦU TRE", 8, accent)
 	if line.guided:
 		_text(Vector2(x+91,y+15), "Lần đầu", 8, GOLD)
+	elif line.field:
+		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
+		_text(Vector2(x+74,y+15), "Còn %d lượt thưởng" % remaining if remaining else "Đã hết thưởng", 8, GOLD)
 	_text(Vector2(x+10,y+32), "Cá cắn!   Giật ngay" if bite else "Chờ phao chìm…", 12, PAPER)
 	if bite:
 		var fraction := 1.0 - (t - line.wait_seconds) / FishingCast.WINDOW
@@ -229,6 +232,8 @@ func _home() -> void:
 
 func _gate() -> void:
 	var s: FarmSession = farm.session
+	var limit := FarmSession.FIELD_BONUS_LIMIT
+	var reward := FarmSession.FIELD_BONUS
 	var choosing := s.day == 2 and s.gate == &""
 	var blue := Color("255871")
 	_box(Rect2(124,49,392,262), PAPER, INK)
@@ -248,7 +253,10 @@ func _gate() -> void:
 			_text(Vector2(143,144), "12 ô ngập, không thể gieo thêm." if held else "12 ô đủ ẩm, có thể gieo trên luống đã xới.", 11)
 			_text(Vector2(143,169), "Cây đã chín vẫn thu được. Bờ cao luôn đủ ẩm.", 11, LEAF)
 			_text(Vector2(143,199), "Bờ câu ở lối giữa hai bãi thấp, nhìn sang trái." if held else "Điểm câu ở cầu tre vẫn mở.", 11, blue)
-			_text(Vector2(143,237), "Đã chốt đến hết ngày.", 10, RUST)
+			if held:
+				_text(Vector2(143,220), "Đã nhận %d xu thưởng   ·   Còn %d lượt" % [
+					s.bonus_fish * reward, limit - s.bonus_fish], 10, LEAF)
+			_text(Vector2(143,244), "Đã chốt đến hết ngày.", 10, RUST)
 	else:
 		var preview := s.gate_preview()
 		_text(Vector2(143,108), "Sản lượng dự kiến trên bãi thấp, gồm cả cây đã chín", 10, LEAF)
@@ -263,7 +271,8 @@ func _gate() -> void:
 			draw_texture(BASKET, Vector2(445,y+14))
 			_text(Vector2(468,y+28), str(preview.drain if i == 0 else preview.hold), 14)
 		_text(Vector2(143,227), "Giữ nước giảm %d sản phẩm   ·   %d xu nếu bán" % [preview.drain - preview.hold, preview.loss] if preview.loss else "Hai hướng cho sản lượng như nhau", 11, RUST)
-		_text(Vector2(143,245), "Thưởng ruộng dự kiến tối đa 10 xu   ·   Bản này chưa cộng xu", 10, blue)
+		_text(Vector2(143,245), "Câu ở ruộng   ·   %d con đầu được %d xu/con, tối đa %d xu" % [
+			limit, reward, reward * limit], 10, blue)
 		_text(Vector2(143,263), "Chỉ chốt một lần. Nếu chưa chọn, cuối ngày sẽ tự xả.", 10)
 	draw_rect(Rect2(126,276,388,33), INK)
 	_text(Vector2(146,297), "W/S   Chọn        Enter   Chốt        E / Esc   Để sau" if choosing else "E   /   Enter   /   Esc      Đóng bảng", 11, PAPER)
@@ -290,7 +299,11 @@ func _results() -> void:
 		_text(Vector2(x+47,177), "%s   × %d" % [farm.NAMES[crop], totals[crop]], 11)
 	_text(Vector2(157,218), "Trong ví   ·   %d xu" % s.coins, 12)
 	_text(Vector2(289,218), "Cá rô × %d    Cá diếc × %d" % [s.items.get(&"perch",0), s.items.get(&"crucian",0)], 10, LEAF)
-	_text(Vector2(157,238), "Rau chưa bán vẫn ở trên luống. Kết quả đã được lưu.", 10, LEAF)
+	if s.gate == &"hold":
+		_text(Vector2(157,238), "Ví đã gồm %d xu thưởng câu ruộng. Cá chưa bán ở trong túi." % [
+			s.bonus_fish * FarmSession.FIELD_BONUS], 10, LEAF)
+	else:
+		_text(Vector2(157,238), "Rau chưa bán vẫn ở trên luống. Kết quả đã được lưu.", 10, LEAF)
 	draw_rect(Rect2(139,254,362,32), INK)
 	_text(Vector2(276,274), "Esc   Thoát game", 10, PAPER)
 
