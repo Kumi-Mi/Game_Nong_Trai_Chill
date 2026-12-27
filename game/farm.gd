@@ -32,12 +32,14 @@ var notice := ""
 var save_dir := "user://farm"
 var save_message := ""
 var save_actions := ""
+var sleep_selected := false
 var _store: SaveStore
 var _pending: Dictionary = {}
 var _closing := false
 var _save_elapsed := 0.0
-var _saved_cell := cell
-var _saved_facing := facing
+var _focused := true
+var _suspended := false
+var _resuming := false
 var _held: Array[Vector2i] = []
 var _remaining := 0.0
 var _leg := 0
@@ -57,14 +59,15 @@ func _ready() -> void:
 		&"blocked":
 			_prompt("Không thể mở bản lưu", "Không đọc được tệp hoặc phiên bản không phù hợp. Tệp được giữ nguyên.", "Esc   Thoát")
 	$Farmer.position = cell * 16
+	if save_message == "" and not session.playable and not session.finished:
+		_end_day()
 	_refresh()
 
 func _restore() -> void:
 	_store.restore(session)
 	cell = SaveData.point(_store.data.cell)
 	facing = SaveData.point(_store.data.facing)
-	_saved_cell = cell
-	_saved_facing = facing
+	_remaining = 0.0
 	$Farmer.position = cell * 16
 	$Ground.queue_redraw()
 
@@ -86,19 +89,17 @@ func _save(before: Dictionary = {}) -> bool:
 	if _store.commit(_pending):
 		session.last_utc = int(_pending.utc)
 		_pending = {}
-		_saved_cell = cell
-		_saved_facing = facing
 		_save_elapsed = 0.0
 		return true
 	if not before.is_empty():
 		SaveData.apply(before, session)
 	_prompt("Chưa lưu được", "Kiểm tra quyền ghi, dung lượng và các cửa sổ game khác.",
-		"Enter   Thử lại      Esc   Thoát không lưu" if _closing else "Enter   Thử lại      Esc   Hủy thay đổi")
+		"Enter   Thử lại      Esc   Thoát không lưu" if _closing or not session.playable else "Enter   Thử lại      Esc   Hủy thay đổi")
 	return false
 
 func _save_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("back"):
-		if _closing or _pending.is_empty():
+		if _closing or _pending.is_empty() or not session.playable:
 			get_tree().quit()
 			return
 		_pending = {}
@@ -122,6 +123,9 @@ func _save_input(event: InputEventKey) -> void:
 	panel = ""
 
 func _close_requested() -> void:
+	if session.finished:
+		get_tree().quit()
+		return
 	if save_message != "":
 		if _pending.is_empty() or _closing:
 			get_tree().quit()
@@ -140,11 +144,22 @@ func target() -> String:
 	return board.targets.get(cell + facing, "")
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		_held.clear()
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_focused = false
+			_held.clear()
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			_resuming = _resuming or not _focused
+			_focused = true
+		NOTIFICATION_APPLICATION_PAUSED:
+			_suspended = true
+			_held.clear()
+		NOTIFICATION_APPLICATION_RESUMED:
+			_suspended = false
+			_resuming = true
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey or event.is_echo():
+	if _suspended or not _focused or not event is InputEventKey or event.is_echo():
 		return
 	if not event.is_pressed():
 		for action: StringName in DIRECTIONS:
@@ -152,9 +167,16 @@ func _input(event: InputEvent) -> void:
 				_held.erase(DIRECTIONS[action])
 		return
 	get_viewport().set_input_as_handled()
+	if session.finished:
+		if event.is_action_pressed("back"):
+			get_tree().quit()
+		return
 	if panel != "":
 		if save_message != "":
 			_save_input(event)
+			_refresh()
+		elif panel == board.targets[Garden.HOME]:
+			_home_input(event)
 			_refresh()
 		elif seed_row >= 0:
 			_seed_input(event)
@@ -191,11 +213,41 @@ func _input(event: InputEvent) -> void:
 				_work_soil(p)
 			else:
 				panel = target()
+				sleep_selected = false
 				if event.is_action_pressed("interact"):
 					_interact(p)
 	if panel != "":
 		_held.clear()
 		notice = ""
+	_refresh()
+
+func _home_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("walk_down"):
+		sleep_selected = true
+	elif event.is_action_pressed("walk_up"):
+		sleep_selected = false
+	elif event.is_action_pressed("confirm") and sleep_selected:
+		_end_day()
+	elif event.is_action_pressed("back") or event.is_action_pressed("interact") or event.is_action_pressed("confirm"):
+		panel = ""
+
+func _end_day() -> void:
+	var before := _snapshot()
+	if not session.end_day(session.day):
+		return
+	_remaining = 0.0
+	_held.clear()
+	sleep_selected = false
+	cell = Garden.HOME + Vector2i.DOWN
+	facing = Vector2i.UP
+	if _save(before):
+		panel = ""
+		notice = "Ngày 2   ·   Mưa lớn, bãi thấp chờ xả nước"
+		$Ground.queue_redraw()
+	else:
+		cell = SaveData.point(before.cell)
+		facing = SaveData.point(before.facing)
+	$Farmer.position = cell * 16
 	_refresh()
 
 func _interact(p: Vector2i) -> void:
@@ -270,13 +322,22 @@ func _market_input(event: InputEventKey) -> void:
 			market_row = -1
 
 func _physics_process(delta: float) -> void:
-	if panel != "":
+	if _suspended or not _focused or panel != "" or session.finished:
 		return
-	_save_elapsed += delta
-	if _save_elapsed >= 60.0:
-		_save_elapsed = 0.0
-		if (cell != _saved_cell or facing != _saved_facing) and not _save():
+	if _resuming:
+		_resuming = false
+		# Bỏ bước thời gian tăng đột ngột khi hệ điều hành vừa trả quyền chạy.
+		if delta > 0.25:
 			return
+	var minute := session.minute_of_day
+	if session.advance_time(delta):
+		_end_day()
+		return
+	if minute != session.minute_of_day:
+		$Overlay.queue_redraw()
+	_save_elapsed += delta
+	if _save_elapsed >= 60.0 and not _save():
+		return
 	if _remaining <= 0:
 		return
 	_remaining = maxf(0, _remaining - delta)
@@ -301,5 +362,8 @@ func _step(dir: Vector2i) -> void:
 	_refresh()
 
 func _refresh() -> void:
+	if session.finished:
+		panel = "Sáng ngày 3"
+		notice = ""
 	$Farmer.pose(facing, 0 if _remaining <= 0 else 4 + _leg)
 	$Overlay.queue_redraw()

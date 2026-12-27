@@ -2,7 +2,7 @@ extends RefCounted
 ## Bản chụp chỉ chứa giá trị JSON. Kiểm tra trọn bản trước khi áp dụng vào phiên.
 const Session := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
-const VERSION := 2
+const VERSION := 3
 const WORLD := "home"
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
@@ -19,6 +19,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 	return {
 		"version": VERSION, "world": WORLD, "serial": serial, "utc": maxi(utc, s.last_utc),
 		"cell": [cell.x, cell.y], "facing": [facing.x, facing.y], "day": s.day,
+		"elapsed_us": s.elapsed_us, "finished": s.finished,
 		"minute": s.minute_of_day, "gate": String(s.gate), "bonus_fish": s.bonus_fish,
 		"offline_seconds_used": s.offline_seconds_used, "coins": s.coins,
 		"items": s.items.duplicate(), "plots": plots
@@ -27,8 +28,11 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 static func apply(data: Dictionary, s: Session) -> void:
 	s.last_utc = int(data.utc)
 	s.day = int(data.day)
-	s.minute_of_day = int(data.minute)
-	s.weather = "Trời êm" if s.day == 1 else "Mưa lớn"
+	s.finished = data.get("finished", false)
+	if data.version >= 3:
+		s.active_seconds = int(data.elapsed_us) / 1000000.0
+	else:
+		s.minute_of_day = int(data.minute)
 	s.gate = StringName(data.gate)
 	s.bonus_fish = int(data.bonus_fish)
 	s.offline_seconds_used = int(data.offline_seconds_used)
@@ -67,6 +71,15 @@ static func valid(d: Dictionary) -> bool:
 	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
 		return false
 	if d.get("gate") not in ["", "drain", "hold"] or (d.day == 1 and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
+		return false
+	if d.version >= 3:
+		if not d.get("finished") is bool or not _integer(d.get("elapsed_us"), 0, Session.DAY_SECONDS * 1000000):
+			return false
+		if Session.minute_at(int(d.elapsed_us)) != d.minute or d.finished != (d.minute == 1320):
+			return false
+		if d.finished and (d.day != 2 or d.gate == ""):
+			return false
+	elif d.has("elapsed_us") or d.has("finished"):
 		return false
 	if not _integer(d.get("coins"), 0, SAFE_INT) or not d.get("items") is Dictionary:
 		return false

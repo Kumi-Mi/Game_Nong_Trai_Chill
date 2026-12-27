@@ -6,14 +6,31 @@ const BUY := {&"carrot_seed": 8, &"cabbage_seed": 14}
 const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
 const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
 const MAX_INT := 9223372036854775807
+const START_MINUTE := 6 * 60
+const DAY_SECONDS := 720
+const US_PER_MINUTE := 750000
 
 var garden := Garden.new()
 var coins := 40
 var items: Dictionary[StringName, int] = {&"carrot_seed": 2}
 var day := 1
-var minute_of_day := 6 * 60
+var active_seconds := 0.0
+var elapsed_us: int:
+	get:
+		return roundi(active_seconds * 1000000.0)
+var minute_of_day: int:
+	get:
+		return minute_at(elapsed_us)
+	set(value):
+		active_seconds = (value - START_MINUTE) * US_PER_MINUTE / 1000000.0
+var finished := false
+var playable: bool:
+	get:
+		return not finished and elapsed_us < DAY_SECONDS * 1000000
 var season := "Xuân"
-var weather := "Trời êm"
+var weather: String:
+	get:
+		return "Trời êm" if day == 1 else "Mưa lớn"
 var gate := &""
 var bonus_fish := 0
 var offline_seconds_used := 0
@@ -24,8 +41,38 @@ func _init(start_utc: int, roll: Callable) -> void:
 	last_utc = start_utc
 	random_int = roll
 
+static func minute_at(microseconds: int) -> int:
+	@warning_ignore("integer_division")
+	return START_MINUTE + microseconds / US_PER_MINUTE
+
+func advance_time(seconds: float) -> bool:
+	if finished or not is_finite(seconds) or seconds < 0.0:
+		return false
+	active_seconds = minf(DAY_SECONDS, active_seconds + seconds)
+	return not playable
+
+func end_day(expected_day: int) -> bool:
+	if finished or day != expected_day:
+		return false
+	if day == 2 and gate == &"":
+		gate = &"drain"
+	for plot: Garden.Plot in garden.plots.values():
+		plot.grow_for_day(day, gate)
+		if day == 1 and not plot.lowland and plot.crop != &"" and plot.locked_yield == 0:
+			plot.watered = true
+	if day == 2:
+		finished = true
+		active_seconds = DAY_SECONDS
+	else:
+		day = 2
+		active_seconds = 0.0
+		gate = &""
+		bonus_fish = 0
+		offline_seconds_used = 0
+	return true
+
 func till(cell: Vector2i) -> bool:
-	if not garden.plots.has(cell):
+	if not playable or not garden.plots.has(cell):
 		return false
 	var plot := garden.plots[cell]
 	if plot.tilled or plot.crop != &"":
@@ -34,7 +81,7 @@ func till(cell: Vector2i) -> bool:
 	return true
 
 func sow(cell: Vector2i, seed: StringName) -> bool:
-	if not garden.plots.has(cell) or not SEEDS.has(seed) or items.get(seed, 0) <= 0:
+	if not playable or not garden.plots.has(cell) or not SEEDS.has(seed) or items.get(seed, 0) <= 0:
 		return false
 	var plot := garden.plots[cell]
 	if not plot.can_sow(day, gate):
@@ -49,7 +96,7 @@ func sow(cell: Vector2i, seed: StringName) -> bool:
 	return true
 
 func water(cell: Vector2i) -> bool:
-	if day != 1 or not garden.plots.has(cell):
+	if not playable or day != 1 or not garden.plots.has(cell):
 		return false
 	var plot := garden.plots[cell]
 	if plot.crop == &"" or plot.locked_yield > 0 or plot.watered:
@@ -58,7 +105,7 @@ func water(cell: Vector2i) -> bool:
 	return true
 
 func harvest(cell: Vector2i) -> int:
-	if not garden.plots.has(cell):
+	if not playable or not garden.plots.has(cell):
 		return 0
 	var plot := garden.plots[cell]
 	var amount := plot.locked_yield
@@ -72,7 +119,7 @@ func harvest(cell: Vector2i) -> int:
 	return amount
 
 func buy(seed: StringName, amount: int) -> bool:
-	if amount <= 0 or not BUY.has(seed):
+	if not playable or amount <= 0 or not BUY.has(seed):
 		return false
 	var price: int = BUY[seed]
 	var stock: int = items.get(seed, 0)
@@ -86,7 +133,7 @@ func buy(seed: StringName, amount: int) -> bool:
 
 func sell(item: StringName, amount: int) -> bool:
 	var stock: int = items.get(item, 0)
-	if amount <= 0 or amount > stock or not SELL.has(item):
+	if not playable or amount <= 0 or amount > stock or not SELL.has(item):
 		return false
 	var price: int = SELL[item]
 	@warning_ignore("integer_division")

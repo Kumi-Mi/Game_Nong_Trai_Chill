@@ -23,12 +23,16 @@ func _text(at: Vector2, s: String, size: int = 9, color: Color = INK) -> void:
 	draw_string(FONT, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 func _draw() -> void:
+	if farm.session.finished:
+		_results()
+		return
 	_box(Rect2(9,7,112,21), PAPER, INK)
 	draw_rect(Rect2(20,10,2,15), Color("cd813e"))
 	draw_rect(Rect2(14,17,15,2), Color("cd813e"))
 	draw_circle(Vector2(21,17), 5, Color("c16c39"))
 	draw_circle(Vector2(21,17), 4, GOLD)
 	_text(Vector2(32,21), "Nông Trại Chill", 10)
+	_clock()
 	_box(Rect2(506,7,125,21), PAPER, INK)
 	if farm.tool < 2:
 		draw_texture(ICONS[farm.tool], Vector2(511,9))
@@ -40,8 +44,11 @@ func _draw() -> void:
 	_text(Vector2(600,21), "1  2  3", 8)
 	draw_rect(Rect2(599+farm.tool*9,23,7,1), Color("ac5131"))
 	if farm.notice != "":
-		_box(Rect2(180,7,280,21), INK, GOLD)
-		_text(Vector2(194,21), farm.notice, 10, PAPER)
+		_box(Rect2(180,36,280,21), INK, GOLD)
+		_text(Vector2(194,50), farm.notice, 10, PAPER)
+	if farm.panel != "":
+		_modal(farm.cell + farm.facing)
+		return
 	draw_rect(Rect2(0,334,640,26), INK)
 	draw_rect(Rect2(0,334,640,1), GOLD)
 	var name_here: String = farm.target()
@@ -67,7 +74,7 @@ func _draw() -> void:
 			elif plot.crop != &"" and not plot.watered and farm.session.day == 1:
 				heading = "2 + Space   Tưới"
 		_text(Vector2(12,351), heading, 10, GOLD)
-		_text(Vector2(124,351), farm.board.detail(p), 9, PAPER)
+		_text(Vector2(124,351), _detail(p), 9, PAPER)
 	else:
 		_text(Vector2(12,351), "WASD   Di chuyển", 9, PAPER)
 		_text(Vector2(133,351), "E   Xem", 9, GOLD)
@@ -78,8 +85,88 @@ func _draw() -> void:
 			_text(Vector2(320,351), "Rừng · Chưa khai thác", 9, GOLD)
 	_text(Vector2(472,351), "Tab   Túi đồ", 9, PAPER)
 	_text(Vector2(550,351), "Esc   Dừng", 9, PAPER)
-	if farm.panel != "":
-		_modal(p)
+
+func _detail(p: Vector2i) -> String:
+	var line: String = farm.board.detail(p)
+	var s: FarmSession = farm.session
+	if s.day == 2 and s.gate == &"" and s.garden.plots.has(p) and s.garden.plots[p].lowland:
+		return line.replace("Chưa tưới", "Chờ xả nước")
+	return line
+
+func _time_text() -> String:
+	var minute: int = farm.session.minute_of_day
+	return "%02d:%02d" % [floori(minute / 60.0), minute % 60]
+
+func _clock() -> void:
+	var s: FarmSession = farm.session
+	var rain := s.day == 2
+	var accent := Color("92dcf2") if rain else GOLD
+	_box(Rect2(195,6,250,25), INK, PAPER)
+	if rain:
+		draw_circle(Vector2(208,15), 3, accent)
+		draw_circle(Vector2(212,13), 4, accent)
+		draw_rect(Rect2(207,14,11,4), accent)
+		for x in [208,212,216]:
+			draw_rect(Rect2(x,20,1,3), accent)
+	else:
+		draw_rect(Rect2(210,10,2,15), GOLD)
+		draw_rect(Rect2(204,16,14,2), GOLD)
+		draw_circle(Vector2(211,17), 5, GOLD)
+	_text(Vector2(226,21), "Xuân   ·   Ngày %d" % s.day, 10, PAPER)
+	_text(Vector2(316,21), _time_text(), 11, accent)
+	_text(Vector2(369,21), s.weather, 10, PAPER)
+	draw_rect(Rect2(198,27,244,2), Color("486659"))
+	draw_rect(Rect2(198,27,floori(244.0 * (s.minute_of_day - 360) / 960.0),2), accent)
+
+func _home() -> void:
+	var last: bool = farm.session.day == 2
+	_box(Rect2(148,78,344,204), PAPER, INK)
+	draw_rect(Rect2(150,80,340,36), INK)
+	_text(Vector2(166,103), "Nghỉ ngơi ở nhà", 14, PAPER)
+	_text(Vector2(384,102), "Ngày %d   ·   %s" % [farm.session.day, _time_text()], 10, GOLD)
+	if last:
+		_text(Vector2(166,137), "Đêm cuối   ·   Ngủ sẽ kết thúc lượt chơi", 11, RUST)
+		_text(Vector2(166,155), "Mở lại chỉ xem kết quả. Rau trên đất sẽ không tự bán.", 10)
+	else:
+		_text(Vector2(166,137), "Dự báo ngày mai   ·   Mưa lớn", 11, LEAF)
+		_text(Vector2(166,155), "Ngủ đến 06:00. Cây chưa chín sẽ lớn thêm một bước.", 10)
+	for i in 2:
+		var y := 169 + i * 34
+		var selected: bool = farm.sleep_selected == (i == 1)
+		if selected:
+			draw_rect(Rect2(161,y,318,30), Color("ffe198"))
+			draw_rect(Rect2(161,y,3,30), RUST)
+		var label := "Tiếp tục chơi" if i == 0 else ("Ngủ và xem kết quả" if last else "Ngủ đến sáng mai")
+		_text(Vector2(176,y+19), label, 11)
+		if selected:
+			_text(Vector2(423,y+19), "Enter", 10, RUST)
+	draw_rect(Rect2(150,247,340,33), INK)
+	_text(Vector2(168,268), "W/S   Chọn         Enter   Xác nhận         Esc   Quay lại", 10, PAPER)
+
+func _results() -> void:
+	var s: FarmSession = farm.session
+	var totals := {&"carrot": 0, &"cabbage": 0}
+	for plot: Garden.Plot in s.garden.plots.values():
+		if plot.locked_yield > 0:
+			totals[plot.crop] += plot.locked_yield
+	draw_rect(Rect2(0,0,640,360), Color("0e273384"))
+	_box(Rect2(137,72,366,216), PAPER, INK)
+	draw_rect(Rect2(139,74,362,41), INK)
+	draw_texture(BASKET, Vector2(154,86))
+	_text(Vector2(179,100), "Sáng ngày 3", 15, PAPER)
+	_text(Vector2(355,99), "Đã kết thúc lượt chơi", 11, GOLD)
+	_text(Vector2(157,139), "Rau chín trên đất", 11, LEAF)
+	_text(Vector2(387,139), "Giữ nước" if s.gate == &"hold" else "Xả nước", 10)
+	for i in 2:
+		var crop: StringName = &"carrot" if i == 0 else &"cabbage"
+		var x := 157 + i * 167
+		_box(Rect2(x,149,159,47), Color("fffdf0"), LINE)
+		_icon(crop, Vector2(x+6,156), 2)
+		_text(Vector2(x+47,177), "%s   × %d" % [farm.NAMES[crop], totals[crop]], 11)
+	_text(Vector2(157,218), "Trong ví   ·   %d xu" % s.coins, 12)
+	_text(Vector2(157,238), "Rau chưa bán vẫn ở trên luống. Kết quả đã được lưu.", 10, LEAF)
+	draw_rect(Rect2(139,254,362,32), INK)
+	_text(Vector2(276,274), "Esc   Thoát game", 10, PAPER)
 
 func _modal(p: Vector2i) -> void:
 	draw_rect(Rect2(0,0,640,360), Color("0e273379"))
@@ -89,6 +176,9 @@ func _modal(p: Vector2i) -> void:
 		_text(Vector2(121,174), farm.save_message, 10)
 		_box(Rect2(120,194,400,31), INK, INK)
 		_text(Vector2(136,213), farm.save_actions, 10, PAPER)
+		return
+	if farm.panel == farm.board.targets[Garden.HOME]:
+		_home()
 		return
 	if farm.seed_row >= 0:
 		_seed_panel(p)
@@ -107,7 +197,7 @@ func _modal(p: Vector2i) -> void:
 		"Tạm dừng":
 			line = "WASD hoặc phím mũi tên để đi bốn hướng."
 		_:
-			line = farm.board.detail(p)
+			line = _detail(p)
 			if session.garden.plots.has(p):
 				var plot := session.garden.plots[p]
 				if plot.crop != &"" and plot.locked_yield == 0:

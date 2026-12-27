@@ -40,6 +40,18 @@ func _legacy() -> void:
 	s.sell(&"carrot", 3)
 	s.buy(&"cabbage_seed", 1)
 	var legacy: Dictionary = store.snapshot(s, HERE, Vector2i.UP, UTC)
+	legacy.erase("elapsed_us")
+	legacy.erase("finished")
+	legacy.version = 2
+	legacy.minute = 775
+	_write(dir.path_join("farm.json"), JSON.stringify(legacy))
+	var v2: RefCounted = store_script.new(dir)
+	check(v2.mode == &"ready", "Đọc được v2")
+	if v2.mode == &"ready":
+		var from_v2 := Session.new(0, Callable())
+		v2.restore(from_v2)
+		var upgraded: Dictionary = v2.snapshot(from_v2, HERE, Vector2i.UP, UTC)
+		check(upgraded.get("elapsed_us") == 311250000 and upgraded.get("finished") == false, "Đổi phút v2 sang giờ hoạt động")
 	legacy.version = 1
 	for row: Dictionary in legacy.plots:
 		for field in ["care_day", "rest_seconds", "missed_days"]:
@@ -54,13 +66,13 @@ func _legacy() -> void:
 	store.restore(resumed)
 	check(resumed.coins == 44 and resumed.items == s.items and resumed.harvest(ROOT) == 0, "Giữ vườn P0-06")
 	var next: Dictionary = store.snapshot(resumed, HERE, Vector2i.UP, UTC + 1)
-	check(next.version == 2 and next.plots[0].get("care_day") == 0, "V1 lên v2 với trạng thái chăm mới")
+	check(next.version == 3 and next.plots[0].get("care_day") == 0, "V1 lên v3 với trạng thái chăm mới")
 	check(FileAccess.get_file_as_string(dir.path_join("farm.json")) == text, "Đọc không tự nâng bản trên đĩa")
 	for pair: Array in [["rest_seconds",14400], ["missed_days",1], ["care_day",2]]:
 		var broken := next.duplicate(true)
 		broken.plots[0][pair[0]] = pair[1]
 		check(not store.commit(broken), "Từ chối dữ liệu vụ sai %s" % pair[0])
-	check(store.commit(next), "Lưu v2 sau khi đọc v1")
+	check(store.commit(next), "Lưu v3 sau khi đọc v1")
 	check(FileAccess.get_file_as_string(dir.path_join("previous.json")) == text, "Giữ nguyên dự phòng v1")
 	_write(dir.path_join("farm.json"), "{")
 	store = store_script.new(dir)
@@ -96,7 +108,8 @@ func _round_trip() -> void:
 	check(good.utc == UTC + 60, "Không lùi mốc đã lưu")
 	for pair: Array in [["coins",-1], ["coins",1.5], ["coins",true], ["cell",[0,0]], ["facing",[1,1]],
 			["items",{"unknown":1}], ["items",{"carrot":-2}], ["day",1], ["gate","drain"],
-			["bonus_fish",3], ["offline_seconds_used",28801], ["version",3], ["world","other"],
+			["bonus_fish",3], ["offline_seconds_used",28801], ["version",4], ["world","other"],
+			["finished",true], ["finished",1], ["elapsed_us", -1], ["elapsed_us",720000001], ["minute",776],
 			["plots",null], ["cell",["7",13]], ["gate",false], ["minute",1321], ["items",[]]]:
 		var invalid := good.duplicate(true)
 		invalid[pair[0]] = pair[1]
