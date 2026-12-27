@@ -86,7 +86,7 @@ func _run() -> void:
 	check(scene.board.plots[CARROT].crop == &"" and scene.get_node("Ground").board == scene.board, "Cảnh khớp vườn đã phục hồi")
 	scene.free()
 	file = FileAccess.open(main, FileAccess.WRITE)
-	file.store_string(JSON.stringify({"version": 4}))
+	file.store_string(JSON.stringify({"version": 5}))
 	file.close()
 	scene = FARM.instantiate()
 	scene.save_dir = dir
@@ -94,7 +94,7 @@ func _run() -> void:
 	_key(KEY_ENTER)
 	_key(KEY_E)
 	scene._physics_process(61.0)
-	check(scene.panel != "" and FileAccess.get_file_as_string(main) == JSON.stringify({"version": 4}), "Phiên bản mới hơn chặn chơi và tự lưu")
+	check(scene.panel != "" and FileAccess.get_file_as_string(main) == JSON.stringify({"version": 5}), "Phiên bản mới hơn chặn chơi và tự lưu")
 	scene.free()
 	print("SAVE_FLOW failed=", failed)
 	quit(1 if failed else 0)

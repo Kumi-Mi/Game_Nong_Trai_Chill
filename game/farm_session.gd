@@ -1,6 +1,7 @@
 extends RefCounted
 ## Dữ liệu của một lượt chơi. Bên gọi cấp mốc UTC và nguồn số ngẫu nhiên.
 const Garden := preload("res://garden.gd")
+const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const BUY := {&"carrot_seed": 8, &"cabbage_seed": 14}
 const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
@@ -34,6 +35,8 @@ var weather: String:
 		return "Trời êm" if day == 1 else "Mưa lớn"
 var gate := &""
 var bonus_fish := 0
+var pier_taught := false
+var line: FishingCast
 var offline_seconds_used := 0
 var last_utc: int
 var random_int: Callable
@@ -78,7 +81,7 @@ func apply_rest(now: int) -> int:
 	return seconds
 
 func end_day(expected_day: int) -> bool:
-	if finished or day != expected_day:
+	if finished or day != expected_day or line != null:
 		return false
 	if day == 2 and gate == &"":
 		gate = &"drain"
@@ -122,11 +125,34 @@ func choose_gate(choice: StringName) -> bool:
 	return true
 
 func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
-	if not playable or not garden.can_walk(cell) or facing.length_squared() != 1:
+	if not playable or line != null or not garden.can_walk(cell) or facing.length_squared() != 1:
 		return false
 	if cell + facing == Garden.FISHING:
 		return true
 	return day == 2 and gate == &"hold" and cell == Garden.BANK and facing == Vector2i.LEFT
+
+func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
+	if not can_fish(cell, facing):
+		return false
+	var field := cell == Garden.BANK
+	line = FishingCast.new(field, not field and not pier_taught, random_int.call(2, 5))
+	return true
+
+func finish_cast() -> StringName:
+	if line == null or line.result == &"":
+		return &""
+	var completed := line
+	line = null
+	if completed.result != &"caught":
+		return completed.result
+	var fish := &"perch" if random_int.call(0, 1) == 0 else &"crucian"
+	var stock: int = items.get(fish, 0)
+	if stock >= MAX_INT:
+		return &"full"
+	items[fish] = stock + 1
+	if completed.guided:
+		pier_taught = true
+	return fish
 
 func till(cell: Vector2i) -> bool:
 	if not playable or not garden.plots.has(cell):

@@ -163,5 +163,5 @@ func _controls() -> void:
 	scene.facing = Vector2i.LEFT
 	_press(KEY_3)
 	_press(KEY_SPACE)
-	check(scene.notice.contains("ruộng") and scene.session.coins == 40, "Nhận đúng điểm câu, chưa bắt cá")
+	check(scene.session.get("line") != null and scene.session.line.field and scene.session.coins == 40, "Nhận đúng điểm câu, chưa bắt cá")
 	scene.free()

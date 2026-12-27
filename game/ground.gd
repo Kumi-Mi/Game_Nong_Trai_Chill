@@ -292,9 +292,6 @@ func _waterfront() -> void:
 	for x in [421,448]:
 		_box(x,288,4,22,Color("9e683b"))
 	_bar(422,293,27,2,Color("ffe0a4"))
-	_bar(193,310,14,2,Color("d2ffff"))
-	_box(197,302,6,10,Color("ef5838"))
-	_bar(198,307,4,2,Color.WHITE)
 	var gate := Map.GATE*16
 	for j in 3:
 		_tile(33,gate.x+16*j,gate.y)

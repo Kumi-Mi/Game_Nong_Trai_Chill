@@ -1,0 +1,271 @@
+extends SceneTree
+## G05, KT09. Dùng giờ và hai kết quả câu cố định trước khi thử ngẫu nhiên.
+const Session := preload("res://farm_session.gd")
+const FARM := preload("res://farm.tscn")
+const PIER := Vector2i(10,18)
+const BANK := Vector2i(19,13)
+const UTC := 1800000000
+var failed := 0
+var species := 0
+var rolls := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func check(ok: bool, why: String) -> void:
+	if not ok:
+		printerr("FAIL ", why)
+		failed += 1
+
+func _roll(low: int, high: int) -> int:
+	rolls += 1
+	if low == 2 and high == 5:
+		return 2
+	check(low == 0 and high == 1, "Hai loài cùng cơ hội")
+	return species
+
+func _run() -> void:
+	var s := Session.new(UTC, _roll)
+	check(s.has_method("cast_line"), "Chưa thả được cần")
+	check(s.has_method("finish_cast"), "Chưa xử lý kết quả")
+	check(s.get("pier_taught") == false, "Thiếu cờ hướng dẫn")
+	if failed == 0:
+		_rules(s)
+		_field(Session.new(UTC, _roll))
+		_ticks(Session.new(UTC, _roll))
+	var probe: Node = FARM.instantiate()
+	check(probe.has_method("_resolve_cast"), "Cảnh chưa nhận kết quả câu")
+	probe.free()
+	if failed == 0:
+		species = 1
+		_controls()
+		_late()
+		_cancel_at_night()
+		_retry()
+		_random()
+		if DisplayServer.get_name() != "headless":
+			await _visual()
+	print("FISHING failed=", failed)
+	quit(1 if failed else 0)
+
+func _rules(s: RefCounted) -> void:
+	check(not s.cast_line(BANK, Vector2i.LEFT) and rolls == 0, "Không thả ở bãi chưa ngập")
+	check(s.cast_line(PIER, Vector2i.DOWN) and not s.cast_line(PIER, Vector2i.DOWN), "Chỉ một phao")
+	check(s.line.guided and not s.line.field and s.finish_cast() == &"", "Chưa được nhận cá")
+	s.line.cancel()
+	check(s.finish_cast() == &"cancel" and not s.pier_taught and not s.items.has(&"perch"), "Hủy giữ hướng dẫn")
+	s.cast_line(PIER, Vector2i.DOWN)
+	s.line.hook()
+	s.line.advance(2.0)
+	check(s.line.biting and s.line.result == &"", "Lượt đầu giật sớm vẫn chờ được cá")
+	s.line.advance(1.5)
+	check(s.finish_cast() == &"perch" and s.pier_taught, "Lượt đầu được hỗ trợ thành công")
+	check(s.finish_cast() == &"" and s.items.get(&"perch") == 1, "Không nhận hai lần")
+	s.cast_line(PIER, Vector2i.DOWN)
+	s.line.advance(1.999)
+	s.line.hook()
+	check(s.finish_cast() == &"early", "Giật sớm trượt ngay")
+	s.cast_line(PIER, Vector2i.DOWN)
+	s.line.advance(3.5)
+	s.line.hook()
+	check(s.finish_cast() == &"late" and s.items[&"perch"] == 1, "Đúng hạn đóng cửa sổ giật")
+	species = 1
+	s.cast_line(PIER, Vector2i.DOWN)
+	s.line.advance(3.499)
+	s.line.hook()
+	s.line.cancel()
+	check(s.finish_cast() == &"crucian" and s.items.get(&"crucian") == 1, "Giật sát hạn, kết quả chỉ chốt một lần")
+	check(s.coins == 40 and s.bonus_fish == 0, "Cá vào túi, không cộng tiền")
+
+func _ticks(s: RefCounted) -> void:
+	s.pier_taught = true
+	s.cast_line(PIER, Vector2i.DOWN)
+	for tick in 120:
+		s.line.advance(1.0 / 60)
+	check(s.line.biting, "Phao chìm ở đúng bước 120")
+	for tick in 90:
+		s.line.advance(1.0 / 60)
+	check(s.finish_cast() == &"late", "Hết cửa sổ giật đúng bước 210")
+
+func _field(s: RefCounted) -> void:
+	s.end_day(1)
+	s.choose_gate(&"hold")
+	check(s.cast_line(BANK, Vector2i.LEFT) and s.line.field and not s.line.guided, "Không hỗ trợ ở bờ ruộng")
+	s.line.advance(3.5)
+	check(s.finish_cast() == &"late" and not s.items.has(&"crucian"), "Hụt ở bãi không nhận cá")
+	s.cast_line(BANK, Vector2i.LEFT)
+	s.line.advance(2.0)
+	s.line.hook()
+	check(s.finish_cast() == &"crucian" and not s.pier_taught and s.coins == 40, "Cá ruộng không dùng hướng dẫn cầu")
+	s.advance_time(720.0)
+	check(not s.cast_line(PIER, Vector2i.DOWN), "Không mở lượt mới sau 22 giờ")
+
+func _open(dir: String) -> Node:
+	var scene: Node = FARM.instantiate()
+	scene.save_dir = dir
+	scene.utc_now = func() -> int: return UTC
+	scene.session.random_int = _roll
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	return scene
+
+func _pier(scene: Node) -> void:
+	scene.cell = PIER
+	scene.facing = Vector2i.DOWN
+	scene.get_node("Farmer").position = PIER * 16
+	_press(KEY_3)
+
+func _key(code: Key, down: bool, echo := false) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = down
+	event.echo = echo
+	root.push_input(event, true)
+
+func _press(code: Key) -> void:
+	_key(code,true)
+	_key(code,false)
+
+func _controls() -> void:
+	var temp := DirAccess.create_temp("chill-pier")
+	var dir := temp.get_current_dir()
+	var scene := _open(dir)
+	_pier(scene)
+	_press(KEY_SPACE)
+	_press(KEY_D)
+	_press(KEY_1)
+	_press(KEY_E)
+	check(scene.cell == PIER and scene.tool == 2 and scene.panel == "", "Cố định điểm thả và cần")
+	_press(KEY_TAB)
+	scene._physics_process(5.0)
+	_press(KEY_ESCAPE)
+	check(scene.session.line.elapsed == 0.0 and scene.session.active_seconds == 0.0, "Túi dừng cả phao và lịch")
+	scene.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	scene._physics_process(4.0)
+	scene.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	scene._physics_process(120.0)
+	check(scene.session.line.elapsed == 0.0, "Mất tiêu điểm, quay lại không nhảy giờ")
+	_press(KEY_ESCAPE)
+	check(scene.panel == "" and scene.session.line == null, "Esc hủy riêng lượt câu")
+	_press(KEY_SPACE)
+	scene._physics_process(2.0)
+	_key(KEY_SPACE,true)
+	_key(KEY_SPACE,true,true)
+	_key(KEY_SPACE,false)
+	check(scene.session.items.get(&"crucian") == 1 and scene.session.line == null, "Nhấn giữ sau khi chìm được đúng một cá")
+	scene.free()
+	scene = _open(dir)
+	_press(KEY_3)
+	_key(KEY_SPACE,true)
+	scene._physics_process(2.1)
+	_key(KEY_SPACE,true,true)
+	check(scene.session.pier_taught and scene.session.line.biting, "Giữ từ lúc thả và phím lặp không giật hộ")
+	scene._physics_process(1.4)
+	_key(KEY_SPACE,false)
+	check(scene.session.line == null and scene.session.items[&"crucian"] == 1, "Hết hạn mất cá")
+	_press(KEY_SPACE)
+	_press(KEY_SPACE)
+	check(scene.session.line == null and scene.notice.contains("sớm"), "Có lý do giật sớm")
+	_press(KEY_SPACE)
+	scene._physics_process(1.0)
+	check(scene._save(), "Lưu khi phao đang chờ")
+	scene.free()
+	scene = _open(dir)
+	check(scene.session.line == null and scene.session.pier_taught and scene.session.items[&"crucian"] == 1, "Không khôi phục lượt dở")
+	scene.free()
+
+func _late() -> void:
+	var temp := DirAccess.create_temp("chill-last")
+	var dir := temp.get_current_dir()
+	var scene := _open(dir)
+	_pier(scene)
+	scene.session.active_seconds = 719.9
+	_press(KEY_SPACE)
+	scene._physics_process(0.1)
+	check(scene.session.day == 1 and scene.session.minute_of_day == 1320 and scene.session.line != null, "KT09 chờ lượt cũ tại 22 giờ")
+	_press(KEY_TAB)
+	scene._physics_process(10.0)
+	_press(KEY_ESCAPE)
+	scene._physics_process(1.9)
+	_press(KEY_SPACE)
+	check(scene.session.day == 2 and scene.session.minute_of_day == 360 and scene.session.items.get(&"crucian") == 1, "Cá và ngày mới cùng được ghi")
+	scene.free()
+	scene = _open(dir)
+	check(scene.session.pier_taught and scene.session.items.get(&"crucian") == 1, "Mở lại còn cá lúc 22 giờ")
+	_pier(scene)
+	scene.session.active_seconds = 719.5
+	_press(KEY_SPACE)
+	scene._physics_process(3.5)
+	check(scene.session.finished and scene.session.items[&"crucian"] == 1, "Hụt lúc 22 giờ đêm 2 kết thúc một lần")
+	scene.free()
+
+func _cancel_at_night() -> void:
+	var temp := DirAccess.create_temp("chill-cancel")
+	var scene := _open(temp.get_current_dir())
+	_pier(scene)
+	scene.session.active_seconds = 719.9
+	_press(KEY_SPACE)
+	scene._physics_process(2.25)
+	_press(KEY_ESCAPE)
+	check(scene.session.day == 2 and not scene.session.pier_taught and not scene.session.items.has(&"crucian"), "Hủy khi cắn lúc 22 giờ vẫn về nhà, không có cá")
+	scene.free()
+
+func _retry() -> void:
+	for late in [false,true]:
+		var temp := DirAccess.create_temp("chill-fish-save")
+		var dir := temp.get_current_dir()
+		var blocker := dir.path_join("farm.json.tmp")
+		var scene := _open(dir)
+		_pier(scene)
+		if late:
+			scene.session.active_seconds = 719.0
+		check(DirAccess.make_dir_recursive_absolute(blocker) == OK, "Chặn ghi")
+		_press(KEY_SPACE)
+		scene._physics_process(2.0)
+		_press(KEY_SPACE)
+		check(scene.save_message != "" and not scene.session.pier_taught and not scene.session.items.has(&"crucian") and scene.session.day == 1, "Lỗi lưu hoàn tác cả cá, hướng dẫn, ngày")
+		check(DirAccess.remove_absolute(blocker) == OK, "Gỡ chặn")
+		_press(KEY_ENTER)
+		_press(KEY_ENTER)
+		check(scene.session.items.get(&"crucian") == 1 and scene.session.pier_taught and scene.session.day == (2 if late else 1), "Thử lại không nhận hai lần")
+		scene.free()
+
+func _random() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1105
+	var s: RefCounted = Session.new(UTC, rng.randi_range)
+	for i in 60:
+		s.cast_line(PIER, Vector2i.DOWN)
+		check(s.line.wait_seconds >= 2 and s.line.wait_seconds <= 5, "Khoảng chờ ngẫu nhiên")
+		s.line.advance(s.line.wait_seconds)
+		s.line.hook()
+		s.finish_cast()
+	check(s.items.get(&"perch", 0) + s.items.get(&"crucian", 0) == 60 and s.items.has(&"perch") and s.items.has(&"crucian"), "Hai loài trong 60 lượt")
+
+func _visual() -> void:
+	var temp := DirAccess.create_temp("chill-fishing-ui")
+	var scene := _open(temp.get_current_dir())
+	_pier(scene)
+	_press(KEY_SPACE)
+	scene._physics_process(0.2)
+	await RenderingServer.frame_post_draw
+	var waiting := root.get_texture().get_image()
+	scene._physics_process(2.0)
+	await RenderingServer.frame_post_draw
+	var biting := root.get_texture().get_image()
+	var scale_px := roundi(waiting.get_width() / 640.0)
+	var pond := Rect2i(193 * scale_px, 290 * scale_px, 50 * scale_px, 40 * scale_px)
+	check(waiting.get_region(pond).get_data() != biting.get_region(pond).get_data(), "Phao thay đổi trên mặt nước khi cắn câu")
+	var hints := Rect2i(0,334 * scale_px,640 * scale_px,26 * scale_px)
+	check(waiting.get_region(hints).get_data() != biting.get_region(hints).get_data(), "Phân biệt bằng chữ khi tắt tiếng")
+	_press(KEY_ESCAPE)
+	scene.cell = Vector2i(11,19)
+	scene.get_node("Farmer").position = scene.cell * 16
+	_press(KEY_LEFT)
+	_press(KEY_SPACE)
+	check(scene.session.line != null, "Câu được từ mép phải cầu")
+	await RenderingServer.frame_post_draw
+	var left := Rect2i(112 * scale_px,290 * scale_px,40 * scale_px,40 * scale_px)
+	var side := root.get_texture().get_image()
+	check(side.get_region(left).get_data() != waiting.get_region(left).get_data(), "Nhìn trái ở mép cầu thì thả phao về bên trái")
+	scene.free()

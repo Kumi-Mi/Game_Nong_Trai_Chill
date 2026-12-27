@@ -75,7 +75,8 @@ Chỉ khóa khi người chơi xác nhận hoặc cơ chế an toàn kích hoạ
 ### G05 · Câu cá
 
 - Đứng trên bờ khô, dùng cần tại điểm hợp lệ. Cầu tre không cần mồi mua. Lượt hướng dẫn đầu ở cầu hỗ trợ thành công nếu không hủy. Không có hướng dẫn sinh thưởng ruộng. Hai loài có xác suất bằng nhau, chưa dùng trọng số theo mùa.
-- Thử chờ phao 2–5 giây, cửa sổ giật 1,5 giây hoặc giữ nút hỗ trợ. Phao chìm kèm vòng nước để chơi được khi tắt tiếng. Giữ nguyên điểm câu của lượt đã thả. Lượt trượt hoặc hủy không thêm cá, không trừ thưởng.
+- Thả bằng Space rồi nhả phím. Thử chờ phao 2–5 giây. Khi phao chìm, nhấn hoặc bắt đầu giữ Space trong 1,5 giây. Giữ liên tục từ lúc thả không giật hộ. Ngoài lượt hướng dẫn, giật sớm tính là hụt, báo lý do và cho thả lại ngay. Lượt hướng dẫn ở cầu bỏ qua cú giật sớm và hỗ trợ bắt ở cuối thời hạn nếu chưa hủy. Hủy vẫn giữ quyền hướng dẫn.
+- Vòng nước, dấu chấm than và thanh thời gian giúp chơi khi tắt tiếng. Giữ nguyên điểm câu của lượt đã thả. Lượt trượt hoặc hủy không thêm cá, không trừ thưởng.
 - Bắt thành công ghi một cá vào túi. Nếu đủ điều kiện thưởng ruộng, cập nhật số lượt còn lại và cộng tiền cùng lúc. Bán cá là giao dịch riêng. Thoát khi chưa hoàn tất thì hủy lượt. Chờ phao và cửa sổ giật là thông số thử, không suy ra số giây trung bình mỗi cá.
 
 ### G06 · Lịch và thời gian thực

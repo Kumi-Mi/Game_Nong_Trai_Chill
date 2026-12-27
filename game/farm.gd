@@ -191,11 +191,19 @@ func _close_requested() -> void:
 
 func _save_and_quit() -> void:
 	_closing = true
+	if session.line != null:
+		session.line.cancel()
+		session.finish_cast()
+		if not session.playable:
+			_end_day()
+			if save_message == "":
+				get_tree().quit()
+			return
 	if _save():
 		get_tree().quit()
 
 func target() -> String:
-	if _remaining > 0 or panel != "":
+	if _remaining > 0 or panel != "" or session.line != null:
 		return ""
 	return board.targets.get(cell + facing, "")
 
@@ -247,6 +255,10 @@ func _input(event: InputEvent) -> void:
 			panel = ""
 			_refresh()
 		return
+	if session.line != null:
+		_fishing_input(event)
+		_refresh()
+		return
 	for action: StringName in DIRECTIONS:
 		if event.is_action_pressed(action):
 			var dir: Vector2i = DIRECTIONS[action]
@@ -270,8 +282,12 @@ func _input(event: InputEvent) -> void:
 			var p := cell + facing
 			if event.is_action_pressed("use_tool") and p == Garden.GATE:
 				notice = "Nhấn E để xem cống điều tiết"
-			elif event.is_action_pressed("use_tool") and tool == 2 and session.can_fish(cell, facing):
-				notice = "Điểm câu %s   ·   Chưa mở thả phao" % ("cầu tre" if p == Garden.FISHING else "ruộng")
+			elif event.is_action_pressed("use_tool") and tool == 2:
+				if session.cast_line(cell, facing):
+					_held.clear()
+					notice = ""
+				else:
+					notice = "Hãy tới cầu tre hoặc bờ câu ruộng ngập"
 			elif event.is_action_pressed("use_tool") and board.plots.has(p) and tool < 2 and board.plots[p].locked_yield == 0:
 				_work_soil(p)
 			else:
@@ -284,6 +300,35 @@ func _input(event: InputEvent) -> void:
 		_held.clear()
 		notice = ""
 	_refresh()
+
+func _fishing_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("bag"):
+		panel = "Túi đồ"
+		return
+	if event.is_action_pressed("back"):
+		session.line.cancel()
+	elif event.is_action_pressed("use_tool"):
+		# Chỉ cạnh nhấn mới. Không tự giật khi giữ từ lúc thả hoặc khi bàn phím lặp.
+		session.line.hook()
+	_resolve_cast()
+
+func _resolve_cast() -> void:
+	if session.line.result == &"":
+		return
+	var caught := session.line.result == &"caught"
+	var before := _snapshot() if caught else {}
+	var result := session.finish_cast()
+	match result:
+		&"early": notice = "Giật sớm quá!   ·   Đợi phao chìm"
+		&"late": notice = "Cá đã tuột mất   ·   Giật sớm hơn nhé"
+		&"cancel": notice = "Đã thu cần"
+		&"full": notice = "Túi không còn chỗ cho loại cá này"
+		_: notice = "Đã câu được   ·   %s  ×  1" % NAMES[result]
+	if not session.playable:
+		# Bản lưu không có trạng thái 22 giờ dở dang. Ghi cá và đổi ngày cùng lúc.
+		_end_day(before, notice)
+	elif caught:
+		_save(before)
 
 func _gate_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("back") or event.is_action_pressed("interact"):
@@ -311,8 +356,9 @@ func _home_input(event: InputEventKey) -> void:
 	elif event.is_action_pressed("back") or event.is_action_pressed("interact") or event.is_action_pressed("confirm"):
 		panel = ""
 
-func _end_day() -> void:
-	var before := _snapshot()
+func _end_day(before: Dictionary = {}, message: String = "") -> void:
+	if before.is_empty():
+		before = _snapshot()
 	if not session.end_day(session.day):
 		return
 	_remaining = 0.0
@@ -322,7 +368,7 @@ func _end_day() -> void:
 	facing = Vector2i.UP
 	if _save(before):
 		panel = ""
-		notice = "Mưa lớn   ·   Chọn nước ở cống phía đông"
+		notice = message if message != "" else "Mưa lớn   ·   Chọn nước ở cống phía đông"
 		$Ground.queue_redraw()
 	else:
 		cell = SaveData.point(before.cell)
@@ -410,7 +456,8 @@ func _physics_process(delta: float) -> void:
 		if delta > 0.25:
 			return
 	var minute := session.minute_of_day
-	if session.advance_time(delta):
+	var at_end := session.advance_time(delta)
+	if at_end and session.line == null:
 		_end_day()
 		return
 	if _rain.visible:
@@ -418,6 +465,15 @@ func _physics_process(delta: float) -> void:
 	if minute != session.minute_of_day:
 		$Overlay.queue_redraw()
 	_save_elapsed += delta
+	if session.line != null:
+		var frame := floori(session.line.elapsed * 30.0)
+		session.line.advance(delta)
+		if session.line.result != &"":
+			_resolve_cast()
+			_refresh()
+		elif frame != floori(session.line.elapsed * 30.0):
+			$Overlay.queue_redraw()
+		return
 	if _save_elapsed >= 60.0 and not _save():
 		return
 	if _remaining <= 0:

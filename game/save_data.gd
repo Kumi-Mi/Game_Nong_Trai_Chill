@@ -2,7 +2,7 @@ extends RefCounted
 ## Bản chụp chỉ chứa giá trị JSON. Kiểm tra trọn bản trước khi áp dụng vào phiên.
 const Session := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
-const VERSION := 3
+const VERSION := 4
 const WORLD := "home"
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
@@ -21,6 +21,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		"cell": [cell.x, cell.y], "facing": [facing.x, facing.y], "day": s.day,
 		"elapsed_us": s.elapsed_us, "finished": s.finished,
 		"minute": s.minute_of_day, "gate": String(s.gate), "bonus_fish": s.bonus_fish,
+		"pier_taught": s.pier_taught,
 		"offline_seconds_used": s.offline_seconds_used, "coins": s.coins,
 		"items": s.items.duplicate(), "plots": plots
 	}
@@ -35,6 +36,8 @@ static func apply(data: Dictionary, s: Session) -> void:
 		s.minute_of_day = int(data.minute)
 	s.gate = StringName(data.gate)
 	s.bonus_fish = int(data.bonus_fish)
+	s.pier_taught = data.get("pier_taught", false)
+	s.line = null
 	s.offline_seconds_used = int(data.offline_seconds_used)
 	s.coins = int(data.coins)
 	s.items.clear()
@@ -71,6 +74,11 @@ static func valid(d: Dictionary) -> bool:
 	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
 		return false
 	if d.get("gate") not in ["", "drain", "hold"] or (d.day == 1 and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
+		return false
+	if d.version >= 4:
+		if not d.get("pier_taught") is bool:
+			return false
+	elif d.has("pier_taught"):
 		return false
 	if d.version >= 3:
 		if not d.get("finished") is bool or not _integer(d.get("elapsed_us"), 0, Session.DAY_SECONDS * 1000000):

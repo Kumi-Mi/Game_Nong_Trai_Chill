@@ -1,8 +1,8 @@
 # Nông Trại Chill
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-10 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận và chọn xả hoặc giữ nước trong ngày mưa. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-11 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để câu thêm ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Sau đêm 2, mở lại vườn sẽ chỉ hiện kết quả.** Bản thử này chưa có nút chơi lại. Nếu muốn giữ vườn để thử lại hoặc quay về P0-07, đóng game và sao chép [thư mục lưu](P0-06.md) trước khi chơi.
+**Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-11 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại vườn chỉ hiện kết quả. Bản thử chưa có nút chơi lại.
 
 ## Chạy từ mã nguồn
 
@@ -14,13 +14,15 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-10 có ha
 
 6. Quay về cửa nhà và nhấn E. Nhấn ↓ rồi Enter để ngủ sớm hoặc Esc để quay lại. Mỗi ngày kéo dài 12 phút hoạt động. Xem [đồng hồ và kết quả](P0-08.md).
 
-7. Sáng ngày 2, theo đường ngang giữa vườn sang phải rồi rẽ xuống cống gỗ. Quay về phía cống, nhấn E, dùng ↑/↓ để chọn. Enter chốt một lần. E hoặc Esc để sau. Xem [cống và dấu trạng thái đất](P0-09.md). Bản này chỉ đánh dấu điểm câu, chưa thả phao hay nhận thưởng.
+7. Sáng ngày 2, theo đường ngang giữa vườn sang phải rồi rẽ xuống cống gỗ. Quay về phía cống, nhấn E, dùng ↑/↓ để chọn. Enter chốt một lần. E hoặc Esc để sau. Xem [cống và dấu trạng thái đất](P0-09.md).
 
 8. Đóng game để nghỉ. Cây lớn một bước mỗi 4 giờ thực, tối đa 8 giờ chung mỗi ngày game. Nếu bãi thấp có thể chín trong lúc vắng và chưa chọn nước, game cảnh báo trước khi thoát. Enter lưu và thoát, Esc quay lại. Xem [giờ nghỉ và tự xả](P0-10.md).
 
-Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. P0-10 đọc định dạng 1–3 và tiếp tục ghi định dạng 3. **Vườn cũ đang chơi được tính giờ từ lần lưu gần nhất ngay khi mở bằng P0-10.** Sao lưu trước nếu bạn muốn giữ trạng thái cũ.
+9. Câu ngay từ ngày 1 ở cầu tre phía nam sạp. Chọn 3, nhấn rồi nhả Space. Chờ phao chìm và nhấn lại trong 1,5 giây. Esc hủy, Tab tạm dừng để xem túi. Xem [hướng dẫn câu ở cả hai điểm](P0-11.md).
 
-## Kiểm tra P0-10
+Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Nếu đang câu, lần ghi định kỳ đợi lượt câu kết thúc.
+
+## Kiểm tra P0-11
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -36,9 +38,10 @@ godot --headless --path game --script res://tests/planting.gd
 godot --headless --path game --script res://tests/day_cycle.gd
 godot --headless --path game --script res://tests/water.gd
 godot --headless --path game --script res://tests/offline.gd
+godot --headless --path game --script res://tests/fishing.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả mười phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd` và `water.gd` để kiểm tra dấu tưới và chuyển động mưa trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 11 phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd` và `fishing.gd` để kiểm tra dấu tưới, mưa và phao trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 [Thiết kế game](GDD.md) · [Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Tiến độ](P0.md) · [Kiểm thử trạng thái ban đầu](P0-04.md)
 
