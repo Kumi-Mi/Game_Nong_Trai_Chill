@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://2mn58a05rsc"]
+
+[ext_resource type="FontFile" path="res://art/BeVietnamPro-Bold.ttf" id="1_vpdu5"]
+[ext_resource type="Script" path="res://start_menu.gd" id="2_v2mkm"]
+[ext_resource type="Texture2D" path="res://art/details.png" id="3_ctwoq"]
+
+[sub_resource type="Theme" id="Theme_ppfnh"]
+default_font = ExtResource("1_vpdu5")
+default_font_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7boi2"]
+bg_color = Color(1, 0.9647059, 0.8509804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pgi0o"]
+bg_color = Color(1, 0.9843137, 0.92941177, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20784314, 0.4, 0.2627451, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73a2t"]
+bg_color = Color(1, 0.7647059, 0.32941177, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5568628, 0.31764707, 0.13333334, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsckg"]
+bg_color = Color(1, 0.91764706, 0.69411767, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20784314, 0.4, 0.2627451, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gfl6h"]
+bg_color = Color(0.91764706, 0.9019608, 0.8117647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75686276, 0.7411765, 0.6431373, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kefd2"]
+bg_color = Color(1, 0.85490197, 0.50980395, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56078434, 0.29803923, 0.14901961, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acoh7"]
+bg_color = Color(1, 0.9843137, 0.92941177, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20784314, 0.4, 0.2627451, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6p4e4"]
+bg_color = Color(1, 0.7647059, 0.32941177, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5568628, 0.31764707, 0.13333334, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxkec"]
+bg_color = Color(1, 0.91764706, 0.69411767, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20784314, 0.4, 0.2627451, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ld0yp"]
+bg_color = Color(0.91764706, 0.9019608, 0.8117647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75686276, 0.7411765, 0.6431373, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8jvl"]
+bg_color = Color(1, 0.85490197, 0.50980395, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56078434, 0.29803923, 0.14901961, 1)
+shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[node name="StartMenu" type="Control" unique_id=884676988]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme = SubResource("Theme_ppfnh")
+script = ExtResource("2_v2mkm")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1837309932]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.0627451, 0.18431373, 0.19607843, 0.3764706)
+
+[node name="Card" type="Panel" parent="." unique_id=1751596912]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 80.0
+offset_right = 442.0
+offset_bottom = 280.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7boi2")
+
+[node name="Banner" type="ColorRect" parent="Card" unique_id=1361788895]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 242.0
+offset_bottom = 53.0
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Stripe" type="ColorRect" parent="Card" unique_id=702744479]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 53.0
+offset_right = 242.0
+offset_bottom = 55.0
+color = Color(1, 0.8117647, 0.39607844, 1)
+
+[node name="Sun" type="Sprite2D" parent="Card" unique_id=2130196976]
+position = Vector2(122, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("3_ctwoq")
+region_enabled = true
+region_rect = Rect2(0, 109, 18, 16)
+
+[node name="Title" type="Label" parent="Card" unique_id=1861933468]
+layout_mode = 0
+offset_top = 14.0
+offset_right = 244.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "Nông Trại Chill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="Card" unique_id=1592805796]
+layout_mode = 0
+offset_top = 57.0
+offset_right = 244.0
+offset_bottom = 81.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+text = "Mùa Xuân  ·  Ngày 1  ·  40 xu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Continue" type="Button" parent="Card" unique_id=291188990]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 83.0
+offset_right = 219.0
+offset_bottom = 115.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pgi0o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_73a2t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xsckg")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_gfl6h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kefd2")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_focus_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.45490196, 0.4745098, 0.42352942, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tiếp tục"
+
+[node name="New" type="Button" parent="Card" unique_id=1269826275]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 123.0
+offset_right = 219.0
+offset_bottom = 155.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_acoh7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6p4e4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jxkec")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ld0yp")
+theme_override_styles/focus = SubResource("StyleBoxFlat_w8jvl")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_focus_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.45490196, 0.4745098, 0.42352942, 1)
+theme_override_font_sizes/font_size = 12
+text = "Chơi mới"
+
+[node name="Footer" type="ColorRect" parent="Card" unique_id=1475485615]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 167.0
+offset_right = 242.0
+offset_bottom = 198.0
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Keys" type="Label" parent="Card" unique_id=694429769]
+layout_mode = 0
+offset_top = 167.0
+offset_right = 244.0
+offset_bottom = 198.0
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "W/S   Chọn      Enter   Mở      Esc   Thoát"
+horizontal_alignment = 1
+vertical_alignment = 1

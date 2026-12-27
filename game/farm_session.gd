@@ -13,6 +13,7 @@ const START_MINUTE := 6 * 60
 const DAY_SECONDS := 720
 const REST_LIMIT := 8 * 3600
 const US_PER_MINUTE := 750000
+const Calendar := preload("res://calendar.gd")
 
 var garden := Garden.new()
 var coins := 40
@@ -31,10 +32,22 @@ var finished := false
 var playable: bool:
 	get:
 		return not finished and elapsed_us < DAY_SECONDS * 1000000
-var season := "Xuân"
+var continuous: bool
+var day_of_month: int:
+	get:
+		return Calendar.day_of_month(day)
+var month: int:
+	get:
+		return Calendar.month(day)
+var season: String:
+	get:
+		return Calendar.season(day)
+var raining: bool:
+	get:
+		return Calendar.rains_on(day)
 var weather: String:
 	get:
-		return "Trời êm" if day == 1 else "Mưa lớn"
+		return "Mưa lớn" if raining else "Trời êm"
 var gate := &""
 var drain_reason := &""
 var bonus_fish := 0
@@ -44,7 +57,8 @@ var offline_seconds_used := 0
 var last_utc: int
 var random_int: Callable
 
-func _init(start_utc: int, roll: Callable) -> void:
+func _init(start_utc: int, roll: Callable, long_game := false) -> void:
+	continuous = long_game
 	last_utc = start_utc
 	random_int = roll
 
@@ -70,7 +84,7 @@ func advance_time(seconds: float) -> bool:
 
 ## 0 nếu không có cây bãi thấp nào có thể làm cống tự xả trong hạn mức.
 func drain_after() -> int:
-	if not playable or day != 2 or gate != &"":
+	if not playable or not raining or gate != &"":
 		return 0
 	var earliest := 0
 	for plot: Garden.Plot in garden.plots.values():
@@ -97,20 +111,21 @@ func apply_rest(now: int) -> int:
 func end_day(expected_day: int) -> bool:
 	if finished or day != expected_day or line != null:
 		return false
-	if day == 2 and gate == &"":
+	if raining and gate == &"":
 		gate = &"drain"
 		drain_reason = &"night"
 	for plot: Garden.Plot in garden.plots.values():
 		plot.grow_for_day(day, gate)
-		if day == 1 and not plot.lowland and plot.crop != &"" and plot.locked_yield == 0:
-			plot.watered = true
-	if day == 2:
+		if plot.crop != &"" and plot.locked_yield == 0:
+			plot.watered = Calendar.rains_on(day + 1) and not plot.lowland
+	if day == 2 and not continuous:
 		finished = true
 		active_seconds = DAY_SECONDS
 	else:
-		day = 2
+		day += 1
 		active_seconds = 0.0
 		gate = &""
+		drain_reason = &""
 		bonus_fish = 0
 		offline_seconds_used = 0
 	return true
@@ -123,15 +138,15 @@ func gate_preview() -> Dictionary:
 		preview.blocked += 1
 		if plot.crop == &"":
 			continue
-		var drain := plot.forecast(2, &"drain")
-		var hold := plot.forecast(2, &"hold")
+		var drain := plot.forecast(day, &"drain")
+		var hold := plot.forecast(day, &"hold")
 		preview.drain += drain
 		preview.hold += hold
 		preview.loss += (drain - hold) * SELL[plot.crop]
 	return preview
 
 func choose_gate(choice: StringName) -> bool:
-	if not playable or day != 2 or gate != &"" or choice not in [&"drain", &"hold"]:
+	if not playable or not raining or gate != &"" or choice not in [&"drain", &"hold"]:
 		return false
 	gate = choice
 	if gate == &"drain":
@@ -146,7 +161,7 @@ func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
 		return false
 	if cell + facing == Garden.FISHING:
 		return true
-	return day == 2 and gate == &"hold" and cell == Garden.BANK and facing == Vector2i.LEFT
+	return raining and gate == &"hold" and cell == Garden.BANK and facing == Vector2i.LEFT
 
 func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
 	if not can_fish(cell, facing):
@@ -214,7 +229,7 @@ func sow(cell: Vector2i, seed: StringName) -> bool:
 		return false
 	plot.clear_crop()
 	plot.crop = SEEDS[seed]
-	plot.watered = day == 2
+	plot.watered = raining
 	if items[seed] == 1:
 		items.erase(seed)
 	else:
@@ -222,7 +237,7 @@ func sow(cell: Vector2i, seed: StringName) -> bool:
 	return true
 
 func water(cell: Vector2i) -> bool:
-	if not playable or day != 1 or not garden.plots.has(cell):
+	if not playable or raining or not garden.plots.has(cell):
 		return false
 	var plot := garden.plots[cell]
 	if plot.crop == &"" or plot.locked_yield > 0 or plot.watered:

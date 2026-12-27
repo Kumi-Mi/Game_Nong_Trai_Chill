@@ -46,7 +46,7 @@ func commit(next: Dictionary, confirmed := false) -> bool:
 	if mode == &"recover":
 		if next != data:
 			return false
-	elif not Data.valid(next, _world) or next.version != Data.VERSION or next.serial != data.get("serial", 0) + 1:
+	elif not Data.valid(next, _world) or next.version != (Data.P1A_VERSION if _world == Data.P1A else Data.VERSION) or next.serial != data.get("serial", 0) + 1:
 		return false
 	# Không đè thay đổi do cửa sổ khác hoặc phiên bản khác vừa ghi.
 	if _read(_main) != _original or _read(_backup) != _previous:
@@ -112,4 +112,4 @@ static func _parse(text: Variant) -> Dictionary:
 	return {}
 
 func _unknown(d: Dictionary) -> bool:
-	return (d.has("version") and not Data._integer(d.version, 1, Data.VERSION)) or (d.has("world") and d.world != _world)
+	return (d.has("version") and not Data.supports_version(d.version, _world)) or (d.has("world") and d.world != _world)

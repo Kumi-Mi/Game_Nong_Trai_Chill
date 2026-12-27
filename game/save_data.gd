@@ -1,9 +1,12 @@
 extends RefCounted
 ## Bản chụp chỉ chứa giá trị JSON. Kiểm tra trọn bản trước khi áp dụng vào phiên.
 const Session := preload("res://farm_session.gd")
+const Calendar := preload("res://calendar.gd")
 const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
+const P1A := "farm-p1a"
+const P1A_VERSION := 5
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -17,7 +20,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			"rest_seconds": plot.rest_seconds, "missed_days": plot.missed_days, "care_day": plot.care_day
 		})
 	return {
-		"version": VERSION, "world": WORLD, "serial": serial, "utc": maxi(utc, s.last_utc),
+		"version": P1A_VERSION if s.continuous else VERSION, "world": P1A if s.continuous else WORLD,
+		"serial": serial, "utc": maxi(utc, s.last_utc),
 		"cell": [cell.x, cell.y], "facing": [facing.x, facing.y], "day": s.day,
 		"elapsed_us": s.elapsed_us, "finished": s.finished,
 		"minute": s.minute_of_day, "gate": String(s.gate), "bonus_fish": s.bonus_fish,
@@ -66,18 +70,23 @@ static func _integer(value: Variant, low: int, high: int) -> bool:
 static func _pair(value: Variant) -> bool:
 	return value is Array and value.size() == 2 and _integer(value[0], -1, 39) and _integer(value[1], -1, 22)
 
+static func supports_version(value: Variant, world: String) -> bool:
+	if world == P1A:
+		return _integer(value, P1A_VERSION, P1A_VERSION)
+	return _integer(value, 1, VERSION)
+
 static func valid(d: Dictionary, world: String = WORLD) -> bool:
-	if not _integer(d.get("version"), 1, VERSION) or d.get("world") != world:
+	if not supports_version(d.get("version"), world) or d.get("world") != world:
 		return false
 	if not _integer(d.get("serial"), 1, SAFE_INT) or not _integer(d.get("utc"), 0, 253402300799):
 		return false
-	if not _integer(d.get("day"), 1, 2) or not _integer(d.get("minute"), 360, 1320):
+	if not _integer(d.get("day"), 1, SAFE_INT if world == P1A else 2) or not _integer(d.get("minute"), 360, 1320):
 		return false
-	if world != WORLD and d.day != 2:
+	if world not in [WORLD, P1A] and d.day != 2:
 		return false
 	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
 		return false
-	if d.get("gate") not in ["", "drain", "hold"] or (d.day == 1 and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
+	if d.get("gate") not in ["", "drain", "hold"] or (not Calendar.rains_on(int(d.day)) and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
 		return false
 	if d.has("drain_reason"):
 		if d.gate == "drain":
@@ -97,7 +106,7 @@ static func valid(d: Dictionary, world: String = WORLD) -> bool:
 			return false
 		if Session.minute_at(int(d.elapsed_us)) != d.minute or d.finished != (d.minute == 1320):
 			return false
-		if d.finished and (d.day != 2 or d.gate == ""):
+		if d.finished and (world == P1A or d.day != 2 or d.gate == ""):
 			return false
 	elif d.has("elapsed_us") or d.has("finished"):
 		return false

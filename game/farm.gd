@@ -20,7 +20,7 @@ const NAMES := {
 
 var _rng := RandomNumberGenerator.new()
 var utc_now: Callable = Time.get_unix_time_from_system
-var session := FarmSession.new(int(utc_now.call()), _rng.randi_range)
+var session := FarmSession.new(int(utc_now.call()), _rng.randi_range, true)
 var board: Garden:
 	get:
 		return session.garden
@@ -33,7 +33,7 @@ var market_row := -1
 var seed_row := -1
 var quantity := 1
 var notice := ""
-var save_dir := "user://farm"
+var save_dir := "user://farm-p1a"
 var save_message := ""
 var save_actions := ""
 var sleep_selected := false
@@ -63,10 +63,46 @@ var _remaining := 0.0
 func _ready() -> void:
 	$Ground.bind(session)
 	$Overlay.bind(self)
-	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir))
+	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir), SaveData.P1A if session.continuous else SaveData.WORLD)
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
+	if session.continuous:
+		$Overlay.hide()
+		$StartMenu.start_requested.connect(_start_game)
+		$StartMenu.open(_store.mode, _save_summary())
+		return
 	_load_store()
+
+func _save_summary() -> String:
+	match _store.mode:
+		&"ready":
+			var day := int(_store.data.day)
+			return "%s  ·  Ngày %d, tháng %d  ·  %d xu" % [
+				FarmSession.Calendar.season(day), FarmSession.Calendar.day_of_month(day),
+				FarmSession.Calendar.month(day), _store.data.coins]
+		&"recover":
+			return "Tiếp tục để xem bản dự phòng."
+		&"damaged":
+			return "Tiếp tục để xử lý bản lưu bị hỏng."
+		&"blocked":
+			return "Không thể đọc bản lưu. Esc để thoát."
+	return "Mùa Xuân  ·  Ngày 1  ·  40 xu"
+
+func _start_game(fresh: bool) -> void:
+	if fresh:
+		# Menu chưa nạp vườn cũ. Chỉ vào sân sau khi đã ghi vườn mới.
+		var now := int(utc_now.call())
+		var first := FarmSession.new(now, _rng.randi_range, true)
+		if not _store.commit(_store.snapshot(first, cell, facing, now)):
+			$StartMenu.show_error()
+			return
+	$StartMenu.hide()
+	$Overlay.show()
+	if fresh:
+		_restore()
+		_refresh()
+	else:
+		_load_store()
 
 func _load_store() -> void:
 	var cancel := "Về menu" if in_trial else "Thoát"
@@ -266,6 +302,9 @@ func _save_input(event: InputEventKey) -> void:
 	panel = ""
 
 func _close_requested() -> void:
+	if $StartMenu.visible:
+		get_tree().quit()
+		return
 	if _exit_warning:
 		return
 	if session.finished:
@@ -334,6 +373,11 @@ func _notification(what: int) -> void:
 			_resuming = true
 
 func _input(event: InputEvent) -> void:
+	if $StartMenu.visible:
+		if event is InputEventKey:
+			get_viewport().set_input_as_handled()
+			$StartMenu.handle_key(event)
+		return
 	if _suspended or not _focused or _working():
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -426,7 +470,7 @@ func _input(event: InputEvent) -> void:
 				var plot := board.plots[p]
 				if tool == 0 and plot.tilled:
 					notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
-				elif tool == 1 and (plot.crop == &"" or plot.watered or session.day != 1):
+				elif tool == 1 and (plot.crop == &"" or plot.watered or session.raining):
 					notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
 				else:
 					_start_work(&"hoe" if tool == 0 else &"water")
@@ -514,7 +558,7 @@ func _gate_input(event: InputEventKey) -> void:
 		hold_selected = false
 	elif event.is_action_pressed("confirm"):
 		panel = ""
-		if session.day != 2 or session.gate != &"":
+		if not session.raining or session.gate != &"":
 			return
 		var before := _snapshot()
 		if session.choose_gate(&"hold" if hold_selected else &"drain") and _save(before):
@@ -547,7 +591,9 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 	if _save(before):
 		_show_room(false)
 		facing = Vector2i.UP
-		notice = message if message != "" else "Mưa lớn   ·   Chọn nước ở cống phía đông"
+		notice = message
+		if notice == "":
+			notice = "Mưa lớn   ·   Chọn nước ở cống phía đông" if session.raining else "Tháng %d   ·   %s   ·   Ngày %d" % [session.month, session.season, session.day_of_month]
 		$Ground.refresh()
 	else:
 		cell = old_cell
@@ -653,6 +699,10 @@ func _market_input(event: InputEventKey) -> void:
 			market_row = -1
 
 func _physics_process(delta: float) -> void:
+	if $StartMenu.visible:
+		if _focused and not _suspended:
+			$Ground.advance(delta)
+		return
 	if _suspended or not _focused or panel != "" or session.finished:
 		return
 	if _resuming:
@@ -719,7 +769,7 @@ func _step(dir: Vector2i) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	_rain.visible = session.day == 2 and not session.finished and not $Interior.visible
+	_rain.visible = session.raining and not session.finished and not $Interior.visible
 	if session.finished and save_message == "":
 		panel = "Sáng ngày 3"
 		notice = ""

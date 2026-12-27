@@ -9,6 +9,7 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 | Tệp trong FileSystem | Chọn ở cây Scene | Có thể sửa |
 |---|---|---|
 | [farm.tscn](game/farm.tscn) | NongTraiChill | Xem toàn cảnh. Biểu tượng scene cạnh Ground, Farmer và Overlay mở tệp gốc. |
+| [start_menu.tscn](game/start_menu.tscn) | Card → Continue, New, Keys | Mở scene riêng để chỉnh bố cục, kiểu nút và lời nhắc phím. Khi chạy, [start_menu.gd](game/start_menu.gd) đổi nhãn ở bước xác nhận. |
 | [world.tscn](game/world.tscn) | Terrain, Water, Paths | Ba lớp TileMapLayer dùng chung [bộ ô 16 × 16](game/art/farm_tiles.tres). |
 | world.tscn | Trees, Flowers, Grass, Pond, Reeds | Kéo từng cây, hoa, bụi cỏ, lá súng và sậy. |
 | world.tscn | Ambience | Sửa khói, gió, giỏ thu hoạch, gợn nước, lá súng và Dì Mận trong AnimationPlayer. |

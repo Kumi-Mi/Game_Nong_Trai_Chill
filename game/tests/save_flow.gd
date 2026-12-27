@@ -30,6 +30,7 @@ func _run() -> void:
 	var dir := temp.get_current_dir()
 	var main := dir.path_join("farm.json")
 	var blocker := main + ".tmp"
+	scene.session.continuous = false
 	scene.save_dir = dir
 	root.add_child(scene)
 	scene.cell = Vector2i(15,8)
@@ -77,6 +78,7 @@ func _run() -> void:
 	file.store_string("{")
 	file.close()
 	scene = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	root.add_child(scene)
 	_key(KEY_E)
@@ -90,6 +92,7 @@ func _run() -> void:
 	file.store_string(JSON.stringify({"version": 5}))
 	file.close()
 	scene = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	root.add_child(scene)
 	_key(KEY_ENTER)

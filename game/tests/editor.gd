@@ -40,6 +40,7 @@ func _run() -> void:
 			for mode in ["idle_", "walk_"]:
 				check(body.sprite_frames.get_frame_count(mode + dir) >= 4, "Đủ khung " + mode + dir)
 		var temp := DirAccess.create_temp("chill-editor")
+		scene.session.continuous = false
 		scene.save_dir = temp.get_current_dir()
 		var paths: TileMapLayer = scene.get_node("Ground/Paths")
 		paths.erase_cell(Vector2i(12,11))

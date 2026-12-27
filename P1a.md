@@ -2,13 +2,13 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**P1a-00 đã rà soát trên mã `56df46e`.** Các mục 01–12 là kế hoạch, chưa thay đổi trò chơi. Mục tiêu đầu tiên là mở bản sao của vườn cũ vào sáng ngày 3, thu và bán số rau vừa chín, ngủ tiếp rồi mở lại đúng ngày 4. Sau đó mới thử một tháng đầy đủ và mở rộng diện tích.
+**Đã hoàn thành P1a-01 đến P1a-03.** Chơi mới, tiếp tục vườn P1a và chơi qua tháng thứ hai. P1a-04 sẽ bổ sung thời tiết theo mùa và dự báo hai ngày.
 
 ## 1. Phạm vi và quyết định
 
 | Đã chốt | Kết quả người chơi cần thấy |
 | --- | --- |
-| Vườn P0 đã kết thúc | Tiếp tục bằng **bản sao P1a** lúc 06:00 ngày 3. Giữ vườn chính P0, Bãi trống và Bãi đầy độc lập. |
+| Vườn mới | Bắt đầu từ sáng ngày 1, lưu P1a riêng. Giữ nguyên vườn P0 và hai mẫu thử. |
 | Di chuyển và thao tác | Đi xuyên luống, gồm cả luống có cây. Cây rừng và công trình vẫn cản đường. Đứng cạnh và hướng về ô cần chăm như P0. |
 | 24 ô ban đầu | Được lấp **mọi luống trống**, kể cả 24 ô gốc. Sau 120 giây thực kể cả khi đóng game, đất trở lại cỏ và có thể cào lại. Giữ cao độ và lưu vực. |
 | Đất và rừng | 4 cào đất thường → 1 cuốc → gieo → tưới → thu. 5 chặt cây rừng lấy gỗ và hạt, trồng lại ở ô hợp lệ. Chừa một ô theo cả 8 hướng quanh vật cản cố định. |
@@ -16,9 +16,9 @@
 
 **Giới hạn P0 cần giữ rõ.** Bản Windows đã vượt qua thử nghiệm tự động. Chưa có lời giải thích từ người chơi mới về Xả và Giữ. Trước khi chốt cân bằng, ghi một lượt không gợi ý theo [mục 4 GDD](GDD.md#4-tiêu-chí-quyết-định-p0-có-đáng-mở-rộng). Ghi thời gian đến lần bán đầu nếu họ muốn bán, dự đoán số rau, lý do chọn cống, khả năng tìm bờ câu và phân biệt tiền thưởng với giá trị chưa bán. Nếu khó hiểu, sửa thông tin trước khi đổi giá. Không coi lựa chọn của kịch bản tự động là sở thích người chơi.
 
-P1a dùng Godot 4.8 Standard, GDScript có kiểu và công cụ hiện có. Chưa đưa vườn quả, nâng cấp đất bằng xu, bếp hay thương nhân của P1b vào đây. Ao, chuồng, chiến đấu và thuyền thuộc P2. Mọi tên tệp mới và phương án kỹ thuật bên dưới là đề xuất.
+P1a dùng Godot 4.8 Standard, GDScript có kiểu và công cụ hiện có. Chưa đưa vườn quả, nâng cấp đất bằng xu, bếp hay thương nhân của P1b vào đây. Ao, chuồng, chiến đấu và thuyền thuộc P2. Các mốc chưa đánh dấu vẫn là đề xuất.
 
-## 2. Những chỗ phải tách trước khi mở rộng
+## 2. Đối chiếu với mã P0-15 trước khi mở rộng
 
 | Hiện trạng đã đối chiếu | Hướng sửa nhỏ nhất khi đến mốc |
 | --- | --- |
@@ -30,19 +30,14 @@ P1a dùng Godot 4.8 Standard, GDScript có kiểu và công cụ hiện có. Ch�
 
 **Luồng thay đổi.** Scene nhận phím qua InputMap, xác định ô và xem trước lý do. Tới marker `contact` của AnimationPlayer, kiểm lại ô và điều kiện. Phiên cập nhật đất, đồ, xu và tiến độ cùng lần. [SaveStore](game/save_store.gd) ghi tệp tạm, đọc kiểm và thay thế như hiện tại. Nếu ghi lỗi, trả lại đầy đủ trạng thái trước đó, thử lại đúng kết quả đã tính. Chỉ cập nhật hình thành công, nhận vật phẩm hay báo thưởng một lần. Giữ ngoại lệ câu cá chốt khi giật đúng rồi mới diễn hoạt kéo về.
 
-## 3. Từ P0 sang P1a an toàn
+## 3. Bắt đầu và tiếp tục vườn P1a
 
-**Đề xuất tách thư mục.** Giữ `user://farm` cùng hai thư mục mẫu của P0. Dùng `user://farm-p1a` cho vườn dài, có tệp chính và dự phòng riêng. Phiên bản mới dự kiến v5. Không nâng số phiên bản chung rồi ép hai mẫu thử ghi v5. Giao diện P0 vẫn có đường mở mẫu từ kết quả và tùy chọn tiếp tục P1a. Chỉ công bố thao tác nhập khi vườn mới đã chơi và lưu được.
+Quyết định mới thay phương án chuyển dữ liệu của P1a-00. Bản đang phát triển vào thẳng [menu](game/start_menu.tscn). Dùng chuột hoặc W/S và Enter. Esc ở menu chính sẽ thoát. Đồng hồ trong game đứng yên ở menu.
 
-1. Ưu tiên vườn P1a sẵn có. Nếu tệp chính hỏng, đề nghị phục hồi từ dự phòng P1a. Khi có dấu vết bản lỗi, khác thế giới, khác phiên bản hoặc ghi dở, chặn nhập đè. Không âm thầm lấy P0 thay thế.
-2. Khi chưa có P1a, chỉ lấy bản chính P0 hợp lệ thuộc `home` đã kết thúc. Dữ liệu thực lưu **ngày 2 lúc 22:00**, `finished=true`. Tạo bản sao trong bộ nhớ. Mẫu và vườn đang chơi dở vẫn theo luồng P0. Nếu P0 cần phục hồi, xử lý ở P0 trước.
-3. Sao chép ví, túi, hướng dẫn câu đã nhận, trạng thái từng vụ, giờ lẻ, số lần thiếu chăm và sản lượng đã khóa. Hai lần lớn qua đêm đã được tính. Không gọi lại kết ngày 2, không cộng thưởng cũ, không tự bán. Không suy ra loài từng câu từ đồ đã mua hoặc đã bán.
-4. Đặt ngày tuyệt đối 3, 06:00, ngoài sân tại (8,8). Đặt lại cống, lý do xả, thưởng trong ngày và hạn mức nghỉ đã dùng. Dùng giờ nhập làm mốc UTC đầu tiên vì P0 đã dừng ở bảng kết quả. Đề xuất không truy lĩnh phù sa từ trước khi tính năng tồn tại.
-5. Ghi bản đầu vào đúng thư mục đích, đọc kiểm trước khi vào sân. Khi mở lại, tiếp tục bản đã ghi dù người chơi còn giữ bản gốc. So từng byte các tệp chính và dự phòng P0 trước và sau. Thử cả lỗi ghi, đóng giữa chừng và hai cửa sổ cùng nhập.
-
-**Hai bộ dữ liệu chuẩn cho test đầu tiên.** Dựng bằng phiên thử trong thư mục tạm. Vườn Xả mang 40 xu, 4 bắp cải chín trên đất. Vườn Giữ mang 50 xu, 2 bắp cải chín, 3 cá trong túi và 0 lượt thưởng đã dùng của ngày mới. Cả hai giữ 3 củ cà rốt chín và 2 hạt cà rốt. Thử thêm một vườn đã bán và gieo lại để phát hiện việc khởi tạo nhầm từ mẫu.
-
-**Vườn mới.** Đề xuất cho chọn bắt đầu P1a từ ngày 1 với 24 ô theo G01 khi không có vườn cũ. Không bắt chơi lại P0 để mở P1a. Chốt cách hiển thị lựa chọn và đường quay lại P0 trước khi làm menu.
+- **Chơi mới** mở vườn lúc 06:00 ngày 1 mùa Xuân với 24 ô, 40 xu và 2 hạt cà rốt. Khi đã có vườn, bảng xác nhận mặc định chọn **Hủy**. Esc cũng hủy. Chỉ vào sân khi ghi thành công.
+- **Tiếp tục** mở vườn P1a và tính thời gian nghỉ. Khi chưa có bản lưu, nút này bị khóa. Mở menu rồi thoát hoặc hủy đặt lại không thay đổi tệp.
+- **Lưu riêng** trong `user://farm-p1a` với `farm.json` và `previous.json`, phiên bản 5. Nếu tệp chính hỏng, chọn Tiếp tục để xem đề nghị phục hồi. Khi cả hai hỏng, game đề nghị giữ riêng tệp hỏng rồi tạo mới. Sai phiên bản hoặc sai vườn sẽ chặn ghi. [Bản P0-15](P0-15.md) vẫn dùng `user://farm` và hai mẫu riêng.
+- **Chơi dài ngày** với ngày 1 trời êm, ngày 2 mưa lớn, từ ngày 3 luôn trời êm trong bản thử. Sau đêm 2 có thể thu hoạch, bán rau và gieo tiếp. Cống và lượt thưởng câu ruộng được đặt lại. Ngày 8 sang Hạ, 15 sang Thu, 22 sang Đông và 29 là ngày 1 tháng 2 mùa Xuân. Giá và sản lượng cơ sở vẫn theo P0.
 
 ## 4. Thiết kế đất chỉnh được trong Godot 2D
 
@@ -88,9 +83,9 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | Mốc | Việc làm | Test đầu tiên và điều kiện qua |
 | --- | --- | --- |
 | [x] 00 | Rà kiến trúc, bản đồ, save và thứ tự làm | Đã ghi ba quyết định, mô phỏng lưới và xác định chỗ cần đổi. Chưa chạy game P1a. |
-| [ ] 01 | Chuyển bản kết quả P0 thành dữ liệu ngày 3 trong bộ nhớ | Hai bộ Xả và Giữ ở mục 3. Từ chối mẫu, bản chưa xong, tệp lỗi và bản mới hơn. Đầu vào bất biến. Chưa mở menu hay ghi vườn thật. |
-| [ ] 02 | Lưu riêng, tải và khôi phục P1a | Ghi vào thư mục tạm, mở lại bằng tiến trình khác, giữ nguyên ba vườn P0. Thử ghi hỏng, xác nhận phục hồi, nhập lặp và có bản đích mới hơn. |
-| [ ] 03 | Chơi tiếp sau đêm 2, mở vườn mới và quay lại P0 | Từ kết quả nhập đúng một lần, thu và bán rau ngày 3, ngủ, đóng rồi mở đúng ngày 4. Từ P0 vẫn vào hai mẫu cũ. Chạy lặp đủ 28 ngày bằng đồng hồ thử. |
+| [x] 01 | Menu Chơi mới và Tiếp tục | Tạo vườn ngày 1. Hủy đặt lại giữ nguyên cả hai tệp. |
+| [x] 02 | Lưu riêng, tải và khôi phục P1a | Thử ghi lỗi, khôi phục có xác nhận và chặn bản không tương thích. |
+| [x] 03 | Chơi tiếp sau đêm 2 và đổi mùa mỗi 7 ngày | Thu, bán rau ngày 3, mở lại ngày 4, kiểm tra lịch đến ngày 29. |
 | [ ] 04 | Lịch mùa, dự báo hai ngày, trời êm, hạn, mưa lớn, rét | Kiểm tra bốn ranh giới mùa, dự báo qua tháng, hai ngày đầu êm rồi mưa, tải lại không bốc lại thời tiết. Mưa ngoài ngày 2 vẫn mở cống. Hạn và rét phải có cách chăm rõ ràng. |
 | [ ] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
 | [ ] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
@@ -99,22 +94,20 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [ ] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
 | [ ] 10 | Đồng hồ trên cây, một giống ngắn ngày, sau đó lúa, dưa hấu, nho theo đợt | Thử cả hai nhóm ở mục 5 cùng một vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
 | [ ] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
-| [ ] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử nhập từ cả hai kết quả, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
+| [ ] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử tiếp tục sau cả Xả lẫn Giữ, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
 
-### Phạm vi cụ thể của P1a-01
+### Kiểm tra P1a-01 đến P1a-03
 
-- **Đầu vào** là bản chụp giả hợp lệ do test P0 dựng, giờ UTC giả cố định và định danh vườn. **Đầu ra** là dữ liệu ngày 3 theo mục 3 hoặc lý do từ chối. Chưa có I/O hay hành động trong thế giới.
-- **Tệp dự kiến** gồm test mới `game/tests/p1a_import.gd` và một bộ chuyển đổi nhỏ `game/p1a_import.gd`. Dùng lại bộ kiểm tra P0. Chỉ thay mã hiện có nếu test chứng minh cần thiết. Không sửa `world.tscn`, `project.godot`, TileSet hay bộ ghi P0 ở mốc này.
-- **Thứ tự thử** bắt đầu với Xả, thêm Giữ, thử thay một ô và một vật phẩm trên bản sao rồi đối chiếu đầu vào, sau cùng thử các trường hợp từ chối. Đối chiếu cả `serial`, UTC và các trường lồng nhau của nguồn. Chạy lại `save`, `results`, `offline`, `water` và toàn bộ hồi quy trước khi chốt.
+- [Kiểm thử P1a](game/tests/p1a.gd) chạy từ ngày 1 tới ngày 29 trong thư mục tạm. Xả tự động cho 4 bắp cải, bán xong có 84 xu. Giữ nước cho 2 bắp, mô phỏng đã nhận 10 xu thưởng và thử lỗi ghi lúc sang ngày. Kiểm tra thêm gieo lại, tải lại, nghỉ 4 giờ, hủy, đặt lại, phục hồi và chặn bản không tương thích.
+- 15 bộ kiểm thử đạt, kiểm tra 30 script và chạy thử 120 khung hình. Bản Windows được thử tự động bằng chuột và bàn phím trên dữ liệu riêng. Gói thử cục bộ nằm ở `build/P1a-03/NongTraiChill-P1a-03-Windows-x64.zip`.
 
 ### Câu hỏi cần chốt đúng lúc
 
 | Trước mốc | Điểm chưa quyết định | Đề xuất để thử |
 | --- | --- | --- |
-| 01–03 | Nhập từ P0 có bồi phù sa hồi tố không, tính nghỉ từ khi nào, menu vườn mới đặt ở đâu | Không truy lĩnh, bắt đầu tính nghỉ từ khi nhập thành công. Giữ nút vào mẫu, thêm lựa chọn tiếp tục riêng. |
 | 04 | Phân bố thời tiết, cách chống rét, chi phí chăm lúc hạn | Dùng bảng mùa [v0.3](PLAN.md) làm mẫu thử, giữ chu kỳ 28 ngày là **tháng**. |
 | 06 | Lấp khi ngập, điểm câu nếu lấp ô bên trái và khi bãi trống | Chặn lấp luống đang ngập, xác nhận khi lấp luống trống. Chỉ câu ở ô thật sự ngập trong tầm. |
 | 07–09 | Khoảnh rừng, số nhát chặt, gỗ và hạt, tuổi cây, ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Bắt đầu một loại cây rừng. Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
 | 10–11 | Cây nào đếm phút, có chạy trong menu, xét nước khi nào, cá nào thuận giờ nào | Thử một giống riêng. Báo trước nếu cây sắp chín khiến cống tự xả khi chơi hoặc mở lại. Chốt trước khi áp dụng cho cây bán ở chợ. |
 
-Mốc 00 chỉ lập kế hoạch. Giữ bản Windows P0 làm mốc so sánh. Chưa thay đổi giá, chuyển đổi save, cài plugin hoặc thêm tài nguyên.
+Tiếp theo là P1a-04. Giữ bản Windows P0 làm mốc so sánh khi thử thời tiết và cân bằng.

@@ -4,7 +4,7 @@
 
 **Kế hoạch sau P0** nằm ở [mục 6 của GDD](GDD.md#6-hướng-phát-triển-sau-p0). Khi lập việc cho P1a, P1b và P2, dùng lịch 28 ngày mỗi tháng, quy trình rìu → cào → cuốc, đồng hồ trên cây, danh mục cây và cá mở rộng, vườn quả, chuồng và ao trong mục này. Bản lưu trữ dưới đây dùng từ “năm” cho chu kỳ 28 ngày và giữ các phép tính cũ để đối chiếu.
 
-**Đang ở [P1a-00 · Rà soát kiến trúc và thứ tự triển khai](P1a.md).** [P0-15](P0-15.md) đã có bản Windows tự thử. Việc kế tiếp là thử chuyển kết quả Xả và Giữ thành bản sao ngày 3 trong bộ nhớ. Chưa thay đổi bản lưu.
+**Đã xong [P1a-01 đến P1a-03](P1a.md).** Chơi mới từ ngày 1, lưu riêng, tiếp tục qua đêm 2 và đổi mùa mỗi 7 ngày. Tiếp theo là dự báo hai ngày và thời tiết theo mùa ở P1a-04.
 
 ## Lưu trữ · Thiết kế 0.3
 

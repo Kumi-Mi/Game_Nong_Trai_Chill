@@ -133,7 +133,7 @@ Với từng gói chọn dùng, giữ tên tác giả, URL, ngày lấy, tên t�
 
 Các mục dưới đây là đầu việc cho những giai đoạn sau. P0 vẫn dùng bản thử hai ngày, 24 ô ban đầu và luật G01–G06. Khi tách việc triển khai, đưa cả yêu cầu mới và các ca kiểm tra tương ứng vào cùng mốc. Giá, tỉ lệ, số lượng và thứ tự thử ghi là **đề xuất** cần được cân bằng khi chơi thử.
 
-**Đã chốt ở [P1a-00](P1a.md).** Khi tiếp tục từ kết quả sau đêm 2, tạo bản sao vườn chính sang P1a và chơi từ sáng ngày 3. Giữ nguyên vườn P0 và hai mẫu thử. Không tính lại đêm 2, tự bán rau hoặc cộng thưởng lần nữa.
+**[P1a-01 đến P1a-03](P1a.md)** mở menu Chơi mới và Tiếp tục, lưu riêng từ sáng ngày 1 và xác nhận trước khi thay vườn. P0 và hai mẫu thử vẫn ở bản P0-15. Lịch đổi mùa mỗi 7 ngày, một tháng 28 ngày. Bản thử có mưa lớn vào ngày 2, các ngày khác trời êm cho tới khi triển khai thời tiết P1a-04.
 
 ### P1a · Lịch bốn mùa
 

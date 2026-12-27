@@ -2,11 +2,11 @@
 
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-15 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-03 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Chơi bản Windows P0-15** · Giải nén `build/P0-15/NongTraiChill-P0-15-Windows-x64.zip` rồi mở `NongTraiChill.exe`. [Cách xuất bản và kết quả chơi thử](P0-15.md).
+**Chơi bản Windows P1a-03** · Giải nén gói cục bộ `build/P1a-03/NongTraiChill-P1a-03-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
 
-**Bản EXE và Godot dùng chung vườn trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Để giữ vườn cũ, đóng game và sao chép cả [thư mục lưu](P0-06.md) trước khi chơi. P0-15 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Sau đêm 2, mở lại game sẽ hiện kết quả vườn chính. Hai vườn thử có tệp lưu riêng.
+**Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn lưu ở `user://farm-p1a` (v5). [P0-15](P0-15.md) và hai vườn thử vẫn dùng `user://farm` riêng. [Chi tiết lịch, lưu và phục hồi](P1a.md).
 
 ## Chạy từ mã nguồn
 
@@ -26,11 +26,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-15 có ha
 
 10. Ngày 2, chọn Giữ nước để câu ở bờ ruộng. Hai con đầu ở đây thưởng 5 xu mỗi con. Cá vẫn vào túi, có thể bán cho Dì Mận với giá 8 xu mỗi con. Xem [cách nhận thưởng và mua lại hạt khi hết xu](P0-12.md).
 
-11. Từ kết quả sáng ngày 3, nhấn Enter, dùng W/S chọn **Bãi trống** hoặc **Bãi đầy** rồi Enter để mở. Trong vườn thử, nhấn Esc rồi E để lưu và về menu. Khi đã kết thúc mẫu, nhấn Enter hai lần để chơi lại mẫu đó. Xem [cách tiếp tục từng vườn và đọc bảng kết quả](P0-13.md).
+11. Sau đêm 2, tiếp tục thu và bán rau. Từ ngày 3 trời êm. Mùa đổi mỗi 7 ngày, sang tháng sau khi qua hết ngày 28. Dự báo nhiều ngày, hạn và rét sẽ có ở mốc sau.
 
 Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
 
-## Kiểm tra P0-15
+## Kiểm tra P1a-03 và hồi quy P0
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -50,9 +50,10 @@ godot --headless --path game --script res://tests/fishing.gd
 godot --headless --path game --script res://tests/results.gd
 godot --headless --path game --script res://tests/editor.gd
 godot --headless --path game --script res://tests/actions.gd
+godot --headless --path game --script res://tests/p1a.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 14 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 15 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 

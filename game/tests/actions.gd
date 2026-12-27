@@ -18,6 +18,7 @@ func open_farm() -> void:
 	if scene:
 		scene.free()
 	scene = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = temp.get_current_dir()
 	scene.session.random_int = func(low: int, _high: int) -> int: return low
 	root.add_child(scene)

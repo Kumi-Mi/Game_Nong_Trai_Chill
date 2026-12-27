@@ -79,6 +79,7 @@ func _crops() -> void:
 
 func _open(dir: String) -> Node:
 	var scene: Node = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	root.add_child(scene)
 	return scene

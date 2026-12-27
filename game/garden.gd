@@ -81,6 +81,7 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, STAGES[plot.crop]]
 
 class Plot:
+	const Calendar := preload("res://calendar.gd")
 	const REST_STEP := 4 * 3600
 	var lowland: bool
 	var tilled := false
@@ -97,25 +98,25 @@ class Plot:
 
 	# Nước trên mặt đất còn phụ thuộc trời mưa, kể cả khi ô không có cây.
 	func surface(day: int, gate: StringName) -> StringName:
-		if day == 1:
+		if not Calendar.rains_on(day):
 			return &"moist" if watered else &"dry"
 		if not lowland or gate == &"drain":
 			return &"moist"
 		return &"flooded" if gate == &"hold" else &"pending"
 
 	func can_sow(day: int, gate: StringName) -> bool:
-		return tilled and crop == &"" and (day == 1 or surface(day, gate) == &"moist")
+		return tilled and crop == &"" and (not Calendar.rains_on(day) or surface(day, gate) == &"moist")
 
 	# Giả sử kết thúc hôm nay với mức chăm hiện tại và chăm đủ các ngày sau.
 	func forecast(day: int, gate: StringName) -> int:
 		if crop == &"" or locked_yield > 0:
 			return locked_yield
-		if day == 2 and lowland and gate == &"":
+		if Calendar.rains_on(day) and lowland and gate == &"":
 			return 0
 		return maxi(1, SPRING_YIELD[crop] - _misses(day, gate))
 
 	func _misses(day: int, gate: StringName) -> int:
-		var neglected := not watered if day == 1 else lowland and gate == &"hold"
+		var neglected := lowland and gate == &"hold" if Calendar.rains_on(day) else not watered
 		return mini(2, missed_days + int(neglected and care_day < day))
 
 	func seconds_to_ripe() -> int:
@@ -145,9 +146,9 @@ class Plot:
 		watered = false
 
 	func grow_for_day(day: int, gate: StringName) -> bool:
-		if day <= care_day or day > 2 or crop == &"" or locked_yield > 0:
+		if day <= care_day or crop == &"" or locked_yield > 0:
 			return false
-		if day == 2 and lowland and gate == &"":
+		if Calendar.rains_on(day) and lowland and gate == &"":
 			return false
 		if progress + 1 == STAGES[crop]:
 			_finish_growth(day, gate)

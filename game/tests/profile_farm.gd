@@ -29,6 +29,7 @@ func _run() -> void:
 		quit(2)
 		return
 	scene = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = temp.get_current_dir()
 	scene.utc_now = func() -> int: return UTC
 	scene.session.random_int = func(_low: int, high: int) -> int: return high

@@ -50,6 +50,7 @@ func _reasons() -> void:
 
 func _open(dir: String, now: int = UTC) -> Node:
 	var scene := FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	scene.utc_now = func() -> int: return now
 	root.add_child(scene)

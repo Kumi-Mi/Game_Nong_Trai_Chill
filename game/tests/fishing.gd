@@ -113,6 +113,7 @@ func _field(s: RefCounted) -> void:
 
 func _open(dir: String, now: int = UTC) -> Node:
 	var scene: Node = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	scene.utc_now = func() -> int: return now
 	scene.session.random_int = _roll

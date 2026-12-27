@@ -23,6 +23,7 @@ func _run() -> void:
 		scene.free()
 		quit(1)
 		return
+	scene.session.continuous = false
 	scene.save_dir = sandbox.get_current_dir()
 	root.add_child(scene)
 	if not scene.has_method("target"):
@@ -107,6 +108,7 @@ func _run() -> void:
 	_market_loop(scene)
 	scene.free()
 	var resumed: Node = load("res://farm.tscn").instantiate()
+	resumed.session.continuous = false
 	resumed.save_dir = sandbox.get_current_dir()
 	root.add_child(resumed)
 	check(resumed.session.coins == 44 and resumed.session.items == {&"carrot_seed": 2, &"cabbage_seed": 1}, "KT01 mở lại đúng ví và túi")

@@ -126,6 +126,7 @@ func _high_only(s: RefCounted) -> void:
 
 func _open(dir: String) -> Node:
 	var scene: Node = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	scene.utc_now = func() -> int: return now
 	root.add_child(scene)
@@ -224,6 +225,7 @@ func _boundary() -> void:
 	_seed(dir)
 	now = UTC + 4*HOUR - 2
 	var scene: Node = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = dir
 	scene.utc_now = _tick
 	root.add_child(scene)

@@ -17,6 +17,7 @@ func _open() -> void:
 	if scene != null:
 		scene.free()
 	scene = FARM.instantiate()
+	scene.session.continuous = false
 	scene.save_dir = temp.get_current_dir()
 	root.add_child(scene)
 
