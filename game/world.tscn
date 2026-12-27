@@ -1,0 +1,5581 @@
+[gd_scene format=4 uid="uid://3ux00ywbsb3v"]
+
+[ext_resource type="Script" uid="uid://c6pvjyqufw78s" path="res://ground.gd" id="1_gbfbk"]
+[ext_resource type="TileSet" uid="uid://c3dlr6kg33par" path="res://art/farm_tiles.tres" id="2_ioo17"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_wse8f"]
+[ext_resource type="Texture2D" uid="uid://dmsq2q8ng2q3l" path="res://art/props.png" id="4_ic0uy"]
+[ext_resource type="Texture2D" uid="uid://g0mipbq00l1s" path="res://art/tiles.png" id="5_k3n1d"]
+[ext_resource type="Texture2D" uid="uid://ds0myf2twy6c0" path="res://art/farmer.png" id="6_2o6r5"]
+[ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="7_70uel"]
+[ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="8_hiqwa"]
+
+[sub_resource type="Animation" id="Animation_2u3nc"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pond:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ripples:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ripples:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shop/DiMan:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [171.0]
+}
+
+[sub_resource type="Animation" id="Animation_udxuc"]
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(6, 1), Vector2(11, 2), Vector2(7, 1), Vector2(0, 0), Vector2(-5, -1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pond:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ripples:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(4, 0), Vector2(0, 1), Vector2(-3, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ripples:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.42), Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shop/DiMan:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [171.0, 170.0, 171.0, 170.0, 171.0, 170.0, 171.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ikiii"]
+_data = {
+&"RESET": SubResource("Animation_2u3nc"),
+&"breeze": SubResource("Animation_udxuc")
+}
+
+[node name="Ground" type="Node2D" unique_id=441774808]
+script = ExtResource("1_gbfbk")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=663127494]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAAAAAAAAAACAAAAAAABAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAADAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAADAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAADAAAAAAANAAAAAAABAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAADAAAAAAAQAAAAAAAAAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAAAWAAAAAAADAAAAAAAXAAAAAAAAAAAAAAAYAAAAAAABAAAAAAAZAAAAAAABAAAAAAAaAAAAAAADAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAdAAAAAAAAAAAAAAAeAAAAAAABAAAAAAAfAAAAAAAAAAAAAAAAAAEAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAABAAAAAAADAAEAAAADAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAADAAAAAAAGAAEAAAADAAAAAAAHAAEAAAABAAAAAAAIAAEAAAADAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAAAAAAAAALAAEAAAABAAAAAAAMAAEAAAAAAAAAAAANAAEAAAABAAAAAAAOAAEAAAABAAAAAAAPAAEAAAADAAAAAAAQAAEAAAAAAAAAAAARAAEAAAADAAAAAAASAAEAAAABAAAAAAATAAEAAAABAAAAAAAUAAEAAAABAAAAAAAVAAEAAAAAAAAAAAAWAAEAAAAAAAAAAAAXAAEAAAABAAAAAAAYAAEAAAABAAAAAAAZAAEAAAADAAAAAAAaAAEAAAAAAAAAAAAbAAEAAAADAAAAAAAcAAEAAAABAAAAAAAdAAEAAAADAAAAAAAeAAEAAAAAAAAAAAAfAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAABAAAAAAACAAIAAAABAAAAAAADAAIAAAAAAAAAAAAEAAIAAAABAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAABAAAAAAAJAAIAAAABAAAAAAAKAAIAAAABAAAAAAALAAIAAAABAAAAAAAMAAIAAAABAAAAAAANAAIAAAADAAAAAAAOAAIAAAADAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAADAAAAAAATAAIAAAAAAAAAAAAUAAIAAAABAAAAAAAVAAIAAAABAAAAAAAWAAIAAAAAAAAAAAAXAAIAAAAAAAAAAAAYAAIAAAABAAAAAAAZAAIAAAAAAAAAAAAaAAIAAAADAAAAAAAbAAIAAAAAAAAAAAAcAAIAAAAAAAAAAAAdAAIAAAAAAAAAAAAeAAIAAAADAAAAAAAfAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAABAAAAAAADAAMAAAAAAAAAAAAEAAMAAAADAAAAAAAFAAMAAAABAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAABAAAAAAAMAAMAAAABAAAAAAANAAMAAAADAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAADAAAAAAASAAMAAAADAAAAAAATAAMAAAABAAAAAAAUAAMAAAABAAAAAAAVAAMAAAAAAAAAAAAWAAMAAAAAAAAAAAAXAAMAAAAAAAAAAAAYAAMAAAAAAAAAAAAZAAMAAAABAAAAAAAaAAMAAAABAAAAAAAbAAMAAAADAAAAAAAcAAMAAAAAAAAAAAAdAAMAAAAAAAAAAAAeAAMAAAABAAAAAAAfAAMAAAABAAAAAAAAAAQAAAADAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAABAAAAAAAEAAQAAAADAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAABAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAADAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAADAAAAAAANAAQAAAABAAAAAAAOAAQAAAABAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAADAAAAAAASAAQAAAAAAAAAAAATAAQAAAABAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAADAAAAAAAXAAQAAAAAAAAAAAAYAAQAAAABAAAAAAAZAAQAAAADAAAAAAAaAAQAAAAAAAAAAAAbAAQAAAABAAAAAAAcAAQAAAABAAAAAAAdAAQAAAAAAAAAAAAeAAQAAAADAAAAAAAfAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAABAAAAAAACAAUAAAADAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAADAAAAAAAGAAUAAAABAAAAAAAHAAUAAAABAAAAAAAIAAUAAAADAAAAAAAJAAUAAAABAAAAAAAKAAUAAAAAAAAAAAALAAUAAAABAAAAAAAMAAUAAAABAAAAAAANAAUAAAADAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAABAAAAAAARAAUAAAABAAAAAAASAAUAAAAAAAAAAAATAAUAAAABAAAAAAAUAAUAAAABAAAAAAAVAAUAAAABAAAAAAAWAAUAAAADAAAAAAAXAAUAAAADAAAAAAAYAAUAAAABAAAAAAAZAAUAAAAAAAAAAAAaAAUAAAABAAAAAAAbAAUAAAAAAAAAAAAcAAUAAAAAAAAAAAAdAAUAAAADAAAAAAAeAAUAAAAAAAAAAAAfAAUAAAADAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAABAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAABAAAAAAAGAAYAAAABAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAABAAAAAAAMAAYAAAAAAAAAAAANAAYAAAABAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAADAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAADAAAAAAAUAAYAAAABAAAAAAAVAAYAAAAAAAAAAAAWAAYAAAABAAAAAAAXAAYAAAAAAAAAAAAYAAYAAAAAAAAAAAAZAAYAAAAAAAAAAAAaAAYAAAABAAAAAAAbAAYAAAAAAAAAAAAcAAYAAAABAAAAAAAdAAYAAAADAAAAAAAeAAYAAAAAAAAAAAAfAAYAAAAAAAAAAAAAAAcAAAADAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAADAAAAAAAEAAcAAAADAAAAAAAFAAcAAAADAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAADAAAAAAAIAAcAAAABAAAAAAAJAAcAAAABAAAAAAAKAAcAAAAAAAAAAAALAAcAAAABAAAAAAAMAAcAAAADAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAABAAAAAAAQAAcAAAAAAAAAAAARAAcAAAADAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAUAAcAAAAAAAAAAAAVAAcAAAABAAAAAAAWAAcAAAABAAAAAAAXAAcAAAAAAAAAAAAYAAcAAAABAAAAAAAZAAcAAAADAAAAAAAaAAcAAAABAAAAAAAbAAcAAAABAAAAAAAcAAcAAAAAAAAAAAAdAAcAAAAAAAAAAAAeAAcAAAAAAAAAAAAfAAcAAAADAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAADAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAABAAAAAAAGAAgAAAABAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAADAAAAAAAJAAgAAAADAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAABAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAADAAAAAAASAAgAAAAAAAAAAAATAAgAAAADAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAAAAAAAAAAWAAgAAAABAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAAAAAAaAAgAAAABAAAAAAAbAAgAAAAAAAAAAAAcAAgAAAABAAAAAAAdAAgAAAAAAAAAAAAeAAgAAAABAAAAAAAfAAgAAAABAAAAAAAAAAkAAAADAAAAAAABAAkAAAAAAAAAAAACAAkAAAABAAAAAAADAAkAAAABAAAAAAAEAAkAAAABAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAABAAAAAAAHAAkAAAADAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAABAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAADAAAAAAAOAAkAAAADAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAABAAAAAAARAAkAAAADAAAAAAASAAkAAAADAAAAAAATAAkAAAABAAAAAAAUAAkAAAAAAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAABAAAAAAAXAAkAAAAAAAAAAAAYAAkAAAAAAAAAAAAZAAkAAAAAAAAAAAAaAAkAAAADAAAAAAAbAAkAAAAAAAAAAAAcAAkAAAABAAAAAAAdAAkAAAADAAAAAAAeAAkAAAAAAAAAAAAfAAkAAAAAAAAAAAAAAAoAAAADAAAAAAABAAoAAAADAAAAAAACAAoAAAABAAAAAAADAAoAAAABAAAAAAAEAAoAAAABAAAAAAAFAAoAAAABAAAAAAAGAAoAAAABAAAAAAAHAAoAAAABAAAAAAAIAAoAAAABAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAADAAAAAAAMAAoAAAAAAAAAAAANAAoAAAABAAAAAAAOAAoAAAADAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAABAAAAAAATAAoAAAABAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAABAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAABAAAAAAAZAAoAAAADAAAAAAAaAAoAAAABAAAAAAAbAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAdAAoAAAABAAAAAAAeAAoAAAABAAAAAAAfAAoAAAAAAAAAAAAAAAsAAAADAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAABAAAAAAAEAAsAAAADAAAAAAAFAAsAAAADAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAABAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAABAAAAAAAKAAsAAAAAAAAAAAALAAsAAAADAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAADAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAADAAAAAAASAAsAAAABAAAAAAATAAsAAAAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAABAAAAAAAWAAsAAAAAAAAAAAAXAAsAAAABAAAAAAAYAAsAAAABAAAAAAAZAAsAAAAAAAAAAAAaAAsAAAAAAAAAAAAbAAsAAAABAAAAAAAcAAsAAAADAAAAAAAdAAsAAAADAAAAAAAeAAsAAAAAAAAAAAAfAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAwAAAABAAAAAAACAAwAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAABAAAAAAAGAAwAAAABAAAAAAAHAAwAAAABAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAADAAAAAAAKAAwAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAABAAAAAAAOAAwAAAADAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAwAAAADAAAAAAASAAwAAAABAAAAAAATAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAVAAwAAAADAAAAAAAWAAwAAAABAAAAAAAXAAwAAAAAAAAAAAAYAAwAAAABAAAAAAAZAAwAAAADAAAAAAAaAAwAAAABAAAAAAAbAAwAAAADAAAAAAAcAAwAAAAAAAAAAAAdAAwAAAAAAAAAAAAeAAwAAAAAAAAAAAAfAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAA0AAAABAAAAAAACAA0AAAAAAAAAAAADAA0AAAADAAAAAAAEAA0AAAABAAAAAAAFAA0AAAAAAAAAAAAGAA0AAAAAAAAAAAAHAA0AAAADAAAAAAAIAA0AAAABAAAAAAAJAA0AAAAAAAAAAAAKAA0AAAAAAAAAAAALAA0AAAABAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAPAA0AAAADAAAAAAAQAA0AAAABAAAAAAARAA0AAAAAAAAAAAASAA0AAAAAAAAAAAATAA0AAAAAAAAAAAAUAA0AAAADAAAAAAAVAA0AAAABAAAAAAAWAA0AAAAAAAAAAAAXAA0AAAAAAAAAAAAYAA0AAAAAAAAAAAAZAA0AAAABAAAAAAAaAA0AAAABAAAAAAAbAA0AAAABAAAAAAAcAA0AAAABAAAAAAAdAA0AAAAAAAAAAAAeAA0AAAAAAAAAAAAfAA0AAAABAAAAAAAAAA4AAAABAAAAAAABAA4AAAAAAAAAAAACAA4AAAAAAAAAAAADAA4AAAABAAAAAAAEAA4AAAAAAAAAAAAFAA4AAAAAAAAAAAAGAA4AAAAAAAAAAAAHAA4AAAAAAAAAAAAIAA4AAAAAAAAAAAAJAA4AAAABAAAAAAAKAA4AAAAAAAAAAAALAA4AAAAAAAAAAAAMAA4AAAADAAAAAAANAA4AAAAAAAAAAAAOAA4AAAAAAAAAAAAPAA4AAAAAAAAAAAAQAA4AAAABAAAAAAARAA4AAAAAAAAAAAASAA4AAAAAAAAAAAATAA4AAAABAAAAAAAUAA4AAAADAAAAAAAVAA4AAAAAAAAAAAAWAA4AAAADAAAAAAAXAA4AAAAAAAAAAAAYAA4AAAAAAAAAAAAZAA4AAAAAAAAAAAAaAA4AAAAAAAAAAAAbAA4AAAAAAAAAAAAcAA4AAAABAAAAAAAdAA4AAAADAAAAAAAeAA4AAAADAAAAAAAfAA4AAAAAAAAAAAAAAA8AAAABAAAAAAABAA8AAAAAAAAAAAACAA8AAAABAAAAAAADAA8AAAABAAAAAAAEAA8AAAADAAAAAAAFAA8AAAABAAAAAAAGAA8AAAAAAAAAAAAHAA8AAAADAAAAAAAIAA8AAAAAAAAAAAAJAA8AAAABAAAAAAAKAA8AAAABAAAAAAALAA8AAAADAAAAAAAMAA8AAAAAAAAAAAANAA8AAAAAAAAAAAAOAA8AAAAAAAAAAAAPAA8AAAAAAAAAAAAQAA8AAAAAAAAAAAARAA8AAAAAAAAAAAASAA8AAAABAAAAAAATAA8AAAABAAAAAAAUAA8AAAAAAAAAAAAVAA8AAAAAAAAAAAAWAA8AAAABAAAAAAAXAA8AAAAAAAAAAAAYAA8AAAAAAAAAAAAZAA8AAAAAAAAAAAAaAA8AAAABAAAAAAAbAA8AAAAAAAAAAAAcAA8AAAADAAAAAAAdAA8AAAADAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAABAAAAAAAAABAAAAADAAAAAAABABAAAAADAAAAAAACABAAAAABAAAAAAADABAAAAABAAAAAAAEABAAAAABAAAAAAAFABAAAAABAAAAAAAGABAAAAADAAAAAAAHABAAAAABAAAAAAAIABAAAAABAAAAAAAJABAAAAADAAAAAAAKABAAAAAAAAAAAAALABAAAAAAAAAAAAAMABAAAAABAAAAAAANABAAAAADAAAAAAAOABAAAAADAAAAAAAPABAAAAABAAAAAAAQABAAAAAAAAAAAAARABAAAAABAAAAAAASABAAAAAAAAAAAAATABAAAAAAAAAAAAAUABAAAAABAAAAAAAVABAAAAAAAAAAAAAWABAAAAAAAAAAAAAXABAAAAADAAAAAAAYABAAAAAAAAAAAAAZABAAAAABAAAAAAAaABAAAAAAAAAAAAAbABAAAAAAAAAAAAAcABAAAAABAAAAAAAdABAAAAAAAAAAAAAeABAAAAAAAAAAAAAfABAAAAAAAAAAAAAAABEAAAABAAAAAAABABEAAAAAAAAAAAACABEAAAAAAAAAAAADABEAAAAAAAAAAAAEABEAAAAAAAAAAAAFABEAAAABAAAAAAAGABEAAAABAAAAAAAHABEAAAABAAAAAAAIABEAAAABAAAAAAAJABEAAAAAAAAAAAAKABEAAAABAAAAAAALABEAAAAAAAAAAAAMABEAAAAAAAAAAAANABEAAAAAAAAAAAAOABEAAAABAAAAAAAPABEAAAAAAAAAAAAQABEAAAABAAAAAAARABEAAAADAAAAAAASABEAAAABAAAAAAATABEAAAAAAAAAAAAUABEAAAAAAAAAAAAVABEAAAABAAAAAAAWABEAAAABAAAAAAAXABEAAAADAAAAAAAYABEAAAADAAAAAAAZABEAAAABAAAAAAAaABEAAAADAAAAAAAbABEAAAAAAAAAAAAcABEAAAAAAAAAAAAdABEAAAAAAAAAAAAeABEAAAABAAAAAAAfABEAAAABAAAAAAA=")
+tile_set = ExtResource("2_ioo17")
+
+[node name="Water" type="TileMapLayer" parent="." unique_id=1551979946]
+tile_map_data = PackedByteArray("AAAgAAAAAAADAAMAAAAhAAAAAQAOAAEAAAAiAAAAAQAOAAEAAAAjAAAAAQAOAAEAAAAkAAAAAQAOAAEAAAAlAAAAAQAOAAEAAAAmAAAAAQAOAAEAAAAnAAAAAQAOAAEAAAAgAAEAAAADAAMAAAAhAAEAAQAOAAEAAAAiAAEAAQAOAAEAAAAjAAEAAQAOAAEAAAAkAAEAAQAOAAEAAAAlAAEAAQAOAAEAAAAmAAEAAQAOAAEAAAAnAAEAAQAOAAEAAAAgAAIAAAADAAMAAAAhAAIAAQAOAAEAAAAiAAIAAQAOAAEAAAAjAAIAAQAOAAEAAAAkAAIAAQAOAAEAAAAlAAIAAQAOAAEAAAAmAAIAAQAOAAEAAAAnAAIAAQAOAAEAAAAgAAMAAAADAAMAAAAhAAMAAQAOAAEAAAAiAAMAAQAOAAEAAAAjAAMAAQAOAAEAAAAkAAMAAQAOAAEAAAAlAAMAAQAOAAEAAAAmAAMAAQAOAAEAAAAnAAMAAQAOAAEAAAAgAAQAAAADAAMAAAAhAAQAAQAOAAEAAAAiAAQAAQAOAAEAAAAjAAQAAQAOAAEAAAAkAAQAAQAOAAEAAAAlAAQAAQAOAAEAAAAmAAQAAQAOAAEAAAAnAAQAAQAOAAEAAAAgAAUAAAADAAMAAAAhAAUAAQAOAAEAAAAiAAUAAQAOAAEAAAAjAAUAAQAOAAEAAAAkAAUAAQAOAAEAAAAlAAUAAQAOAAEAAAAmAAUAAQAOAAEAAAAnAAUAAQAOAAEAAAAgAAYAAAADAAMAAAAhAAYAAQAOAAEAAAAiAAYAAQAOAAEAAAAjAAYAAQAOAAEAAAAkAAYAAQAOAAEAAAAlAAYAAQAOAAEAAAAmAAYAAQAOAAEAAAAnAAYAAQAOAAEAAAAgAAcAAAADAAMAAAAhAAcAAQAOAAEAAAAiAAcAAQAOAAEAAAAjAAcAAQAOAAEAAAAkAAcAAQAOAAEAAAAlAAcAAQAOAAEAAAAmAAcAAQAOAAEAAAAnAAcAAQAOAAEAAAAgAAgAAAADAAMAAAAhAAgAAQAOAAEAAAAiAAgAAQAOAAEAAAAjAAgAAQAOAAEAAAAkAAgAAQAOAAEAAAAlAAgAAQAOAAEAAAAmAAgAAQAOAAEAAAAnAAgAAQAOAAEAAAAgAAkAAAADAAMAAAAhAAkAAQAOAAEAAAAiAAkAAQAOAAEAAAAjAAkAAQAOAAEAAAAkAAkAAQAOAAEAAAAlAAkAAQAOAAEAAAAmAAkAAQAOAAEAAAAnAAkAAQAOAAEAAAAgAAoAAAADAAMAAAAhAAoAAQAOAAEAAAAiAAoAAQAOAAEAAAAjAAoAAQAOAAEAAAAkAAoAAQAOAAEAAAAlAAoAAQAOAAEAAAAmAAoAAQAOAAEAAAAnAAoAAQAOAAEAAAAgAAsAAAADAAMAAAAhAAsAAQAOAAEAAAAiAAsAAQAOAAEAAAAjAAsAAQAOAAEAAAAkAAsAAQAOAAEAAAAlAAsAAQAOAAEAAAAmAAsAAQAOAAEAAAAnAAsAAQAOAAEAAAAgAAwAAAADAAMAAAAhAAwAAQAOAAEAAAAiAAwAAQAOAAEAAAAjAAwAAQAOAAEAAAAkAAwAAQAOAAEAAAAlAAwAAQAOAAEAAAAmAAwAAQAOAAEAAAAnAAwAAQAOAAEAAAAgAA0AAAADAAMAAAAhAA0AAQAOAAEAAAAiAA0AAQAOAAEAAAAjAA0AAQAOAAEAAAAkAA0AAQAOAAEAAAAlAA0AAQAOAAEAAAAmAA0AAQAOAAEAAAAnAA0AAQAOAAEAAAAgAA4AAAADAAMAAAAhAA4AAQAOAAEAAAAiAA4AAQAOAAEAAAAjAA4AAQAOAAEAAAAkAA4AAQAOAAEAAAAlAA4AAQAOAAEAAAAmAA4AAQAOAAEAAAAnAA4AAQAOAAEAAAAgAA8AAAADAAMAAAAhAA8AAQAOAAEAAAAiAA8AAQAOAAEAAAAjAA8AAQAOAAEAAAAkAA8AAQAOAAEAAAAlAA8AAQAOAAEAAAAmAA8AAQAOAAEAAAAnAA8AAQAOAAEAAAAgABAAAAADAAMAAAAhABAAAQAOAAEAAAAiABAAAQAOAAEAAAAjABAAAQAOAAEAAAAkABAAAQAOAAEAAAAlABAAAQAOAAEAAAAmABAAAQAOAAEAAAAnABAAAQAOAAEAAAAgABEAAAADAAMAAAAhABEAAQAOAAEAAAAiABEAAQAOAAEAAAAjABEAAQAOAAEAAAAkABEAAQAOAAEAAAAlABEAAQAOAAEAAAAmABEAAQAOAAEAAAAnABEAAQAOAAEAAAAAABIAAAABAAMAAAABABIAAAABAAMAAAACABIAAAABAAMAAAADABIAAAABAAMAAAAEABIAAAABAAMAAAAFABIAAAABAAMAAAAGABIAAAABAAMAAAAHABIAAAABAAMAAAAIABIAAAABAAMAAAAJABIAAAABAAMAAAAKABIAAAABAAMAAAALABIAAAABAAMAAAAMABIAAAABAAMAAAANABIAAAABAAMAAAAOABIAAAABAAMAAAAPABIAAAABAAMAAAAQABIAAAABAAMAAAARABIAAAABAAMAAAASABIAAAABAAMAAAATABIAAAABAAMAAAAUABIAAAABAAMAAAAVABIAAAABAAMAAAAWABIAAAABAAMAAAAXABIAAAABAAMAAAAYABIAAAABAAMAAAAZABIAAAABAAMAAAAaABIAAAABAAMAAAAbABIAAAABAAMAAAAcABIAAAABAAMAAAAdABIAAAABAAMAAAAeABIAAAABAAMAAAAfABIAAAABAAMAAAAgABIAAAABAAMAAAAhABIAAQAOAAEAAAAiABIAAQAOAAEAAAAjABIAAQAOAAEAAAAkABIAAQAOAAEAAAAlABIAAQAOAAEAAAAmABIAAQAOAAEAAAAnABIAAQAOAAEAAAAAABMAAQAOAAEAAAABABMAAQAOAAEAAAACABMAAQAOAAEAAAADABMAAQAOAAEAAAAEABMAAQAOAAEAAAAFABMAAQAOAAEAAAAGABMAAQAOAAEAAAAHABMAAQAOAAEAAAAIABMAAQAOAAEAAAAJABMAAQAOAAEAAAAKABMAAQAOAAEAAAALABMAAQAOAAEAAAAMABMAAQAOAAEAAAANABMAAQAOAAEAAAAOABMAAQAOAAEAAAAPABMAAQAOAAEAAAAQABMAAQAOAAEAAAARABMAAQAOAAEAAAASABMAAQAOAAEAAAATABMAAQAOAAEAAAAUABMAAQAOAAEAAAAVABMAAQAOAAEAAAAWABMAAQAOAAEAAAAXABMAAQAOAAEAAAAYABMAAQAOAAEAAAAZABMAAQAOAAEAAAAaABMAAQAOAAEAAAAbABMAAQAOAAEAAAAcABMAAQAOAAEAAAAdABMAAQAOAAEAAAAeABMAAQAOAAEAAAAfABMAAQAOAAEAAAAgABMAAQAOAAEAAAAhABMAAQAOAAEAAAAiABMAAQAOAAEAAAAjABMAAQAOAAEAAAAkABMAAQAOAAEAAAAlABMAAQAOAAEAAAAmABMAAQAOAAEAAAAnABMAAQAOAAEAAAAAABQAAQAOAAEAAAABABQAAQAOAAEAAAACABQAAQAOAAEAAAADABQAAQAOAAEAAAAEABQAAQAOAAEAAAAFABQAAQAOAAEAAAAGABQAAQAOAAEAAAAHABQAAQAOAAEAAAAIABQAAQAOAAEAAAAJABQAAQAOAAEAAAAKABQAAQAOAAEAAAALABQAAQAOAAEAAAAMABQAAQAOAAEAAAANABQAAQAOAAEAAAAOABQAAQAOAAEAAAAPABQAAQAOAAEAAAAQABQAAQAOAAEAAAARABQAAQAOAAEAAAASABQAAQAOAAEAAAATABQAAQAOAAEAAAAUABQAAQAOAAEAAAAVABQAAQAOAAEAAAAWABQAAQAOAAEAAAAXABQAAQAOAAEAAAAYABQAAQAOAAEAAAAZABQAAQAOAAEAAAAaABQAAQAOAAEAAAAbABQAAQAOAAEAAAAcABQAAQAOAAEAAAAdABQAAQAOAAEAAAAeABQAAQAOAAEAAAAfABQAAQAOAAEAAAAgABQAAQAOAAEAAAAhABQAAQAOAAEAAAAiABQAAQAOAAEAAAAjABQAAQAOAAEAAAAkABQAAQAOAAEAAAAlABQAAQAOAAEAAAAmABQAAQAOAAEAAAAnABQAAQAOAAEAAAAAABUAAQAOAAEAAAABABUAAQAOAAEAAAACABUAAQAOAAEAAAADABUAAQAOAAEAAAAEABUAAQAOAAEAAAAFABUAAQAOAAEAAAAGABUAAQAOAAEAAAAHABUAAQAOAAEAAAAIABUAAQAOAAEAAAAJABUAAQAOAAEAAAAKABUAAQAOAAEAAAALABUAAQAOAAEAAAAMABUAAQAOAAEAAAANABUAAQAOAAEAAAAOABUAAQAOAAEAAAAPABUAAQAOAAEAAAAQABUAAQAOAAEAAAARABUAAQAOAAEAAAASABUAAQAOAAEAAAATABUAAQAOAAEAAAAUABUAAQAOAAEAAAAVABUAAQAOAAEAAAAWABUAAQAOAAEAAAAXABUAAQAOAAEAAAAYABUAAQAOAAEAAAAZABUAAQAOAAEAAAAaABUAAQAOAAEAAAAbABUAAQAOAAEAAAAcABUAAQAOAAEAAAAdABUAAQAOAAEAAAAeABUAAQAOAAEAAAAfABUAAQAOAAEAAAAgABUAAQAOAAEAAAAhABUAAQAOAAEAAAAiABUAAQAOAAEAAAAjABUAAQAOAAEAAAAkABUAAQAOAAEAAAAlABUAAQAOAAEAAAAmABUAAQAOAAEAAAAnABUAAQAOAAEAAAAAABYAAQAOAAEAAAABABYAAQAOAAEAAAACABYAAQAOAAEAAAADABYAAQAOAAEAAAAEABYAAQAOAAEAAAAFABYAAQAOAAEAAAAGABYAAQAOAAEAAAAHABYAAQAOAAEAAAAIABYAAQAOAAEAAAAJABYAAQAOAAEAAAAKABYAAQAOAAEAAAALABYAAQAOAAEAAAAMABYAAQAOAAEAAAANABYAAQAOAAEAAAAOABYAAQAOAAEAAAAPABYAAQAOAAEAAAAQABYAAQAOAAEAAAARABYAAQAOAAEAAAASABYAAQAOAAEAAAATABYAAQAOAAEAAAAUABYAAQAOAAEAAAAVABYAAQAOAAEAAAAWABYAAQAOAAEAAAAXABYAAQAOAAEAAAAYABYAAQAOAAEAAAAZABYAAQAOAAEAAAAaABYAAQAOAAEAAAAbABYAAQAOAAEAAAAcABYAAQAOAAEAAAAdABYAAQAOAAEAAAAeABYAAQAOAAEAAAAfABYAAQAOAAEAAAAgABYAAQAOAAEAAAAhABYAAQAOAAEAAAAiABYAAQAOAAEAAAAjABYAAQAOAAEAAAAkABYAAQAOAAEAAAAlABYAAQAOAAEAAAAmABYAAQAOAAEAAAAnABYAAQAOAAEAAAA=")
+tile_set = ExtResource("2_ioo17")
+
+[node name="Paths" type="TileMapLayer" parent="." unique_id=1440627693]
+tile_map_data = PackedByteArray("AAATAAcAAAAEAAEAAAAIAAgAAAACAAEAAAAJAAgAAAACAAIAAAAKAAgAAAACAAIAAAALAAgAAAACAAIAAAAMAAgAAAAEAAIAAAATAAgAAAAFAAEAAAAMAAkAAAAFAAEAAAATAAkAAAAFAAEAAAAMAAoAAAAFAAEAAAATAAoAAAAFAAEAAAAMAAsAAAAHAAEAAAANAAsAAAACAAIAAAAOAAsAAAACAAIAAAAPAAsAAAACAAIAAAAQAAsAAAACAAIAAAARAAsAAAACAAIAAAASAAsAAAACAAIAAAATAAsAAAAHAAIAAAAUAAsAAAACAAIAAAAVAAsAAAACAAIAAAAWAAsAAAACAAIAAAAXAAsAAAACAAIAAAAYAAsAAAACAAIAAAAZAAsAAAACAAIAAAAaAAsAAAACAAIAAAAbAAsAAAAGAAIAAAAcAAsAAAACAAIAAAAdAAsAAAACAAIAAAAeAAsAAAAEAAIAAAAMAAwAAAAFAAEAAAATAAwAAAAFAAEAAAAbAAwAAAAFAAEAAAAeAAwAAAAFAAEAAAAHAA0AAAACAAEAAAAIAA0AAAACAAIAAAAJAA0AAAACAAIAAAAKAA0AAAAGAAIAAAALAA0AAAACAAIAAAAMAA0AAAAFAAIAAAATAA0AAAAFAAEAAAAbAA0AAAAFAAEAAAAeAA0AAAABAAEAAAAKAA4AAAAFAAEAAAAMAA4AAAAFAAEAAAATAA4AAAAFAAEAAAAbAA4AAAAFAAEAAAAKAA8AAAAFAAEAAAAMAA8AAAABAAEAAAATAA8AAAABAAEAAAAbAA8AAAAFAAEAAAAKABAAAAAFAAEAAAAbABAAAAAFAAEAAAAKABEAAAABAAEAAAAbABEAAAABAAEAAAA=")
+tile_set = ExtResource("2_ioo17")
+
+[node name="Light" type="Node2D" parent="." unique_id=239311629]
+metadata/_edit_lock_ = true
+
+[node name="Sunlight" type="Polygon2D" parent="Light" unique_id=2092205694]
+color = Color(0.9137255, 0.93333334, 0.5803922, 0.31764707)
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 288, 0, 288)
+
+[node name="Sky" type="Polygon2D" parent="Light" unique_id=1784326923]
+color = Color(0.5058824, 0.88235295, 0.9019608, 0.3254902)
+polygon = PackedVector2Array(512, 0, 640, 0, 640, 288, 512, 288)
+
+[node name="Sky2" type="Polygon2D" parent="Light" unique_id=1606194906]
+color = Color(0.5058824, 0.88235295, 0.9019608, 0.3254902)
+polygon = PackedVector2Array(0, 288, 640, 288, 640, 360, 0, 360)
+
+[node name="Grass" type="Node2D" parent="." unique_id=1817284358]
+
+[node name="Tuft" type="Sprite2D" parent="Grass" unique_id=907604645]
+position = Vector2(272, 217)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft2" type="Sprite2D" parent="Grass" unique_id=1826789864]
+position = Vector2(409, 140)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft3" type="Sprite2D" parent="Grass" unique_id=665298462]
+position = Vector2(105, 202)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft4" type="Sprite2D" parent="Grass" unique_id=1035023952]
+position = Vector2(84, 221)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft5" type="Sprite2D" parent="Grass" unique_id=1656392493]
+position = Vector2(253, 4)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft6" type="Sprite2D" parent="Grass" unique_id=1603012647]
+position = Vector2(361, 120)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft7" type="Sprite2D" parent="Grass" unique_id=504502546]
+position = Vector2(429, 217)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft8" type="Sprite2D" parent="Grass" unique_id=1955529968]
+position = Vector2(148, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft9" type="Sprite2D" parent="Grass" unique_id=1214766135]
+position = Vector2(248, 133)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft10" type="Sprite2D" parent="Grass" unique_id=1548698816]
+position = Vector2(0, 201)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft11" type="Sprite2D" parent="Grass" unique_id=1681179923]
+position = Vector2(240, 225)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft12" type="Sprite2D" parent="Grass" unique_id=769073690]
+position = Vector2(363, 137)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft13" type="Sprite2D" parent="Grass" unique_id=2111839224]
+position = Vector2(339, 53)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft14" type="Sprite2D" parent="Grass" unique_id=1600618338]
+position = Vector2(415, 199)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft15" type="Sprite2D" parent="Grass" unique_id=1795262159]
+position = Vector2(1, 259)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft16" type="Sprite2D" parent="Grass" unique_id=1743254137]
+position = Vector2(201, 271)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft17" type="Sprite2D" parent="Grass" unique_id=406329029]
+position = Vector2(295, 283)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft18" type="Sprite2D" parent="Grass" unique_id=1504272011]
+position = Vector2(300, 242)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft19" type="Sprite2D" parent="Grass" unique_id=1857682245]
+position = Vector2(1, 111)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft20" type="Sprite2D" parent="Grass" unique_id=312993560]
+position = Vector2(175, 84)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft21" type="Sprite2D" parent="Grass" unique_id=1963457374]
+position = Vector2(72, 42)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft22" type="Sprite2D" parent="Grass" unique_id=1162531569]
+position = Vector2(56, 280)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft23" type="Sprite2D" parent="Grass" unique_id=1735694380]
+position = Vector2(503, 140)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft24" type="Sprite2D" parent="Grass" unique_id=877301900]
+position = Vector2(87, 95)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft25" type="Sprite2D" parent="Grass" unique_id=1938425666]
+position = Vector2(54, 56)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft26" type="Sprite2D" parent="Grass" unique_id=190323611]
+position = Vector2(350, 251)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft27" type="Sprite2D" parent="Grass" unique_id=859177295]
+position = Vector2(86, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft28" type="Sprite2D" parent="Grass" unique_id=803462260]
+position = Vector2(144, 159)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft29" type="Sprite2D" parent="Grass" unique_id=1474492516]
+position = Vector2(367, 26)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft30" type="Sprite2D" parent="Grass" unique_id=1234172669]
+position = Vector2(151, 105)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft31" type="Sprite2D" parent="Grass" unique_id=2074210364]
+position = Vector2(96, 226)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft32" type="Sprite2D" parent="Grass" unique_id=1046024860]
+position = Vector2(329, 133)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft33" type="Sprite2D" parent="Grass" unique_id=1896751975]
+position = Vector2(462, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft34" type="Sprite2D" parent="Grass" unique_id=207274979]
+position = Vector2(323, 281)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft35" type="Sprite2D" parent="Grass" unique_id=1814129273]
+position = Vector2(126, 45)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft36" type="Sprite2D" parent="Grass" unique_id=568705600]
+position = Vector2(135, 109)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft37" type="Sprite2D" parent="Grass" unique_id=1401607146]
+position = Vector2(23, 4)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft38" type="Sprite2D" parent="Grass" unique_id=1215315043]
+position = Vector2(436, 115)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft39" type="Sprite2D" parent="Grass" unique_id=486155799]
+position = Vector2(347, 20)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft40" type="Sprite2D" parent="Grass" unique_id=1294075836]
+position = Vector2(61, 200)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft41" type="Sprite2D" parent="Grass" unique_id=630671635]
+position = Vector2(87, 159)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft42" type="Sprite2D" parent="Grass" unique_id=631142541]
+position = Vector2(214, 136)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft43" type="Sprite2D" parent="Grass" unique_id=1764158454]
+position = Vector2(48, 39)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft44" type="Sprite2D" parent="Grass" unique_id=989777741]
+position = Vector2(358, 199)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft45" type="Sprite2D" parent="Grass" unique_id=811672813]
+position = Vector2(59, 219)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft46" type="Sprite2D" parent="Grass" unique_id=1330046815]
+position = Vector2(372, 61)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft47" type="Sprite2D" parent="Grass" unique_id=1388751714]
+position = Vector2(360, 85)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft48" type="Sprite2D" parent="Grass" unique_id=111487564]
+position = Vector2(409, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft49" type="Sprite2D" parent="Grass" unique_id=675569273]
+position = Vector2(8, 200)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft50" type="Sprite2D" parent="Grass" unique_id=1513404033]
+position = Vector2(80, 138)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft51" type="Sprite2D" parent="Grass" unique_id=1912486248]
+position = Vector2(104, 8)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft52" type="Sprite2D" parent="Grass" unique_id=2038859346]
+position = Vector2(446, 3)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft53" type="Sprite2D" parent="Grass" unique_id=49919688]
+position = Vector2(4, 70)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft54" type="Sprite2D" parent="Grass" unique_id=2114018669]
+position = Vector2(459, 97)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft55" type="Sprite2D" parent="Grass" unique_id=1253758271]
+position = Vector2(474, 213)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft56" type="Sprite2D" parent="Grass" unique_id=898588343]
+position = Vector2(59, 111)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft57" type="Sprite2D" parent="Grass" unique_id=634637702]
+position = Vector2(294, 18)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft58" type="Sprite2D" parent="Grass" unique_id=55951964]
+position = Vector2(28, 2)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft59" type="Sprite2D" parent="Grass" unique_id=990365110]
+position = Vector2(348, 231)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft60" type="Sprite2D" parent="Grass" unique_id=1498915658]
+position = Vector2(331, 0)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft61" type="Sprite2D" parent="Grass" unique_id=1445453072]
+position = Vector2(337, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft62" type="Sprite2D" parent="Grass" unique_id=1993872903]
+position = Vector2(421, 205)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft63" type="Sprite2D" parent="Grass" unique_id=2070975451]
+position = Vector2(348, 27)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft64" type="Sprite2D" parent="Grass" unique_id=1732703028]
+position = Vector2(129, 60)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft65" type="Sprite2D" parent="Grass" unique_id=2051742561]
+position = Vector2(421, 21)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft66" type="Sprite2D" parent="Grass" unique_id=1096508925]
+position = Vector2(235, 212)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft67" type="Sprite2D" parent="Grass" unique_id=581120540]
+position = Vector2(72, 56)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft68" type="Sprite2D" parent="Grass" unique_id=513381227]
+position = Vector2(257, 264)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft69" type="Sprite2D" parent="Grass" unique_id=393773942]
+position = Vector2(216, 255)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft70" type="Sprite2D" parent="Grass" unique_id=2098947319]
+position = Vector2(117, 227)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft71" type="Sprite2D" parent="Grass" unique_id=1489132889]
+position = Vector2(455, 29)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft72" type="Sprite2D" parent="Grass" unique_id=220815367]
+position = Vector2(116, 201)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft73" type="Sprite2D" parent="Grass" unique_id=1923995815]
+position = Vector2(224, 109)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft74" type="Sprite2D" parent="Grass" unique_id=534843746]
+position = Vector2(155, 205)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft75" type="Sprite2D" parent="Grass" unique_id=1084919672]
+position = Vector2(137, 54)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft76" type="Sprite2D" parent="Grass" unique_id=1273850442]
+position = Vector2(104, 73)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Tuft77" type="Sprite2D" parent="Grass" unique_id=506353283]
+position = Vector2(28, 114)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 100, 3, 2)
+
+[node name="Ripples" type="Node2D" parent="." unique_id=1501960748]
+
+[node name="Glint" type="Sprite2D" parent="Ripples" unique_id=115212413]
+position = Vector2(332, 326)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint2" type="Sprite2D" parent="Ripples" unique_id=1232955305]
+position = Vector2(530, 84)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint3" type="Sprite2D" parent="Ripples" unique_id=1910844952]
+position = Vector2(231, 325)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint4" type="Sprite2D" parent="Ripples" unique_id=985613088]
+position = Vector2(624, 279)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint5" type="Sprite2D" parent="Ripples" unique_id=1243556019]
+position = Vector2(626, 130)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint6" type="Sprite2D" parent="Ripples" unique_id=127460732]
+position = Vector2(619, 212)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint7" type="Sprite2D" parent="Ripples" unique_id=533467431]
+position = Vector2(607, 213)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint8" type="Sprite2D" parent="Ripples" unique_id=176017722]
+position = Vector2(550, 138)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint9" type="Sprite2D" parent="Ripples" unique_id=797170084]
+position = Vector2(279, 304)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint10" type="Sprite2D" parent="Ripples" unique_id=1982335946]
+position = Vector2(619, 191)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint11" type="Sprite2D" parent="Ripples" unique_id=405743666]
+position = Vector2(585, 216)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint12" type="Sprite2D" parent="Ripples" unique_id=164576477]
+position = Vector2(601, 320)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint13" type="Sprite2D" parent="Ripples" unique_id=1119633387]
+position = Vector2(575, 170)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint14" type="Sprite2D" parent="Ripples" unique_id=945640809]
+position = Vector2(553, 263)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint15" type="Sprite2D" parent="Ripples" unique_id=1045948132]
+position = Vector2(229, 315)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint16" type="Sprite2D" parent="Ripples" unique_id=403793670]
+position = Vector2(531, 141)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint17" type="Sprite2D" parent="Ripples" unique_id=545694116]
+position = Vector2(582, 161)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint18" type="Sprite2D" parent="Ripples" unique_id=1113581920]
+position = Vector2(531, 24)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint19" type="Sprite2D" parent="Ripples" unique_id=543609180]
+position = Vector2(401, 315)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint20" type="Sprite2D" parent="Ripples" unique_id=1004510757]
+position = Vector2(589, 315)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint21" type="Sprite2D" parent="Ripples" unique_id=520010023]
+position = Vector2(621, 202)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint22" type="Sprite2D" parent="Ripples" unique_id=413801241]
+position = Vector2(179, 299)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint23" type="Sprite2D" parent="Ripples" unique_id=1293849804]
+position = Vector2(209, 302)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint24" type="Sprite2D" parent="Ripples" unique_id=161102508]
+position = Vector2(602, 131)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint25" type="Sprite2D" parent="Ripples" unique_id=488175667]
+position = Vector2(551, 319)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint26" type="Sprite2D" parent="Ripples" unique_id=50329395]
+position = Vector2(556, 95)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint27" type="Sprite2D" parent="Ripples" unique_id=1688644145]
+position = Vector2(248, 310)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint28" type="Sprite2D" parent="Ripples" unique_id=1431874736]
+position = Vector2(584, 182)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint29" type="Sprite2D" parent="Ripples" unique_id=1146544614]
+position = Vector2(628, 26)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint30" type="Sprite2D" parent="Ripples" unique_id=2004105373]
+position = Vector2(558, 319)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint31" type="Sprite2D" parent="Ripples" unique_id=1722561980]
+position = Vector2(610, 306)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint32" type="Sprite2D" parent="Ripples" unique_id=653559905]
+position = Vector2(463, 317)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint33" type="Sprite2D" parent="Ripples" unique_id=1344954148]
+position = Vector2(589, 303)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint34" type="Sprite2D" parent="Ripples" unique_id=884118700]
+position = Vector2(5, 299)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint35" type="Sprite2D" parent="Ripples" unique_id=50270933]
+position = Vector2(567, 36)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint36" type="Sprite2D" parent="Ripples" unique_id=1269208227]
+position = Vector2(562, 222)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint37" type="Sprite2D" parent="Ripples" unique_id=718451463]
+position = Vector2(567, 259)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint38" type="Sprite2D" parent="Ripples" unique_id=1310845657]
+position = Vector2(238, 316)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint39" type="Sprite2D" parent="Ripples" unique_id=1442276457]
+position = Vector2(591, 244)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint40" type="Sprite2D" parent="Ripples" unique_id=1223786237]
+position = Vector2(585, 155)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 46, 10, 2)
+
+[node name="Glint41" type="Sprite2D" parent="Ripples" unique_id=1190240882]
+position = Vector2(622, 213)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint42" type="Sprite2D" parent="Ripples" unique_id=1924437831]
+position = Vector2(613, 291)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint43" type="Sprite2D" parent="Ripples" unique_id=131139285]
+position = Vector2(71, 320)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint44" type="Sprite2D" parent="Ripples" unique_id=1888459262]
+position = Vector2(274, 303)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint45" type="Sprite2D" parent="Ripples" unique_id=947188331]
+position = Vector2(574, 16)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Glint46" type="Sprite2D" parent="Ripples" unique_id=856943011]
+position = Vector2(575, 48)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint47" type="Sprite2D" parent="Ripples" unique_id=2001169981]
+position = Vector2(540, 314)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint48" type="Sprite2D" parent="Ripples" unique_id=170973712]
+position = Vector2(603, 190)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 46, 10, 2)
+
+[node name="Glint49" type="Sprite2D" parent="Ripples" unique_id=2050661877]
+position = Vector2(580, 306)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 46, 10, 2)
+
+[node name="Glint50" type="Sprite2D" parent="Ripples" unique_id=1890178648]
+position = Vector2(30, 326)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 46, 10, 2)
+
+[node name="Trees" type="Node2D" parent="." unique_id=1748280466]
+
+[node name="Tree001" type="Sprite2D" parent="Trees" unique_id=1099300516]
+position = Vector2(-12, -42)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree001" unique_id=310079186]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree002" type="Sprite2D" parent="Trees" unique_id=870922053]
+position = Vector2(18, -37)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree002" unique_id=1485553379]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree003" type="Sprite2D" parent="Trees" unique_id=398868950]
+position = Vector2(41, -36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree003" unique_id=1665782797]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree004" type="Sprite2D" parent="Trees" unique_id=878108397]
+position = Vector2(62, -41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree004" unique_id=247236811]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree005" type="Sprite2D" parent="Trees" unique_id=1215765480]
+position = Vector2(91, -39)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree005" unique_id=1778784333]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree006" type="Sprite2D" parent="Trees" unique_id=570069320]
+position = Vector2(112, -35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree006" unique_id=1960068790]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree007" type="Sprite2D" parent="Trees" unique_id=1837264922]
+position = Vector2(138, -36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree007" unique_id=1271672685]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree008" type="Sprite2D" parent="Trees" unique_id=1437354625]
+position = Vector2(166, -40)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree008" unique_id=1496426590]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree009" type="Sprite2D" parent="Trees" unique_id=973301130]
+position = Vector2(192, -41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree009" unique_id=1764085011]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree010" type="Sprite2D" parent="Trees" unique_id=1492226560]
+position = Vector2(212, -42)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree010" unique_id=746410450]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree011" type="Sprite2D" parent="Trees" unique_id=964017423]
+position = Vector2(241, -35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree011" unique_id=26023810]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree012" type="Sprite2D" parent="Trees" unique_id=1403532640]
+position = Vector2(268, -37)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree012" unique_id=263996134]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree013" type="Sprite2D" parent="Trees" unique_id=1890994046]
+position = Vector2(291, -35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree013" unique_id=1839298265]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree014" type="Sprite2D" parent="Trees" unique_id=663643859]
+position = Vector2(314, -40)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree014" unique_id=523780322]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree015" type="Sprite2D" parent="Trees" unique_id=1323567980]
+position = Vector2(337, -39)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree015" unique_id=1113386722]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree016" type="Sprite2D" parent="Trees" unique_id=606189481]
+position = Vector2(362, -41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree016" unique_id=566785745]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree017" type="Sprite2D" parent="Trees" unique_id=456763783]
+position = Vector2(392, -36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree017" unique_id=823849028]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree018" type="Sprite2D" parent="Trees" unique_id=2112943795]
+position = Vector2(418, -39)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree018" unique_id=715042693]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree019" type="Sprite2D" parent="Trees" unique_id=1882028901]
+position = Vector2(440, -40)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree019" unique_id=1864994852]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree020" type="Sprite2D" parent="Trees" unique_id=1965637592]
+position = Vector2(466, -42)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree020" unique_id=388230961]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree021" type="Sprite2D" parent="Trees" unique_id=1896370701]
+position = Vector2(-9, -16)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree021" unique_id=1119525125]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree022" type="Sprite2D" parent="Trees" unique_id=316643995]
+position = Vector2(15, -21)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree022" unique_id=320867237]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree023" type="Sprite2D" parent="Trees" unique_id=208697761]
+position = Vector2(39, -19)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree023" unique_id=1150152562]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree024" type="Sprite2D" parent="Trees" unique_id=778287915]
+position = Vector2(65, -19)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree024" unique_id=1702661281]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree025" type="Sprite2D" parent="Trees" unique_id=461824000]
+position = Vector2(88, -18)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree025" unique_id=1273482672]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree026" type="Sprite2D" parent="Trees" unique_id=1020354172]
+position = Vector2(117, -20)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree026" unique_id=149782782]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree027" type="Sprite2D" parent="Trees" unique_id=2140231737]
+position = Vector2(142, -21)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree027" unique_id=1119907319]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree028" type="Sprite2D" parent="Trees" unique_id=1296924562]
+position = Vector2(167, -21)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree028" unique_id=1155679225]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree029" type="Sprite2D" parent="Trees" unique_id=1614677319]
+position = Vector2(187, -19)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree029" unique_id=1277076165]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree030" type="Sprite2D" parent="Trees" unique_id=1560283283]
+position = Vector2(217, -14)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree030" unique_id=82179326]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree031" type="Sprite2D" parent="Trees" unique_id=2090870517]
+position = Vector2(240, -21)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree031" unique_id=1682750360]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree032" type="Sprite2D" parent="Trees" unique_id=837821878]
+position = Vector2(267, -19)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree032" unique_id=1569798047]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree033" type="Sprite2D" parent="Trees" unique_id=1712727161]
+position = Vector2(292, -17)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree033" unique_id=2014587106]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree034" type="Sprite2D" parent="Trees" unique_id=1035378836]
+position = Vector2(313, -15)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree034" unique_id=1433100956]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree035" type="Sprite2D" parent="Trees" unique_id=1812872656]
+position = Vector2(338, -20)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree035" unique_id=110307680]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree036" type="Sprite2D" parent="Trees" unique_id=99449668]
+position = Vector2(368, -17)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree036" unique_id=2080354810]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree037" type="Sprite2D" parent="Trees" unique_id=699333826]
+position = Vector2(390, -20)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree037" unique_id=569298713]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree038" type="Sprite2D" parent="Trees" unique_id=2115958338]
+position = Vector2(416, -20)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree038" unique_id=1510070899]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree039" type="Sprite2D" parent="Trees" unique_id=1757127121]
+position = Vector2(438, -14)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree039" unique_id=624076400]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree040" type="Sprite2D" parent="Trees" unique_id=1762318863]
+position = Vector2(467, -21)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree040" unique_id=496089972]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree041" type="Sprite2D" parent="Trees" unique_id=782248905]
+position = Vector2(-12, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree041" unique_id=503312311]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree042" type="Sprite2D" parent="Trees" unique_id=277020954]
+position = Vector2(16, 7)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree042" unique_id=1751077583]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree043" type="Sprite2D" parent="Trees" unique_id=223201605]
+position = Vector2(43, 5)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree043" unique_id=718323903]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree044" type="Sprite2D" parent="Trees" unique_id=494733044]
+position = Vector2(65, 2)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree044" unique_id=313636494]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree045" type="Sprite2D" parent="Trees" unique_id=1235819006]
+position = Vector2(91, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree045" unique_id=1362402809]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree046" type="Sprite2D" parent="Trees" unique_id=736678107]
+position = Vector2(118, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree046" unique_id=1738170209]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree047" type="Sprite2D" parent="Trees" unique_id=1017254059]
+position = Vector2(141, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree047" unique_id=1817378419]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree048" type="Sprite2D" parent="Trees" unique_id=1165705523]
+position = Vector2(165, 2)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree048" unique_id=884887520]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree049" type="Sprite2D" parent="Trees" unique_id=1587430624]
+position = Vector2(193, 0)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree049" unique_id=1857768949]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree050" type="Sprite2D" parent="Trees" unique_id=1970663070]
+position = Vector2(216, 6)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree050" unique_id=1910030865]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree051" type="Sprite2D" parent="Trees" unique_id=1589002230]
+position = Vector2(239, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree051" unique_id=1603293621]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree052" type="Sprite2D" parent="Trees" unique_id=1117925828]
+position = Vector2(265, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree052" unique_id=1838187921]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree053" type="Sprite2D" parent="Trees" unique_id=780190919]
+position = Vector2(292, 0)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree053" unique_id=1048822364]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree054" type="Sprite2D" parent="Trees" unique_id=313168793]
+position = Vector2(316, 6)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree054" unique_id=1696268297]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree055" type="Sprite2D" parent="Trees" unique_id=1758376038]
+position = Vector2(341, 4)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree055" unique_id=2123867698]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree056" type="Sprite2D" parent="Trees" unique_id=1633832174]
+position = Vector2(365, 2)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree056" unique_id=632341112]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree057" type="Sprite2D" parent="Trees" unique_id=625474761]
+position = Vector2(393, 6)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree057" unique_id=382018299]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree058" type="Sprite2D" parent="Trees" unique_id=1048635264]
+position = Vector2(413, 1)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree058" unique_id=103601743]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree059" type="Sprite2D" parent="Trees" unique_id=1867023709]
+position = Vector2(439, 2)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree059" unique_id=1980988572]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree060" type="Sprite2D" parent="Trees" unique_id=687813719]
+position = Vector2(468, 7)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree060" unique_id=366424881]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree061" type="Sprite2D" parent="Trees" unique_id=2055181133]
+position = Vector2(0, 17)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree061" unique_id=1859697389]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree062" type="Sprite2D" parent="Trees" unique_id=593023221]
+position = Vector2(21, 22)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree062" unique_id=628504566]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree063" type="Sprite2D" parent="Trees" unique_id=777429797]
+position = Vector2(46, 16)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree063" unique_id=952847100]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree064" type="Sprite2D" parent="Trees" unique_id=1783375928]
+position = Vector2(-3, 37)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree064" unique_id=425314273]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree065" type="Sprite2D" parent="Trees" unique_id=1119254972]
+position = Vector2(26, 42)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree065" unique_id=2068403430]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree066" type="Sprite2D" parent="Trees" unique_id=1195742013]
+position = Vector2(51, 36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree066" unique_id=1299699699]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree067" type="Sprite2D" parent="Trees" unique_id=1985758038]
+position = Vector2(1, 56)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree067" unique_id=409114939]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree068" type="Sprite2D" parent="Trees" unique_id=1147488648]
+position = Vector2(22, 61)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree068" unique_id=1485907922]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree069" type="Sprite2D" parent="Trees" unique_id=194758230]
+position = Vector2(50, 59)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree069" unique_id=1372943050]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree070" type="Sprite2D" parent="Trees" unique_id=723096843]
+position = Vector2(-2, 77)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree070" unique_id=638659762]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree071" type="Sprite2D" parent="Trees" unique_id=453808916]
+position = Vector2(26, 85)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree071" unique_id=1023174763]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree072" type="Sprite2D" parent="Trees" unique_id=1110603122]
+position = Vector2(47, 81)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree072" unique_id=1424153952]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree073" type="Sprite2D" parent="Trees" unique_id=1717914382]
+position = Vector2(-1, 104)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree073" unique_id=1259191488]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree074" type="Sprite2D" parent="Trees" unique_id=1557097772]
+position = Vector2(21, 103)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree074" unique_id=317464757]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree075" type="Sprite2D" parent="Trees" unique_id=1830617686]
+position = Vector2(49, 99)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree075" unique_id=1991078492]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree076" type="Sprite2D" parent="Trees" unique_id=198708832]
+position = Vector2(-2, 127)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree076" unique_id=1899176336]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree077" type="Sprite2D" parent="Trees" unique_id=159519821]
+position = Vector2(27, 119)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree077" unique_id=233897979]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree078" type="Sprite2D" parent="Trees" unique_id=632685904]
+position = Vector2(51, 127)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree078" unique_id=897277795]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree079" type="Sprite2D" parent="Trees" unique_id=719460107]
+position = Vector2(-1, 148)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree079" unique_id=581285503]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree080" type="Sprite2D" parent="Trees" unique_id=118645719]
+position = Vector2(27, 142)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree080" unique_id=1486717432]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree081" type="Sprite2D" parent="Trees" unique_id=975533192]
+position = Vector2(48, 145)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree081" unique_id=1109690049]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree082" type="Sprite2D" parent="Trees" unique_id=2077131764]
+position = Vector2(-2, 161)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree082" unique_id=366776328]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree083" type="Sprite2D" parent="Trees" unique_id=771316594]
+position = Vector2(27, 162)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree083" unique_id=1950402721]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree084" type="Sprite2D" parent="Trees" unique_id=1029587556]
+position = Vector2(51, 163)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree084" unique_id=1119764752]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree085" type="Sprite2D" parent="Trees" unique_id=1095511911]
+position = Vector2(-3, 189)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree085" unique_id=1140694188]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree086" type="Sprite2D" parent="Trees" unique_id=1880056227]
+position = Vector2(25, 187)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree086" unique_id=2048519491]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree087" type="Sprite2D" parent="Trees" unique_id=223420366]
+position = Vector2(51, 187)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree087" unique_id=816131172]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree088" type="Sprite2D" parent="Trees" unique_id=1192069987]
+position = Vector2(1, 209)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree088" unique_id=1095311082]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree089" type="Sprite2D" parent="Trees" unique_id=347166706]
+position = Vector2(21, 206)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree089" unique_id=193506999]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree090" type="Sprite2D" parent="Trees" unique_id=1201087576]
+position = Vector2(50, 205)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree090" unique_id=1240507380]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree091" type="Sprite2D" parent="Trees" unique_id=472132770]
+position = Vector2(-2, 230)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree091" unique_id=775871347]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree092" type="Sprite2D" parent="Trees" unique_id=237983292]
+position = Vector2(26, 229)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree092" unique_id=1230336156]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree093" type="Sprite2D" parent="Trees" unique_id=795324961]
+position = Vector2(45, 225)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree093" unique_id=536585992]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree094" type="Sprite2D" parent="Trees" unique_id=1692397133]
+position = Vector2(397, 15)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree094" unique_id=1932294300]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree095" type="Sprite2D" parent="Trees" unique_id=1585828382]
+position = Vector2(419, 14)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree095" unique_id=1897876549]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree096" type="Sprite2D" parent="Trees" unique_id=2026653352]
+position = Vector2(444, 16)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree096" unique_id=911598740]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree097" type="Sprite2D" parent="Trees" unique_id=402842897]
+position = Vector2(469, 17)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree097" unique_id=892165937]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree098" type="Sprite2D" parent="Trees" unique_id=1136253330]
+position = Vector2(400, 38)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree098" unique_id=1364189433]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree099" type="Sprite2D" parent="Trees" unique_id=318976499]
+position = Vector2(421, 39)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree099" unique_id=23139918]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree100" type="Sprite2D" parent="Trees" unique_id=243623841]
+position = Vector2(444, 41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree100" unique_id=2012707451]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree101" type="Sprite2D" parent="Trees" unique_id=576286687]
+position = Vector2(466, 41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree101" unique_id=1811294670]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree102" type="Sprite2D" parent="Trees" unique_id=2095059434]
+position = Vector2(396, 64)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree102" unique_id=1156379150]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree103" type="Sprite2D" parent="Trees" unique_id=410513489]
+position = Vector2(421, 61)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree103" unique_id=1007894266]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree104" type="Sprite2D" parent="Trees" unique_id=1892997270]
+position = Vector2(444, 62)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree104" unique_id=928980599]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Tree105" type="Sprite2D" parent="Trees" unique_id=1110930307]
+position = Vector2(469, 64)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Trees/Tree105" unique_id=1324342577]
+show_behind_parent = true
+position = Vector2(5, 41)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Flowers" type="Node2D" parent="." unique_id=1489568774]
+
+[node name="Plant" type="Sprite2D" parent="Flowers" unique_id=1630310168]
+position = Vector2(0, 32)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant2" type="Sprite2D" parent="Flowers" unique_id=239087865]
+position = Vector2(20, 36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant3" type="Sprite2D" parent="Flowers" unique_id=971265924]
+position = Vector2(40, 33)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant4" type="Sprite2D" parent="Flowers" unique_id=1166989311]
+position = Vector2(60, 34)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant5" type="Sprite2D" parent="Flowers" unique_id=1672923045]
+position = Vector2(80, 33)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant6" type="Sprite2D" parent="Flowers" unique_id=157883854]
+position = Vector2(100, 35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant7" type="Sprite2D" parent="Flowers" unique_id=589566108]
+position = Vector2(120, 34)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant8" type="Sprite2D" parent="Flowers" unique_id=507625098]
+position = Vector2(140, 35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant9" type="Sprite2D" parent="Flowers" unique_id=1795291842]
+position = Vector2(160, 32)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant10" type="Sprite2D" parent="Flowers" unique_id=279574275]
+position = Vector2(180, 31)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant11" type="Sprite2D" parent="Flowers" unique_id=139710336]
+position = Vector2(200, 31)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant12" type="Sprite2D" parent="Flowers" unique_id=891437287]
+position = Vector2(220, 33)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant13" type="Sprite2D" parent="Flowers" unique_id=748649425]
+position = Vector2(240, 36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant14" type="Sprite2D" parent="Flowers" unique_id=688627409]
+position = Vector2(260, 33)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant15" type="Sprite2D" parent="Flowers" unique_id=1403525237]
+position = Vector2(280, 32)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant16" type="Sprite2D" parent="Flowers" unique_id=886854906]
+position = Vector2(300, 35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant17" type="Sprite2D" parent="Flowers" unique_id=1463578283]
+position = Vector2(320, 35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant18" type="Sprite2D" parent="Flowers" unique_id=584302]
+position = Vector2(340, 34)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant19" type="Sprite2D" parent="Flowers" unique_id=931394260]
+position = Vector2(360, 33)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant20" type="Sprite2D" parent="Flowers" unique_id=2013899933]
+position = Vector2(380, 31)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant21" type="Sprite2D" parent="Flowers" unique_id=1746025258]
+position = Vector2(400, 32)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant22" type="Sprite2D" parent="Flowers" unique_id=499652843]
+position = Vector2(420, 34)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant23" type="Sprite2D" parent="Flowers" unique_id=1337830269]
+position = Vector2(440, 34)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant24" type="Sprite2D" parent="Flowers" unique_id=90421891]
+position = Vector2(460, 31)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant25" type="Sprite2D" parent="Flowers" unique_id=1335449693]
+position = Vector2(480, 35)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant26" type="Sprite2D" parent="Flowers" unique_id=1285429118]
+position = Vector2(65, 48)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant27" type="Sprite2D" parent="Flowers" unique_id=221999551]
+position = Vector2(63, 64)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant28" type="Sprite2D" parent="Flowers" unique_id=876865044]
+position = Vector2(62, 80)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant29" type="Sprite2D" parent="Flowers" unique_id=715055305]
+position = Vector2(66, 96)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant30" type="Sprite2D" parent="Flowers" unique_id=1791038694]
+position = Vector2(67, 112)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant31" type="Sprite2D" parent="Flowers" unique_id=1838124720]
+position = Vector2(62, 128)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant32" type="Sprite2D" parent="Flowers" unique_id=1898302542]
+position = Vector2(62, 144)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant33" type="Sprite2D" parent="Flowers" unique_id=793673719]
+position = Vector2(64, 160)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant34" type="Sprite2D" parent="Flowers" unique_id=1505837318]
+position = Vector2(62, 176)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant35" type="Sprite2D" parent="Flowers" unique_id=1544210336]
+position = Vector2(65, 192)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant36" type="Sprite2D" parent="Flowers" unique_id=1683108962]
+position = Vector2(62, 208)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant37" type="Sprite2D" parent="Flowers" unique_id=107072438]
+position = Vector2(64, 224)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant38" type="Sprite2D" parent="Flowers" unique_id=568720988]
+position = Vector2(62, 240)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant39" type="Sprite2D" parent="Flowers" unique_id=1238459370]
+position = Vector2(62, 256)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant40" type="Sprite2D" parent="Flowers" unique_id=976455392]
+position = Vector2(78, 241)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant41" type="Sprite2D" parent="Flowers" unique_id=356317830]
+position = Vector2(92, 254)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant42" type="Sprite2D" parent="Flowers" unique_id=1594020855]
+position = Vector2(219, 89)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant43" type="Sprite2D" parent="Flowers" unique_id=1653016075]
+position = Vector2(370, 66)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant44" type="Sprite2D" parent="Flowers" unique_id=1522668398]
+position = Vector2(217, 219)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant45" type="Sprite2D" parent="Flowers" unique_id=2004926308]
+position = Vector2(465, 222)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant46" type="Sprite2D" parent="Flowers" unique_id=2035474945]
+position = Vector2(402, 115)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant47" type="Sprite2D" parent="Flowers" unique_id=972541055]
+position = Vector2(125, 258)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant48" type="Sprite2D" parent="Flowers" unique_id=2123807897]
+position = Vector2(217, 251)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant49" type="Sprite2D" parent="Flowers" unique_id=536693544]
+position = Vector2(303, 61)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant50" type="Sprite2D" parent="Flowers" unique_id=1743998490]
+position = Vector2(400, 250)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant51" type="Sprite2D" parent="Flowers" unique_id=981277983]
+position = Vector2(91, 145)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant52" type="Sprite2D" parent="Flowers" unique_id=1334609213]
+position = Vector2(209, 123)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant53" type="Sprite2D" parent="Flowers" unique_id=1016514030]
+position = Vector2(470, 145)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant54" type="Sprite2D" parent="Flowers" unique_id=1193896581]
+position = Vector2(362, 248)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant55" type="Sprite2D" parent="Flowers" unique_id=629767111]
+position = Vector2(287, 80)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant56" type="Sprite2D" parent="Flowers" unique_id=1647068940]
+position = Vector2(449, 92)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant57" type="Sprite2D" parent="Flowers" unique_id=1463507153]
+position = Vector2(425, 97)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant58" type="Sprite2D" parent="Flowers" unique_id=1232756272]
+position = Vector2(425, 96)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant59" type="Sprite2D" parent="Flowers" unique_id=676412590]
+position = Vector2(428, 96)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant60" type="Sprite2D" parent="Flowers" unique_id=1313664095]
+position = Vector2(413, 93)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant61" type="Sprite2D" parent="Flowers" unique_id=1716902112]
+position = Vector2(430, 91)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant62" type="Sprite2D" parent="Flowers" unique_id=446803217]
+position = Vector2(405, 98)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant63" type="Sprite2D" parent="Flowers" unique_id=2145079795]
+position = Vector2(407, 94)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant64" type="Sprite2D" parent="Flowers" unique_id=1805034432]
+position = Vector2(463, 93)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant65" type="Sprite2D" parent="Flowers" unique_id=1663938020]
+position = Vector2(447, 91)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant66" type="Sprite2D" parent="Flowers" unique_id=605228716]
+position = Vector2(415, 97)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant67" type="Sprite2D" parent="Flowers" unique_id=294466626]
+position = Vector2(422, 95)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant68" type="Sprite2D" parent="Flowers" unique_id=739064647]
+position = Vector2(427, 97)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant69" type="Sprite2D" parent="Flowers" unique_id=930846882]
+position = Vector2(438, 98)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant70" type="Sprite2D" parent="Flowers" unique_id=401380765]
+position = Vector2(230, 38)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant71" type="Sprite2D" parent="Flowers" unique_id=1740102944]
+position = Vector2(236, 44)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant72" type="Sprite2D" parent="Flowers" unique_id=999721862]
+position = Vector2(247, 39)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant73" type="Sprite2D" parent="Flowers" unique_id=1532470709]
+position = Vector2(264, 43)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant74" type="Sprite2D" parent="Flowers" unique_id=945437693]
+position = Vector2(270, 40)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant75" type="Sprite2D" parent="Flowers" unique_id=1124438257]
+position = Vector2(281, 38)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant76" type="Sprite2D" parent="Flowers" unique_id=1917994332]
+position = Vector2(287, 41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant77" type="Sprite2D" parent="Flowers" unique_id=1734909559]
+position = Vector2(298, 39)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant78" type="Sprite2D" parent="Flowers" unique_id=747278812]
+position = Vector2(304, 43)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant79" type="Sprite2D" parent="Flowers" unique_id=960408630]
+position = Vector2(315, 43)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant80" type="Sprite2D" parent="Flowers" unique_id=443743777]
+position = Vector2(321, 46)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant81" type="Sprite2D" parent="Flowers" unique_id=1488218023]
+position = Vector2(332, 36)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant82" type="Sprite2D" parent="Flowers" unique_id=1676754992]
+position = Vector2(338, 41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant83" type="Sprite2D" parent="Flowers" unique_id=507320512]
+position = Vector2(349, 42)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant84" type="Sprite2D" parent="Flowers" unique_id=236686889]
+position = Vector2(355, 40)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant85" type="Sprite2D" parent="Flowers" unique_id=1200290884]
+position = Vector2(366, 40)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant86" type="Sprite2D" parent="Flowers" unique_id=1928421566]
+position = Vector2(383, 37)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant87" type="Sprite2D" parent="Flowers" unique_id=1284073416]
+position = Vector2(389, 41)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant88" type="Sprite2D" parent="Flowers" unique_id=1678806033]
+position = Vector2(247, 92)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant89" type="Sprite2D" parent="Flowers" unique_id=1053096264]
+position = Vector2(243, 258)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant90" type="Sprite2D" parent="Flowers" unique_id=1766079098]
+position = Vector2(271, 90)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant91" type="Sprite2D" parent="Flowers" unique_id=1195281315]
+position = Vector2(267, 262)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant92" type="Sprite2D" parent="Flowers" unique_id=1601431953]
+position = Vector2(304, 92)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant93" type="Sprite2D" parent="Flowers" unique_id=454442004]
+position = Vector2(300, 262)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant94" type="Sprite2D" parent="Flowers" unique_id=1287149754]
+position = Vector2(358, 92)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant95" type="Sprite2D" parent="Flowers" unique_id=308084477]
+position = Vector2(354, 261)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant96" type="Sprite2D" parent="Flowers" unique_id=1624693425]
+position = Vector2(379, 92)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant97" type="Sprite2D" parent="Flowers" unique_id=2091720714]
+position = Vector2(375, 263)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant98" type="Sprite2D" parent="Flowers" unique_id=356368627]
+position = Vector2(79, 273)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant99" type="Sprite2D" parent="Flowers" unique_id=1356866881]
+position = Vector2(93, 273)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant100" type="Sprite2D" parent="Flowers" unique_id=437418480]
+position = Vector2(113, 271)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant101" type="Sprite2D" parent="Flowers" unique_id=1841049556]
+position = Vector2(140, 271)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant102" type="Sprite2D" parent="Flowers" unique_id=1337669538]
+position = Vector2(215, 273)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant103" type="Sprite2D" parent="Flowers" unique_id=831312048]
+position = Vector2(233, 273)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant104" type="Sprite2D" parent="Flowers" unique_id=1452909387]
+position = Vector2(385, 275)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant105" type="Sprite2D" parent="Flowers" unique_id=158754086]
+position = Vector2(454, 274)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant106" type="Sprite2D" parent="Flowers" unique_id=1487934683]
+position = Vector2(476, 271)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant107" type="Sprite2D" parent="Flowers" unique_id=871206486]
+position = Vector2(492, 275)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Daisies" type="Sprite2D" parent="Flowers" unique_id=69170109]
+position = Vector2(208, 96)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 30, 16, 16)
+
+[node name="Daisies2" type="Sprite2D" parent="Flowers" unique_id=583401288]
+position = Vector2(380, 124)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 30, 16, 16)
+
+[node name="Daisies3" type="Sprite2D" parent="Flowers" unique_id=259280586]
+position = Vector2(243, 219)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 30, 16, 16)
+
+[node name="Daisies4" type="Sprite2D" parent="Flowers" unique_id=1295417596]
+position = Vector2(405, 213)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 30, 16, 16)
+
+[node name="Daisies5" type="Sprite2D" parent="Flowers" unique_id=836474309]
+position = Vector2(456, 139)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 30, 16, 16)
+
+[node name="Daisies6" type="Sprite2D" parent="Flowers" unique_id=229921317]
+position = Vector2(84, 223)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 30, 16, 16)
+
+[node name="Daisies7" type="Sprite2D" parent="Flowers" unique_id=1245094518]
+position = Vector2(190, 254)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 30, 16, 16)
+
+[node name="Daisies8" type="Sprite2D" parent="Flowers" unique_id=142155068]
+position = Vector2(236, 66)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 30, 16, 16)
+
+[node name="House" type="Node2D" parent="." unique_id=1853372456]
+metadata/_edit_lock_ = true
+
+[node name="Shadow" type="Sprite2D" parent="House" unique_id=1319578964]
+position = Vector2(86, 100)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 100, 114, 31)
+
+[node name="Tile" type="Sprite2D" parent="House" unique_id=1783654530]
+position = Vector2(80, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Tile2" type="Sprite2D" parent="House" unique_id=2141620136]
+position = Vector2(80, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 96, 16, 16)
+
+[node name="Tile3" type="Sprite2D" parent="House" unique_id=509109780]
+position = Vector2(80, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 80, 16, 16)
+
+[node name="Tile4" type="Sprite2D" parent="House" unique_id=1349321176]
+position = Vector2(80, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 80, 16, 16)
+
+[node name="Tile5" type="Sprite2D" parent="House" unique_id=1380944689]
+position = Vector2(80, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 80, 16, 16)
+
+[node name="Tile6" type="Sprite2D" parent="House" unique_id=1261972368]
+position = Vector2(96, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 96, 16, 16)
+
+[node name="Tile7" type="Sprite2D" parent="House" unique_id=1301582203]
+position = Vector2(96, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 96, 16, 16)
+
+[node name="Tile8" type="Sprite2D" parent="House" unique_id=1290743578]
+position = Vector2(96, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 16, 16)
+
+[node name="Tile9" type="Sprite2D" parent="House" unique_id=1311044126]
+position = Vector2(96, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 80, 16, 16)
+
+[node name="Tile10" type="Sprite2D" parent="House" unique_id=2137455213]
+position = Vector2(96, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 80, 16, 16)
+
+[node name="Tile11" type="Sprite2D" parent="House" unique_id=25223699]
+position = Vector2(112, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 96, 16, 16)
+
+[node name="Tile12" type="Sprite2D" parent="House" unique_id=219863953]
+position = Vector2(112, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 96, 16, 16)
+
+[node name="Tile13" type="Sprite2D" parent="House" unique_id=122296285]
+position = Vector2(112, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 16, 16)
+
+[node name="Tile14" type="Sprite2D" parent="House" unique_id=1073997625]
+position = Vector2(112, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 80, 16, 16)
+
+[node name="Tile15" type="Sprite2D" parent="House" unique_id=215118607]
+position = Vector2(112, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 80, 16, 16)
+
+[node name="Tile16" type="Sprite2D" parent="House" unique_id=1924597140]
+position = Vector2(128, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 96, 16, 16)
+
+[node name="Tile17" type="Sprite2D" parent="House" unique_id=658766094]
+position = Vector2(128, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 96, 16, 16)
+
+[node name="Tile18" type="Sprite2D" parent="House" unique_id=1273915444]
+position = Vector2(128, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 16, 16)
+
+[node name="Tile19" type="Sprite2D" parent="House" unique_id=2116074532]
+position = Vector2(128, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 80, 16, 16)
+
+[node name="Tile20" type="Sprite2D" parent="House" unique_id=1028520255]
+position = Vector2(128, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 80, 16, 16)
+
+[node name="Tile21" type="Sprite2D" parent="House" unique_id=680149627]
+position = Vector2(144, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 96, 16, 16)
+
+[node name="Tile22" type="Sprite2D" parent="House" unique_id=1993484881]
+position = Vector2(144, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 96, 16, 16)
+
+[node name="Tile23" type="Sprite2D" parent="House" unique_id=698100402]
+position = Vector2(144, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 16, 16)
+
+[node name="Tile24" type="Sprite2D" parent="House" unique_id=1110988503]
+position = Vector2(144, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 80, 16, 16)
+
+[node name="Tile25" type="Sprite2D" parent="House" unique_id=828936327]
+position = Vector2(144, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 80, 16, 16)
+
+[node name="Tile26" type="Sprite2D" parent="House" unique_id=803032612]
+position = Vector2(160, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 96, 16, 16)
+
+[node name="Tile27" type="Sprite2D" parent="House" unique_id=1882310437]
+position = Vector2(160, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 96, 16, 16)
+
+[node name="Tile28" type="Sprite2D" parent="House" unique_id=410457262]
+position = Vector2(160, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 16, 16)
+
+[node name="Tile29" type="Sprite2D" parent="House" unique_id=1143561590]
+position = Vector2(160, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 80, 16, 16)
+
+[node name="Tile30" type="Sprite2D" parent="House" unique_id=89726927]
+position = Vector2(160, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 80, 16, 16)
+
+[node name="Tile31" type="Sprite2D" parent="House" unique_id=390743073]
+position = Vector2(176, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 96, 16, 16)
+
+[node name="Tile32" type="Sprite2D" parent="House" unique_id=1851681254]
+position = Vector2(176, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 96, 16, 16)
+
+[node name="Tile33" type="Sprite2D" parent="House" unique_id=1941051181]
+position = Vector2(176, 48)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 80, 16, 16)
+
+[node name="Tile34" type="Sprite2D" parent="House" unique_id=858973556]
+position = Vector2(176, 64)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 80, 16, 16)
+
+[node name="Tile35" type="Sprite2D" parent="House" unique_id=1100128040]
+position = Vector2(176, 80)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 96, 16, 16)
+
+[node name="Tile36" type="Sprite2D" parent="House" unique_id=1186692446]
+position = Vector2(97, 40)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 64, 16, 16)
+
+[node name="Tile37" type="Sprite2D" parent="House" unique_id=1086068789]
+position = Vector2(128, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 64, 16, 16)
+
+[node name="Tile38" type="Sprite2D" parent="House" unique_id=859174568]
+position = Vector2(128, 112)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 64, 16, 16)
+
+[node name="Tile39" type="Sprite2D" parent="House" unique_id=1675687584]
+position = Vector2(96, 100)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 64, 16, 16)
+
+[node name="Planter" type="Sprite2D" parent="House" unique_id=615309763]
+position = Vector2(96, 114)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(4, 100, 16, 5)
+
+[node name="Plant" type="Sprite2D" parent="House" unique_id=1614058444]
+position = Vector2(96, 104)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Tile40" type="Sprite2D" parent="House" unique_id=403030146]
+position = Vector2(160, 100)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 64, 16, 16)
+
+[node name="Planter2" type="Sprite2D" parent="House" unique_id=73570866]
+position = Vector2(160, 114)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(4, 100, 16, 5)
+
+[node name="Plant2" type="Sprite2D" parent="House" unique_id=1822418177]
+position = Vector2(160, 104)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant3" type="Sprite2D" parent="House" unique_id=40042742]
+position = Vector2(78, 119)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant4" type="Sprite2D" parent="House" unique_id=672878022]
+position = Vector2(82, 122)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant5" type="Sprite2D" parent="House" unique_id=1899294288]
+position = Vector2(91, 119)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant6" type="Sprite2D" parent="House" unique_id=981308126]
+position = Vector2(95, 122)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant7" type="Sprite2D" parent="House" unique_id=146500213]
+position = Vector2(102, 119)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant8" type="Sprite2D" parent="House" unique_id=1495804364]
+position = Vector2(106, 122)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant9" type="Sprite2D" parent="House" unique_id=1011246405]
+position = Vector2(150, 119)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant10" type="Sprite2D" parent="House" unique_id=1924391139]
+position = Vector2(154, 122)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Plant11" type="Sprite2D" parent="House" unique_id=970178194]
+position = Vector2(162, 119)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Plant12" type="Sprite2D" parent="House" unique_id=164615194]
+position = Vector2(166, 122)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Prop" type="Sprite2D" parent="House" unique_id=72877039]
+position = Vector2(79, 113)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 0, 16, 16)
+
+[node name="Prop2" type="Sprite2D" parent="House" unique_id=42668674]
+position = Vector2(162, 108)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 32, 16, 32)
+
+[node name="Shop" type="Node2D" parent="." unique_id=18597473]
+metadata/_edit_lock_ = true
+
+[node name="Awning" type="Sprite2D" parent="Shop" unique_id=804944674]
+position = Vector2(80, 154)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 81, 46)
+
+[node name="DiMan" type="Sprite2D" parent="Shop" unique_id=1585017419]
+position = Vector2(112, 171)
+texture = ExtResource("6_2o6r5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 24)
+
+[node name="Dress" type="Sprite2D" parent="Shop/DiMan" unique_id=492461586]
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(84, 0, 16, 24)
+
+[node name="Prop" type="Sprite2D" parent="Shop" unique_id=1615065277]
+position = Vector2(80, 192)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Prop2" type="Sprite2D" parent="Shop" unique_id=2095014750]
+position = Vector2(96, 192)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Prop3" type="Sprite2D" parent="Shop" unique_id=1970561955]
+position = Vector2(112, 192)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Prop4" type="Sprite2D" parent="Shop" unique_id=1896636080]
+position = Vector2(128, 192)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Prop5" type="Sprite2D" parent="Shop" unique_id=98233377]
+position = Vector2(144, 192)
+texture = ExtResource("4_ic0uy")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Counter" type="Sprite2D" parent="Shop" unique_id=1071473019]
+position = Vector2(80, 191)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 46, 80, 4)
+
+[node name="Carrot" type="Sprite2D" parent="Shop" unique_id=13588378]
+position = Vector2(92, 178)
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Cabbage" type="Sprite2D" parent="Shop" unique_id=1186556715]
+position = Vector2(134, 178)
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 96, 16, 16)
+
+[node name="Fences" type="Node2D" parent="." unique_id=1667573577]
+metadata/_edit_lock_ = true
+
+[node name="Tile" type="Sprite2D" parent="Fences" unique_id=396932641]
+position = Vector2(240, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile2" type="Sprite2D" parent="Fences" unique_id=1003784776]
+position = Vector2(256, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile3" type="Sprite2D" parent="Fences" unique_id=933528206]
+position = Vector2(272, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile4" type="Sprite2D" parent="Fences" unique_id=1255941396]
+position = Vector2(288, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile5" type="Sprite2D" parent="Fences" unique_id=1044718308]
+position = Vector2(304, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile6" type="Sprite2D" parent="Fences" unique_id=2054266225]
+position = Vector2(320, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile7" type="Sprite2D" parent="Fences" unique_id=657136542]
+position = Vector2(336, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile8" type="Sprite2D" parent="Fences" unique_id=1564684979]
+position = Vector2(352, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile9" type="Sprite2D" parent="Fences" unique_id=1765055440]
+position = Vector2(368, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile10" type="Sprite2D" parent="Fences" unique_id=21156764]
+position = Vector2(384, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile11" type="Sprite2D" parent="Fences" unique_id=1307003470]
+position = Vector2(392, 96)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 112, 16, 16)
+
+[node name="Tile12" type="Sprite2D" parent="Fences" unique_id=349897644]
+position = Vector2(240, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile13" type="Sprite2D" parent="Fences" unique_id=2073286321]
+position = Vector2(256, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile14" type="Sprite2D" parent="Fences" unique_id=1499758140]
+position = Vector2(272, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile15" type="Sprite2D" parent="Fences" unique_id=1296463736]
+position = Vector2(288, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile16" type="Sprite2D" parent="Fences" unique_id=1083412057]
+position = Vector2(304, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile17" type="Sprite2D" parent="Fences" unique_id=75130996]
+position = Vector2(320, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile18" type="Sprite2D" parent="Fences" unique_id=299383123]
+position = Vector2(336, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile19" type="Sprite2D" parent="Fences" unique_id=1537639765]
+position = Vector2(352, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile20" type="Sprite2D" parent="Fences" unique_id=1017479377]
+position = Vector2(368, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile21" type="Sprite2D" parent="Fences" unique_id=2133648682]
+position = Vector2(384, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 112, 16, 16)
+
+[node name="Tile22" type="Sprite2D" parent="Fences" unique_id=286700130]
+position = Vector2(392, 256)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 112, 16, 16)
+
+[node name="Beds" type="Node2D" parent="." unique_id=672817078]
+metadata/_edit_lock_ = true
+
+[node name="Border" type="Sprite2D" parent="Beds" unique_id=1050022098]
+position = Vector2(253, 125)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 100, 56, 41)
+
+[node name="Border2" type="Sprite2D" parent="Beds" unique_id=1429771623]
+position = Vector2(333, 125)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 100, 56, 41)
+
+[node name="Border3" type="Sprite2D" parent="Beds" unique_id=875491872]
+position = Vector2(253, 205)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 100, 56, 41)
+
+[node name="Border4" type="Sprite2D" parent="Beds" unique_id=827711052]
+position = Vector2(333, 205)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 100, 56, 41)
+
+[node name="Plots" type="Node2D" parent="." unique_id=453095753]
+metadata/_edit_lock_ = true
+
+[node name="Plot_16_8" type="Sprite2D" parent="Plots" unique_id=2033224764]
+position = Vector2(256, 128)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_8" unique_id=1058783893]
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_16_8" unique_id=45769661]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_8" unique_id=1810014065]
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_8/Basket" unique_id=1281073281]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_17_8" type="Sprite2D" parent="Plots" unique_id=1969759177]
+position = Vector2(272, 128)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_8" unique_id=1068557251]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_17_8" unique_id=760210169]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_8" unique_id=119245574]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_8/Basket" unique_id=1858834274]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_18_8" type="Sprite2D" parent="Plots" unique_id=674086126]
+position = Vector2(288, 128)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_8" unique_id=1553314129]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_18_8" unique_id=1392002619]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_8" unique_id=1855277004]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_8/Basket" unique_id=1407383009]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_16_9" type="Sprite2D" parent="Plots" unique_id=198019112]
+position = Vector2(256, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_9" unique_id=674246447]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_16_9" unique_id=1722604565]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_9" unique_id=763212894]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_9/Basket" unique_id=133148456]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_17_9" type="Sprite2D" parent="Plots" unique_id=312616124]
+position = Vector2(272, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_9" unique_id=245463450]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_17_9" unique_id=1711389918]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_9" unique_id=1875005041]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_9/Basket" unique_id=69063760]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_18_9" type="Sprite2D" parent="Plots" unique_id=579592929]
+position = Vector2(288, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_9" unique_id=2044962327]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_18_9" unique_id=382279495]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_9" unique_id=191306046]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_9/Basket" unique_id=436690852]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_21_8" type="Sprite2D" parent="Plots" unique_id=273490693]
+position = Vector2(336, 128)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_8" unique_id=955828066]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_21_8" unique_id=451489073]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_8" unique_id=287011764]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_8/Basket" unique_id=340159943]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_22_8" type="Sprite2D" parent="Plots" unique_id=1452747942]
+position = Vector2(352, 128)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_8" unique_id=976785620]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_22_8" unique_id=967866177]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_8" unique_id=246785257]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_8/Basket" unique_id=1461780886]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_23_8" type="Sprite2D" parent="Plots" unique_id=1805101809]
+position = Vector2(368, 128)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_8" unique_id=1956421778]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_23_8" unique_id=882520768]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_8" unique_id=1919197819]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_8/Basket" unique_id=997052628]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_21_9" type="Sprite2D" parent="Plots" unique_id=1825895723]
+position = Vector2(336, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_9" unique_id=530057284]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_21_9" unique_id=495606715]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_9" unique_id=1340944661]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_9/Basket" unique_id=1241615545]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_22_9" type="Sprite2D" parent="Plots" unique_id=844743521]
+position = Vector2(352, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_9" unique_id=1855489866]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_22_9" unique_id=877077074]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_9" unique_id=1682915660]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_9/Basket" unique_id=1317560399]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_23_9" type="Sprite2D" parent="Plots" unique_id=641304766]
+position = Vector2(368, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_9" unique_id=1832789068]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_23_9" unique_id=1621589470]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_9" unique_id=1813594751]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_9/Basket" unique_id=761876303]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_16_13" type="Sprite2D" parent="Plots" unique_id=1576357818]
+position = Vector2(256, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_13" unique_id=1331495064]
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_16_13" unique_id=1373592530]
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_13" unique_id=757407281]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_13/Basket" unique_id=1621019348]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_17_13" type="Sprite2D" parent="Plots" unique_id=673077131]
+position = Vector2(272, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_13" unique_id=971170141]
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_17_13" unique_id=1624732539]
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_13" unique_id=1550570393]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_13/Basket" unique_id=509347754]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_18_13" type="Sprite2D" parent="Plots" unique_id=1406929897]
+position = Vector2(288, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_13" unique_id=854198878]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_18_13" unique_id=1152649821]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_13" unique_id=286962882]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_13/Basket" unique_id=1626819441]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_16_14" type="Sprite2D" parent="Plots" unique_id=512960604]
+position = Vector2(256, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_14" unique_id=1957431082]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_16_14" unique_id=1274868758]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_14" unique_id=831997606]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_14/Basket" unique_id=2005597929]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_17_14" type="Sprite2D" parent="Plots" unique_id=314750001]
+position = Vector2(272, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_14" unique_id=865670645]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_17_14" unique_id=2039262365]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_14" unique_id=1510501997]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_14/Basket" unique_id=757525632]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_18_14" type="Sprite2D" parent="Plots" unique_id=920362903]
+position = Vector2(288, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_14" unique_id=1205376945]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_18_14" unique_id=1038962833]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_14" unique_id=158659568]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_14/Basket" unique_id=1618837487]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_21_13" type="Sprite2D" parent="Plots" unique_id=607255559]
+position = Vector2(336, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_13" unique_id=450945238]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_21_13" unique_id=877593562]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_13" unique_id=1325120482]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_13/Basket" unique_id=634223837]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_22_13" type="Sprite2D" parent="Plots" unique_id=1802261465]
+position = Vector2(352, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_13" unique_id=862259165]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_22_13" unique_id=1122171790]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_13" unique_id=2079675107]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_13/Basket" unique_id=1396853971]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_23_13" type="Sprite2D" parent="Plots" unique_id=299578219]
+position = Vector2(368, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_13" unique_id=366488233]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_23_13" unique_id=769414506]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_13" unique_id=1561841036]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_13/Basket" unique_id=1899622699]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_21_14" type="Sprite2D" parent="Plots" unique_id=1069783692]
+position = Vector2(336, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_14" unique_id=602762301]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_21_14" unique_id=976208203]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_14" unique_id=984183346]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_14/Basket" unique_id=1242893532]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_22_14" type="Sprite2D" parent="Plots" unique_id=1974842847]
+position = Vector2(352, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_14" unique_id=333116978]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_22_14" unique_id=781486527]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_14" unique_id=782174599]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_14/Basket" unique_id=290631579]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Plot_23_14" type="Sprite2D" parent="Plots" unique_id=520640243]
+position = Vector2(368, 224)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_14" unique_id=1569062489]
+visible = false
+texture = ExtResource("7_70uel")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="Plots/Plot_23_14" unique_id=1573820810]
+visible = false
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_14" unique_id=922046689]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hiqwa")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_14/Basket" unique_id=1856247991]
+show_behind_parent = true
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Bank" type="Sprite2D" parent="Plots" unique_id=106768669]
+visible = false
+position = Vector2(304, 208)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(176, 136, 16, 16)
+
+[node name="Fish" type="Node2D" parent="." unique_id=210577228]
+
+[node name="Fish" type="Sprite2D" parent="Fish" unique_id=776372533]
+position = Vector2(553, 59)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(147, 2, 15, 6)
+
+[node name="Fish2" type="Sprite2D" parent="Fish" unique_id=1825258563]
+position = Vector2(575, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(147, 2, 15, 6)
+
+[node name="Fish3" type="Sprite2D" parent="Fish" unique_id=1724630937]
+position = Vector2(532, 264)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(147, 2, 15, 6)
+
+[node name="Fish4" type="Sprite2D" parent="Fish" unique_id=1135111309]
+position = Vector2(280, 312)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(147, 2, 15, 6)
+
+[node name="Fish5" type="Sprite2D" parent="Fish" unique_id=1886684512]
+position = Vector2(90, 307)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(147, 2, 15, 6)
+
+[node name="Pond" type="Node2D" parent="." unique_id=852086904]
+
+[node name="Lily" type="Sprite2D" parent="Pond" unique_id=714341134]
+position = Vector2(460, 312)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily2" type="Sprite2D" parent="Pond" unique_id=1444297020]
+position = Vector2(559, 110)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily3" type="Sprite2D" parent="Pond" unique_id=708752697]
+position = Vector2(556, 267)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily4" type="Sprite2D" parent="Pond" unique_id=368261566]
+position = Vector2(321, 300)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily5" type="Sprite2D" parent="Pond" unique_id=1711704893]
+position = Vector2(530, 166)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily6" type="Sprite2D" parent="Pond" unique_id=876189439]
+position = Vector2(531, 144)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily7" type="Sprite2D" parent="Pond" unique_id=621524346]
+position = Vector2(484, 317)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily8" type="Sprite2D" parent="Pond" unique_id=2024438100]
+position = Vector2(613, 57)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily9" type="Sprite2D" parent="Pond" unique_id=370922253]
+position = Vector2(596, 65)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily10" type="Sprite2D" parent="Pond" unique_id=14849588]
+position = Vector2(225, 307)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily11" type="Sprite2D" parent="Pond" unique_id=717504989]
+position = Vector2(573, 262)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily12" type="Sprite2D" parent="Pond" unique_id=376831755]
+position = Vector2(561, 35)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily13" type="Sprite2D" parent="Pond" unique_id=1920456346]
+position = Vector2(547, 302)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily14" type="Sprite2D" parent="Pond" unique_id=647749470]
+position = Vector2(610, 149)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily15" type="Sprite2D" parent="Pond" unique_id=671395303]
+position = Vector2(615, 223)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily16" type="Sprite2D" parent="Pond" unique_id=1818101270]
+position = Vector2(407, 319)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily17" type="Sprite2D" parent="Pond" unique_id=1570701818]
+position = Vector2(540, 187)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily18" type="Sprite2D" parent="Pond" unique_id=1047597841]
+position = Vector2(542, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily19" type="Sprite2D" parent="Pond" unique_id=776165572]
+position = Vector2(382, 300)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily20" type="Sprite2D" parent="Pond" unique_id=1242243234]
+position = Vector2(620, 109)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily21" type="Sprite2D" parent="Pond" unique_id=1737409359]
+position = Vector2(614, 104)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily22" type="Sprite2D" parent="Pond" unique_id=740198731]
+position = Vector2(32, 310)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily23" type="Sprite2D" parent="Pond" unique_id=1748857919]
+position = Vector2(586, 289)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily24" type="Sprite2D" parent="Pond" unique_id=1094032198]
+position = Vector2(560, 214)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily25" type="Sprite2D" parent="Pond" unique_id=394596648]
+position = Vector2(379, 308)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily26" type="Sprite2D" parent="Pond" unique_id=1747465291]
+position = Vector2(539, 145)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily27" type="Sprite2D" parent="Pond" unique_id=1925166202]
+position = Vector2(545, 170)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily28" type="Sprite2D" parent="Pond" unique_id=1245072614]
+position = Vector2(35, 315)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily29" type="Sprite2D" parent="Pond" unique_id=2143643944]
+position = Vector2(569, 293)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily30" type="Sprite2D" parent="Pond" unique_id=1610615784]
+position = Vector2(575, 274)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily31" type="Sprite2D" parent="Pond" unique_id=654709013]
+position = Vector2(611, 308)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily32" type="Sprite2D" parent="Pond" unique_id=1794865334]
+position = Vector2(592, 111)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily33" type="Sprite2D" parent="Pond" unique_id=2063631285]
+position = Vector2(624, 178)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily34" type="Sprite2D" parent="Pond" unique_id=818293489]
+position = Vector2(153, 308)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily35" type="Sprite2D" parent="Pond" unique_id=412992306]
+position = Vector2(598, 123)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily36" type="Sprite2D" parent="Pond" unique_id=757240146]
+position = Vector2(548, 164)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily37" type="Sprite2D" parent="Pond" unique_id=495623742]
+position = Vector2(617, 312)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily38" type="Sprite2D" parent="Pond" unique_id=220063496]
+position = Vector2(541, 243)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(186, 1, 11, 8)
+
+[node name="Lily39" type="Sprite2D" parent="Pond" unique_id=699053487]
+position = Vector2(597, 79)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Lily40" type="Sprite2D" parent="Pond" unique_id=42517782]
+position = Vector2(521, 315)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
+[node name="Reeds" type="Node2D" parent="." unique_id=1252030404]
+
+[node name="Reed" type="Sprite2D" parent="Reeds" unique_id=1494944708]
+position = Vector2(509, 36)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed2" type="Sprite2D" parent="Reeds" unique_id=629605937]
+position = Vector2(509, 51)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed3" type="Sprite2D" parent="Reeds" unique_id=721981605]
+position = Vector2(509, 100)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 16, 16, 13)
+
+[node name="Reed4" type="Sprite2D" parent="Reeds" unique_id=323309285]
+position = Vector2(509, 106)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed5" type="Sprite2D" parent="Reeds" unique_id=117040498]
+position = Vector2(509, 148)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed6" type="Sprite2D" parent="Reeds" unique_id=1052527488]
+position = Vector2(509, 173)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 16, 16, 13)
+
+[node name="Reed7" type="Sprite2D" parent="Reeds" unique_id=1761531224]
+position = Vector2(509, 226)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed8" type="Sprite2D" parent="Reeds" unique_id=2054010817]
+position = Vector2(509, 260)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed9" type="Sprite2D" parent="Reeds" unique_id=1320735773]
+position = Vector2(509, 266)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 16, 16, 13)
+
+[node name="Reed10" type="Sprite2D" parent="Reeds" unique_id=313546124]
+position = Vector2(248, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 16, 16, 13)
+
+[node name="Reed11" type="Sprite2D" parent="Reeds" unique_id=1978764051]
+position = Vector2(383, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed12" type="Sprite2D" parent="Reeds" unique_id=1381806571]
+position = Vector2(41, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed13" type="Sprite2D" parent="Reeds" unique_id=1559281887]
+position = Vector2(216, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed14" type="Sprite2D" parent="Reeds" unique_id=1806032905]
+position = Vector2(499, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed15" type="Sprite2D" parent="Reeds" unique_id=474029183]
+position = Vector2(294, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed16" type="Sprite2D" parent="Reeds" unique_id=1219000381]
+position = Vector2(48, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 16, 16, 13)
+
+[node name="Reed17" type="Sprite2D" parent="Reeds" unique_id=201519331]
+position = Vector2(502, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 16, 16, 13)
+
+[node name="Reed18" type="Sprite2D" parent="Reeds" unique_id=76677919]
+position = Vector2(137, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed19" type="Sprite2D" parent="Reeds" unique_id=1305123443]
+position = Vector2(500, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 16, 16, 13)
+
+[node name="Reed20" type="Sprite2D" parent="Reeds" unique_id=316486601]
+position = Vector2(243, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed21" type="Sprite2D" parent="Reeds" unique_id=378361071]
+position = Vector2(369, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(145, 16, 16, 13)
+
+[node name="Reed22" type="Sprite2D" parent="Reeds" unique_id=857286176]
+position = Vector2(217, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(161, 16, 16, 13)
+
+[node name="Reed23" type="Sprite2D" parent="Reeds" unique_id=321051672]
+position = Vector2(137, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed24" type="Sprite2D" parent="Reeds" unique_id=2109734721]
+position = Vector2(2, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 16, 16, 13)
+
+[node name="Reed25" type="Sprite2D" parent="Reeds" unique_id=1625192214]
+position = Vector2(119, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 16, 16, 13)
+
+[node name="Reed26" type="Sprite2D" parent="Reeds" unique_id=1564151720]
+position = Vector2(73, 278)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(177, 16, 16, 13)
+
+[node name="Pier" type="Node2D" parent="." unique_id=1788413097]
+metadata/_edit_lock_ = true
+
+[node name="FishingPier" type="Sprite2D" parent="Pier" unique_id=1928400688]
+position = Vector2(158, 283)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 53, 36, 40)
+
+[node name="Dock" type="Sprite2D" parent="Pier" unique_id=633593345]
+position = Vector2(414, 283)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(40, 53, 52, 40)
+
+[node name="Gate" type="Node2D" parent="." unique_id=1226715590]
+metadata/_edit_lock_ = true
+
+[node name="Tile" type="Sprite2D" parent="Gate" unique_id=482963378]
+position = Vector2(496, 208)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="Tile2" type="Sprite2D" parent="Gate" unique_id=828196591]
+position = Vector2(512, 208)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="Tile3" type="Sprite2D" parent="Gate" unique_id=2000695049]
+position = Vector2(528, 208)
+texture = ExtResource("5_k3n1d")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="Hold" type="Sprite2D" parent="Gate" unique_id=947740599]
+visible = false
+position = Vector2(510, 207)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(154, 60, 20, 16)
+
+[node name="Drain" type="Sprite2D" parent="Gate" unique_id=939607332]
+visible = false
+position = Vector2(513, 209)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(178, 62, 16, 15)
+
+[node name="Wheel" type="Sprite2D" parent="Gate" unique_id=1832417984]
+position = Vector2(496, 199)
+texture = ExtResource("3_wse8f")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 53, 40, 29)
+
+[node name="Ambience" type="AnimationPlayer" parent="." unique_id=1317636109]
+libraries/ = SubResource("AnimationLibrary_ikiii")

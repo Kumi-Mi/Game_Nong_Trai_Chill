@@ -4,7 +4,6 @@ const Garden := preload("res://garden.gd")
 const FarmSession := preload("res://farm_session.gd")
 const SaveStore := preload("res://save_store.gd")
 const SaveData := preload("res://save_data.gd")
-const Rain := preload("res://rain.gd")
 const DIRECTIONS := {
 	&"walk_up": Vector2i.UP, &"walk_right": Vector2i.RIGHT,
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
@@ -58,13 +57,11 @@ var _suspended := false
 var _resuming := false
 var _held: Array[Vector2i] = []
 var _remaining := 0.0
-var _leg := 0
-@onready var _rain := Rain.new()
+@onready var _rain: Node2D = $Rain
 
 func _ready() -> void:
-	_rain.name = "Rain"
-	add_child(_rain)
-	move_child(_rain, $Overlay.get_index())
+	$Ground.bind(session)
+	$Overlay.bind(self)
 	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir))
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
@@ -152,7 +149,7 @@ func _restore() -> void:
 	facing = SaveData.point(_store.data.facing)
 	_remaining = 0.0
 	$Farmer.position = cell * 16
-	$Ground.queue_redraw()
+	$Ground.refresh()
 
 func _resume_garden() -> void:
 	var now := int(utc_now.call())
@@ -169,7 +166,7 @@ func _resume_garden() -> void:
 	if _save(before):
 		_rest_pending = false
 		notice = _rest_notice
-		$Ground.queue_redraw()
+		$Ground.refresh()
 
 func _prompt(title: String, message: String, actions: String) -> void:
 	panel = title
@@ -447,7 +444,7 @@ func _gate_input(event: InputEventKey) -> void:
 		var before := _snapshot()
 		if session.choose_gate(&"hold" if hold_selected else &"drain") and _save(before):
 			notice = "Đã giữ nước   ·   12 ô ngập, mở bờ câu" if hold_selected else "Đã xả nước   ·   12 ô bãi thấp đủ ẩm"
-			$Ground.queue_redraw()
+			$Ground.refresh()
 
 func _home_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("walk_down"):
@@ -472,7 +469,7 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 	if _save(before):
 		panel = ""
 		notice = message if message != "" else "Mưa lớn   ·   Chọn nước ở cống phía đông"
-		$Ground.queue_redraw()
+		$Ground.refresh()
 	else:
 		cell = SaveData.point(before.cell)
 		facing = SaveData.point(before.facing)
@@ -493,7 +490,7 @@ func _interact(p: Vector2i) -> void:
 		if amount > 0 and _save(before):
 			panel = ""
 			notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
-			$Ground.queue_redraw()
+			$Ground.refresh()
 
 func _work_soil(p: Vector2i) -> void:
 	var before := _snapshot()
@@ -509,7 +506,7 @@ func _work_soil(p: Vector2i) -> void:
 			return
 		notice = "Đã tưới   ·   %s" % NAMES[plot.crop]
 	if _save(before):
-		$Ground.queue_redraw()
+		$Ground.refresh()
 
 func _seed_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("back"):
@@ -525,7 +522,7 @@ func _seed_input(event: InputEventKey) -> void:
 			panel = ""
 			seed_row = -1
 			notice = "Đã gieo   ·   %s" % NAMES[FarmSession.SEEDS[seed]]
-			$Ground.queue_redraw()
+			$Ground.refresh()
 
 func _market_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("back"):
@@ -563,10 +560,12 @@ func _physics_process(delta: float) -> void:
 	if at_end and session.line == null:
 		_end_day()
 		return
+	$Ground.ambience.advance(delta)
+	$Farmer.advance(delta)
 	if _rain.visible:
 		_rain.advance(session.active_seconds)
 	if minute != session.minute_of_day:
-		$Overlay.queue_redraw()
+		$Overlay.refresh()
 	_save_elapsed += delta
 	if session.line != null:
 		var frame := floori(session.line.elapsed * 30.0)
@@ -575,7 +574,7 @@ func _physics_process(delta: float) -> void:
 			_resolve_cast()
 			_refresh()
 		elif frame != floori(session.line.elapsed * 30.0):
-			$Overlay.queue_redraw()
+			$Overlay.refresh()
 		return
 	if _save_elapsed >= 60.0 and not _save():
 		return
@@ -590,8 +589,6 @@ func _physics_process(delta: float) -> void:
 			_step(_held.back())
 		else:
 			_refresh()
-	else:
-		$Farmer.pose(facing, 4 + (_leg + int(progress * 2.0)) % 4)
 
 func _step(dir: Vector2i) -> void:
 	notice = ""
@@ -599,7 +596,6 @@ func _step(dir: Vector2i) -> void:
 	if board.can_walk(cell + dir):
 		cell += dir
 		_remaining = STEP
-		_leg = (_leg + 2) % 4
 	_refresh()
 
 func _refresh() -> void:
@@ -607,5 +603,5 @@ func _refresh() -> void:
 	if session.finished and save_message == "":
 		panel = "Sáng ngày 3"
 		notice = ""
-	$Farmer.pose(facing, 0 if _remaining <= 0 else 4 + _leg)
-	$Overlay.queue_redraw()
+	$Farmer.pose(facing, _remaining > 0)
+	$Overlay.refresh()

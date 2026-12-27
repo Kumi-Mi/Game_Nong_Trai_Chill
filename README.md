@@ -1,5 +1,7 @@
 # Nông Trại Chill
 
+**Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
+
 Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-13 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
 **Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-13 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại game sẽ hiện kết quả vườn chính. Hai vườn thử có tệp lưu riêng.

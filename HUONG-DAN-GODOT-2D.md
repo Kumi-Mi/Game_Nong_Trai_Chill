@@ -1,0 +1,53 @@
+# Nông Trại Chill · Tự chỉnh vườn trong Godot 4.8
+
+**Muốn vẽ đường hoặc kéo cây ngay?** Mở [game/project.godot](game/project.godot), nhấp đúp [world.tscn](game/world.tscn) trong FileSystem và chọn **2D**. Trong cây Scene, chọn **Paths** để tô đường hoặc nhập **Tree001** vào ô lọc để chọn một cây. Đặt chuột trong vùng 2D và nhấn **F** để tìm node đang chọn. Cuộn để phóng to. Xóa bộ lọc để xem lại cả cây scene.
+
+Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa lưu trước khi nạp lại tệp trên đĩa. Tránh lưu tab cũ đè lên scene mới. Thư mục `res://` chính là `game/`. Bản EXE P0-13 đã xuất trước đây vẫn dùng cảnh cũ.
+
+## Mở đúng nơi
+
+| Tệp trong FileSystem | Chọn ở cây Scene | Có thể sửa |
+|---|---|---|
+| [farm.tscn](game/farm.tscn) | NongTraiChill | Xem toàn cảnh. Biểu tượng scene cạnh Ground, Farmer và Overlay mở tệp gốc. |
+| [world.tscn](game/world.tscn) | Terrain, Water, Paths | Ba lớp TileMapLayer dùng chung [bộ ô 16 × 16](game/art/farm_tiles.tres). |
+| world.tscn | Trees, Flowers, Grass, Pond, Reeds | Kéo từng cây, hoa, bụi cỏ, lá súng và sậy. |
+| world.tscn | Ambience | Sửa chuyển động môi trường trong AnimationPlayer. |
+| [farmer.tscn](game/farmer.tscn) | Body, Hat, Scarf, Shadow | Sửa khung hình, nhịp đi và vị trí phụ kiện so với chân. |
+| [hud.tscn](game/hud.tscn) | HUD, Dialogs | Sửa các thanh thông tin và chín bảng bằng Control, Panel, Label và Sprite2D. |
+
+**Vì sao ảnh cũ hiện vườn khi chơi nhưng trống trong editor?** Scene cũ lưu bốn Node2D. Các script ghép từng vùng ảnh cây, nhà, người và đồ vật với hình chữ nhật, nét vẽ và chữ khi game chạy. Một số chuyển động đã có, riêng người đứng yên chỉ dùng một khung. Cách [vẽ tùy chỉnh của Godot](https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html) phù hợp với nét động như dây câu. Nó không tạo sẵn từng cây để kéo. Bản mới lưu bố cục ngay trong scene. Những chi tiết vẽ tay cũ đã được gom vào [details.png](game/art/details.png) để các sprite có thể dùng lại.
+
+## Bốn thao tác nên thử
+
+1. **Đổi đường.** Trong world, chọn Paths → bảng TileMap phía dưới → Tiles → tiles.png. Chọn mảnh đường thẳng hay góc phù hợp rồi nhấn chuột trái để tô, chuột phải để xóa. Đất bên dưới nằm ở Terrain. Chọn đúng lớp trước khi tô. Đường dùng từng mảnh nối thủ công. Chỉnh định nghĩa trong TileSet sẽ ảnh hưởng những nơi khác cùng dùng ô đó. Xem [quy trình TileMapLayer](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html).
+2. **Thêm cây.** Mở Trees, chọn Tree001 hoặc một cây khác, nhấn Ctrl+D, nhấn W rồi kéo bản sao. Chọn node cây để mang theo Shadow. Có thể nhập số nguyên ở Inspector → Transform → Position để tránh lệch pixel. Thử tương tự với Flowers. Đặt đồ trang trí ngoài lối đi. Ctrl+Z để hoàn tác, Ctrl+S để lưu, F5 chạy toàn game và F8 dừng.
+3. **Chỉnh hoạt ảnh.** Mở farmer, chọn Body → Inspector → Sprite Frames → nhấp tài nguyên. Trong bảng SpriteFrames, chọn `idle_down` hoặc `walk_right` và bấm phát. Có bốn hướng up, down, left, right cho cả idle và walk. Mỗi đoạn có bốn khung, mặc định 3 và 8 khung/giây. Đổi tốc độ từng đoạn ngay tại đây. Giữ tên đoạn và ít nhất một khung. Nhịp nón và khăn theo chỉ số khung khi chạy. Đổi tốc độ khung không đổi bước đi 0,25 giây mỗi ô. Trong world, chọn Ambience → Animation → `breeze`, kéo đầu đọc để xem cá, gợn nước, lá súng và Dì Mận trong sáu giây. Sửa vị trí của cá hoặc lá riêng ở node con vì timeline điều khiển cả nhóm. Giữ `RESET` làm tư thế gốc. Xem [hướng dẫn hoạt ảnh 2D](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html).
+4. **Chỉnh giao diện.** Trong hud, kéo HUD/Clock để di chuyển đồng hồ cùng các nhãn. Đổi cỡ chữ của Time tại Theme Overrides → Font Sizes. Bật mắt của Dialogs/Shop để xem sạp. Mở từng bảng riêng, tắt mắt sau khi xem để bố cục gọn. Chạy game sẽ tự ẩn các bảng xem thử. Các bảng còn lại gồm Bag, Home, Gate, Seeds, Results, Trials, Message và Save. Số xu, giờ, lựa chọn, mô tả trạng thái và chữ theo tình huống được cập nhật khi chơi. Dùng F5 để kiểm tra chữ dài và màu của dòng được chọn.
+
+## Ranh giới của lần chuyển này
+
+- Giữ nguyên các nhóm Plots, Beds, House, Shop, Fences, Gate, Pier và gốc Ground. Giữ tên, đường dẫn của node mà script hoặc timeline sử dụng. Vị trí 24 ô, cửa nhà, sạp, cống và cầu câu nằm trong [garden.gd](game/garden.gd). Dữ liệu lưu vẫn nhận diện ô theo tọa độ. Vẽ nước hay đặt cây trang trí không tự đổi vùng va chạm hoặc tạo điểm tương tác.
+- [farm.gd](game/farm.gd) đọc vị trí người từ phiên chơi. Muốn sửa ngoại hình, chỉnh các node con của Farmer. [ground.gd](game/ground.gd) cập nhật đất, cây trồng và cống. [overlay.gd](game/overlay.gd) cập nhật giao diện. Mưa, ô nhắm, lớp phủ tối, phao, cần và chỉ dẫn lúc câu vẫn được vẽ theo trạng thái. Xem bằng F5. F6 chỉ chạy scene đang mở, nên không có phiên chơi đầy đủ khi đang sửa một scene con.
+- Chưa có chuỗi động tác riêng cho cuốc, tưới hoặc vung cần. Không có thay đổi luật chơi, phiên bản lưu, vị trí điểm chơi hay gói Windows ở bước này.
+
+## Quy trình cho những lần làm tiếp
+
+1. Chốt ví dụ thao tác và kết quả, ghi giả định và viết ca kiểm tra hành vi trước khi sửa logic. Xác định phần cần kéo thả, dữ liệu bền vững và trạng thái tạm.
+2. Đưa tài nguyên có giấy phép vào art, để Godot nhập. Dựng từng thành phần thành scene khi cần chỉnh độc lập hoặc dùng lại. Đặt node và tài nguyên trong editor. Dùng scene cha để nối trạng thái, lời gọi và tín hiệu khi cần. Đây là cách tổ chức trong [hướng dẫn scene](https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html). Có thể đối chiếu [demo Platformer chính thức](https://github.com/godotengine/godot-demo-projects/tree/master/2d/platformer) và [dự án nông trại cộng đồng CozyFarm](https://github.com/jpDxsolo/cozyfarm).
+3. Xem trước hoạt ảnh và [giao diện HUD](https://docs.godotengine.org/en/stable/getting_started/first_2d_game/06.heads_up_display.html). Lưu, đóng rồi mở lại scene. Chạy F5, thử đi lại, tương tác, tạm dừng và tải lại. Thay đổi chỉ để trang trí cần tồn tại sau khi ngủ hoặc đổi vườn.
+4. Chạy kiểm thử với dữ liệu riêng, xem Debugger và Profiler. Kiểm tra Git để chỉ lưu mã, scene, tài nguyên, tệp nhập và UID cần thiết. Đến P0-15 mới [xuất bản Windows](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) và chơi thử bản đóng gói.
+
+Chạy riêng bài kiểm tra scene trong PowerShell ở thư mục dự án sau khi nhập tài nguyên. Lệnh sau dùng biến môi trường GODOT_EXE trên máy phát triển.
+
+```powershell
+& ($env:GODOT_EXE -replace '\.exe$','_console.exe') --headless --path game --script res://tests/editor.gd
+```
+
+Bài [editor.gd](game/tests/editor.gd) kiểm tra dữ liệu trước khi thêm scene vào cây chạy, trạng thái sau đổi ngày và tạm dừng. Bài này cũng kiểm tra bố cục gốc. Khi chủ động đổi số khung hoặc sử dụng tên node mới, cập nhật quy ước và kiểm thử liên quan cùng lúc.
+
+## Kiểm tra sau chuyển đổi
+
+- Godot 4.8 Standard trên Windows. Đã mở bốn scene trong editor ở bản sao, dịch cây đầu tiên 16 px, xóa ô đường (12, 11), lưu và đọc lại từ đĩa. Hai sửa đổi tồn tại trong bản sao. Bản chính giữ bố cục. Khi bỏ script, scene vẫn có bản đồ, người và HUD.
+- 24 script qua kiểm tra cú pháp, 13 bộ kiểm thử không cửa sổ và 9 bộ kiểm thử đồ họa đều qua. Có 293 ô đi tới được và 28 đích, gồm 24 ô trồng. Đã thử tải lại vườn chính và hai vườn thử bằng dữ liệu tạm.
+- Lần đo cuối bằng [profile_farm.gd](game/tests/profile_farm.gd) trên RTX 3050 Laptop, Compatibility, 1280 × 720, khoảng 120 khung/giây ở trời êm, mưa, câu cá và túi đồ. P95 từ 8,49 đến 8,58 ms. Có một khung câu cá 25,39 ms. Khi thử ghi đĩa, 2/20 khung lưu cách quãng và 3/120 khung lưu liên tiếp vượt 16,67 ms. Số đo thay đổi theo tải máy.
+- Cây chạy có 1.081 node kể cả cửa sổ, nhiều hơn bản cũ. Số node giữ nguyên và không có node mồ côi trong ba loạt 200 vòng mở túi hoặc chuyển vườn thử. Cần đo lại khi mở rộng bản đồ. Chưa kiểm tra phiên dài trên máy yếu hay bản xuất P0-15.

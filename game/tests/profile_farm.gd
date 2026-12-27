@@ -44,7 +44,7 @@ func _run() -> void:
 	scene.cell = Vector2i(19,13)
 	scene.facing = Vector2i.LEFT
 	scene.get_node("Farmer").position = scene.cell * 16
-	scene.get_node("Ground").queue_redraw()
+	scene.get_node("Ground").refresh()
 	_press(KEY_3)
 	_press(KEY_SPACE)
 	await _sample("fishing")
@@ -64,6 +64,8 @@ func _run() -> void:
 	_check(scene.session.minute_of_day > minute, "Có cập nhật giờ giữa các lần mở túi")
 	scene.set_physics_process(false)
 	await _repeat(false, "bag_fixed")
+	# Khi đã tắt vật lý, cần một nhịp nhận lại tiêu điểm trước khi tua ngày.
+	scene._physics_process(0.0)
 	scene._physics_process(720.0)
 	_press(KEY_ENTER)
 	await _repeat(true, "trials_fixed")
