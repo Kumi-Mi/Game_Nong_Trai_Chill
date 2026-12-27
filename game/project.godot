@@ -46,6 +46,10 @@ rod={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"keycode":51)]
 }
+rake={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":52)]
+}
 use_tool={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"keycode":32)]

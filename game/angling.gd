@@ -9,7 +9,7 @@ func begin(line: Cast, tip: Vector2) -> void:
 	_start = tip
 	var p := line.water
 	if line.field:
-		_approach = Vector2(280,222) - p
+		_approach = Vector2(6 if p.x < Garden.BANK.x * 16 else -6, 2)
 	else:
 		_approach = Vector2.ZERO
 		for offset: Vector2 in [Vector2(39,7), Vector2(-40,-6), Vector2(19,-26), Vector2(-18,25)]:

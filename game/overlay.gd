@@ -37,7 +37,8 @@ func refresh() -> void:
 		clock.get_node("Weather").text = s.weather
 		clock.get_node("Elapsed").size.x = floorf(clock.get_node("Track").size.x * (s.minute_of_day - 360) / 960.0)
 		$HUD/Title/Name.text = "Thử · " + farm.TRIAL_NAMES[farm.trial_row] if farm.in_trial else _title
-		$HUD/Tool/Name.text = "Tay không" if farm.tool < 0 else s.TOOLS[farm.tool]
+		$HUD/Tool/Name.text = "Cào đất" if farm.tool == 3 else ("Tay không" if farm.tool < 0 else s.TOOLS[farm.tool])
+		$HUD/Tool/Rake.visible = farm.tool == 3
 		$HUD/Tool/Hand.visible = farm.tool < 0
 		$HUD/Tool/Hoe.visible = farm.tool == 0
 		$HUD/Tool/Water.visible = farm.tool == 1
@@ -76,11 +77,14 @@ func _draw() -> void:
 		_fishing(line)
 	if _active:
 		draw_rect(Rect2(0,0,640,360), Color("0e273379"))
-	elif line == null and farm.target() != "":
+	elif line == null and farm.aiming_outside() and farm.at_field_bank():
+		if farm.session.can_fish(farm.cell, farm.facing):
+			draw_rect(Rect2(Vector2(farm.session.nearest_field() * 16), Vector2(16,16)), GOLD, false, 1.5)
+	elif line == null and (farm.target() != "" or (farm.tool == 3 and farm.aiming_outside())):
 		var p: Vector2i = farm.cell + farm.facing
 		var rect := Rect2(Vector2(p*16), Vector2(16,16))
 		draw_rect(rect.grow(1), INK, false, 1)
-		draw_rect(rect, GOLD, false, 1.5)
+		draw_rect(rect, Color("f07856") if farm.tool == 3 and farm.rake_hint() != "" else GOLD, false, 1.5)
 		draw_rect(rect.grow(-1), Color("ffed811c"))
 		# Hai góc sáng vẫn thấy được khi vành nón che nửa ô phía trên.
 		for x in [0,12]:
@@ -94,6 +98,23 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Giường bên trái để ngủ   ·   Cửa phía dưới để ra sân"
 		return
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.tool == 3:
+		var reason: String = farm.rake_hint()
+		var existing: bool = farm.board.plots.has(p)
+		$HUD/Hints/Action.text = "4   Cào đất" if reason != "" else ("Space   Lấp" if existing else "Space   Cào")
+		if reason != "":
+			$HUD/Hints/Detail.text = reason
+		elif existing:
+			$HUD/Hints/Detail.text = "Lấp luống trống   ·   Cỏ hồi sau 2 phút"
+		else:
+			var elevation := "Bãi thấp" if farm.board.land.is_low(p) else "Bờ cao"
+			$HUD/Hints/Detail.text = elevation + "   ·   Shift + hướng để quay"
+		return
+	if farm.at_field_bank():
+		var ready: bool = farm.session.can_fish(farm.cell, farm.facing)
+		$HUD/Hints/Action.text = "Space   Thả cần" if ready else "Bờ câu ruộng"
+		$HUD/Hints/Detail.text = "Ô vàng gần nhất   ·   Nhấp ô ngập trong 6 ô" if ready else "Không có ô ngập trong tầm   ·   Ra hồ để câu"
+		return
 	if name_here != "":
 		var heading := "E   Vào nhà" if p == Garden.HOME else "E   " + name_here
 		if farm.board.plots.has(p):
@@ -193,6 +214,9 @@ func _dialog() -> Panel:
 	if farm.panel == "Giường":
 		_home($Dialogs/Home)
 		return $Dialogs/Home
+	if farm.panel == "Lấp luống?":
+		_select($Dialogs/Fill, int(farm.fill_selected))
+		return $Dialogs/Fill
 	if farm.panel == farm.board.targets[Garden.GATE]:
 		_gate($Dialogs/Gate)
 		return $Dialogs/Gate
@@ -232,7 +256,7 @@ func _home(page: Panel) -> void:
 	var tip := "Ngủ đến 06:00. Cây chưa chín sẽ lớn thêm một bước."
 	if last:
 		tip = "Chưa chọn nước. Ngủ sẽ tự xả và lưu kết quả." if farm.session.gate == &"" else "Mở lại chỉ xem kết quả. Rau trên đất sẽ không tự bán."
-	elif s.raining and s.gate == &"":
+	elif s.raining and s.gate == &"" and s.garden.lowland_count() > 0:
 		tip = "Chưa chọn nước. Ngủ sẽ tự xả cho bãi thấp."
 	page.get_node("Info").text = tip
 	page.get_node("Row1/Name").text = "Ngủ và xem kết quả" if last else "Ngủ đến sáng mai"
@@ -242,7 +266,8 @@ func _gate(page: Panel) -> void:
 	var s: FarmSession = farm.session
 	var limit := FarmSession.FIELD_BONUS_LIMIT
 	var reward := FarmSession.FIELD_BONUS
-	var choosing := s.raining and s.gate == &""
+	var choosing := s.raining and s.gate == &"" and s.garden.lowland_count() > 0
+	var reachable := s.nearest_field() != Garden.BANK
 	page.get_node("Right").text = "Bãi thấp   ·   Ngày %d" % s.day_of_month
 	for part in ["Summary", "Row0", "Row1", "Cost", "Bonus", "Tip"]:
 		page.get_node(part).visible = choosing
@@ -253,9 +278,9 @@ func _gate(page: Panel) -> void:
 		_select(page, int(farm.hold_selected))
 		page.get_node("Row0/Count").text = str(preview.drain)
 		page.get_node("Row1/Count").text = str(preview.hold)
-		page.get_node("Row1/Info").text = "%d ô ngập, không thể gieo   ·   Thêm bờ câu" % preview.blocked
+		page.get_node("Row1/Info").text = "%d ô ngập, không thể gieo   ·   %s" % [preview.blocked, "Thêm bờ câu" if reachable else "Ngoài tầm câu"]
 		page.get_node("Cost").text = "Giữ nước giảm %d sản phẩm   ·   %d xu nếu bán" % [preview.drain - preview.hold, preview.loss] if preview.loss else "Hai hướng cho sản lượng như nhau"
-		page.get_node("Bonus").text = "Câu ở ruộng   ·   %d con đầu được %d xu/con, tối đa %d xu" % [limit, reward, reward * limit]
+		page.get_node("Bonus").text = "Câu ở ruộng   ·   %d con đầu được %d xu/con, tối đa %d xu" % [limit, reward, reward * limit] if reachable else "Muốn câu ruộng, mở luống thấp trong 6 ô quanh bờ câu."
 		return
 	var held := s.gate == &"hold"
 	var lines := [
@@ -272,10 +297,12 @@ func _gate(page: Panel) -> void:
 			"Đã giữ nước" if held else "Đã xả nước",
 			"%d ô ngập, không thể gieo thêm." % count if held else "%d ô đủ ẩm, có thể gieo trên luống đã xới." % count,
 			"Cây đã chín vẫn thu được. Bờ cao luôn đủ ẩm.",
-			"Bờ câu ở lối giữa hai bãi thấp, nhìn sang trái." if held else "Điểm câu ở cầu tre vẫn mở.",
+			"Bờ câu ở lối giữa hai bãi thấp." if held and reachable else "Điểm câu ở cầu tre vẫn mở.",
 			"Đã nhận %d xu thưởng   ·   Còn %d lượt" % [s.bonus_fish * reward, limit - s.bonus_fish] if held else "",
 			"Đã chốt đến hết ngày."
 		]
+		if s.gate == &"":
+			lines = ["Chưa có luống thấp", "Mở luống ở bãi thấp rồi quay lại chọn nước.", "Dùng phím 4 rồi Space để cào đất.", "", "Bạn vẫn có thể ra hồ câu cá.", ""]
 	for i in lines.size():
 		page.get_node("Info/Line%d" % i).text = lines[i]
 

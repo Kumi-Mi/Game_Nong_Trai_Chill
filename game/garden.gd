@@ -16,11 +16,13 @@ const FENCES := [Rect2i(15, 6, 10, 1), Rect2i(15, 16, 10, 1)]
 const BEDS := [Vector2i(16,8), Vector2i(21,8), Vector2i(16,13), Vector2i(21,13)]
 const STAGES := {&"carrot": 1, &"cabbage": 2}
 const SPRING_YIELD := {&"carrot": 3, &"cabbage": 2}
+const GRASS_SECONDS := 120
 
 var calendar := Calendar.new()
 var land: Land
 var walk_plots := false
 var plots: Dictionary[Vector2i, Plot] = {}
+var regrowing: Dictionary[Vector2i, int] = {}
 var targets: Dictionary[Vector2i, String] = {
 	HOME: "Cửa nhà", MARKET: "Sạp Dì Mận", GATE: "Cống điều tiết", FISHING: "Cầu tre"
 }
@@ -30,9 +32,7 @@ func _init() -> void:
 		for row in 2:
 			for col in 3:
 				var p := origin + Vector2i(col, row)
-				var plot := Plot.new(p.y >= 13, calendar)
-				plots[p] = plot
-				targets[p] = "Bãi thấp" if plot.lowland else "Bờ cao"
+				add_plot(p)
 
 	var carrot := plots[Vector2i(16, 8)]
 	carrot.tilled = true
@@ -56,6 +56,20 @@ func lowland_count() -> int:
 	for plot in plots.values():
 		count += int(plot.lowland)
 	return count
+
+func add_plot(p: Vector2i) -> void:
+	var low := land.is_low(p) if land else p.y >= 12
+	plots[p] = Plot.new(low, calendar)
+	targets[p] = "Bãi thấp" if low else "Bờ cao"
+
+func remove_plot(p: Vector2i) -> void:
+	plots.erase(p)
+	targets.erase(p)
+
+func expire_grass(now: int) -> void:
+	for p: Vector2i in regrowing.keys():
+		if regrowing[p] <= now:
+			regrowing.erase(p)
 
 func can_walk(p: Vector2i) -> bool:
 	if targets.has(p) and not (walk_plots and plots.has(p)):

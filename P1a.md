@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-05.** Có thể đi xuyên cả 24 luống. Giữ Shift rồi nhấn hướng để quay tại chỗ ngoài sân. [Cách chỉnh bản đồ](HUONG-DAN-GODOT-2D.md).
+**Đã hoàn thành P1a-06.** Dùng 4 và Space để mở hoặc lấp luống. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -55,9 +55,9 @@ Quyết định mới thay phương án chuyển dữ liệu của P1a-00. Bản
 - Khi nạp, đọc các ô đánh dấu thành dữ liệu dùng chung cho di chuyển, xem trước, thao tác và kiểm tra save. Cấu hình tĩnh do bản đồ quản lý. Bản lưu ghi mã bố cục, tọa độ và trạng thái thay đổi. Khi bố cục mới xung đột với bản cũ, nêu ô lỗi và giữ nguyên tệp.
 - Dữ liệu động phân biệt đất thường, luống, đang hồi cỏ và cây rừng. Ghi tập luống thực tế kể cả luống chưa xới, mốc hoàn thành hồi cỏ, cây đã chặt và cây mới trồng. Không nạp lại 24 ô mặc định mỗi lần mở. Kiểm tra tọa độ trùng, ngoài vùng, lấn công trình, vị trí người chơi và trạng thái xung đột. Giữ giới hạn đọc 1 MiB, đo kích thước khi vườn đầy.
 - Phím 4 phải nhắm được cả cỏ trống dù ô đó chưa có trong danh sách đích P0. Dùng viền và lý do từ cùng phép kiểm tra. Ví dụ hàng rào (15,6) chặn (15,7) và (14,7), còn (15,8) là ứng viên. Vành đệm tính theo 8 hướng, tương tác và đi lại theo 4 hướng. Ô ruộng ngập tạm không tạo vành cấm quanh nó.
-- Lấp luống trống → cỏ non → cỏ thường. Đề xuất xác nhận trước khi lấp và khóa cào lại trong lúc hồi. Thử 0, 90, 119 và 120 giây, cả lúc đang chơi và sau khi tải. Không tái sinh cây đã chặt. Luống mở lại luôn phải cuốc trước khi gieo.
+- Lấp luống trống → cỏ non → cỏ thường. Xác nhận trước khi lấp và khóa cào lại trong lúc hồi. Thử 0, 90, 119 và 120 giây, cả lúc đang chơi và sau khi tải. Không tái sinh cây đã chặt. Luống mở lại luôn phải cuốc trước khi gieo.
 - Chặt và trồng không được nhốt người chơi hoặc chặn lối đi. Trước khi trồng, thử đường từ người chơi về cửa, sạp, cống, cầu, bờ ruộng và vị trí thao tác trên từng luống với thân cây ở kích thước trưởng thành. Chặn trồng nếu không còn đường. Vẫn phải sử dụng được ô đứng trên luống sau khi tải.
-- **Bờ câu là một trường hợp đặc biệt.** Hiện người đứng (19,13) nhìn sang (18,13), còn chuột nhận cả vùng 3 × 2. Sau khi lấp, không thể phụ thuộc vào sự tồn tại của đích cũ. Đề xuất giữ lối (19,13), chọn ô ngập gần nhất trong tầm ném và hiển thị điểm đáp. Nếu không có ô ngập hợp lệ, báo lý do và chỉ đường ra hồ. Cần chốt quy tắc khi bãi thấp trống trước khi làm 06.
+- **Bờ câu** ở (19,13) được bảo vệ. Sau khi Giữ, Space chọn tâm ô ngập gần nhất cách tối đa 6 ô, bỏ qua hướng nhìn. Chuột trái chọn ô ngập trong cùng bán kính. Nếu không còn ô trong tầm, chỉ người chơi ra hồ.
 
 ## 5. Lịch, cống và tiến độ cây
 
@@ -88,7 +88,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 03 | Chơi tiếp sau đêm 2 và đổi mùa mỗi 7 ngày | Thu, bán rau ngày 3, mở lại ngày 4, kiểm tra lịch đến ngày 29. |
 | [x] 04 | Lịch mùa, dự báo hai ngày, trời êm, hạn, mưa lớn, rét | Kiểm tra bốn ranh giới mùa, dự báo qua tháng, hai ngày đầu êm rồi mưa, tải lại không bốc lại thời tiết. Mưa ngoài ngày 2 vẫn mở cống. Hạn và rét phải có cách chăm rõ ràng. |
 | [x] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
-| [ ] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
+| [x] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
 | [ ] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
 | [ ] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
 | [ ] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
@@ -105,7 +105,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 
 | Trước mốc | Điểm chưa quyết định | Đề xuất để thử |
 | --- | --- | --- |
-| 06 | Lấp khi ngập, điểm câu nếu lấp ô bên trái và khi bãi trống | Chặn lấp luống đang ngập, xác nhận khi lấp luống trống. Chỉ câu ở ô thật sự ngập trong tầm. |
+| 06 · đã chốt | Lấp luống, bờ câu và bãi trống | Xác nhận mặc định Hủy, chặn lấp khi ngập. Không chốt cống khi chưa có luống thấp. Luống mới theo cống đã chốt. |
 | 07–09 | Khoảnh rừng, số nhát chặt, gỗ và hạt, tuổi cây, ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Bắt đầu một loại cây rừng. Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
 | 10–11 | Cây nào đếm phút, có chạy trong menu, xét nước khi nào, cá nào thuận giờ nào | Thử một giống riêng. Báo trước nếu cây sắp chín khiến cống tự xả khi chơi hoặc mở lại. Chốt trước khi áp dụng cho cây bán ở chợ. |
 
@@ -135,4 +135,12 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 - V7 có mã bố cục `home-1`, lưu được vị trí đứng trên luống. Vẫn đọc v5 và v6. Nếu luống lệch lưới, mất ô hoặc bị cản, hoặc vị trí đã lưu bị chặn, xem tọa độ trên menu và sửa bản đồ trước khi tiếp tục. Bản cũ không đọc được v7.
 - [Test địa hình](game/tests/land.gd) kiểm tra lối vào từ bốn ô ở mục 4, chuyển hướng, thu hoạch, cuốc, đóng mở, chỉnh dấu trên lớp, va chạm và viền khi chạy GPU. Gói cục bộ ở `build/P1a-05/NongTraiChill-P1a-05-Windows-x64.zip`.
 
-Tiếp theo là P1a-06. Chưa có thao tác cào, lấp hoặc hồi cỏ ở P1a-05.
+## 9. P1a-06 · Cào và lấp đất
+
+- Dùng 4 rồi Space ở ô trước mặt. Ô cào mới cần cuốc. Không lấp cây hoặc luống đã ngập. Khi đang chờ chọn nước, luống trống vẫn được lấp. Chọn S rồi Enter để lấp, Esc hoặc Enter ở lựa chọn đầu để hủy. Hai động tác áp dụng tại mốc `contact`.
+- Cỏ hiện qua 6 khung trong 120 giây thực. Đếm từ lúc lấp, gồm cả thời gian mở bảng hoặc đóng game, độc lập với 8 giờ nghỉ của rau. Ngủ không cộng thêm giây. Giữ cào và quay về ô đó để xem đồng hồ.
+- Bản đồ gốc có 154 vị trí hợp lệ trong phép thử mở toàn bộ đất, gồm 24 ô ban đầu và 130 ô thêm. Con số thay đổi theo các lớp trong Godot. Phép đo 141 ô phía trên là ước tính cũ. Mỗi ngày mưa cần ít nhất một luống thấp để chốt cống. Cống đã chọn giữ đến hết ngày, kể cả khi lấp hết luống rồi mở lại.
+- Save P1a v8 lưu tập luống và danh sách `regrowing` có tọa độ cùng hạn UTC. Đọc v5–v7. Sao lưu trước khi mở nếu cần quay lại P1a-05. Khi ghi lỗi, thử lại đúng thay đổi đã tính hoặc hủy. Tọa độ xung đột với bản đồ sẽ được báo trên menu.
+- [Kiểm thử cào và lấp](game/tests/rake.gd) dùng hồ sơ tạm. Gói Windows nằm ở `build/P1a-06/NongTraiChill-P1a-06-Windows-x64.zip`.
+
+Mốc kế tiếp là P1a-07, rìu và trồng lại rừng.

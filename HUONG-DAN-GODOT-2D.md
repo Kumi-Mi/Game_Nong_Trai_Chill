@@ -13,9 +13,9 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 | [world.tscn](game/world.tscn) | Terrain, Water, Paths | Ba lớp TileMapLayer dùng chung [bộ ô 16 × 16](game/art/farm_tiles.tres). |
 | world.tscn | Trees, Flowers, Grass, Pond, Reeds | Kéo từng cây, hoa, bụi cỏ, lá súng và sậy. |
 | world.tscn | Ambience | Sửa khói, gió, gợn nước, lá súng và Dì Mận trong AnimationPlayer. |
-| [plot.tscn](game/plot.tscn) | Crop, Status, Basket, Border, Pulse | Sửa một luống dùng chung cho 24 ô. Chọn Pulse → Animation → `float` để sửa nhịp giỏ. |
+| [plot.tscn](game/plot.tscn) | Crop, Status, Basket, Border, Pulse | Sửa một luống dùng chung cho ô gốc và ô mở thêm. Chọn Pulse → Animation → `float` để sửa nhịp giỏ. |
 | [farmer.tscn](game/farmer.tscn) | Body, Hat, Scarf, Shadow | Sửa khung hình, nhịp đi và vị trí phụ kiện so với chân. |
-| [hud.tscn](game/hud.tscn) | HUD, Dialogs | Sửa các thanh thông tin và chín bảng bằng Control, Panel, Label và Sprite2D. |
+| [hud.tscn](game/hud.tscn) | HUD, Dialogs | Sửa các thanh thông tin và các bảng bằng Control, Panel, Label và Sprite2D. |
 
 **Vì sao ảnh cũ hiện vườn khi chơi nhưng trống trong editor?** Scene cũ lưu bốn Node2D. Các script ghép từng vùng ảnh cây, nhà, người và đồ vật với hình chữ nhật, nét vẽ và chữ khi game chạy. Một số chuyển động đã có, riêng người đứng yên chỉ dùng một khung. Cách [vẽ tùy chỉnh của Godot](https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html) phù hợp với nét động như dây câu. Nó không tạo sẵn từng cây để kéo. Bản mới lưu bố cục ngay trong scene. Những chi tiết vẽ tay cũ đã được gom vào [details.png](game/art/details.png) để các sprite có thể dùng lại.
 
@@ -24,10 +24,17 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 1. Mở [world.tscn](game/world.tscn) trong 2D. Bật biểu tượng con mắt của **Rules**, mở các lớp con, chọn đúng lớp rồi vào bảng **TileMap** bên dưới. Có thể ẩn các lớp khác khi tô. Khi chạy, game tự ẩn nhóm này và đọc cả các lớp đang ẩn.
 2. Trong **Elevation**, tô mũi tên vàng hướng lên cho bờ cao, xanh hướng xuống cho bãi thấp. Mặc định hàng y = 12 trở xuống là bãi thấp. Đất trong vùng chơi cùng thuộc lưu vực cống nhà. Xóa dấu cao độ sẽ làm ô đất mất lối đi. Chỉ tô trên nền Terrain và ngoài mặt nước.
 3. Trong **Obstacles**, tô dấu X đỏ để chặn bước chân. Xóa dấu X nếu cần mở lại. Các hình cây trang trí không tự chặn đường. Khi di chuyển hàng rào, sửa cả hình và dấu X. Giữ các điểm tương tác ở vị trí gốc.
-4. Trong **Protected**, tô dấu hai vạch xanh cho lối đi cần giữ. Game cũng đọc lớp **Paths** để bảo vệ đường có sẵn. Dấu này vẫn cho phép đi bộ. Phím cào sẽ dùng quy hoạch ở P1a-06. Ba ô đứng trên cầu tre dùng quy tắc riêng.
+4. Trong **Protected**, tô dấu hai vạch xanh cho lối đi cần giữ. Game cũng đọc lớp **Paths** để bảo vệ đường có sẵn. Dấu này vẫn cho phép đi bộ. Cào không tác động lên đường hoặc lối bảo vệ. Obstacles và Water chặn thêm một vòng 8 ô xung quanh. Ba ô đứng trên cầu tre dùng quy tắc riêng.
 5. Thử trên bản sao bằng cách tô một dấu X ở (14, 9), lưu rồi mở lại scene. Nhấn F5 và đi tới đó. Nhân vật phải dừng ở ô liền kề. Xóa dấu X và lưu để khôi phục. Nếu menu báo ô đã lưu bị chặn, kiểm tra dấu cản, cao độ và nước tại tọa độ đó. Giữ bản lưu trong lúc sửa.
 
-**Chỉnh luống** bằng cách mở [plot.tscn](game/plot.tscn). Trong Pulse chọn `float` và bật mắt Basket để xem thử, rồi trả Basket về trạng thái ẩn. Viền Border tự ghép theo luống liền kề. Tại P1a-05, giữ 24 instance dưới Plots trên đúng ô gốc, mỗi ô 16 × 16 px. Nếu cần thử cao độ, đổi dấu trên Elevation trong bản sao. Trạng thái cây khi chơi do phiên vườn quản lý.
+**Chỉnh luống** bằng cách mở [plot.tscn](game/plot.tscn). Trong Pulse chọn `float` và bật mắt Basket để xem thử, rồi trả Basket về trạng thái ẩn. Viền Border tự ghép theo luống liền kề. Khi chỉnh bản đồ, giữ 24 instance dưới Plots trên đúng ô gốc, mỗi ô 16 × 16 px. Nếu cần thử cao độ, đổi dấu trên Elevation trong bản sao. Trạng thái cây khi chơi do phiên vườn quản lý.
+
+## Chỉnh cào và hồi cỏ trong P1a-06
+
+- Mở [farmer.tscn](game/farmer.tscn) → **Grip → Swing → Rake** để chỉnh vị trí cào. Trong **Actions**, chọn `rake` hoặc `fill` và kéo thanh thời gian để xem. Giữ mốc `contact` tại khung chạm đất.
+- Mở [regrowth.tscn](game/regrowth.tscn) → **Growth → grow**. Kéo đến 0, 20, 40, 60, 80 và 100 giây để xem sáu khung của [regrowth.svg](game/art/regrowth.svg). Khi đủ 120 giây, scene biến mất để lộ nền gốc.
+- [hud.tscn](game/hud.tscn) → **Dialogs → Fill** là bảng xác nhận. Bật mắt để xem rồi tắt lại. **HUD → Tool** chứa biểu tượng cào và nhãn phím. Muốn gán phím khác, mở **Project → Project Settings → Input Map → rake** và sửa cả nhãn phím.
+- Trong editor vẫn có 24 luống mặc định. Khi chơi, mở **Scene → Remote → NongTraiChill → Ground → Plots** để xem các luống của vườn đang chạy.
 
 ## Bốn thao tác nên thử
 

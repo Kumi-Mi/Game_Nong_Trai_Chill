@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 7
+const P1A_VERSION := 8
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -34,6 +34,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 	}
 	if s.continuous:
 		snapshot.layout_id = Garden.Land.ID
+		snapshot.regrowing = []
+		for p in s.garden.regrowing:
+			snapshot.regrowing.append({"cell": [p.x, p.y], "until": s.garden.regrowing[p]})
 		snapshot.weather_seed = s.garden.calendar.weather_seed
 		snapshot.calm_until = s.garden.calendar.calm_until
 	return snapshot
@@ -62,7 +65,16 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.items.clear()
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
+	if data.world == P1A:
+		for p: Vector2i in s.garden.plots.keys():
+			s.garden.remove_plot(p)
+		s.garden.regrowing.clear()
+		for row: Dictionary in data.get("regrowing", []):
+			if row.until > data.utc:
+				s.garden.regrowing[point(row.cell)] = int(row.until)
 	for row: Dictionary in data.plots:
+		if data.world == P1A:
+			s.garden.add_plot(point(row.cell))
 		var plot := s.garden.plots[point(row.cell)]
 		plot.tilled = row.tilled
 		plot.crop = StringName(row.crop)
@@ -148,10 +160,21 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 	if not is_pair(d.get("cell")) or not is_pair(d.get("facing")) or point(d.facing).length_squared() != 1:
 		return false
-	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array or d.plots.size() != layout.plots.size():
+	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array:
+		return false
+	var seen: Dictionary[Vector2i, bool] = {}
+	if d.version >= 8:
+		if not d.get("regrowing") is Array:
+			return false
+		for row: Variant in d.regrowing:
+			if not _claim(row, layout, seen) or not _integer(row.get("until"), 1, int(d.utc) + Garden.GRASS_SECONDS):
+				return false
+	elif d.plots.size() != layout.plots.size() or d.has("regrowing"):
 		return false
 	for row: Variant in d.plots:
-		if not row is Dictionary or not is_pair(row.get("cell")) or not layout.plots.erase(point(row.cell)):
+		if not _claim(row, layout, seen):
+			return false
+		if d.version < 8 and not layout.plots.has(point(row.cell)):
 			return false
 		if not _valid_crop(row, int(d.version), int(d.day)):
 			return false
@@ -163,6 +186,17 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		elif row.has("covered"):
 			return false
 	return true
+
+static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool]) -> bool:
+	if not row is Dictionary or not is_pair(row.get("cell")):
+		return false
+	var p := point(row.cell)
+	if seen.has(p):
+		return false
+	seen[p] = true
+	if layout.land:
+		return layout.land.restriction(p) == ""
+	return layout.plots.has(p)
 
 static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
 	if not row.get("tilled") is bool or not row.get("watered") is bool or row.get("crop") not in ["", "carrot", "cabbage"]:

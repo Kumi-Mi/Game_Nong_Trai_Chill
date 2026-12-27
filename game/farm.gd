@@ -38,6 +38,8 @@ var save_message := ""
 var save_actions := ""
 var sleep_selected := false
 var hold_selected := false
+var fill_selected := false
+var _grass_time := -1
 var _exit_warning := false
 var _to_menu := false
 var _rest_pending := false
@@ -363,6 +365,35 @@ func target() -> String:
 		return $Interior.target(cell + facing)
 	return board.targets.get(cell + facing, "")
 
+func rake_hint() -> String:
+	return session.rake_reason(cell + facing, int(utc_now.call()))
+
+func aiming_outside() -> bool:
+	return _remaining <= 0 and not _working() and not $Interior.visible
+
+func at_field_bank() -> bool:
+	return session.continuous and tool == 2 and cell == Garden.BANK
+
+func _use_rake(p: Vector2i) -> void:
+	notice = ""
+	if rake_hint() != "":
+		return
+	if board.plots.has(p):
+		panel = "Lấp luống?"
+		fill_selected = false
+	else:
+		_start_work(&"rake")
+
+func _fill_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("walk_down"):
+		fill_selected = true
+	elif event.is_action_pressed("walk_up"):
+		fill_selected = false
+	elif event.is_action_pressed("confirm") and fill_selected:
+		_start_work(&"fill")
+	elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
+		panel = ""
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -410,6 +441,9 @@ func _input(event: InputEvent) -> void:
 			_refresh()
 		elif panel == "Giường":
 			_home_input(event)
+			_refresh()
+		elif panel == "Lấp luống?":
+			_fill_input(event)
 			_refresh()
 		elif panel == board.targets[Garden.GATE]:
 			_gate_input(event)
@@ -459,6 +493,9 @@ func _input(event: InputEvent) -> void:
 		tool = 1
 	elif event.is_action_pressed("rod"):
 		tool = 2
+	elif session.continuous and event.is_action_pressed("rake"):
+		tool = 3
+		notice = ""
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
 		if $Interior.visible:
 			if event.is_action_pressed("interact"):
@@ -467,6 +504,13 @@ func _input(event: InputEvent) -> void:
 				elif target() == "Giường":
 					panel = "Giường"
 					sleep_selected = false
+		elif event.is_action_pressed("use_tool") and tool == 3 and _remaining <= 0:
+			_use_rake(cell + facing)
+		elif event.is_action_pressed("use_tool") and at_field_bank() and _remaining <= 0:
+			if session.cast_line(cell, facing):
+				_begin_cast()
+			else:
+				notice = "Không có ô ngập trong tầm   ·   Ra hồ để câu"
 		elif event.is_action_pressed("use_tool") and tool < 0:
 			var plot := board.plots.get(cell + facing) as Garden.Plot
 			if target() != "" and plot and plot.needs_cover(session.day):
@@ -474,7 +518,7 @@ func _input(event: InputEvent) -> void:
 			elif plot and plot.covered:
 				notice = "Ô này đã phủ rơm"
 			else:
-				notice = "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
+				notice = "Tay không   ·   Chọn dụng cụ bằng phím 1–4" if session.continuous else "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
 		elif target() == board.targets[Garden.HOME]:
 			if event.is_action_pressed("interact"):
 				_show_room(true)
@@ -516,19 +560,22 @@ func _mouse_cast(point: Vector2) -> void:
 		_resolve_cast()
 	else:
 		var origin := Vector2(cell * 16) + Vector2(8,8)
-		var landing := origin + (point - origin).limit_length(96.0)
+		var landing := origin + (point - origin).limit_length(FarmSession.CAST_RANGE * 16)
 		var lake: bool = $Ground.lake_at(point) and $Ground.lake_at(landing)
 		if (lake or cell == Garden.BANK) and session.cast_at(cell, point):
-			var aim := point - origin
-			facing = Vector2i(signi(int(aim.x)),0) if absf(aim.x) >= absf(aim.y) else Vector2i(0,signi(int(aim.y)))
-			_begin_cast()
+			_begin_cast(point)
 		else:
-			notice = "Đứng sát hồ và chọn mặt nước trống"
+			notice = "Chọn ô ngập trong 6 ô hoặc ra hồ" if cell == Garden.BANK else "Đứng sát hồ và chọn mặt nước trống"
 	_refresh()
 
-func _begin_cast() -> void:
+func _begin_cast(point := Vector2.ZERO) -> void:
 	_held.clear()
 	notice = ""
+	if session.line.field and session.continuous:
+		point = session.line.water
+	if point != Vector2.ZERO:
+		var aim := point - (Vector2(cell * 16) + Vector2(8,8))
+		facing = Vector2i(signi(int(aim.x)),0) if absf(aim.x) >= absf(aim.y) else Vector2i(0,signi(int(aim.y)))
 	$Farmer.pose(facing, false, tool)
 	$Farmer.perform(&"cast")
 	$Angling.begin(session.line, $Farmer.rod_tip())
@@ -585,7 +632,8 @@ func _gate_input(event: InputEventKey) -> void:
 			return
 		var before := _snapshot()
 		if session.choose_gate(&"hold" if hold_selected else &"drain") and _save(before):
-			notice = "Đã giữ nước   ·   12 ô ngập, mở bờ câu" if hold_selected else "Đã xả nước   ·   12 ô bãi thấp đủ ẩm"
+			var count := board.lowland_count()
+			notice = "Đã giữ nước   ·   %d ô ngập" % count if hold_selected else "Đã xả nước   ·   %d ô bãi thấp đủ ẩm" % count
 			$Ground.refresh()
 
 func _home_input(event: InputEventKey) -> void:
@@ -617,7 +665,8 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 		notice = message
 		if notice == "":
 			match session.weather:
-				FarmSession.Calendar.RAIN: notice = "Mưa lớn   ·   Chọn nước ở cống phía đông"
+				FarmSession.Calendar.RAIN:
+					notice = "Mưa lớn   ·   Chọn nước ở cống phía đông" if board.lowland_count() else "Mưa lớn   ·   Cào bãi thấp để mở cống"
 				FarmSession.Calendar.DROUGHT: notice = "Hạn   ·   Tưới bờ cao, bãi thấp đã đủ ẩm"
 				FarmSession.Calendar.COLD: notice = "Rét   ·   0 rồi Space phủ rơm cho cà rốt"
 				_: notice = "Tháng %d   ·   %s   ·   Ngày %d" % [session.month, session.season, session.day_of_month]
@@ -639,7 +688,7 @@ func _interact(p: Vector2i) -> void:
 		_start_work(&"harvest", board.plots[p].crop)
 
 func _working() -> bool:
-	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest", &"cover"]
+	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill"]
 
 func _stop_motion() -> void:
 	$Farmer.stop_action()
@@ -658,7 +707,12 @@ func _contact(name: StringName) -> void:
 		_work_soil(p)
 	else:
 		var before := _snapshot()
-		if name == &"harvest":
+		if name in [&"rake", &"fill"]:
+			var fill := name == &"fill"
+			if session.reshape(p, fill, int(utc_now.call())) and _save(before):
+				notice = "Đã lấp luống" if fill else "Luống mới   ·   1 rồi Space để cuốc"
+				$Ground.refresh()
+		elif name == &"harvest":
 			var crop := board.plots[p].crop
 			var amount := session.harvest(p)
 			if amount > 0 and _save(before):
@@ -734,6 +788,14 @@ func _physics_process(delta: float) -> void:
 		if _focused and not _suspended:
 			$Ground.advance(delta)
 		return
+	if not board.regrowing.is_empty():
+		var now := int(utc_now.call())
+		if now != _grass_time:
+			_grass_time = now
+			board.expire_grass(now)
+			$Ground.sync_grass(now)
+			if tool == 3:
+				$Overlay.refresh()
 	if _suspended or not _focused or panel != "" or session.finished:
 		return
 	if _resuming:

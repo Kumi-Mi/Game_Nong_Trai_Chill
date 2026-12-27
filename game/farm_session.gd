@@ -8,6 +8,7 @@ const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
 const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
 const FIELD_BONUS := 5
 const FIELD_BONUS_LIMIT := 2
+const CAST_RANGE := 6
 const MAX_INT := 9223372036854775807
 const START_MINUTE := 6 * 60
 const DAY_SECONDS := 720
@@ -103,6 +104,7 @@ func drain_after() -> int:
 	return earliest
 
 func apply_rest(now: int) -> int:
+	garden.expire_grass(maxi(now, last_utc))
 	if not playable or now <= last_utc:
 		return 0
 	var seconds := mini(now - last_utc, REST_LIMIT - offline_seconds_used)
@@ -156,6 +158,8 @@ func gate_preview() -> Dictionary:
 func choose_gate(choice: StringName) -> bool:
 	if not playable or not raining or gate != &"" or choice not in [&"drain", &"hold"]:
 		return false
+	if garden.lowland_count() == 0:
+		return false
 	gate = choice
 	if gate == &"drain":
 		drain_reason = &"manual"
@@ -164,30 +168,76 @@ func choose_gate(choice: StringName) -> bool:
 			plot.watered = gate == &"drain"
 	return true
 
+func rake_reason(p: Vector2i, now: int) -> String:
+	if not continuous or not garden.land or not playable or line != null:
+		return "Chưa thể cào đất"
+	if garden.plots.has(p):
+		var plot := garden.plots[p]
+		if plot.crop != &"":
+			return "Thu hoạch cây trước khi lấp"
+		if plot.surface(day, gate) == &"flooded":
+			return "Nước đang ngập, chưa thể lấp"
+	var seconds := int(garden.regrowing.get(p, 0)) - now
+	if seconds > 0:
+		return "Cỏ mọc lại sau %02d:%02d" % [floori(seconds / 60.0), seconds % 60]
+	return garden.land.restriction(p)
+
+func reshape(p: Vector2i, fill: bool, now: int) -> bool:
+	if fill != garden.plots.has(p) or rake_reason(p, now) != "":
+		return false
+	if fill:
+		garden.remove_plot(p)
+		garden.regrowing[p] = now + Garden.GRASS_SECONDS
+	else:
+		garden.regrowing.erase(p)
+		garden.add_plot(p)
+	return true
+
+func field_in_range(p: Vector2i) -> bool:
+	return garden.plots.has(p) and garden.plots[p].lowland and Garden.BANK.distance_squared_to(p) <= CAST_RANGE * CAST_RANGE
+
+func nearest_field() -> Vector2i:
+	var best := Garden.BANK
+	var distance := CAST_RANGE * CAST_RANGE + 1
+	for p in garden.plots:
+		var d := Garden.BANK.distance_squared_to(p)
+		if d < distance and field_in_range(p):
+			best = p
+			distance = d
+	return best
+
 func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
 	if not playable or line != null or not garden.can_walk(cell) or facing.length_squared() != 1:
 		return false
 	if cell + facing == Garden.FISHING:
 		return true
-	return raining and gate == &"hold" and cell == Garden.BANK and facing == Vector2i.LEFT
+	return raining and gate == &"hold" and cell == Garden.BANK and (continuous or facing == Vector2i.LEFT) and nearest_field() != Garden.BANK
 
 func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
 	if not can_fish(cell, facing):
 		return false
 	var field := cell == Garden.BANK
 	line = FishingCast.new(field, not field and not pier_taught, random_int.call(2, 5))
-	line.water = Vector2(282,222) if field else (Vector2(134,312) if facing == Vector2i.LEFT else Vector2(221,312))
+	if field:
+		line.water = Vector2(nearest_field() * 16) + Vector2(8,8) if continuous else Vector2(282,222)
+	else:
+		line.water = Vector2(134,312) if facing == Vector2i.LEFT else Vector2(221,312)
 	return true
 
 func cast_at(cell: Vector2i, point: Vector2) -> bool:
 	if not playable or line != null or not garden.can_walk(cell):
 		return false
-	if cell == Garden.BANK and Rect2(256,208,48,32).has_point(point):
+	if continuous and cell == Garden.BANK:
+		var p := Vector2i((point / 16.0).floor())
+		if not field_in_range(p) or not cast_line(cell, Vector2i.LEFT):
+			return false
+		point = Vector2(p * 16) + Vector2(8,8)
+	elif cell == Garden.BANK and Rect2(256,208,48,32).has_point(point):
 		if not cast_line(cell, Vector2i.LEFT):
 			return false
 	elif Garden.lakeside(cell) and Garden.open_water(point):
 		var origin := Vector2(cell * 16) + Vector2(8,8)
-		var landing := origin + (point - origin).limit_length(96.0)
+		var landing := origin + (point - origin).limit_length(CAST_RANGE * 16)
 		if not Garden.open_water(landing):
 			return false
 		point = landing

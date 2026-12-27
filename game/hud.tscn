@@ -3,10 +3,11 @@
 [ext_resource type="FontFile" uid="uid://d27st2juboq6y" path="res://art/BeVietnamPro-Bold.ttf" id="1_rftc2"]
 [ext_resource type="Script" uid="uid://fq0ghx64xnlx" path="res://overlay.gd" id="2_61f8s"]
 [ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_g10ll"]
-[ext_resource type="Texture2D" path="res://art/weather.svg" id="4_61f8s"]
+[ext_resource type="Texture2D" uid="uid://dh3cqf52jax4b" path="res://art/weather.svg" id="4_61f8s"]
 [ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="4_gpiub"]
 [ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="5_amv7k"]
 [ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="6_1fv7p"]
+[ext_resource type="Texture2D" uid="uid://c7sfcmj5qoew0" path="res://art/rake.svg" id="6_g10ll"]
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="7_4u2vk"]
 
 [sub_resource type="Theme" id="Theme_4q17s"]
@@ -379,7 +380,7 @@ region_rect = Rect2(8, 0, 7, 9)
 
 [node name="Tool" type="Panel" parent="HUD" unique_id=1209653677]
 layout_mode = 0
-offset_left = 506.0
+offset_left = 496.0
 offset_top = 7.0
 offset_right = 631.0
 offset_bottom = 28.0
@@ -393,6 +394,12 @@ texture = ExtResource("4_gpiub")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Rake" type="Sprite2D" parent="HUD/Tool" unique_id=1992210602]
+visible = false
+position = Vector2(5, 2)
+texture = ExtResource("6_g10ll")
+centered = false
 
 [node name="Water" type="Sprite2D" parent="HUD/Tool" unique_id=1834403616]
 visible = false
@@ -423,11 +430,11 @@ vertical_alignment = 1
 [node name="Keys" type="Label" parent="HUD/Tool" unique_id=106165529]
 layout_mode = 0
 offset_left = 84.0
-offset_right = 114.0
+offset_right = 132.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-text = "0  1  2  3"
+text = "0  1  2  3  4"
 vertical_alignment = 1
 
 [node name="Cursor" type="ColorRect" parent="HUD/Tool" unique_id=165789655]
@@ -1636,7 +1643,7 @@ offset_right = 373.0
 offset_bottom = 224.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-text = "0   Tay không       1   Cuốc       2   Bình tưới       3   Cần tre"
+text = "0  Tay không     1  Cuốc     2  Bình tưới     3  Cần tre     4  Cào"
 vertical_alignment = 1
 
 [node name="Footer" type="ColorRect" parent="Dialogs/Bag" unique_id=2056133332]
@@ -3146,6 +3153,165 @@ offset_bottom = 114.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 text = "E   /   Enter   /   Esc      Đóng bảng"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fill" type="Panel" parent="Dialogs" unique_id=377679130]
+visible = false
+layout_mode = 0
+offset_left = 148.0
+offset_top = 78.0
+offset_right = 492.0
+offset_bottom = 282.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
+
+[node name="Header" type="ColorRect" parent="Dialogs/Fill" unique_id=93727450]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 342.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Basket" type="Sprite2D" parent="Dialogs/Fill" unique_id=1493742417]
+position = Vector2(14, 12)
+texture = ExtResource("6_1fv7p")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Title" type="Label" parent="Dialogs/Fill" unique_id=1479024012]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 2.0
+offset_right = 238.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "Lấp luống?"
+vertical_alignment = 1
+
+[node name="Right" type="Label" parent="Dialogs/Fill" unique_id=1709779646]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 2.0
+offset_right = 334.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
+text = "Cào đất"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Summary" type="Label" parent="Dialogs/Fill" unique_id=1766418933]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 47.0
+offset_right = 333.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+text = "Cỏ sẽ mọc lại sau 2 phút thực, kể cả khi đóng game."
+vertical_alignment = 1
+
+[node name="Info" type="Label" parent="Dialogs/Fill" unique_id=1026084556]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 66.0
+offset_right = 333.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+text = "Khi cỏ mọc đủ, bạn cần cào và cuốc lại để gieo."
+vertical_alignment = 1
+
+[node name="Row0" type="ColorRect" parent="Dialogs/Fill" unique_id=1499239399]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 91.0
+offset_right = 331.0
+offset_bottom = 121.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Fill/Row0" unique_id=606075659]
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Fill/Row0/Selected" unique_id=382788232]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Name" type="Label" parent="Dialogs/Fill/Row0" unique_id=826261281]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 242.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+text = "Hủy, giữ nguyên luống"
+vertical_alignment = 1
+
+[node name="Row1" type="ColorRect" parent="Dialogs/Fill" unique_id=2112002314]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 125.0
+offset_right = 331.0
+offset_bottom = 155.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Fill/Row1" unique_id=1236708963]
+visible = false
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Fill/Row1/Selected" unique_id=1622213012]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Name" type="Label" parent="Dialogs/Fill/Row1" unique_id=2142274398]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 242.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+text = "Lấp luống trống"
+vertical_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="Dialogs/Fill" unique_id=708545505]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 170.0
+offset_right = 342.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Keys" type="Label" parent="Dialogs/Fill" unique_id=1368803395]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 170.0
+offset_right = 334.0
+offset_bottom = 202.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "W/S   Chọn         Enter   Xác nhận         Esc   Quay lại"
 horizontal_alignment = 1
 vertical_alignment = 1
 

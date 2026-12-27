@@ -4,6 +4,9 @@ const Map := preload("res://garden.gd")
 const Session := preload("res://farm_session.gd")
 const Land := preload("res://land.gd")
 const PlotView := preload("res://plot.gd")
+const PLOT := preload("res://plot.tscn")
+const GRASS := preload("res://regrowth.tscn")
+var _grass: Dictionary[Vector2i, Sprite2D] = {}
 var _views: Dictionary[Vector2i, PlotView] = {}
 var _baskets: Array[AnimationPlayer] = []
 @onready var ambience: AnimationPlayer = $Ambience
@@ -45,12 +48,46 @@ func bind(active: Session) -> void:
 			view.fit_border(p, board.plots)
 	if board.land:
 		for p in board.plots:
-			if not _views.has(p) or not board.can_walk(p) or board.land.is_reserved(p):
+			if not _views.has(p) or not board.can_walk(p) or board.land.restriction(p) != "":
 				map_error = "Kiểm tra luống %s trong bản đồ." % p
 				break
 		if not board.can_walk(Map.HOME + Vector2i.DOWN):
 			map_error = "Lối ra trước cửa (8, 8) bị chặn."
 	refresh()
+
+func sync_grass(now: int) -> void:
+	for p: Vector2i in _grass.keys():
+		if not board.regrowing.has(p):
+			_grass[p].free()
+			_grass.erase(p)
+	for p in board.regrowing:
+		if not _grass.has(p):
+			var patch := GRASS.instantiate() as Sprite2D
+			patch.position = p * 16
+			$Plots.add_child(patch)
+			_grass[p] = patch
+			patch.get_node("Growth").play(&"grow")
+		var age := Map.GRASS_SECONDS - (board.regrowing[p] - now)
+		_grass[p].get_node("Growth").seek(clampi(age,0,Map.GRASS_SECONDS), true)
+
+func _sync_plots() -> void:
+	var changed := false
+	for p: Vector2i in _views.keys():
+		if not board.plots.has(p):
+			_views[p].free()
+			_views.erase(p)
+			changed = true
+	for p in board.plots:
+		if not _views.has(p):
+			var view := PLOT.instantiate() as PlotView
+			view.name = "Plot_%d_%d" % [p.x,p.y]
+			view.position = p * 16
+			$Plots.add_child(view)
+			_views[p] = view
+			changed = true
+	if changed:
+		for p in _views:
+			_views[p].fit_border(p, board.plots)
 
 func refresh() -> void:
 	match session.weather:
@@ -59,8 +96,11 @@ func refresh() -> void:
 		_: modulate = Color.WHITE
 	$Gate/Hold.visible = session.gate == &"hold"
 	$Gate/Drain.visible = session.gate == &"drain"
-	$Plots/Bank.visible = session.gate == &"hold"
+	$Plots/Bank.visible = session.gate == &"hold" and session.nearest_field() != Map.BANK
 	_baskets.clear()
+	if session.continuous and map_error == "":
+		_sync_plots()
+		sync_grass(session.last_utc)
 	for p in _views:
 		var view := _views[p]
 		var plot := board.plots[p]
