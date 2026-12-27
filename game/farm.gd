@@ -7,6 +7,11 @@ const DIRECTIONS := {
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
 }
 const STEP := 0.25
+const GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
+const NAMES := {
+	&"carrot": "Cà rốt", &"cabbage": "Bắp cải", &"perch": "Cá rô", &"crucian": "Cá diếc",
+	&"carrot_seed": "Hạt cà rốt", &"cabbage_seed": "Hạt bắp cải"
+}
 
 var _rng := RandomNumberGenerator.new()
 var session := FarmSession.new(int(Time.get_unix_time_from_system()), _rng.randi_range)
@@ -17,6 +22,9 @@ var cell := Garden.HOME + Vector2i.DOWN
 var facing := Vector2i.UP
 var tool := 0
 var panel := ""
+var market_row := -1
+var quantity := 1
+var notice := ""
 var _held: Array[Vector2i] = []
 var _remaining := 0.0
 var _leg := 0
@@ -44,7 +52,10 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if panel != "":
-		if event.is_action_pressed("back") or event.is_action_pressed("confirm") or event.is_action_pressed("interact") or (panel == "Túi đồ" and event.is_action_pressed("bag")):
+		if market_row >= 0:
+			_market_input(event)
+			_refresh()
+		elif event.is_action_pressed("back") or event.is_action_pressed("confirm") or event.is_action_pressed("interact") or (panel == "Túi đồ" and event.is_action_pressed("bag")):
 			panel = ""
 			_refresh()
 		return
@@ -69,9 +80,46 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
 		if target() != "":
 			panel = target()
+			if event.is_action_pressed("interact"):
+				_interact(cell + facing)
 	if panel != "":
 		_held.clear()
+		notice = ""
 	_refresh()
+
+func _interact(p: Vector2i) -> void:
+	if p == Garden.MARKET:
+		market_row = 0
+		quantity = 1
+	elif board.plots.has(p):
+		var crop := board.plots[p].crop
+		var amount := session.harvest(p)
+		if amount > 0:
+			panel = ""
+			notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
+			$Ground.queue_redraw()
+
+func _market_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("back"):
+		panel = ""
+		market_row = -1
+	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
+		var step := -1 if event.is_action_pressed("walk_up") else 1
+		market_row = posmod(market_row + step, GOODS.size())
+		quantity = 1
+	elif event.is_action_pressed("walk_left"):
+		quantity = maxi(1, quantity - 1)
+	elif event.is_action_pressed("walk_right"):
+		quantity += 1
+	elif event.is_action_pressed("confirm"):
+		var item: StringName = GOODS[market_row]
+		var buying := FarmSession.BUY.has(item)
+		var success := session.buy(item, quantity) if buying else session.sell(item, quantity)
+		if success:
+			notice = "%s   ·   %s  ×  %d   ·   Còn %d xu" % [
+				"Đã mua" if buying else "Đã bán", NAMES[item], quantity, session.coins]
+			panel = ""
+			market_row = -1
 
 func _physics_process(delta: float) -> void:
 	if panel != "" or _remaining <= 0:
@@ -89,6 +137,7 @@ func _physics_process(delta: float) -> void:
 		$Farmer.pose(facing, 4 + (_leg + int(progress * 2.0)) % 4)
 
 func _step(dir: Vector2i) -> void:
+	notice = ""
 	facing = dir
 	if board.can_walk(cell + dir):
 		cell += dir

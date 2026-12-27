@@ -58,6 +58,8 @@ func detail(p: Vector2i) -> String:
 		&"carrot":
 			return "Cà rốt  ·  Đã chín  ·  %d củ" % plot.locked_yield
 		&"cabbage":
+			if plot.locked_yield > 0:
+				return "Bắp cải  ·  Đã chín  ·  %d bắp" % plot.locked_yield
 			var water := "Đủ ẩm" if plot.watered else "Chưa tưới"
 			return "Bắp cải  ·  %s  ·  %d/2" % [water, plot.progress]
 	return "Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới"
@@ -72,3 +74,9 @@ class Plot:
 
 	func _init(is_lowland: bool) -> void:
 		lowland = is_lowland
+
+	func clear_crop() -> void:
+		crop = &""
+		progress = 0
+		watered = false
+		locked_yield = 0

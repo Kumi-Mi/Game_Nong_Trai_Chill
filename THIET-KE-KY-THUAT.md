@@ -2,7 +2,7 @@
 
 [Luật G01–G06](GDD.md) · [Công việc và ca kiểm tra](P0.md)
 
-**Phạm vi.** Một chương trình Windows chạy offline, một thế giới cục bộ đang hoạt động, một người điều khiển. Đã có [cảnh di chuyển và chọn đích](P0-03.md) cùng [trạng thái ban đầu G01](P0-04.md) trong `game/`. Các hệ thống sản xuất, kinh tế và lưu vẫn ở giai đoạn thiết kế. GDD quyết định hành vi, tài liệu này quy định cách bảo vệ dữ liệu và kiểm chứng hành vi. Nếu hai tài liệu khác nhau, báo điểm vênh trước khi code.
+**Phạm vi.** Một chương trình Windows chạy offline, một thế giới cục bộ đang hoạt động, một người điều khiển. Đã có [cảnh di chuyển và chọn đích](P0-03.md), [trạng thái ban đầu G01](P0-04.md) cùng [thu hoạch, túi và giao dịch trong bộ nhớ](P0-05.md) trong `game/`. Chưa lưu tiến độ. GDD quyết định hành vi, tài liệu này quy định cách bảo vệ dữ liệu và kiểm chứng hành vi. Nếu hai tài liệu khác nhau, báo điểm vênh trước khi code.
 
 ## 1. Quyết định công nghệ
 

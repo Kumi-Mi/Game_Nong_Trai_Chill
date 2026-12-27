@@ -6,6 +6,11 @@ const INK := Color("203d34")
 const PAPER := Color("fff6d9")
 const GOLD := Color("ffcf65")
 const ICONS := [preload("res://art/hoe.png"), preload("res://art/water.png")]
+const CROPS := preload("res://art/plants.png")
+const BASKET := preload("res://art/basket.png")
+const RUST := Color("984428")
+const LEAF := Color("356643")
+const LINE := Color("d9c697")
 @onready var farm: Node = get_parent()
 
 func _box(r: Rect2, bg: Color, rim: Color) -> void:
@@ -33,6 +38,9 @@ func _draw() -> void:
 	_text(Vector2(533,21), farm.session.TOOLS[farm.tool])
 	_text(Vector2(600,21), "1  2  3", 8)
 	draw_rect(Rect2(599+farm.tool*9,23,7,1), Color("ac5131"))
+	if farm.notice != "":
+		_box(Rect2(180,7,280,21), INK, GOLD)
+		_text(Vector2(194,21), farm.notice, 10, PAPER)
 	draw_rect(Rect2(0,334,640,26), INK)
 	draw_rect(Rect2(0,334,640,1), GOLD)
 	var name_here: String = farm.target()
@@ -47,6 +55,8 @@ func _draw() -> void:
 			draw_rect(Rect2(rect.position + Vector2(x,0),Vector2(4,2)),PAPER)
 			draw_rect(Rect2(rect.position + Vector2(x if x == 0 else 14,0),Vector2(2,4)),PAPER)
 		var heading := "E   " + name_here
+		if farm.board.plots.has(p) and farm.board.plots[p].locked_yield > 0:
+			heading = "E   Thu hoạch"
 		_text(Vector2(12,351), heading, 10, GOLD)
 		_text(Vector2(124,351), farm.board.detail(p), 9, PAPER)
 	else:
@@ -64,6 +74,9 @@ func _draw() -> void:
 
 func _modal(p: Vector2i) -> void:
 	draw_rect(Rect2(0,0,640,360), Color("0e273379"))
+	if farm.market_row >= 0 or farm.panel == "Túi đồ":
+		_goods_panel()
+		return
 	_box(Rect2(182,120,276,116), PAPER, INK)
 	_text(Vector2(199,147), farm.panel, 14)
 	var line: String
@@ -74,12 +87,108 @@ func _modal(p: Vector2i) -> void:
 	match farm.panel:
 		"Tạm dừng":
 			line = "WASD hoặc phím mũi tên để đi bốn hướng."
-		"Túi đồ":
-			line = "%d xu     ·     %d hạt cà rốt" % [session.coins, session.items.get(&"carrot_seed", 0)]
-			status = "1  %s      2  %s      3  %s" % session.TOOLS
 		_:
 			line = farm.board.detail(p)
 	_text(Vector2(199,168), line, 10)
 	_text(Vector2(199,185), status, 9, Color("526854"))
 	_box(Rect2(197,199,246,24), INK, INK)
 	_text(Vector2(239,215), "E   /   Enter   /   Esc      Đóng bảng", 9, PAPER)
+
+func _goods_panel() -> void:
+	_box(Rect2(122,46,396,268), PAPER, INK)
+	draw_rect(Rect2(124,48,392,34), INK)
+	draw_texture(BASKET, Vector2(137,57))
+	_text(Vector2(161,70), farm.panel, 14, PAPER)
+	draw_circle(Vector2(433,65), 6, Color("bc7134"))
+	draw_circle(Vector2(433,64), 5, GOLD)
+	_text(Vector2(446,69), "%d xu" % farm.session.coins, 12, GOLD)
+	draw_rect(Rect2(124,283,392,29), INK)
+	if farm.market_row >= 0:
+		_market()
+	else:
+		_bag()
+
+func _bag() -> void:
+	for i: int in farm.GOODS.size():
+		var item: StringName = farm.GOODS[i]
+		var stock: int = farm.session.items.get(item, 0)
+		var x := 136 + floori(i / 2.0) * 126
+		var y := 94 + (i % 2) * 71
+		_box(Rect2(x,y,116,61), Color("fffdf0") if stock else Color("f2e8cb"), LINE)
+		_icon(item, Vector2(x+6,y+13), 2)
+		_text(Vector2(x+42,y+24), farm.NAMES[item], 10)
+		_text(Vector2(x+42,y+44), "× %d" % stock, 12, LEAF if stock else Color("806f59"))
+	_text(Vector2(145,262), "1   %s          2   %s          3   %s" % FarmSession.TOOLS, 10)
+	_text(Vector2(247,301), "Tab   /   Esc      Đóng túi", 10, PAPER)
+
+func _market() -> void:
+	_text(Vector2(139,101), "MẶT HÀNG", 9, LEAF)
+	_text(Vector2(261,101), "Đơn giá", 9, LEAF)
+	_text(Vector2(313,101), "Trong túi", 9, LEAF)
+	for i: int in farm.GOODS.size():
+		var key: StringName = farm.GOODS[i]
+		var buy := FarmSession.BUY.has(key)
+		var price: int = FarmSession.BUY[key] if buy else FarmSession.SELL[key]
+		var y := 108 + i * 27
+		if i == farm.market_row:
+			draw_rect(Rect2(134,y,226,26), Color("ffe198"))
+			draw_rect(Rect2(134,y,3,26), RUST)
+		draw_rect(Rect2(134,y+26,226,1), LINE)
+		_text(Vector2(142,y+17), "Mua" if buy else "Bán", 9, RUST if buy else LEAF)
+		_icon(key, Vector2(168,y+5), 1)
+		_text(Vector2(189,y+17), farm.NAMES[key], 10)
+		_text(Vector2(262,y+17), "%d xu" % price, 10)
+		_text(Vector2(323,y+17), str(farm.session.items.get(key, 0)), 10)
+		if i == farm.market_row:
+			_order(key, price, buy)
+	_text(Vector2(144,301), "W/S   Chọn hàng      A/D   Số lượng      Enter   Xác nhận      Esc   Hủy", 9, PAPER)
+
+func _order(item: StringName, price: int, buying: bool) -> void:
+	var total: int = price * farm.quantity
+	var stock: int = farm.session.items.get(item, 0)
+	var balance: int = farm.session.coins + (-total if buying else total)
+	_box(Rect2(371,93,134,177), Color("fffdf0"), LINE)
+	_icon(item, Vector2(422,99), 2)
+	_text(Vector2(383,145), ("Mua " if buying else "Bán ") + farm.NAMES[item].to_lower(), 11)
+	_text(Vector2(383,165), "Số lượng     %d" % farm.quantity, 10)
+	draw_rect(Rect2(382,176,112,1), LINE)
+	_text(Vector2(383,197), ("Trả  %d xu" if buying else "Nhận  %d xu") % total, 12, RUST if buying else LEAF)
+	var warning := ""
+	if buying and balance < 0:
+		warning = "Thiếu %d xu" % -balance
+	elif not buying and farm.quantity > stock:
+		warning = "Không đủ hàng"
+	if warning == "":
+		_text(Vector2(383,216), "Số dư mới   %d xu" % balance, 9)
+	draw_rect(Rect2(379,232,118,28), LEAF if warning == "" else RUST)
+	_text(Vector2(390,250), "Enter   Xác nhận" if warning == "" else warning, 10, PAPER)
+
+func _icon(item: StringName, at: Vector2, scale_px: int) -> void:
+	if item in [&"perch", &"crucian"]:
+		_fish(at, scale_px, item == &"perch")
+		return
+	var row := 0 if item in [&"carrot", &"carrot_seed"] else 6
+	var size := 16 * scale_px
+	if FarmSession.BUY.has(item):
+		draw_rect(Rect2(at + Vector2(1,1)*scale_px, Vector2(14,15)*scale_px), Color("a66a39"))
+		draw_rect(Rect2(at + Vector2(2,3)*scale_px, Vector2(12,12)*scale_px), Color("f5ce80"))
+		at += Vector2(3,3)*scale_px
+		size = 10 * scale_px
+	draw_texture_rect_region(CROPS, Rect2(at, Vector2(size,size)), Rect2(48,row*16,16,16))
+
+# Hai hình cá tự vẽ trên lưới 16 × 16. Cá rô có sọc, cá diếc thân bạc, vây cam.
+func _fish(at: Vector2, unit: int, perch: bool) -> void:
+	const PERCH := [Color("33695c"), INK, Color("6ba481"), Color("fff1bb"), PAPER]
+	const CRUCIAN := [Color("c06939"), INK, Color("96c3cf"), Color("fff1bb"), PAPER]
+	const BLOCKS := [
+		[5,3,5,2,0], [6,11,4,2,0], [12,6,2,4,0], [14,5,2,6,0],
+		[1,6,12,4,1], [3,5,9,6,1], [4,4,6,8,1],
+		[2,7,10,2,2], [4,6,7,4,2], [5,5,4,6,2],
+		[4,9,6,1,3], [5,10,4,1,3], [3,6,3,3,4], [3,7,2,2,1], [7,8,2,1,0]
+	]
+	var colors := PERCH if perch else CRUCIAN
+	for b: Array in BLOCKS:
+		draw_rect(Rect2(at + Vector2(b[0],b[1])*unit, Vector2(b[2],b[3])*unit), colors[b[4]])
+	if perch:
+		for i in 3:
+			draw_rect(Rect2(at + Vector2(7+i*2,5+i)*unit, Vector2(1,2)*unit), PERCH[0])

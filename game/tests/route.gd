@@ -26,6 +26,7 @@ func _run() -> void:
 	var session: RefCounted = scene.get("session")
 	check(session != null and session.garden == board, "Cảnh phải dùng đúng vườn của phiên")
 	check(scene.get_node("Ground").get("board") == board, "Hình cây phải dùng chung dữ liệu với đích")
+	check(scene.get_node("Overlay").get("farm") == scene, "Giao diện phải nạp được và đọc cùng cảnh chơi")
 	check(board.detail(Vector2i(17, 8)).contains("Chưa xới"), "Mô tả ô trống chưa xới")
 	check(board.detail(Vector2i(16, 8)).contains("3 củ"), "Cà rốt chín có 3 củ")
 	check(board.detail(Vector2i(16, 13)).contains("0/2"), "Tiến độ bắp cải")
@@ -98,15 +99,64 @@ func _run() -> void:
 		check(water.b > water.r, "Thân cây phía đông nhô xuống nước")
 		var corner := frame.get_pixelv(Vector2i(Vector2(129,113) * scale))
 		check(corner.r > 0.98 and corner.g > 0.94 and corner.b > 0.75, "Cần mốc sáng ở góc trên, xa vành nón")
+	_market_loop(scene)
 	print("ROUTE reachable=", seen.size(), " targets=", reached.size(), " failed=", failed)
 	quit(1 if failed else 0)
 
-func _key(code: Key) -> void:
+func _key(code: Key, echo := false) -> void:
 	for pressed in [true, false]:
 		var event := InputEventKey.new()
 		event.keycode = code
 		event.pressed = pressed
+		event.echo = echo and pressed
 		root.push_input(event, true)
+
+func _market_loop(scene: Node) -> void:
+	var s: RefCounted = scene.session
+	_steps(scene, KEY_D, 7)
+	_key(KEY_D)
+	_key(KEY_SPACE)
+	check(s.items.get(&"carrot", 0) == 0, "Space không thu hoạch")
+	_key(KEY_ESCAPE)
+	_key(KEY_E)
+	check(scene.panel == "" and s.items.get(&"carrot") == 3, "E thu cà rốt trên cảnh")
+	if scene.panel != "":
+		_key(KEY_ESCAPE)
+	_steps(scene, KEY_A, 5)
+	_steps(scene, KEY_S, 5)
+	_steps(scene, KEY_A, 3)
+	_key(KEY_W)
+	_key(KEY_E)
+	_key(KEY_RIGHT)
+	_key(KEY_ESCAPE)
+	check(s.coins == 40 and s.items.get(&"carrot") == 3 and scene.panel == "", "Hủy bán không mất hàng")
+	_key(KEY_E)
+	_key(KEY_RIGHT)
+	_key(KEY_RIGHT)
+	_key(KEY_ENTER)
+	check(s.coins == 58 and not s.items.has(&"carrot"), "Xác nhận bán đúng 3 củ")
+	_key(KEY_E)
+	_key(KEY_UP)
+	_key(KEY_ENTER, true)
+	check(s.coins == 58 and scene.panel == "Sạp Dì Mận", "Giữ Enter không tự mua")
+	_key(KEY_ENTER)
+	_key(KEY_ENTER)
+	check(s.coins == 44 and s.items.get(&"cabbage_seed") == 1, "Xác nhận lặp sau đóng sạp không mua thêm")
+	_key(KEY_SPACE)
+	_key(KEY_ENTER)
+	check(scene.panel == "" and s.coins == 44, "Xem thông tin bằng Space không mở giao dịch")
+	_key(KEY_E)
+	_key(KEY_UP)
+	_key(KEY_RIGHT)
+	_key(KEY_RIGHT)
+	_key(KEY_RIGHT)
+	_key(KEY_ENTER)
+	check(s.coins == 44 and s.items.get(&"cabbage_seed") == 1 and scene.panel != "", "Thiếu tiền vẫn có thể sửa số lượng")
+	_key(KEY_DOWN)
+	_key(KEY_ENTER)
+	check(s.coins == 44 and scene.panel != "", "Hết cà rốt không thể bán")
+	_key(KEY_ESCAPE)
+	check(scene.cell == Vector2i(7, 13) and scene.panel == "", "Điều hướng sạp không di chuyển nhân vật")
 
 func _steps(scene: Node, code: Key, count: int) -> void:
 	for step in count:
