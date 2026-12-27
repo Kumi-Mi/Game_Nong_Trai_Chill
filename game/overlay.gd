@@ -109,6 +109,8 @@ func _hints() -> void:
 			elif plot.needs_water(farm.session.day, farm.session.gate):
 				heading = "2 + Space   Tưới"
 		var detail := _detail(p)
+		if farm.session.continuous and farm.board.plots.has(p):
+			detail += "   ·   Shift + hướng để quay"
 		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
 			heading = "Space   Thả cần"
 			if p == Garden.FISHING:
@@ -265,9 +267,10 @@ func _gate(page: Panel) -> void:
 		lines[0] = s.weather
 		lines[1] = "Chỉ chọn hướng nước vào ngày mưa lớn."
 	if s.raining:
+		var count := s.garden.lowland_count()
 		lines = [
 			"Đã giữ nước" if held else "Đã xả nước",
-			"12 ô ngập, không thể gieo thêm." if held else "12 ô đủ ẩm, có thể gieo trên luống đã xới.",
+			"%d ô ngập, không thể gieo thêm." % count if held else "%d ô đủ ẩm, có thể gieo trên luống đã xới." % count,
 			"Cây đã chín vẫn thu được. Bờ cao luôn đủ ẩm.",
 			"Bờ câu ở lối giữa hai bãi thấp, nhìn sang trái." if held else "Điểm câu ở cầu tre vẫn mở.",
 			"Đã nhận %d xu thưởng   ·   Còn %d lượt" % [s.bonus_fish * reward, limit - s.bonus_fish] if held else "",

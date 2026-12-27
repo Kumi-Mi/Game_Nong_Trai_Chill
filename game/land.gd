@@ -1,0 +1,31 @@
+extends RefCounted
+## Bản đồ tĩnh của lưu vực cống nhà, đọc một lần từ các lớp 16 × 16.
+const ID := "home-1"
+const HIGH := Vector2i(0, 0)
+const LOW := Vector2i(1, 0)
+
+var _heights: Dictionary[Vector2i, bool] = {}
+var _obstacles: Dictionary[Vector2i, bool] = {}
+var _reserved: Dictionary[Vector2i, bool] = {}
+
+func _init(elevation: TileMapLayer, obstacles: TileMapLayer, protected: TileMapLayer,
+		terrain: TileMapLayer, water: TileMapLayer, paths: TileMapLayer) -> void:
+	for p in elevation.get_used_cells():
+		var mark := elevation.get_cell_atlas_coords(p)
+		if mark in [HIGH, LOW] and terrain.get_cell_source_id(p) != -1 and water.get_cell_source_id(p) == -1:
+			_heights[p] = mark == LOW
+	for p in obstacles.get_used_cells():
+		_obstacles[p] = true
+	for p in protected.get_used_cells():
+		_reserved[p] = true
+	for p in paths.get_used_cells():
+		_reserved[p] = true
+
+func can_walk(p: Vector2i, on_pier: bool) -> bool:
+	return (_heights.has(p) or on_pier) and not _obstacles.has(p)
+
+func is_low(p: Vector2i) -> bool:
+	return _heights.get(p, false)
+
+func is_reserved(p: Vector2i) -> bool:
+	return _reserved.has(p)

@@ -2,6 +2,9 @@ extends RefCounted
 ## Một thư mục cho một thế giới. Chỉ thay bản chính sau khi đọc lại tệp tạm.
 const Data := preload("res://save_data.gd")
 const Session := preload("res://farm_session.gd")
+const Garden := preload("res://garden.gd")
+var map_error := ""
+var _land: Garden.Land
 var mode := &"blocked"
 var data: Dictionary = {}
 var _main: String
@@ -10,8 +13,9 @@ var _original: Variant
 var _previous: Variant
 var _world: String
 
-func _init(directory: String, world: String = Data.WORLD) -> void:
+func _init(directory: String, world: String = Data.WORLD, land: Garden.Land = null) -> void:
 	_world = world
+	_land = land
 	_main = directory.path_join("farm.json")
 	_backup = directory.path_join("previous.json")
 	_original = _read(_main)
@@ -23,14 +27,28 @@ func _init(directory: String, world: String = Data.WORLD) -> void:
 	var prior := _parse(_previous)
 	if _original is bool or _previous is bool or _unknown(current) or _unknown(prior):
 		return
-	if Data.valid(current, _world):
+	if _conflicts(current):
+		return
+	if Data.valid(current, _world, _land):
 		mode = &"ready"
 		data = current
-	elif Data.valid(prior, _world):
+	elif _conflicts(prior):
+		return
+	elif Data.valid(prior, _world, _land):
 		mode = &"recover"
 		data = prior
 	else:
 		mode = &"damaged"
+
+## Khi bản đồ thay đổi, không coi tệp bị xung đột là hỏng rồi đề nghị ghi đè.
+func _conflicts(record: Dictionary) -> bool:
+	if not _land or not Data.is_pair(record.get("cell")):
+		return false
+	var p := Data.point(record.cell)
+	if not _land.can_walk(p, Garden.PIER.has_point(p)):
+		map_error = "Ô đã lưu %s bị chặn. Esc để thoát." % p
+		return true
+	return false
 
 func snapshot(s: Session, cell: Vector2i, facing: Vector2i, utc: int) -> Dictionary:
 	var next := Data.capture(s, cell, facing, utc, int(data.get("serial", 0)) + 1)
@@ -46,7 +64,7 @@ func commit(next: Dictionary, confirmed := false) -> bool:
 	if mode == &"recover":
 		if next != data:
 			return false
-	elif not Data.valid(next, _world) or next.version != (Data.P1A_VERSION if _world == Data.P1A else Data.VERSION) or next.serial != data.get("serial", 0) + 1:
+	elif not Data.valid(next, _world, _land) or next.version != (Data.P1A_VERSION if _world == Data.P1A else Data.VERSION) or next.serial != data.get("serial", 0) + 1:
 		return false
 	# Không đè thay đổi do cửa sổ khác hoặc phiên bản khác vừa ghi.
 	if _read(_main) != _original or _read(_backup) != _previous:
@@ -87,7 +105,7 @@ func _stage(path: String, text: String) -> bool:
 	var clean := file.get_error() == OK
 	file.close()
 	var stored: Variant = _read(path)
-	return written and clean and stored == text and Data.valid(_parse(stored), _world)
+	return written and clean and stored == text and Data.valid(_parse(stored), _world, _land)
 
 # null = không tồn tại, false = không đọc được, chuỗi = nội dung đã đọc.
 static func _read(path: String) -> Variant:
@@ -112,4 +130,6 @@ static func _parse(text: Variant) -> Dictionary:
 	return {}
 
 func _unknown(d: Dictionary) -> bool:
+	if d.has("layout_id") and d.layout_id != Garden.Land.ID:
+		return true
 	return (d.has("version") and not Data.supports_version(d.version, _world)) or (d.has("world") and d.world != _world)

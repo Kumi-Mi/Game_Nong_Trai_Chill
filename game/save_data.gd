@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 6
+const P1A_VERSION := 7
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -33,6 +33,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		"items": s.items.duplicate(), "plots": plots
 	}
 	if s.continuous:
+		snapshot.layout_id = Garden.Land.ID
 		snapshot.weather_seed = s.garden.calendar.weather_seed
 		snapshot.calm_until = s.garden.calendar.calm_until
 	return snapshot
@@ -80,7 +81,7 @@ static func point(pair: Array) -> Vector2i:
 static func _integer(value: Variant, low: int, high: int) -> bool:
 	return (value is int or (value is float and value == floor(value))) and value >= low and value <= high
 
-static func _pair(value: Variant) -> bool:
+static func is_pair(value: Variant) -> bool:
 	return value is Array and value.size() == 2 and _integer(value[0], -1, 39) and _integer(value[1], -1, 22)
 
 static func supports_version(value: Variant, world: String) -> bool:
@@ -88,7 +89,7 @@ static func supports_version(value: Variant, world: String) -> bool:
 		return _integer(value, 5, P1A_VERSION)
 	return _integer(value, 1, VERSION)
 
-static func valid(d: Dictionary, world: String = WORLD) -> bool:
+static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null) -> bool:
 	if not supports_version(d.get("version"), world) or d.get("world") != world:
 		return false
 	if not _integer(d.get("serial"), 1, SAFE_INT) or not _integer(d.get("utc"), 0, 253402300799):
@@ -100,6 +101,13 @@ static func valid(d: Dictionary, world: String = WORLD) -> bool:
 	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
 		return false
 	var layout := Garden.new()
+	if d.version >= 7:
+		if d.get("layout_id") != Garden.Land.ID:
+			return false
+		layout.walk_plots = true
+		layout.land = land
+	elif d.has("layout_id"):
+		return false
 	if d.version >= 6:
 		if not _integer(d.get("weather_seed"), 1, Calendar.MAX_SEED) or not _integer(d.get("calm_until"), 0, int(d.day)):
 			return false
@@ -138,12 +146,12 @@ static func valid(d: Dictionary, world: String = WORLD) -> bool:
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
-	if not _pair(d.get("cell")) or not _pair(d.get("facing")) or point(d.facing).length_squared() != 1:
+	if not is_pair(d.get("cell")) or not is_pair(d.get("facing")) or point(d.facing).length_squared() != 1:
 		return false
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array or d.plots.size() != layout.plots.size():
 		return false
 	for row: Variant in d.plots:
-		if not row is Dictionary or not _pair(row.get("cell")) or not layout.plots.erase(point(row.cell)):
+		if not row is Dictionary or not is_pair(row.get("cell")) or not layout.plots.erase(point(row.cell)):
 			return false
 		if not _valid_crop(row, int(d.version), int(d.day)):
 			return false

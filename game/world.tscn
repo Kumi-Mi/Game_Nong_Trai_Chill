@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://g0mipbq00l1s" path="res://art/tiles.png" id="5_k3n1d"]
 [ext_resource type="Texture2D" uid="uid://ds0myf2twy6c0" path="res://art/farmer.png" id="6_2o6r5"]
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="7_70uel"]
-[ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="8_hiqwa"]
+[ext_resource type="PackedScene" path="res://plot.tscn" id="8_ioo17"]
+[ext_resource type="Texture2D" path="res://art/land_marks.svg" id="9_wse8f"]
 
 [sub_resource type="Animation" id="Animation_2u3nc"]
 tracks/0/type = "value"
@@ -1425,294 +1426,6 @@ tracks/117/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
-}
-tracks/118/type = "value"
-tracks/118/imported = false
-tracks/118/enabled = true
-tracks/118/path = NodePath("Plots/Plot_16_8/Basket:position:y")
-tracks/118/interp = 1
-tracks/118/loop_wrap = true
-tracks/118/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/119/type = "value"
-tracks/119/imported = false
-tracks/119/enabled = true
-tracks/119/path = NodePath("Plots/Plot_17_8/Basket:position:y")
-tracks/119/interp = 1
-tracks/119/loop_wrap = true
-tracks/119/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/120/type = "value"
-tracks/120/imported = false
-tracks/120/enabled = true
-tracks/120/path = NodePath("Plots/Plot_18_8/Basket:position:y")
-tracks/120/interp = 1
-tracks/120/loop_wrap = true
-tracks/120/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/121/type = "value"
-tracks/121/imported = false
-tracks/121/enabled = true
-tracks/121/path = NodePath("Plots/Plot_16_9/Basket:position:y")
-tracks/121/interp = 1
-tracks/121/loop_wrap = true
-tracks/121/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/122/type = "value"
-tracks/122/imported = false
-tracks/122/enabled = true
-tracks/122/path = NodePath("Plots/Plot_17_9/Basket:position:y")
-tracks/122/interp = 1
-tracks/122/loop_wrap = true
-tracks/122/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/123/type = "value"
-tracks/123/imported = false
-tracks/123/enabled = true
-tracks/123/path = NodePath("Plots/Plot_18_9/Basket:position:y")
-tracks/123/interp = 1
-tracks/123/loop_wrap = true
-tracks/123/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/124/type = "value"
-tracks/124/imported = false
-tracks/124/enabled = true
-tracks/124/path = NodePath("Plots/Plot_21_8/Basket:position:y")
-tracks/124/interp = 1
-tracks/124/loop_wrap = true
-tracks/124/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/125/type = "value"
-tracks/125/imported = false
-tracks/125/enabled = true
-tracks/125/path = NodePath("Plots/Plot_22_8/Basket:position:y")
-tracks/125/interp = 1
-tracks/125/loop_wrap = true
-tracks/125/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/126/type = "value"
-tracks/126/imported = false
-tracks/126/enabled = true
-tracks/126/path = NodePath("Plots/Plot_23_8/Basket:position:y")
-tracks/126/interp = 1
-tracks/126/loop_wrap = true
-tracks/126/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/127/type = "value"
-tracks/127/imported = false
-tracks/127/enabled = true
-tracks/127/path = NodePath("Plots/Plot_21_9/Basket:position:y")
-tracks/127/interp = 1
-tracks/127/loop_wrap = true
-tracks/127/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/128/type = "value"
-tracks/128/imported = false
-tracks/128/enabled = true
-tracks/128/path = NodePath("Plots/Plot_22_9/Basket:position:y")
-tracks/128/interp = 1
-tracks/128/loop_wrap = true
-tracks/128/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/129/type = "value"
-tracks/129/imported = false
-tracks/129/enabled = true
-tracks/129/path = NodePath("Plots/Plot_23_9/Basket:position:y")
-tracks/129/interp = 1
-tracks/129/loop_wrap = true
-tracks/129/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/130/type = "value"
-tracks/130/imported = false
-tracks/130/enabled = true
-tracks/130/path = NodePath("Plots/Plot_16_13/Basket:position:y")
-tracks/130/interp = 1
-tracks/130/loop_wrap = true
-tracks/130/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/131/type = "value"
-tracks/131/imported = false
-tracks/131/enabled = true
-tracks/131/path = NodePath("Plots/Plot_17_13/Basket:position:y")
-tracks/131/interp = 1
-tracks/131/loop_wrap = true
-tracks/131/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/132/type = "value"
-tracks/132/imported = false
-tracks/132/enabled = true
-tracks/132/path = NodePath("Plots/Plot_18_13/Basket:position:y")
-tracks/132/interp = 1
-tracks/132/loop_wrap = true
-tracks/132/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/133/type = "value"
-tracks/133/imported = false
-tracks/133/enabled = true
-tracks/133/path = NodePath("Plots/Plot_16_14/Basket:position:y")
-tracks/133/interp = 1
-tracks/133/loop_wrap = true
-tracks/133/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/134/type = "value"
-tracks/134/imported = false
-tracks/134/enabled = true
-tracks/134/path = NodePath("Plots/Plot_17_14/Basket:position:y")
-tracks/134/interp = 1
-tracks/134/loop_wrap = true
-tracks/134/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/135/type = "value"
-tracks/135/imported = false
-tracks/135/enabled = true
-tracks/135/path = NodePath("Plots/Plot_18_14/Basket:position:y")
-tracks/135/interp = 1
-tracks/135/loop_wrap = true
-tracks/135/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/136/type = "value"
-tracks/136/imported = false
-tracks/136/enabled = true
-tracks/136/path = NodePath("Plots/Plot_21_13/Basket:position:y")
-tracks/136/interp = 1
-tracks/136/loop_wrap = true
-tracks/136/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/137/type = "value"
-tracks/137/imported = false
-tracks/137/enabled = true
-tracks/137/path = NodePath("Plots/Plot_22_13/Basket:position:y")
-tracks/137/interp = 1
-tracks/137/loop_wrap = true
-tracks/137/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/138/type = "value"
-tracks/138/imported = false
-tracks/138/enabled = true
-tracks/138/path = NodePath("Plots/Plot_23_13/Basket:position:y")
-tracks/138/interp = 1
-tracks/138/loop_wrap = true
-tracks/138/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/139/type = "value"
-tracks/139/imported = false
-tracks/139/enabled = true
-tracks/139/path = NodePath("Plots/Plot_21_14/Basket:position:y")
-tracks/139/interp = 1
-tracks/139/loop_wrap = true
-tracks/139/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/140/type = "value"
-tracks/140/imported = false
-tracks/140/enabled = true
-tracks/140/path = NodePath("Plots/Plot_22_14/Basket:position:y")
-tracks/140/interp = 1
-tracks/140/loop_wrap = true
-tracks/140/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/141/type = "value"
-tracks/141/imported = false
-tracks/141/enabled = true
-tracks/141/path = NodePath("Plots/Plot_23_14/Basket:position:y")
-tracks/141/interp = 1
-tracks/141/loop_wrap = true
-tracks/141/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_udxuc"]
@@ -3134,294 +2847,6 @@ tracks/117/keys = {
 "update": 0,
 "values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
 }
-tracks/118/type = "value"
-tracks/118/imported = false
-tracks/118/enabled = true
-tracks/118/path = NodePath("Plots/Plot_16_8/Basket:position:y")
-tracks/118/interp = 1
-tracks/118/loop_wrap = true
-tracks/118/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/119/type = "value"
-tracks/119/imported = false
-tracks/119/enabled = true
-tracks/119/path = NodePath("Plots/Plot_17_8/Basket:position:y")
-tracks/119/interp = 1
-tracks/119/loop_wrap = true
-tracks/119/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/120/type = "value"
-tracks/120/imported = false
-tracks/120/enabled = true
-tracks/120/path = NodePath("Plots/Plot_18_8/Basket:position:y")
-tracks/120/interp = 1
-tracks/120/loop_wrap = true
-tracks/120/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/121/type = "value"
-tracks/121/imported = false
-tracks/121/enabled = true
-tracks/121/path = NodePath("Plots/Plot_16_9/Basket:position:y")
-tracks/121/interp = 1
-tracks/121/loop_wrap = true
-tracks/121/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/122/type = "value"
-tracks/122/imported = false
-tracks/122/enabled = true
-tracks/122/path = NodePath("Plots/Plot_17_9/Basket:position:y")
-tracks/122/interp = 1
-tracks/122/loop_wrap = true
-tracks/122/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/123/type = "value"
-tracks/123/imported = false
-tracks/123/enabled = true
-tracks/123/path = NodePath("Plots/Plot_18_9/Basket:position:y")
-tracks/123/interp = 1
-tracks/123/loop_wrap = true
-tracks/123/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/124/type = "value"
-tracks/124/imported = false
-tracks/124/enabled = true
-tracks/124/path = NodePath("Plots/Plot_21_8/Basket:position:y")
-tracks/124/interp = 1
-tracks/124/loop_wrap = true
-tracks/124/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/125/type = "value"
-tracks/125/imported = false
-tracks/125/enabled = true
-tracks/125/path = NodePath("Plots/Plot_22_8/Basket:position:y")
-tracks/125/interp = 1
-tracks/125/loop_wrap = true
-tracks/125/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/126/type = "value"
-tracks/126/imported = false
-tracks/126/enabled = true
-tracks/126/path = NodePath("Plots/Plot_23_8/Basket:position:y")
-tracks/126/interp = 1
-tracks/126/loop_wrap = true
-tracks/126/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/127/type = "value"
-tracks/127/imported = false
-tracks/127/enabled = true
-tracks/127/path = NodePath("Plots/Plot_21_9/Basket:position:y")
-tracks/127/interp = 1
-tracks/127/loop_wrap = true
-tracks/127/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/128/type = "value"
-tracks/128/imported = false
-tracks/128/enabled = true
-tracks/128/path = NodePath("Plots/Plot_22_9/Basket:position:y")
-tracks/128/interp = 1
-tracks/128/loop_wrap = true
-tracks/128/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/129/type = "value"
-tracks/129/imported = false
-tracks/129/enabled = true
-tracks/129/path = NodePath("Plots/Plot_23_9/Basket:position:y")
-tracks/129/interp = 1
-tracks/129/loop_wrap = true
-tracks/129/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/130/type = "value"
-tracks/130/imported = false
-tracks/130/enabled = true
-tracks/130/path = NodePath("Plots/Plot_16_13/Basket:position:y")
-tracks/130/interp = 1
-tracks/130/loop_wrap = true
-tracks/130/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/131/type = "value"
-tracks/131/imported = false
-tracks/131/enabled = true
-tracks/131/path = NodePath("Plots/Plot_17_13/Basket:position:y")
-tracks/131/interp = 1
-tracks/131/loop_wrap = true
-tracks/131/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/132/type = "value"
-tracks/132/imported = false
-tracks/132/enabled = true
-tracks/132/path = NodePath("Plots/Plot_18_13/Basket:position:y")
-tracks/132/interp = 1
-tracks/132/loop_wrap = true
-tracks/132/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/133/type = "value"
-tracks/133/imported = false
-tracks/133/enabled = true
-tracks/133/path = NodePath("Plots/Plot_16_14/Basket:position:y")
-tracks/133/interp = 1
-tracks/133/loop_wrap = true
-tracks/133/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/134/type = "value"
-tracks/134/imported = false
-tracks/134/enabled = true
-tracks/134/path = NodePath("Plots/Plot_17_14/Basket:position:y")
-tracks/134/interp = 1
-tracks/134/loop_wrap = true
-tracks/134/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/135/type = "value"
-tracks/135/imported = false
-tracks/135/enabled = true
-tracks/135/path = NodePath("Plots/Plot_18_14/Basket:position:y")
-tracks/135/interp = 1
-tracks/135/loop_wrap = true
-tracks/135/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/136/type = "value"
-tracks/136/imported = false
-tracks/136/enabled = true
-tracks/136/path = NodePath("Plots/Plot_21_13/Basket:position:y")
-tracks/136/interp = 1
-tracks/136/loop_wrap = true
-tracks/136/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/137/type = "value"
-tracks/137/imported = false
-tracks/137/enabled = true
-tracks/137/path = NodePath("Plots/Plot_22_13/Basket:position:y")
-tracks/137/interp = 1
-tracks/137/loop_wrap = true
-tracks/137/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/138/type = "value"
-tracks/138/imported = false
-tracks/138/enabled = true
-tracks/138/path = NodePath("Plots/Plot_23_13/Basket:position:y")
-tracks/138/interp = 1
-tracks/138/loop_wrap = true
-tracks/138/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/139/type = "value"
-tracks/139/imported = false
-tracks/139/enabled = true
-tracks/139/path = NodePath("Plots/Plot_21_14/Basket:position:y")
-tracks/139/interp = 1
-tracks/139/loop_wrap = true
-tracks/139/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/140/type = "value"
-tracks/140/imported = false
-tracks/140/enabled = true
-tracks/140/path = NodePath("Plots/Plot_22_14/Basket:position:y")
-tracks/140/interp = 1
-tracks/140/loop_wrap = true
-tracks/140/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
-tracks/141/type = "value"
-tracks/141/imported = false
-tracks/141/enabled = true
-tracks/141/path = NodePath("Plots/Plot_23_14/Basket:position:y")
-tracks/141/interp = 1
-tracks/141/loop_wrap = true
-tracks/141/keys = {
-"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ikiii"]
 _data = {
@@ -3681,6 +3106,16 @@ _data = {
 &"RESET": SubResource("Animation_gbfbk"),
 &"swim": SubResource("Animation_ioo17")
 }
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ic0uy"]
+texture = ExtResource("9_wse8f")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_k3n1d"]
+sources/0 = SubResource("TileSetAtlasSource_ic0uy")
 
 [node name="Ground" type="Node2D" unique_id=441774808]
 script = ExtResource("1_gbfbk")
@@ -7816,921 +7251,286 @@ centered = false
 region_enabled = true
 region_rect = Rect2(32, 112, 16, 16)
 
-[node name="Beds" type="Node2D" parent="." unique_id=672817078]
-metadata/_edit_lock_ = true
-
-[node name="Border" type="Sprite2D" parent="Beds" unique_id=1050022098]
-position = Vector2(253, 125)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(192, 100, 56, 41)
-
-[node name="Border2" type="Sprite2D" parent="Beds" unique_id=1429771623]
-position = Vector2(333, 125)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(192, 100, 56, 41)
-
-[node name="Border3" type="Sprite2D" parent="Beds" unique_id=875491872]
-position = Vector2(253, 205)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(192, 100, 56, 41)
-
-[node name="Border4" type="Sprite2D" parent="Beds" unique_id=827711052]
-position = Vector2(333, 205)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(192, 100, 56, 41)
-
 [node name="Plots" type="Node2D" parent="." unique_id=453095753]
 metadata/_edit_lock_ = true
 
-[node name="Plot_16_8" type="Sprite2D" parent="Plots" unique_id=2033224764]
+[node name="Plot_16_8" parent="Plots" unique_id=21268657 instance=ExtResource("8_ioo17")]
 position = Vector2(256, 128)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
 region_rect = Rect2(64, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_8" unique_id=1058783893]
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
+[node name="Crop" parent="Plots/Plot_16_8" index="0" unique_id=1065351352]
+visible = true
 region_rect = Rect2(48, 0, 16, 16)
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_16_8" unique_id=45769661]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
+[node name="Basket" parent="Plots/Plot_16_8" index="2" unique_id=487907560]
+visible = true
 
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_8" unique_id=1810014065]
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
+[node name="Border" parent="Plots/Plot_16_8" index="3" unique_id=2113071951]
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(192, 100, 51, 35)
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_8/Basket" unique_id=1281073281]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_17_8" type="Sprite2D" parent="Plots" unique_id=1969759177]
+[node name="Plot_17_8" parent="Plots" unique_id=1829406932 instance=ExtResource("8_ioo17")]
 position = Vector2(272, 128)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_8" unique_id=1068557251]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_17_8" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 48, 35)
+patch_margin_left = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_17_8" unique_id=760210169]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_8" unique_id=119245574]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_8/Basket" unique_id=1858834274]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_18_8" type="Sprite2D" parent="Plots" unique_id=674086126]
+[node name="Plot_18_8" parent="Plots" unique_id=773303497 instance=ExtResource("8_ioo17")]
 position = Vector2(288, 128)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_8" unique_id=1553314129]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_18_8" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 53, 35)
+patch_margin_left = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_18_8" unique_id=1392002619]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_8" unique_id=1855277004]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_8/Basket" unique_id=1407383009]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_16_9" type="Sprite2D" parent="Plots" unique_id=198019112]
+[node name="Plot_16_9" parent="Plots" unique_id=804056228 instance=ExtResource("8_ioo17")]
 position = Vector2(256, 144)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_9" unique_id=674246447]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_16_9" index="3" unique_id=2113071951]
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(192, 103, 51, 38)
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_16_9" unique_id=1722604565]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_9" unique_id=763212894]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_9/Basket" unique_id=133148456]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_17_9" type="Sprite2D" parent="Plots" unique_id=312616124]
+[node name="Plot_17_9" parent="Plots" unique_id=1620387925 instance=ExtResource("8_ioo17")]
 position = Vector2(272, 144)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_9" unique_id=245463450]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_17_9" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(195, 103, 48, 38)
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_17_9" unique_id=1711389918]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_9" unique_id=1875005041]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_9/Basket" unique_id=69063760]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_18_9" type="Sprite2D" parent="Plots" unique_id=579592929]
+[node name="Plot_18_9" parent="Plots" unique_id=2075483545 instance=ExtResource("8_ioo17")]
 position = Vector2(288, 144)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_9" unique_id=2044962327]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_18_9" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+region_rect = Rect2(195, 103, 53, 38)
+patch_margin_left = 0
+patch_margin_top = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_18_9" unique_id=382279495]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_9" unique_id=191306046]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_9/Basket" unique_id=436690852]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_21_8" type="Sprite2D" parent="Plots" unique_id=273490693]
+[node name="Plot_21_8" parent="Plots" unique_id=1959037842 instance=ExtResource("8_ioo17")]
 position = Vector2(336, 128)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_8" unique_id=955828066]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_21_8" index="3" unique_id=2113071951]
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(192, 100, 51, 35)
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_21_8" unique_id=451489073]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_8" unique_id=287011764]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_8/Basket" unique_id=340159943]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_22_8" type="Sprite2D" parent="Plots" unique_id=1452747942]
+[node name="Plot_22_8" parent="Plots" unique_id=671767963 instance=ExtResource("8_ioo17")]
 position = Vector2(352, 128)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_8" unique_id=976785620]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_22_8" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 48, 35)
+patch_margin_left = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_22_8" unique_id=967866177]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_8" unique_id=246785257]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_8/Basket" unique_id=1461780886]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_23_8" type="Sprite2D" parent="Plots" unique_id=1805101809]
+[node name="Plot_23_8" parent="Plots" unique_id=1336917922 instance=ExtResource("8_ioo17")]
 position = Vector2(368, 128)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_8" unique_id=1956421778]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_23_8" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 53, 35)
+patch_margin_left = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_23_8" unique_id=882520768]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_8" unique_id=1919197819]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_8/Basket" unique_id=997052628]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_21_9" type="Sprite2D" parent="Plots" unique_id=1825895723]
+[node name="Plot_21_9" parent="Plots" unique_id=2117870448 instance=ExtResource("8_ioo17")]
 position = Vector2(336, 144)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_9" unique_id=530057284]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_21_9" index="3" unique_id=2113071951]
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(192, 103, 51, 38)
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_21_9" unique_id=495606715]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_9" unique_id=1340944661]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_9/Basket" unique_id=1241615545]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_22_9" type="Sprite2D" parent="Plots" unique_id=844743521]
+[node name="Plot_22_9" parent="Plots" unique_id=1605141288 instance=ExtResource("8_ioo17")]
 position = Vector2(352, 144)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_9" unique_id=1855489866]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_22_9" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(195, 103, 48, 38)
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_22_9" unique_id=877077074]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_9" unique_id=1682915660]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_9/Basket" unique_id=1317560399]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_23_9" type="Sprite2D" parent="Plots" unique_id=641304766]
+[node name="Plot_23_9" parent="Plots" unique_id=1089751581 instance=ExtResource("8_ioo17")]
 position = Vector2(368, 144)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_9" unique_id=1832789068]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_23_9" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+region_rect = Rect2(195, 103, 53, 38)
+patch_margin_left = 0
+patch_margin_top = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_23_9" unique_id=1621589470]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_9" unique_id=1813594751]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_9/Basket" unique_id=761876303]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_16_13" type="Sprite2D" parent="Plots" unique_id=1576357818]
+[node name="Plot_16_13" parent="Plots" unique_id=2006730737 instance=ExtResource("8_ioo17")]
 position = Vector2(256, 208)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
 region_rect = Rect2(80, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_13" unique_id=1331495064]
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Crop" parent="Plots/Plot_16_13" index="0" unique_id=1065351352]
+visible = true
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_16_13" unique_id=1373592530]
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
+[node name="Status" parent="Plots/Plot_16_13" index="1" unique_id=1546898836]
+visible = true
 
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_13" unique_id=757407281]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
+[node name="Border" parent="Plots/Plot_16_13" index="3" unique_id=2113071951]
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(192, 100, 51, 35)
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_13/Basket" unique_id=1621019348]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_17_13" type="Sprite2D" parent="Plots" unique_id=673077131]
+[node name="Plot_17_13" parent="Plots" unique_id=1753966 instance=ExtResource("8_ioo17")]
 position = Vector2(272, 208)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
 region_rect = Rect2(80, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_13" unique_id=971170141]
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Crop" parent="Plots/Plot_17_13" index="0" unique_id=1065351352]
+visible = true
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_17_13" unique_id=1624732539]
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
+[node name="Status" parent="Plots/Plot_17_13" index="1" unique_id=1546898836]
+visible = true
 
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_13" unique_id=1550570393]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
+[node name="Border" parent="Plots/Plot_17_13" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 48, 35)
+patch_margin_left = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_13/Basket" unique_id=509347754]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_18_13" type="Sprite2D" parent="Plots" unique_id=1406929897]
+[node name="Plot_18_13" parent="Plots" unique_id=95251058 instance=ExtResource("8_ioo17")]
 position = Vector2(288, 208)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_13" unique_id=854198878]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_18_13" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 53, 35)
+patch_margin_left = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_18_13" unique_id=1152649821]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_13" unique_id=286962882]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_13/Basket" unique_id=1626819441]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_16_14" type="Sprite2D" parent="Plots" unique_id=512960604]
+[node name="Plot_16_14" parent="Plots" unique_id=2056779054 instance=ExtResource("8_ioo17")]
 position = Vector2(256, 224)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_16_14" unique_id=1957431082]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_16_14" index="3" unique_id=2113071951]
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(192, 103, 51, 38)
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_16_14" unique_id=1274868758]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_16_14" unique_id=831997606]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_16_14/Basket" unique_id=2005597929]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_17_14" type="Sprite2D" parent="Plots" unique_id=314750001]
+[node name="Plot_17_14" parent="Plots" unique_id=1208054387 instance=ExtResource("8_ioo17")]
 position = Vector2(272, 224)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_17_14" unique_id=865670645]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_17_14" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(195, 103, 48, 38)
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_17_14" unique_id=2039262365]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_17_14" unique_id=1510501997]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_17_14/Basket" unique_id=757525632]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_18_14" type="Sprite2D" parent="Plots" unique_id=920362903]
+[node name="Plot_18_14" parent="Plots" unique_id=1842526905 instance=ExtResource("8_ioo17")]
 position = Vector2(288, 224)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_18_14" unique_id=1205376945]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_18_14" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+region_rect = Rect2(195, 103, 53, 38)
+patch_margin_left = 0
+patch_margin_top = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_18_14" unique_id=1038962833]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_18_14" unique_id=158659568]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_18_14/Basket" unique_id=1618837487]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_21_13" type="Sprite2D" parent="Plots" unique_id=607255559]
+[node name="Plot_21_13" parent="Plots" unique_id=58140995 instance=ExtResource("8_ioo17")]
 position = Vector2(336, 208)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_13" unique_id=450945238]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_21_13" index="3" unique_id=2113071951]
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(192, 100, 51, 35)
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_21_13" unique_id=877593562]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_13" unique_id=1325120482]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_13/Basket" unique_id=634223837]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_22_13" type="Sprite2D" parent="Plots" unique_id=1802261465]
+[node name="Plot_22_13" parent="Plots" unique_id=1091897026 instance=ExtResource("8_ioo17")]
 position = Vector2(352, 208)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_13" unique_id=862259165]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_22_13" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_right = 16.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 48, 35)
+patch_margin_left = 0
+patch_margin_right = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_22_13" unique_id=1122171790]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_13" unique_id=2079675107]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_13/Basket" unique_id=1396853971]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_23_13" type="Sprite2D" parent="Plots" unique_id=299578219]
+[node name="Plot_23_13" parent="Plots" unique_id=767309894 instance=ExtResource("8_ioo17")]
 position = Vector2(368, 208)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_13" unique_id=366488233]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_23_13" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_bottom = 16.0
+region_rect = Rect2(195, 100, 53, 35)
+patch_margin_left = 0
+patch_margin_bottom = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_23_13" unique_id=769414506]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_13" unique_id=1561841036]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_13/Basket" unique_id=1899622699]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_21_14" type="Sprite2D" parent="Plots" unique_id=1069783692]
+[node name="Plot_21_14" parent="Plots" unique_id=507924387 instance=ExtResource("8_ioo17")]
 position = Vector2(336, 224)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_21_14" unique_id=602762301]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_21_14" index="3" unique_id=2113071951]
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(192, 103, 51, 38)
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_21_14" unique_id=976208203]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_21_14" unique_id=984183346]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_21_14/Basket" unique_id=1242893532]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_22_14" type="Sprite2D" parent="Plots" unique_id=1974842847]
+[node name="Plot_22_14" parent="Plots" unique_id=1647162951 instance=ExtResource("8_ioo17")]
 position = Vector2(352, 224)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_22_14" unique_id=333116978]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
+[node name="Border" parent="Plots/Plot_22_14" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 16.0
+region_rect = Rect2(195, 103, 48, 38)
+patch_margin_left = 0
+patch_margin_top = 0
+patch_margin_right = 0
 
-[node name="Status" type="Sprite2D" parent="Plots/Plot_22_14" unique_id=781486527]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_22_14" unique_id=782174599]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_22_14/Basket" unique_id=290631579]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
-
-[node name="Plot_23_14" type="Sprite2D" parent="Plots" unique_id=520640243]
+[node name="Plot_23_14" parent="Plots" unique_id=1602425578 instance=ExtResource("8_ioo17")]
 position = Vector2(368, 224)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
 
-[node name="Crop" type="Sprite2D" parent="Plots/Plot_23_14" unique_id=1569062489]
-visible = false
-texture = ExtResource("7_70uel")
-centered = false
-region_enabled = true
-region_rect = Rect2(16, 96, 16, 16)
-
-[node name="Status" type="Sprite2D" parent="Plots/Plot_23_14" unique_id=1573820810]
-visible = false
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(128, 136, 16, 16)
-
-[node name="Basket" type="Sprite2D" parent="Plots/Plot_23_14" unique_id=922046689]
-visible = false
-position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("8_hiqwa")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Plots/Plot_23_14/Basket" unique_id=1856247991]
-show_behind_parent = true
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
+[node name="Border" parent="Plots/Plot_23_14" index="3" unique_id=2113071951]
+offset_left = 0.0
+offset_top = 0.0
+region_rect = Rect2(195, 103, 53, 38)
+patch_margin_left = 0
+patch_margin_top = 0
 
 [node name="Bank" type="Sprite2D" parent="Plots" unique_id=106768669]
 visible = false
@@ -9312,3 +8112,43 @@ libraries/ = SubResource("AnimationLibrary_ikiii")
 
 [node name="Swimming" type="AnimationPlayer" parent="." unique_id=1995700189]
 libraries/ = SubResource("AnimationLibrary_wse8f")
+
+[node name="Rules" type="Node2D" parent="." unique_id=422219408]
+visible = false
+
+[node name="Elevation" type="TileMapLayer" parent="Rules" unique_id=580411503]
+tile_map_data = PackedByteArray("AAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAVAAMAAAAAAAAAAAAWAAMAAAAAAAAAAAAXAAMAAAAAAAAAAAAYAAMAAAAAAAAAAAAZAAMAAAAAAAAAAAAaAAMAAAAAAAAAAAAbAAMAAAAAAAAAAAAcAAMAAAAAAAAAAAAdAAMAAAAAAAAAAAAeAAMAAAAAAAAAAAAfAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAZAAQAAAAAAAAAAAAaAAQAAAAAAAAAAAAbAAQAAAAAAAAAAAAcAAQAAAAAAAAAAAAdAAQAAAAAAAAAAAAeAAQAAAAAAAAAAAAfAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAUAAUAAAAAAAAAAAAVAAUAAAAAAAAAAAAWAAUAAAAAAAAAAAAXAAUAAAAAAAAAAAAYAAUAAAAAAAAAAAAZAAUAAAAAAAAAAAAaAAUAAAAAAAAAAAAbAAUAAAAAAAAAAAAcAAUAAAAAAAAAAAAdAAUAAAAAAAAAAAAeAAUAAAAAAAAAAAAfAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAUAAYAAAAAAAAAAAAVAAYAAAAAAAAAAAAWAAYAAAAAAAAAAAAXAAYAAAAAAAAAAAAYAAYAAAAAAAAAAAAZAAYAAAAAAAAAAAAaAAYAAAAAAAAAAAAbAAYAAAAAAAAAAAAcAAYAAAAAAAAAAAAdAAYAAAAAAAAAAAAeAAYAAAAAAAAAAAAfAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAUAAcAAAAAAAAAAAAVAAcAAAAAAAAAAAAWAAcAAAAAAAAAAAAXAAcAAAAAAAAAAAAYAAcAAAAAAAAAAAAZAAcAAAAAAAAAAAAaAAcAAAAAAAAAAAAbAAcAAAAAAAAAAAAcAAcAAAAAAAAAAAAdAAcAAAAAAAAAAAAeAAcAAAAAAAAAAAAfAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAAAAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAAAAAAaAAgAAAAAAAAAAAAbAAgAAAAAAAAAAAAcAAgAAAAAAAAAAAAdAAgAAAAAAAAAAAAeAAgAAAAAAAAAAAAfAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAUAAkAAAAAAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAAAAAAAAAAXAAkAAAAAAAAAAAAYAAkAAAAAAAAAAAAZAAkAAAAAAAAAAAAaAAkAAAAAAAAAAAAbAAkAAAAAAAAAAAAcAAkAAAAAAAAAAAAdAAkAAAAAAAAAAAAeAAkAAAAAAAAAAAAfAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAAAAAAAAAAZAAoAAAAAAAAAAAAaAAoAAAAAAAAAAAAbAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAdAAoAAAAAAAAAAAAeAAoAAAAAAAAAAAAfAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAAAAAAAAAAXAAsAAAAAAAAAAAAYAAsAAAAAAAAAAAAZAAsAAAAAAAAAAAAaAAsAAAAAAAAAAAAbAAsAAAAAAAAAAAAcAAsAAAAAAAAAAAAdAAsAAAAAAAAAAAAeAAsAAAAAAAAAAAAfAAsAAAAAAAAAAAAFAAwAAAABAAAAAAAGAAwAAAABAAAAAAAHAAwAAAABAAAAAAAIAAwAAAABAAAAAAAJAAwAAAABAAAAAAAKAAwAAAABAAAAAAALAAwAAAABAAAAAAAMAAwAAAABAAAAAAANAAwAAAABAAAAAAAOAAwAAAABAAAAAAAPAAwAAAABAAAAAAAQAAwAAAABAAAAAAARAAwAAAABAAAAAAASAAwAAAABAAAAAAATAAwAAAABAAAAAAAUAAwAAAABAAAAAAAVAAwAAAABAAAAAAAWAAwAAAABAAAAAAAXAAwAAAABAAAAAAAYAAwAAAABAAAAAAAZAAwAAAABAAAAAAAaAAwAAAABAAAAAAAbAAwAAAABAAAAAAAcAAwAAAABAAAAAAAdAAwAAAABAAAAAAAeAAwAAAABAAAAAAAfAAwAAAABAAAAAAAFAA0AAAABAAAAAAAGAA0AAAABAAAAAAAHAA0AAAABAAAAAAAIAA0AAAABAAAAAAAJAA0AAAABAAAAAAAKAA0AAAABAAAAAAALAA0AAAABAAAAAAAMAA0AAAABAAAAAAANAA0AAAABAAAAAAAOAA0AAAABAAAAAAAPAA0AAAABAAAAAAAQAA0AAAABAAAAAAARAA0AAAABAAAAAAASAA0AAAABAAAAAAATAA0AAAABAAAAAAAUAA0AAAABAAAAAAAVAA0AAAABAAAAAAAWAA0AAAABAAAAAAAXAA0AAAABAAAAAAAYAA0AAAABAAAAAAAZAA0AAAABAAAAAAAaAA0AAAABAAAAAAAbAA0AAAABAAAAAAAcAA0AAAABAAAAAAAdAA0AAAABAAAAAAAeAA0AAAABAAAAAAAfAA0AAAABAAAAAAAFAA4AAAABAAAAAAAGAA4AAAABAAAAAAAHAA4AAAABAAAAAAAIAA4AAAABAAAAAAAJAA4AAAABAAAAAAAKAA4AAAABAAAAAAALAA4AAAABAAAAAAAMAA4AAAABAAAAAAANAA4AAAABAAAAAAAOAA4AAAABAAAAAAAPAA4AAAABAAAAAAAQAA4AAAABAAAAAAARAA4AAAABAAAAAAASAA4AAAABAAAAAAATAA4AAAABAAAAAAAUAA4AAAABAAAAAAAVAA4AAAABAAAAAAAWAA4AAAABAAAAAAAXAA4AAAABAAAAAAAYAA4AAAABAAAAAAAZAA4AAAABAAAAAAAaAA4AAAABAAAAAAAbAA4AAAABAAAAAAAcAA4AAAABAAAAAAAdAA4AAAABAAAAAAAeAA4AAAABAAAAAAAfAA4AAAABAAAAAAAFAA8AAAABAAAAAAAGAA8AAAABAAAAAAAHAA8AAAABAAAAAAAIAA8AAAABAAAAAAAJAA8AAAABAAAAAAAKAA8AAAABAAAAAAALAA8AAAABAAAAAAAMAA8AAAABAAAAAAANAA8AAAABAAAAAAAOAA8AAAABAAAAAAAPAA8AAAABAAAAAAAQAA8AAAABAAAAAAARAA8AAAABAAAAAAASAA8AAAABAAAAAAATAA8AAAABAAAAAAAUAA8AAAABAAAAAAAVAA8AAAABAAAAAAAWAA8AAAABAAAAAAAXAA8AAAABAAAAAAAYAA8AAAABAAAAAAAZAA8AAAABAAAAAAAaAA8AAAABAAAAAAAbAA8AAAABAAAAAAAcAA8AAAABAAAAAAAdAA8AAAABAAAAAAAeAA8AAAABAAAAAAAfAA8AAAABAAAAAAAFABAAAAABAAAAAAAGABAAAAABAAAAAAAHABAAAAABAAAAAAAIABAAAAABAAAAAAAJABAAAAABAAAAAAAKABAAAAABAAAAAAALABAAAAABAAAAAAAMABAAAAABAAAAAAANABAAAAABAAAAAAAOABAAAAABAAAAAAAPABAAAAABAAAAAAAQABAAAAABAAAAAAARABAAAAABAAAAAAASABAAAAABAAAAAAATABAAAAABAAAAAAAUABAAAAABAAAAAAAVABAAAAABAAAAAAAWABAAAAABAAAAAAAXABAAAAABAAAAAAAYABAAAAABAAAAAAAZABAAAAABAAAAAAAaABAAAAABAAAAAAAbABAAAAABAAAAAAAcABAAAAABAAAAAAAdABAAAAABAAAAAAAeABAAAAABAAAAAAAfABAAAAABAAAAAAAFABEAAAABAAAAAAAGABEAAAABAAAAAAAHABEAAAABAAAAAAAIABEAAAABAAAAAAAJABEAAAABAAAAAAAKABEAAAABAAAAAAALABEAAAABAAAAAAAMABEAAAABAAAAAAANABEAAAABAAAAAAAOABEAAAABAAAAAAAPABEAAAABAAAAAAAQABEAAAABAAAAAAARABEAAAABAAAAAAASABEAAAABAAAAAAATABEAAAABAAAAAAAUABEAAAABAAAAAAAVABEAAAABAAAAAAAWABEAAAABAAAAAAAXABEAAAABAAAAAAAYABEAAAABAAAAAAAZABEAAAABAAAAAAAaABEAAAABAAAAAAAbABEAAAABAAAAAAAcABEAAAABAAAAAAAdABEAAAABAAAAAAAeABEAAAABAAAAAAAfABEAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_k3n1d")
+
+[node name="Obstacles" type="TileMapLayer" parent="Rules" unique_id=2129219519]
+tile_map_data = PackedByteArray("AAAFAAMAAAACAAAAAAAGAAMAAAACAAAAAAAHAAMAAAACAAAAAAAIAAMAAAACAAAAAAAJAAMAAAACAAAAAAAKAAMAAAACAAAAAAALAAMAAAACAAAAAAAZAAMAAAACAAAAAAAaAAMAAAACAAAAAAAbAAMAAAACAAAAAAAcAAMAAAACAAAAAAAdAAMAAAACAAAAAAAFAAQAAAACAAAAAAAGAAQAAAACAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAZAAQAAAACAAAAAAAaAAQAAAACAAAAAAAbAAQAAAACAAAAAAAcAAQAAAACAAAAAAAdAAQAAAACAAAAAAAFAAUAAAACAAAAAAAGAAUAAAACAAAAAAAHAAUAAAACAAAAAAAIAAUAAAACAAAAAAAJAAUAAAACAAAAAAAKAAUAAAACAAAAAAALAAUAAAACAAAAAAAZAAUAAAACAAAAAAAaAAUAAAACAAAAAAAbAAUAAAACAAAAAAAcAAUAAAACAAAAAAAdAAUAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAACAAAAAAAHAAYAAAACAAAAAAAIAAYAAAACAAAAAAAJAAYAAAACAAAAAAAKAAYAAAACAAAAAAALAAYAAAACAAAAAAAPAAYAAAACAAAAAAAQAAYAAAACAAAAAAARAAYAAAACAAAAAAASAAYAAAACAAAAAAATAAYAAAACAAAAAAAUAAYAAAACAAAAAAAVAAYAAAACAAAAAAAWAAYAAAACAAAAAAAXAAYAAAACAAAAAAAYAAYAAAACAAAAAAAZAAYAAAACAAAAAAAaAAYAAAACAAAAAAAbAAYAAAACAAAAAAAcAAYAAAACAAAAAAAdAAYAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAcAAAACAAAAAAAFAAoAAAACAAAAAAAGAAoAAAACAAAAAAAHAAoAAAACAAAAAAAIAAoAAAACAAAAAAAJAAoAAAACAAAAAAAFAAsAAAACAAAAAAAGAAsAAAACAAAAAAAHAAsAAAACAAAAAAAIAAsAAAACAAAAAAAJAAsAAAACAAAAAAAFAAwAAAACAAAAAAAGAAwAAAACAAAAAAAHAAwAAAACAAAAAAAIAAwAAAACAAAAAAAJAAwAAAACAAAAAAAfAA0AAAACAAAAAAAPABAAAAACAAAAAAAQABAAAAACAAAAAAARABAAAAACAAAAAAASABAAAAACAAAAAAATABAAAAACAAAAAAAUABAAAAACAAAAAAAVABAAAAACAAAAAAAWABAAAAACAAAAAAAXABAAAAACAAAAAAAYABAAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_k3n1d")
+
+[node name="Protected" type="TileMapLayer" parent="Rules" unique_id=461158183]
+tile_map_data = PackedByteArray("AAAIAAgAAAADAAAAAAAHAA0AAAADAAAAAAAeAA0AAAADAAAAAAATAA0AAAADAAAAAAAKABEAAAADAAAAAAAbABEAAAADAAAAAAAKABIAAAADAAAAAAALABIAAAADAAAAAAALABMAAAADAAAAAAA=")
+tile_set = SubResource("TileSet_k3n1d")
+
+[editable path="Plots/Plot_16_8"]
+[editable path="Plots/Plot_17_8"]
+[editable path="Plots/Plot_18_8"]
+[editable path="Plots/Plot_16_9"]
+[editable path="Plots/Plot_17_9"]
+[editable path="Plots/Plot_18_9"]
+[editable path="Plots/Plot_21_8"]
+[editable path="Plots/Plot_22_8"]
+[editable path="Plots/Plot_23_8"]
+[editable path="Plots/Plot_21_9"]
+[editable path="Plots/Plot_22_9"]
+[editable path="Plots/Plot_23_9"]
+[editable path="Plots/Plot_16_13"]
+[editable path="Plots/Plot_17_13"]
+[editable path="Plots/Plot_18_13"]
+[editable path="Plots/Plot_16_14"]
+[editable path="Plots/Plot_17_14"]
+[editable path="Plots/Plot_18_14"]
+[editable path="Plots/Plot_21_13"]
+[editable path="Plots/Plot_22_13"]
+[editable path="Plots/Plot_23_13"]
+[editable path="Plots/Plot_21_14"]
+[editable path="Plots/Plot_22_14"]
+[editable path="Plots/Plot_23_14"]

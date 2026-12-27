@@ -2,17 +2,17 @@
 
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-04 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-05 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Chơi bản Windows P1a-04** · Giải nén gói cục bộ `build/P1a-04/NongTraiChill-P1a-04-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
+**Chơi bản Windows P1a-05** · Giải nén gói cục bộ `build/P1a-05/NongTraiChill-P1a-05-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
 
-**Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn lưu ở `user://farm-p1a` (v6). Nếu muốn quay lại P1a-03, hãy sao lưu thư mục này trước khi chơi. P1a-04 đọc được v5 và ghi v6 từ lần lưu tiếp theo. P1a-03 không đọc được v6. [P0-15](P0-15.md) và hai vườn thử vẫn dùng `user://farm` riêng. [Chi tiết lịch, lưu và phục hồi](P1a.md).
+**Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn nằm ở `user://farm-p1a`. P1a-05 đọc v5, v6 và ghi v7 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-04, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v7. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
 
 ## Chạy từ mã nguồn
 
 1. Mở Godot 4.8 Standard và chọn **Import** → [game/project.godot](game/project.godot).
 2. Chờ Godot nhập tài nguyên rồi bấm **F5**. Dự án dùng GDScript và trình dựng hình Compatibility.
-3. Dùng WASD hoặc mũi tên để đi, E tương tác với đích phía trước, Tab mở túi, Esc đóng bảng.
+3. Đi bằng WASD hoặc mũi tên, kể cả trên cây và luống ngập. Giữ **Shift** rồi nhấn hướng để quay tại chỗ ngoài sân. Viền vàng đánh dấu ô liền kề sẽ nhận thao tác. E tương tác, Tab mở túi và Esc đóng bảng.
 4. Mặc định tay không. Nhấn 0 để cất dụng cụ. Đứng cạnh đất trống và quay về phía ô. Chọn cuốc bằng 1, bấm Space. Bấm E để chọn hạt, ↑/↓ để đổi loại và Enter để gieo. Chọn bình bằng 2, bấm Space để tưới. Bấm E xem dự báo hoặc thu cây có giỏ. Xem [hướng dẫn trồng cây](P0-07.md).
 5. Tại sạp, nhấn E, dùng ↑/↓ chọn hàng và ←/→ đổi số lượng. Enter xác nhận, Esc hủy. Xem [cách thử vụ đầu](P0-05.md).
 
@@ -32,7 +32,7 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-04 chơi
 
 Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
 
-## Kiểm tra P1a-04 và hồi quy P0
+## Kiểm tra P1a-05 và hồi quy P0
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -54,9 +54,10 @@ godot --headless --path game --script res://tests/editor.gd
 godot --headless --path game --script res://tests/actions.gd
 godot --headless --path game --script res://tests/p1a.gd
 godot --headless --path game --script res://tests/weather.gd
+godot --headless --path game --script res://tests/land.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 16 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 17 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 

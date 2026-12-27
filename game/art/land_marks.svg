@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" viewBox="0 0 64 16" shape-rendering="crispEdges">
+  <!-- Bờ cao, bãi thấp, vật cản, lối bảo vệ. Chỉ dùng để tô lớp quy hoạch. -->
+  <path fill="#f7b34a" fill-opacity=".65" d="M0 0h16v16H0z"/>
+  <path fill="#733d15" d="M3 10h2V8h2V6h2v2h2v2h2v2h-3v-2H8V9H7v1H6v2H3z"/>
+  <path fill="#43d9f1" fill-opacity=".65" d="M16 0h16v16H16z"/>
+  <path fill="#104d77" d="M19 5h3v2h2v1h1V7h1V5h3v2h-2v2h-2v2h-2V9h-2V7h-2z"/>
+  <path fill="#c13141" fill-opacity=".88" d="M32 0h16v16H32z"/>
+  <path stroke="#fff4df" stroke-width="2" d="M35 3l10 10m0-10L35 13"/>
+  <path fill="#34554b" fill-opacity=".88" d="M48 0h16v16H48z"/>
+  <path fill="#c9ff95" d="M50 7h12v2H50zM51 4h10v1H51zM51 11h10v1H51z"/>
+</svg>

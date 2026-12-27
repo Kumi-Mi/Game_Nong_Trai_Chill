@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/details.png" id="1_w1p4b"]
+[ext_resource type="Script" path="res://plot.gd" id="2_c2jwi"]
+[ext_resource type="Texture2D" path="res://art/plants.png" id="3_bhrig"]
+[ext_resource type="Texture2D" path="res://art/basket.png" id="4_lbukb"]
+
+[sub_resource type="Animation" id="Animation_1oo2w"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Basket:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_osdy5"]
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Basket:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xqdsx"]
+_data = {
+&"RESET": SubResource("Animation_1oo2w"),
+&"float": SubResource("Animation_osdy5")
+}
+
+[node name="Plot" type="Sprite2D" unique_id=21268657]
+texture = ExtResource("1_w1p4b")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+script = ExtResource("2_c2jwi")
+
+[node name="Crop" type="Sprite2D" parent="." unique_id=1065351352]
+visible = false
+texture = ExtResource("3_bhrig")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
+
+[node name="Status" type="Sprite2D" parent="." unique_id=1546898836]
+visible = false
+texture = ExtResource("1_w1p4b")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 136, 16, 16)
+
+[node name="Basket" type="Sprite2D" parent="." unique_id=487907560]
+visible = false
+position = Vector2(7, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_lbukb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Backing" type="Sprite2D" parent="Basket" unique_id=523903484]
+show_behind_parent = true
+texture = ExtResource("1_w1p4b")
+centered = false
+region_enabled = true
+region_rect = Rect2(232, 32, 16, 16)
+
+[node name="Border" type="NinePatchRect" parent="." unique_id=2113071951]
+show_behind_parent = true
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 21.0
+offset_bottom = 22.0
+texture = ExtResource("1_w1p4b")
+region_rect = Rect2(192, 100, 56, 41)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 5
+patch_margin_bottom = 6
+
+[node name="Pulse" type="AnimationPlayer" parent="." unique_id=1437493098]
+callback_mode_process = 2
+libraries/ = SubResource("AnimationLibrary_xqdsx")

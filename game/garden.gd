@@ -1,5 +1,6 @@
 extends RefCounted
 const Calendar := preload("res://calendar.gd")
+const Land := preload("res://land.gd")
 ## Tọa độ ô cũng là định danh của đích trong bản đồ bờ nhà.
 const HOME := Vector2i(8, 7)
 const MARKET := Vector2i(7, 12)
@@ -17,6 +18,8 @@ const STAGES := {&"carrot": 1, &"cabbage": 2}
 const SPRING_YIELD := {&"carrot": 3, &"cabbage": 2}
 
 var calendar := Calendar.new()
+var land: Land
+var walk_plots := false
 var plots: Dictionary[Vector2i, Plot] = {}
 var targets: Dictionary[Vector2i, String] = {
 	HOME: "Cửa nhà", MARKET: "Sạp Dì Mận", GATE: "Cống điều tiết", FISHING: "Cầu tre"
@@ -42,8 +45,25 @@ func _init() -> void:
 		cabbage.crop = &"cabbage"
 		cabbage.watered = true
 
+func use_land(layout: Land) -> void:
+	land = layout
+	for p in plots:
+		plots[p].lowland = land.is_low(p)
+		targets[p] = "Bãi thấp" if plots[p].lowland else "Bờ cao"
+
+func lowland_count() -> int:
+	var count := 0
+	for plot in plots.values():
+		count += int(plot.lowland)
+	return count
+
 func can_walk(p: Vector2i) -> bool:
-	if targets.has(p) or COTTAGE.has_point(p) or STALL.has_point(p) or WOODS.has_point(p):
+	if targets.has(p) and not (walk_plots and plots.has(p)):
+		return false
+	if land:
+		return land.can_walk(p, PIER.has_point(p))
+	# Bản P0 không có lớp quy hoạch.
+	if COTTAGE.has_point(p) or STALL.has_point(p) or WOODS.has_point(p):
 		return false
 	for fence: Rect2i in FENCES:
 		if fence.has_point(p):
@@ -66,7 +86,7 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 	match p:
 		HOME: return "Đến giường để xem lịch và ngủ"
 		MARKET: return "Quầy rau, cá và hạt giống"
-		GATE: return "Cống điều tiết nước cho 12 ô bãi thấp"
+		GATE: return "Cống điều tiết nước cho %d ô bãi thấp" % lowland_count()
 		FISHING: return "Điểm câu cá ở cuối cầu tre"
 	if not plots.has(p):
 		return ""

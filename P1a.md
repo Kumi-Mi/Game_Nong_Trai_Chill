@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-04.** Mỗi vườn có lịch thời tiết theo mùa. Nhấn Esc khi đang đi lại hoặc mở bảng giường để xem hai ngày tiếp theo.
+**Đã hoàn thành P1a-05.** Có thể đi xuyên cả 24 luống. Giữ Shift rồi nhấn hướng để quay tại chỗ ngoài sân. [Cách chỉnh bản đồ](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -36,7 +36,7 @@ Quyết định mới thay phương án chuyển dữ liệu của P1a-00. Bản
 
 - **Chơi mới** mở vườn lúc 06:00 ngày 1 mùa Xuân với 24 ô, 40 xu và 2 hạt cà rốt. Khi đã có vườn, bảng xác nhận mặc định chọn **Hủy**. Esc cũng hủy. Chỉ vào sân khi ghi thành công.
 - **Tiếp tục** mở vườn P1a và tính thời gian nghỉ. Khi chưa có bản lưu, nút này bị khóa. Mở menu rồi thoát hoặc hủy đặt lại không thay đổi tệp.
-- **Lưu riêng** trong `user://farm-p1a` với `farm.json` và `previous.json`, phiên bản 6. Nếu tệp chính hỏng, chọn Tiếp tục để xem đề nghị phục hồi. Khi cả hai hỏng, game đề nghị giữ riêng tệp hỏng rồi tạo mới. Sai phiên bản hoặc sai vườn sẽ chặn ghi. [Bản P0-15](P0-15.md) vẫn dùng `user://farm` và hai mẫu riêng.
+- **Lưu riêng** trong `user://farm-p1a` với `farm.json` và `previous.json`, phiên bản 7. Nếu tệp chính hỏng, chọn Tiếp tục để xem đề nghị phục hồi. Khi cả hai hỏng, game đề nghị giữ riêng tệp hỏng rồi tạo mới. Sai phiên bản hoặc sai vườn sẽ chặn ghi. [Bản P0-15](P0-15.md) vẫn dùng `user://farm` và hai mẫu riêng.
 - **Chơi dài ngày** với ngày 1 trời êm, ngày 2 mưa lớn, từ ngày 3 theo lịch từng mùa. Sau đêm 2 có thể thu hoạch, bán rau và gieo tiếp. Cống và lượt thưởng câu ruộng được đặt lại. Ngày 8 sang Hạ, 15 sang Thu, 22 sang Đông và 29 là ngày 1 tháng 2 mùa Xuân. Giá và sản lượng cơ sở vẫn theo P0.
 
 ## 4. Thiết kế đất chỉnh được trong Godot 2D
@@ -50,7 +50,7 @@ Quyết định mới thay phương án chuyển dữ liệu của P1a-00. Bản
 | Cả 24 ô gốc đều ngoài vùng đệm và đường | Có thể lấp rồi mở lại trên bố cục hiện tại. Kiểm lại nếu sửa bản đồ. |
 | (17,10), (22,10), (17,12), (22,12) | Nếu luống vẫn chặn đường, chỉ thêm một trong bốn ô này đã bịt mặt thao tác cuối của luống cạnh nó. Kiểm thử đi xuyên luống, đứng trên ô mới và thu ô kế bên. |
 
-**Quy trình cho người chỉnh bản đồ.** Giữ Terrain, Water và Paths. Đề xuất thêm các lớp TileMapLayer đánh dấu vùng đất, vật cản cố định và lối cần bảo vệ trong `world.tscn`. Tô loại đất cao/thấp và lưu vực bằng ô đánh dấu trên lớp riêng. Có thể bật lớp này trong editor, ẩn khi chơi. Dùng một ô ở chân mỗi thân cây khai thác làm điểm đặt. Cây trang trí ngoài vùng chơi vẫn có thể kéo tự do. Không tự chuyển 105 sprite cây trang trí thành 105 nguồn gỗ. Kiểm tra riêng khu phía tây trên bản vẽ và WOODS ở (25,3) trên lưới thực tế trước khi chọn khoảnh rừng đầu tiên.
+**Quy trình cho người chỉnh bản đồ.** Giữ Terrain, Water và Paths. P1a-05 đọc ba lớp dưới `Rules` trong `world.tscn`. Tô cao độ trên Elevation, vật cản trên Obstacles và lối cần bảo vệ trên Protected. Toàn bộ đất hiện thuộc lưu vực cống nhà. Các lớp này ẩn khi chơi. Phần rừng sẽ làm ở P1a-07. Dùng một ô ở chân mỗi thân cây khai thác làm điểm đặt. Cây trang trí ngoài vùng chơi vẫn có thể kéo tự do. Không tự chuyển 105 sprite cây trang trí thành 105 nguồn gỗ. Kiểm tra riêng khu phía tây trên bản vẽ và WOODS ở (25,3) trên lưới thực tế trước khi chọn khoảnh rừng đầu tiên.
 
 - Khi nạp, đọc các ô đánh dấu thành dữ liệu dùng chung cho di chuyển, xem trước, thao tác và kiểm tra save. Cấu hình tĩnh do bản đồ quản lý. Bản lưu ghi mã bố cục, tọa độ và trạng thái thay đổi. Khi bố cục mới xung đột với bản cũ, nêu ô lỗi và giữ nguyên tệp.
 - Dữ liệu động phân biệt đất thường, luống, đang hồi cỏ và cây rừng. Ghi tập luống thực tế kể cả luống chưa xới, mốc hoàn thành hồi cỏ, cây đã chặt và cây mới trồng. Không nạp lại 24 ô mặc định mỗi lần mở. Kiểm tra tọa độ trùng, ngoài vùng, lấn công trình, vị trí người chơi và trạng thái xung đột. Giữ giới hạn đọc 1 MiB, đo kích thước khi vườn đầy.
@@ -87,7 +87,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 02 | Lưu riêng, tải và khôi phục P1a | Thử ghi lỗi, khôi phục có xác nhận và chặn bản không tương thích. |
 | [x] 03 | Chơi tiếp sau đêm 2 và đổi mùa mỗi 7 ngày | Thu, bán rau ngày 3, mở lại ngày 4, kiểm tra lịch đến ngày 29. |
 | [x] 04 | Lịch mùa, dự báo hai ngày, trời êm, hạn, mưa lớn, rét | Kiểm tra bốn ranh giới mùa, dự báo qua tháng, hai ngày đầu êm rồi mưa, tải lại không bốc lại thời tiết. Mưa ngoài ngày 2 vẫn mở cống. Hạn và rét phải có cách chăm rõ ràng. |
-| [ ] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
+| [x] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
 | [ ] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
 | [ ] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
 | [ ] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
@@ -127,4 +127,12 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 
 [Test thời tiết](game/tests/weather.gd) kiểm tra 20 mã vườn trong 3 tháng, dự báo qua mùa và tháng, cống sau ngày 2, chăm khi nghỉ, phủ rơm theo hoạt ảnh, lỗi ghi và đọc v5. Gói Windows cục bộ ở `build/P1a-04/NongTraiChill-P1a-04-Windows-x64.zip`.
 
-Tiếp theo là P1a-05, gồm lớp địa hình, luống mẫu và đi xuyên luống.
+## 8. P1a-05 · Đứng trên luống
+
+- Cả 24 ô dùng chung [plot.tscn](game/plot.tscn). Cây, dấu chăm, viền và giỏ ở trong scene. Chỉ giỏ đang hiện mới được cập nhật hoạt ảnh. Tạm dừng hoặc mở bảng sẽ dừng cả giỏ.
+- Có 317 ô đi tới được trên bản đồ gốc, gồm 24 luống, cả khi đã gieo hoặc đang ngập. Đi qua giữ nguyên cây. Đứng cạnh, giữ Shift và bấm hướng để quay. Nếu đang đi, nhân vật hoàn tất bước hiện tại rồi quay.
+- Đất từ y = 12 về phía nam là bãi thấp. Cả hai cao độ thuộc cống nhà. Lớp Water chặn bước chân ngoài cầu. Nhà, sạp, rừng, hàng rào và cống có dấu cản. Ô đường và lối được bảo vệ vẫn đi được.
+- V7 có mã bố cục `home-1`, lưu được vị trí đứng trên luống. Vẫn đọc v5 và v6. Nếu luống lệch lưới, mất ô hoặc bị cản, hoặc vị trí đã lưu bị chặn, xem tọa độ trên menu và sửa bản đồ trước khi tiếp tục. Bản cũ không đọc được v7.
+- [Test địa hình](game/tests/land.gd) kiểm tra lối vào từ bốn ô ở mục 4, chuyển hướng, thu hoạch, cuốc, đóng mở, chỉnh dấu trên lớp, va chạm và viền khi chạy GPU. Gói cục bộ ở `build/P1a-05/NongTraiChill-P1a-05-Windows-x64.zip`.
+
+Tiếp theo là P1a-06. Chưa có thao tác cào, lấp hoặc hồi cỏ ở P1a-05.

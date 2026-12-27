@@ -2,16 +2,18 @@ extends Node2D
 ## Cảnh lưu sẵn bố cục. Chỉ thay hình trạng thái theo phiên đang chơi.
 const Map := preload("res://garden.gd")
 const Session := preload("res://farm_session.gd")
-const SOILS := {&"dry": 0, &"moist": 1, &"pending": 2, &"flooded": 3, &"cold": 1, &"covered": 1, &"hardy": 1}
-const COLD_ICONS := {&"cold": 0, &"covered": 16, &"hardy": 32}
-const WEATHER := preload("res://art/weather.svg")
-const DETAILS := preload("res://art/details.png")
+const Land := preload("res://land.gd")
+const PlotView := preload("res://plot.gd")
+var _views: Dictionary[Vector2i, PlotView] = {}
+var _baskets: Array[AnimationPlayer] = []
 @onready var ambience: AnimationPlayer = $Ambience
 @onready var swimming: AnimationPlayer = $Swimming
 var board: Map
 var session: Session
+var map_error := ""
 
 func _ready() -> void:
+	$Rules.hide()
 	ambience.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	ambience.play(&"breeze")
 	swimming.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
@@ -20,6 +22,8 @@ func _ready() -> void:
 func advance(delta: float) -> void:
 	ambience.advance(delta)
 	swimming.advance(delta)
+	for pulse in _baskets:
+		pulse.advance(delta)
 
 func lake_at(point: Vector2) -> bool:
 	var water: TileMapLayer = $Water
@@ -29,6 +33,23 @@ func lake_at(point: Vector2) -> bool:
 func bind(active: Session) -> void:
 	session = active
 	board = active.garden
+	if active.continuous:
+		board.use_land(Land.new($Rules/Elevation, $Rules/Obstacles, $Rules/Protected, $Terrain, $Water, $Paths))
+	for view in $Plots.get_children():
+		if view is PlotView:
+			var p := Vector2i(view.position / 16.0)
+			if not board.plots.has(p) or _views.has(p) or view.position != Vector2(p * 16):
+				map_error = "Luống lệch hoặc trùng tại %s." % p
+				continue
+			_views[p] = view
+			view.fit_border(p, board.plots)
+	if board.land:
+		for p in board.plots:
+			if not _views.has(p) or not board.can_walk(p) or board.land.is_reserved(p):
+				map_error = "Kiểm tra luống %s trong bản đồ." % p
+				break
+		if not board.can_walk(Map.HOME + Vector2i.DOWN):
+			map_error = "Lối ra trước cửa (8, 8) bị chặn."
 	refresh()
 
 func refresh() -> void:
@@ -39,26 +60,10 @@ func refresh() -> void:
 	$Gate/Hold.visible = session.gate == &"hold"
 	$Gate/Drain.visible = session.gate == &"drain"
 	$Plots/Bank.visible = session.gate == &"hold"
-	for p: Vector2i in board.plots:
+	_baskets.clear()
+	for p in _views:
+		var view := _views[p]
 		var plot := board.plots[p]
-		var tile: Sprite2D = $Plots.get_node("Plot_%d_%d" % [p.x, p.y])
-		var surface := plot.surface(session.day, session.gate)
-		var index: int = SOILS[surface] + (4 if plot.tilled else 0)
-		tile.region_rect.position.x = index * 16
-		var crop: Sprite2D = tile.get_node("Crop")
-		crop.visible = plot.crop != &""
-		if crop.visible:
-			var stage := 3 if plot.locked_yield > 0 else 1 + plot.progress
-			crop.region_rect.position = Vector2(stage * 16, 0 if plot.crop == &"carrot" else 96)
-		var status: Sprite2D = tile.get_node("Status")
-		if COLD_ICONS.has(surface):
-			tile.self_modulate = Color("b6daff") if surface == &"cold" else Color.WHITE
-			status.visible = crop.visible and plot.locked_yield == 0
-			status.texture = WEATHER
-			status.region_rect.position = Vector2(COLD_ICONS[surface], 0)
-		else:
-			tile.self_modulate = Color.WHITE
-			status.visible = surface == &"flooded" or (surface != &"dry" and plot.locked_yield == 0)
-			status.texture = DETAILS
-			status.region_rect.position = Vector2(112 + SOILS[surface] * 16, 136)
-		tile.get_node("Basket").visible = plot.locked_yield > 0
+		view.refresh(plot, session.day, session.gate)
+		if plot.locked_yield > 0:
+			_baskets.append(view.get_node("Pulse"))

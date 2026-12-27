@@ -32,7 +32,10 @@ var finished := false
 var playable: bool:
 	get:
 		return not finished and elapsed_us < DAY_SECONDS * 1000000
-var continuous: bool
+var continuous: bool:
+	set(value):
+		continuous = value
+		garden.walk_plots = value
 var day_of_month: int:
 	get:
 		return Calendar.day_of_month(day)

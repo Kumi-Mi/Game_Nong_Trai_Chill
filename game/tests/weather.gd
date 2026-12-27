@@ -87,6 +87,7 @@ func _save() -> void:
 	check(not Data.valid(d, Data.P1A), "Chặn cống khi trời êm")
 	d = _record(_day("Rét"))
 	d.version = 5
+	d.erase("layout_id")
 	d.erase("weather_seed")
 	d.erase("calm_until")
 	for row: Dictionary in d.plots:
@@ -95,7 +96,7 @@ func _save() -> void:
 	Data.apply(d, t)
 	check(t.weather == "Trời êm", "V5 giữ nguyên ngày đang chơi")
 	var upgraded := _record(t)
-	check(upgraded.version == 6 and Data.valid(upgraded, Data.P1A), "Lưu lại thành v6")
+	check(upgraded.version == 7 and Data.valid(upgraded, Data.P1A), "Lưu lại thành v7")
 	Data.apply(upgraded, s)
 	check(s.weather == t.weather and s.weather_on(s.day + 1) == t.weather_on(t.day + 1), "Giữ dự báo khi nâng bản")
 	upgraded.weather_seed = -1

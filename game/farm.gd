@@ -58,16 +58,20 @@ var _suspended := false
 var _resuming := false
 var _held: Array[Vector2i] = []
 var _remaining := 0.0
+var _turn_after_step := Vector2i.ZERO
 @onready var _rain: Node2D = $Rain
 
 func _ready() -> void:
 	$Ground.bind(session)
 	$Overlay.bind(self)
-	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir), SaveData.P1A if session.continuous else SaveData.WORLD)
+	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir), SaveData.P1A if session.continuous else SaveData.WORLD, board.land)
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
 	if session.continuous:
 		$Overlay.hide()
+		if $Ground.map_error != "":
+			$StartMenu.open(&"blocked", $Ground.map_error)
+			return
 		$StartMenu.start_requested.connect(_start_game)
 		$StartMenu.open(_store.mode, _save_summary())
 		return
@@ -85,6 +89,8 @@ func _save_summary() -> String:
 		&"damaged":
 			return "Tiếp tục để xử lý bản lưu bị hỏng."
 		&"blocked":
+			if _store.map_error != "":
+				return _store.map_error
 			return "Không thể đọc bản lưu. Esc để thoát."
 	return "Mùa Xuân  ·  Ngày 1  ·  40 xu"
 
@@ -427,6 +433,15 @@ func _input(event: InputEvent) -> void:
 	for action: StringName in DIRECTIONS:
 		if event.is_action_pressed(action):
 			var dir: Vector2i = DIRECTIONS[action]
+			if session.continuous and not $Interior.visible and (event.shift_pressed or Input.is_key_pressed(KEY_SHIFT)):
+				_held.clear()
+				if _remaining > 0:
+					_turn_after_step = dir
+				else:
+					notice = ""
+					facing = dir
+					_refresh()
+				return
 			_held.erase(dir)
 			_held.push_back(dir)
 			if _remaining <= 0:
@@ -774,9 +789,13 @@ func _physics_process(delta: float) -> void:
 		if not _held.is_empty():
 			_step(_held.back())
 		else:
+			if _turn_after_step != Vector2i.ZERO:
+				facing = _turn_after_step
+				_turn_after_step = Vector2i.ZERO
 			_refresh()
 
 func _step(dir: Vector2i) -> void:
+	_turn_after_step = Vector2i.ZERO
 	notice = ""
 	facing = dir
 	if ($Interior.can_walk(cell + dir) if $Interior.visible else board.can_walk(cell + dir)):
