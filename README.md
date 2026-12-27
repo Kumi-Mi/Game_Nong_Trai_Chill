@@ -2,9 +2,11 @@
 
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-13 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-15 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-13 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại game sẽ hiện kết quả vườn chính. Hai vườn thử có tệp lưu riêng.
+**Chơi bản Windows P0-15** · Giải nén `build/P0-15/NongTraiChill-P0-15-Windows-x64.zip` rồi mở `NongTraiChill.exe`. [Cách xuất bản và kết quả chơi thử](P0-15.md).
+
+**Bản EXE và Godot dùng chung vườn trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Để giữ vườn cũ, đóng game và sao chép cả [thư mục lưu](P0-06.md) trước khi chơi. P0-15 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Sau đêm 2, mở lại game sẽ hiện kết quả vườn chính. Hai vườn thử có tệp lưu riêng.
 
 ## Chạy từ mã nguồn
 
@@ -28,7 +30,7 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-13 có ha
 
 Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
 
-## Kiểm tra P0-14
+## Kiểm tra P0-15
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -50,7 +52,7 @@ godot --headless --path game --script res://tests/editor.gd
 godot --headless --path game --script res://tests/actions.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 12 phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 14 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 
