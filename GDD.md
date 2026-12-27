@@ -1,0 +1,156 @@
+# Nông Trại Chill · Game Design Document v1.0
+
+[Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Danh sách triển khai và nghiệm thu](P0.md) · [Sơ đồ thế giới dự kiến](BAN-DO.html)
+
+**Mục tiêu P0** — Sau hai ngày ở vườn, người chơi có thể kể vì sao mình mở hoặc giữ cống và đã được gì, mất gì. Đây là bản thử một người trên Windows, chơi ngoại tuyến bằng bàn phím. Bản này quy định luật dùng cho P0. Những chi tiết mang nhãn **thử** là mặc định để đo, chưa có kết quả chơi thực tế.
+
+## 1. Những quyết định đã duyệt
+
+| Quyết định | Hệ quả áp dụng |
+|---|---|
+| A · Hai ngày | Ngày 1 mùa Xuân trời êm. Ngày 2 mưa lớn. Sáng ngày 3 chỉ xem kết quả, không điều khiển, tự bán hoặc tự bắt đầu lại. Có hai tình huống thử độc lập với bản lưu chính. |
+| B · Xả an toàn có điều kiện | Khi mở lại giữa ngày mưa, chỉ tự xả nếu chưa chọn và có cây chưa chín ở bãi thấp sẽ chín nhờ thời gian nghỉ. Tôn trọng hướng đã chốt. |
+| C · Chơi theo nhịp riêng | Được ngủ sớm. Không năng lượng, không chết cây vì nghỉ lâu, không phí duy trì. Mỗi 4 giờ nghỉ hợp lệ cộng một lần lớn, trần chung 8 giờ mỗi ngày game. Chấp nhận người chơi có thể giàu sớm. |
+| Nền tảng và ngân sách | Godot, chibi pixel 2D nhìn từ trên xuống, màu dịu. Một người làm, 0 đồng phát sinh cho bản offline trên máy sẵn có. Không yêu cầu tài khoản, kết nối mạng hay AI để chơi. |
+| Mỹ thuật B–B–B | Nền dịu, trạng thái đất có ký hiệu, nông dân chibi mang nét Việt Nam, tự thiết kế hai icon cá khi làm túi cá. [Kết quả ghép thử](P0-02/KET-QUA.md). |
+
+Phiên bản 1.0 là phiên bản **tài liệu**. Chủ dự án đã duyệt A, B, C và Godot. Các mặc định còn lại kế thừa bản rà soát v0.3 hoặc được ghi rõ là đề xuất. Khi có điểm chưa rõ ảnh hưởng đến code, liệt kê giả định, dừng và hỏi trước khi viết.
+
+## 2. Một buổi ở bến nhà
+
+### G01 · Bản đồ và lần đầu vào game
+
+Ở P0-03 dành chỗ cho rừng phía tây và bến thuyền phía nam. Hai khu này chưa có tương tác. Chỉ dựng cửa nhà, sạp Dì Mận, 24 ô đất trong bốn cụm 3 × 2, cống gỗ, mương và cầu tre. Không cần nội thất. Đứng ở cửa nhà có thể xem lịch và ngủ. Cầu tre là điểm câu miễn phí, luôn mở. Cầu Lau ở bờ đông thuộc P2. [Bản đồ tổng thể](BAN-DO.html) minh họa cả nội dung tương lai.
+
+| Điểm xuất phát lúc 06 giờ ngày 1 | Trạng thái |
+|---|---|
+| Người chơi | 40 xu, 2 hạt cà rốt, cuốc, bình tưới một ô, cần tre. Chưa có rau hay cá trong túi. |
+| Bờ cao từ trái sang phải | 12 ô. Ô đầu đã xới có cà rốt chín, khóa sản lượng 3 củ. 11 ô trống chưa xới. |
+| Bãi thấp từ trái sang phải | 12 ô. Hai ô đầu đã xới có bắp cải 0/2 đã tưới. 10 ô trống chưa xới. |
+| Dì Mận và lịch | Có thể bán ngay. Tại cửa nhà chỉ dự báo ngày mai mưa. Ngày 2 không dự báo thêm. |
+
+**Ngày 1.** Nhổ cà rốt, mang ra sạp, bán hoặc giữ. Gieo và tưới nếu muốn. Thử phao ở cầu tre. Xem thời tiết rồi chủ động ngủ. Không ép hoàn thành hướng dẫn. Không có nhiệm vụ đổi rau lấy hạt trong P0.
+
+**Ngày 2.** Đọc số rau có nguy cơ mất tại cống. Có thể thu cây đã chín trước. Xả để bảo vệ bãi hoặc giữ để câu ở ruộng. Cả hai cách đều được về ngủ và kết thúc bình thường.
+
+**Kết quả sáng ngày 3.** Hiện hướng nước và lý do nếu tự xả, số lượng còn chín trên đất, đồ trong túi, số dư và tiền thưởng câu ruộng đã nhận. Tiền thưởng đã nằm trong số dư. Không cộng giá trị rau chưa bán. Nút về menu giữ nguyên kết quả. Mở lại không chạy đồng hồ hay nhận thêm đồ. Chơi thử lại dùng bản riêng. Không ghi đè bản chính khi chưa xác nhận.
+
+### G02 · Thao tác mặc định để thử
+
+| Phím | Hành động |
+|---|---|
+| WASD hoặc mũi tên | Đi bốn hướng. Chỉ tô viền một đích ở trước mặt trong tầm. |
+| E | Tương tác với đích đang sáng, thu hoạch, chọn hạt trên luống trống đã xới, mở sạp, cống hoặc cửa nhà. |
+| 1, 2, 3 | Chọn cuốc, bình, cần. |
+| Space | Dùng dụng cụ, thả hoặc giật cần. Có lựa chọn giữ nút để hỗ trợ bắt cá. |
+| Tab, Esc | Xem túi. Esc đóng lớp đang mở, hủy lượt câu hoặc tạm dừng khi không còn thao tác. |
+
+Khi mở một bảng, phím điều hướng, xác nhận và hủy chỉ tác động lên bảng đó. Không vừa xác nhận mua vừa dùng công cụ. Các phím có thể thay sau khi chơi thử.
+
+## 3. Luật dùng chung
+
+### G03 · Cây, đất và chợ
+
+| Cây | Hạt mua | Số lần lớn | Sản lượng chăm đủ trên đất thường mùa Xuân | Giá bán mỗi sản phẩm |
+|---|---:|---:|---:|---:|
+| Cà rốt | 8 | 1 | 3 | 6 |
+| Bắp cải | 14 | 2 | 2 | 11 |
+
+1. Cuốc đất trống một lần. Gieo chỉ trừ một hạt khi hợp lệ. Sau thu hoạch giữ luống đã xới. Cây mới có tiến độ, giờ lẻ và số lần thiếu chăm bằng 0. Không thừa hưởng nước tưới của cây cũ. Mưa vẫn cấp nước cho ô không ngập.
+2. Ngày êm, tưới đủ một lần cho cây chưa chín. Ngày mưa bờ cao tự đủ ẩm. Bãi thấp chờ chọn nước, có thể thu cây chín. Muốn gieo mới tại bãi phải xả. Giữ nước thì không gieo mới ở đó đến hết ngày.
+3. Cơ sở là 2 sản phẩm, cộng 1 nếu gieo đúng mùa, trừ 1 mỗi ngày thiếu chăm, tối đa 2 ngày phạt mỗi vụ. Kết quả tối thiểu 1. Trong P0 chỉ cà rốt đúng mùa. Thiếu chăm là khô ngày êm hoặc úng khi giữ. Chỉ xét cây chưa chín, tối đa một lần mỗi cây mỗi ngày. Chín thì khóa số lượng, không héo và không chịu thêm phạt.
+4. Dì Mận mở suốt giờ chơi. Túi cộng dồn theo loại, không giới hạn ô. Cá rô và cá diếc đều bán 8 xu/con. Sạp chỉ bán hai loại hạt, chỉ thu mua rau và cá. Không bán lại hạt hoặc công cụ. Tiền và số lượng là số nguyên không âm. Mua thiếu xu, bán thiếu đồ, hủy hoặc bấm lặp không hợp lệ thì giữ nguyên tài sản. Hết xu vẫn có thể bắt một cá để mua hạt cà rốt.
+
+### G04 · Cống trong ngày mưa
+
+| Chọn | Bãi thấp | Điểm câu | Thưởng |
+|---|---|---|---|
+| Xả | Vừa ẩm, có thể gieo | Cầu tre | Không có thưởng ruộng |
+| Giữ | Cả 12 ô bãi thấp bị ngập, cây chưa chín chịu ảnh hưởng | Cầu tre và bờ ruộng | Chỉ hai lần bắt thành công đầu tiên tại ruộng thêm 5 xu mỗi lần |
+
+Chỉ khóa khi người chơi xác nhận hoặc cơ chế an toàn kích hoạt. Đóng bảng chưa xác nhận vẫn có thể quay lại. Khi đi ngủ chưa chọn thì xả. Hiện trước số sản phẩm chênh lệch sau khi xét cây chín và mức tối thiểu, số ô không thể gieo và thưởng **tối đa**. Không ghi tiền thưởng khi chỉ gạt cống. Không có phù sa trong P0.
+
+**Ví dụ cho bảng cống.** Khi hai ô bắp cải đã được chăm đủ ngày 1 và còn 1/2, xả cho tổng 4 bắp cải, giữ cho 2. Giữ đánh đổi 22 xu giá trị rau để có thể nhận thêm 10 xu. Không cộng giá bán cá khi so với câu cùng số cá ở cầu.
+
+### G05 · Câu cá
+
+- Đứng trên bờ khô, dùng cần tại điểm hợp lệ. Cầu tre không cần mồi mua. Lượt hướng dẫn đầu ở cầu hỗ trợ thành công nếu không hủy. Không có hướng dẫn sinh thưởng ruộng. Hai loài có xác suất bằng nhau, chưa dùng trọng số theo mùa.
+- Thử chờ phao 2–5 giây, cửa sổ giật 1,5 giây hoặc giữ nút hỗ trợ. Phao chìm kèm vòng nước để chơi được khi tắt tiếng. Giữ nguyên điểm câu của lượt đã thả. Lượt trượt hoặc hủy không thêm cá, không trừ thưởng.
+- Bắt thành công ghi một cá vào túi. Nếu đủ điều kiện thưởng ruộng, cập nhật số lượt còn lại và cộng tiền cùng lúc. Bán cá là giao dịch riêng. Thoát khi chưa hoàn tất thì hủy lượt. Chờ phao và cửa sổ giật là thông số thử, không suy ra số giây trung bình mỗi cá.
+
+### G06 · Lịch và thời gian thực
+
+Một ngày từ 06 đến 22 giờ kéo dài 12 phút hoạt động. Hai ngày đủ giờ là 24 phút chưa kể menu. Mục tiêu thử nhanh 10–15 phút có ngủ sớm. Túi, cửa hàng, bảng cống, lịch, menu tạm dừng và mất tiêu điểm dừng cả lịch và phao. Máy ngủ rồi tiếp tục cùng phiên không được cộng bù. Tại 22 giờ ngừng nhận việc mới, cho lượt phao đang chạy kết thúc trong thời hạn rồi về nhà miễn phí. Không tính hai lần nếu bấm ngủ đúng thời điểm này.
+
+**Khi ngủ hoặc hết ngày.** Chốt cống còn bỏ ngỏ nếu mưa → xét chăm theo ngày cũ → cộng 1 lần lớn cho từng cây chưa chín → khóa sản lượng cây vừa chín → chuyển ngày và đặt lại trạng thái ngày. Giữ giờ lẻ trên cây còn lớn. Sau ngày 2, đóng lịch ở trang kết quả. Không sinh ngày chơi thứ ba.
+
+**Khi mở lại thế giới đã đóng.** Chỉ tính khoảng vắng hợp lệ, tối đa phần còn lại của 8 giờ chung cho ngày đó. Mỗi cây đang lớn nhận cùng khoảng hợp lệ, cộng với giờ lẻ riêng. Đủ 4 giờ được 1 lần lớn. Cây mới không nhận giờ từ trước khi gieo. Phần quá trần và phần còn dư sau khi chín không chuyển sang cây khác. Nghỉ không chuyển lịch, không tự bán hay làm mới thưởng.
+
+**Xả an toàn B.** Dự tính cây nào sắp chín trước khi thay đổi bất kỳ ô nào. Nếu đang mưa, cống chưa chốt và ít nhất một cây chưa chín ở bãi thấp sẽ chín, xả một lần cho cả ngày. Cây bờ cao và cây đã chín sẵn không kích hoạt. Khi cây chín lúc nghỉ, xét chăm lúc lưu theo hướng nước đã chốt đúng một lần trước khi khóa sản lượng. Cây lớn dở vẫn có thể chăm tới khi ngủ. Cảnh báo lúc thoát nếu có rủi ro tự xả, giải thích khi mở lại.
+
+| Cùng hai ô bắp cải ban đầu | Kết quả |
+|---|---|
+| Nghỉ 8 giờ ngày 1, sau đó ngủ | Cây chín trước mưa. Ngày 2 vẫn được chọn giữ, còn 4 bắp cải. |
+| Ngủ sang ngày 2, chưa chốt, nghỉ 4 giờ | Tự xả, 4 bắp cải, vẫn ngày 2. |
+| Ngủ sang ngày 2, đã giữ, nghỉ 4 giờ | Giữ nguyên, còn 2 bắp cải. Không phạt thêm khi ngủ. |
+
+## 4. Tiêu chí quyết định P0 có đáng mở rộng
+
+Dùng bản chính và hai bản mẫu độc lập cùng sáng mưa. Đề xuất mẫu đầy có 12 cây bắp cải 1/2. Hai ô ban đầu trong bản chính vẫn cho 4 hoặc 2 bắp cải. Mẫu trống không có cây trên bãi. Không chuyển xu hay vật phẩm từ các mẫu sang bản chính. So lựa chọn khi muốn giữ rau, khi chỉ muốn câu và khi định gieo lại. Việc luôn xả ở cảnh đầu có thể hợp lý. Cần người chơi dự đoán đúng hậu quả và tìm được điểm câu khi giữ.
+
+Đối chiếu [mười ca nghiệm thu](P0.md). Mục tiêu thử gồm giao dịch đầu dưới 3 phút nếu muốn bán, đọc được kết quả khi tắt tiếng, không mất hay nhân đồ, có lý do tự chọn hướng nước. Đo phút thật cho cả đi lại, thao tác, câu hụt, bán và ngủ. Chưa chốt giá dài hạn hoặc thời lượng chơi lại bằng những phép tính trên giấy.
+
+## 5. Mỹ thuật và nguồn chibi miễn phí cho lần dựng đầu
+
+**Thử một khung hình trước.** Ô 16 × 16 px, người chibi 16 × 24 px nhìn bốn hướng, neo chân, màu ấm dịu. Nền 640 × 360, phóng 2× hoặc 3×, lọc Nearest cho sprite. Chữ ở lớp UI riêng, thử đủ dấu tiếng Việt ở 720p và 1080p. So một cảnh êm với chính cảnh đó lúc mưa. Giữ màu đất kèm dấu giọt, gợn nước hoặc giỏ chín. Mặt phao và vòng lan phải đọc được khi tắt âm.
+
+**Thứ tự tìm và lấy khi được chuyển sang triển khai.** Ba gói sau được trang tác giả ghi CC0, chọn tải miễn phí. Tên tệp giúp tránh chọn nhầm bản mở rộng trả tiền. Chưa tải hay xác nhận nội dung bên trong.
+
+| Ưu tiên | Nguồn, tệp tác giả công bố | Lấy đúng phần dùng trong P0 |
+|---|---|---|
+| 1 · Lấy làm chuẩn | [Timbervale Starter · ShedPixel](https://shedpixel.itch.io/timbervale-free-starter) · `ShedPixel_Timbervale_Cozy_RPG_Starter_FREE.zip` | Một nhân vật chibi 16 × 24 đứng và đi bốn hướng, cỏ, mái, cửa, hàng rào, bờ nước, cầu gỗ. Dùng PNG trước, không nhập cả dự án mẫu. Tạo Dì Mận đứng tại quầy bằng biến thể khăn và màu áo. |
+| 2 · Ghép vào nền | [Cozy Farm Crops & Tools · Cookomn](https://cookomn.itch.io/cozy-farm-crops-tools) · `cozy-farm-crops-tools.zip` | Chỉ cà rốt, bắp cải, hạt, cuốc và bình tưới 16 × 16. Chọn giai đoạn khớp số lần lớn. Không kéo dài thời gian chờ chỉ để dùng hết khung hình. |
+| 3 · Dùng trong túi | Tự vẽ cá rô và cá diếc. [PixelFishes · Rokun](https://roku6.itch.io/pixelfishes) chỉ để so sánh. | Hai hình 16 × 16 khác dáng, phóng nguyên 2× trong túi. Dùng chung một bóng cá dưới nước. |
+
+**Tự làm phần thiếu.** Tay quay cống hai trạng thái, cần tre gắn riêng, phao nổi và chìm, hai vòng lan, dấu đất ẩm, ngập và chín. Ghép quầy từ gỗ sẵn có. Dùng [Pixelorama](https://github.com/Orama-Interactive/Pixelorama) hoặc [Piskel](https://www.piskelapp.com/). Chọn [Be Vietnam Pro](https://github.com/google/fonts/tree/main/ofl/bevietnampro) và mang theo [OFL](https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/OFL.txt). Không cần dịch vụ AI sinh ảnh.
+
+**Chỉ thay khi ghép thử thất bại.** Đừng trộn cả danh sách vào một cảnh.
+
+| Vướng mắc | Nguồn thay thế | Điều kiện theo trang tác giả |
+|---|---|---|
+| Cần NPC chibi đúng khung 16 × 24 | [FREE Villager Base Set · sintan aja](https://sintan-aja.itch.io/free-villager-base-set) · `villager-free-base-set.zip` | Hai nhân vật đi bốn hướng. Dùng được cho game cá nhân và thương mại. Không phát tán tệp gốc. Đọc LICENSE.txt trước khi sửa. |
+| Cần đất đã xới và đất ướt | [Bloomseed · Cocophany](https://cocophany.itch.io/bloomseed) | Bộ top-down 16 × 16. Được sửa và dùng thương mại. Bắt buộc ghi công. Không phân phối lại asset rời, kể cả đã sửa. |
+| Muốn so hướng chibi khác | [Cozy Starter · Manevia Studio](https://ertugrulko.itch.io/cozy-starter) | Mẫu nhân vật chibi nhỏ có đứng và đi bốn hướng. Cho phép chỉnh màu và kích thước, không bán hay phát tán lại asset. Kiểm tra tỉ lệ trước. |
+| Thích tông pastel của cả bộ | [Sprout Lands · Cup Nooble](https://cupnooble.itch.io/sprout-lands-asset-pack) | Bản miễn phí chỉ dùng phi thương mại, ghi công Cup Nooble, không chia lại tệp. Không dựa vào hoạt ảnh bản trả phí. |
+
+Với từng gói chọn dùng, giữ tên tác giả, URL, ngày lấy, tên tệp, điều khoản, phần sử dụng, thay đổi và cách ghi công. Không công khai thư mục chứa asset hạn chế phân phối. Khi điều khoản trong gói khác trang tác giả thì dừng dùng phần chưa rõ, dùng hình tạm và hỏi trước khi quyết định. Các nguồn khác và danh sách theo giai đoạn nằm trong [sổ nguồn](NGUON-VA-CONG-CU.md) và [quy chuẩn mỹ thuật](THE-GIOI-VA-MY-THUAT.md).
+
+## 6. Hướng phát triển sau P0
+
+### Mở đất, tái tạo rừng và đi thuyền
+
+Chủ dự án đã bổ sung quyền chọn đất canh tác, trồng lại rừng, nâng cấp bằng xu và dùng thuyền để câu hoặc đi sang vùng khác. Các mốc và thông số dưới đây là đề xuất để thử dần. Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, diện tích trồng phụ thuộc mặt đất có thể tiếp cận.
+
+| Mốc thử | Thao tác và tác động | Điều kiện cần kiểm tra |
+| --- | --- | --- |
+| P1a · Mở đất | Chặt cây trong rừng có thể khai thác, nhận gỗ và cây giống. Dọn gốc để lấy đất trống. Dùng cuốc trên đất trống phù hợp để mở luống. Có thể san luống trống và trồng cây con để tạo rừng. | Một thân cây chỉ cho vật phẩm một lần. Cây non chưa cho gỗ. Lưu thay đổi qua lần mở lại. Không mất cây đang trồng khi bấm nhầm. |
+| P1a · Nước | Mỗi vị trí mang sẵn địa hình cao hoặc thấp và thuộc một lưu vực. Xới, san hoặc nâng cấp không thay đổi cao độ. Bãi thấp mở thêm trong vùng cống nhà cùng chịu tác động của cống và cùng chia hạn mức thưởng câu. | Dự báo tính trên toàn bộ bãi thực tế. Bảo vệ đường công cộng, mặt nước, nền công trình, cửa, cống và bến. Kiểm tra còn đường về nhà và tới các điểm thiết yếu khi cây trưởng thành. |
+| P1b · Cải tạo ô | Trả xu để nâng cấp riêng một ô. Thử cấp đầu tăng một đơn vị sản lượng cho vụ được chăm đủ và không ngập. Hiển thị chi phí, hiệu quả và ô đích trước khi xác nhận. Chỉ áp dụng từ vụ mới. | Cấp đất gắn với vị trí, giữ nguyên khi san hoặc trồng rừng. Không hoàn xu bằng thao tác lặp. Không dùng nâng cấp để xóa hậu quả ngập. Chốt giá sau khi đo lợi nhuận qua vài vụ. |
+| P2 · Ao và chuồng | Sau thử nghiệm một ao, một gà, mở rộng sức chứa từng công trình bằng xu. Thử chuồng 5 → 10 chỗ. Mở thêm gà, vịt, heo theo từng đợt. Ao có giới hạn riêng. | Nâng cấp mở chỗ trống, giữ nguyên vật nuôi và tiến độ. Thiếu xu, hủy, bấm lặp và tải lại không nhân thú hay trừ tiền hai lần. Hỗ trợ cho ăn theo đàn trước khi tăng sức chứa. |
+| P2 sau khi có bến · Thuyền | Lên xuống ở bến, chèo trên vùng nước thông nhau, dừng thuyền để thả cần. Lượt câu thuyền dùng cơ chế phao chung. Bổ sung tuyến tới bến vùng mới sau khi mở tuyến đó. | Mặt nước có thể chèo khác với ô ruộng ngập. Không dùng thuyền để bỏ qua điều kiện qua ải, sửa cầu hay nhận thưởng câu ruộng. Lưu bến an toàn gần nhất để phục hồi khi vị trí thuyền không hợp lệ. Cầu vẫn là đường bộ miễn phí. |
+
+Ưu tiên thử một khoảnh rừng và một tuyến sông ngắn. Nếu người chơi chỉ mở đất cao, đo công tưới và lợi ích đất thấp trước khi đổi giá hoặc thêm luật hạn chế. Không thay đổi chi phí và sản lượng gốc của bản thử hai ngày.
+
+### Lộ trình chung
+
+Phần này giữ tầm nhìn sản phẩm. Các mốc sau chỉ quy hoạch vị trí trên bản đồ P0-03. Chưa triển khai khai thác rừng, nâng cấp, nuôi hoặc chèo thuyền.
+
+| Mốc | Hệ thống liên kết | Lý do mới để chơi |
+|---|---|---|
+| P1a | 7 ngày/mùa, 28 ngày/năm. Xuân cà rốt và rô, Hạ ngô và lóc, Thu bí và chép, Đông bắp cải và diếc. Ngày êm, hạn, mưa lớn, rét. Đất, phù sa, dự báo hai ngày, giá rau ±15%, sổ cá và bình tưới. | Sắp vụ trước mưa, tìm đúng cá theo giờ, giữ nước để bồi một ô cho vụ sau. |
+| P1b | Thử riêng ô bèo và quầy Dì Mận. Sửa quầy trước để mở trưng bày. Sau đó cân nhắc mái, biển tên, nhật ký và chi phí tự nguyện. | Mỗi nghề đều có thể góp bến, trưng kỷ niệm và chọn lúc dừng. |
+| P2 | Một ao, một gà, Cầu Lau, ba ô Bãi Phù Sa, một ải quái bùn. Cây và vật nuôi đều lớn khi tắt game. | Gà cho trứng đổi phân, cá thường nuôi thành cá lớn. Qua ải hoặc góp đồ để sửa cầu. Khi cầu thông có thêm hướng dẫn nước sang bãi đông. |
+| P3 | Một điểm lặn nông, cá giống và kỷ vật. | Thêm cách lấy cá cho ao và vật trưng bày. |
+| P4 | Hai người chơi LAN trên bản sao thế giới, chủ quản lý tiến độ. Sau đó mới xét kết bạn Internet và Android. | Cùng chăm vườn. Chi phí dịch vụ trực tuyến chưa được cam kết. |
+
+Các bảng chi tiết cho giai đoạn sau vẫn là giả thuyết trong [kinh tế](TIEN-TRINH-VA-KINH-TE.md) và [thế giới, mỹ thuật](THE-GIOI-VA-MY-THUAT.md). Trước khi làm P2 cần chọn công thức góp cầu cho người thuần một nghề. Không dùng giá trị phù sa, đơn hàng, mồi hiếm hoặc sản phẩm vật nuôi để cân P0.

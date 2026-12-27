@@ -1,0 +1,16 @@
+# Bản xuất, báo cáo thử tại máy và bộ xem thử có nhúng atlas
+/build/
+/P0-02/
+
+# Thiết lập cục bộ và hướng dẫn chứa đường dẫn cá nhân
+/.agents/
+/.claude/
+/.codex/
+/.vscode/
+/HUONG-DAN-MOI-TRUONG-P0.md
+/SKILL-VA-MCP-P0.md
+.env
+.env.*
+*.log
+Thumbs.db
+Desktop.ini

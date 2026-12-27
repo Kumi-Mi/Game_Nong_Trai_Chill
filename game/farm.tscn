@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://farm.gd" id="1_vkr66"]
+[ext_resource type="Script" path="res://ground.gd" id="2_07l7t"]
+[ext_resource type="Script" path="res://farmer.gd" id="2_t23pn"]
+[ext_resource type="Script" path="res://overlay.gd" id="3_07l7t"]
+
+[node name="NongTraiChill" type="Node2D" unique_id=1976323822]
+script = ExtResource("1_vkr66")
+
+[node name="Ground" type="Node2D" parent="." unique_id=356778211]
+script = ExtResource("2_07l7t")
+
+[node name="Farmer" type="Node2D" parent="." unique_id=1442084628]
+script = ExtResource("2_t23pn")
+
+[node name="Overlay" type="Node2D" parent="." unique_id=26650381]
+script = ExtResource("3_07l7t")
