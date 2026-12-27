@@ -131,19 +131,68 @@ Với từng gói chọn dùng, giữ tên tác giả, URL, ngày lấy, tên t�
 
 ## 6. Hướng phát triển sau P0
 
+Các mục dưới đây là đầu việc cho những giai đoạn sau. P0 vẫn dùng bản thử hai ngày, 24 ô ban đầu và luật G01–G06. Khi tách việc triển khai, đưa cả yêu cầu mới và các ca kiểm tra tương ứng vào cùng mốc. Giá, tỉ lệ, số lượng và thứ tự thử ghi là **đề xuất** cần được cân bằng khi chơi thử.
+
+### P1a · Lịch bốn mùa
+
+**Một tháng game có 28 ngày, mỗi mùa đúng 7 ngày.** Ngày 1–7 là Xuân, 8–14 là Hạ, 15–21 là Thu, 22–28 là Đông. Hết ngày 28 chuyển sang ngày 1 tháng kế tiếp, mùa Xuân. Quy ước này thay cách gọi chu kỳ 28 ngày là một năm trong các bản cũ.
+
+Kiểm tra cả ngủ sớm và tự hết ngày ở bốn ranh giới mùa. Dự báo, giá, mùa cá và cây trồng phải dùng cùng lịch. Lịch thương nhân tính theo tổng ngày đã qua, nên nếu ghé ngày 27 và hẹn sau 3 ngày thì lần tới là ngày 2 tháng sau. Đóng game không tự chuyển lịch. Giữ cây đang trồng, quả chưa hái và tiến độ nuôi khi đổi mùa hoặc tháng.
+
 ### Mở đất, tái tạo rừng và đi thuyền
 
-Chủ dự án đã bổ sung quyền chọn đất canh tác, trồng lại rừng, nâng cấp bằng xu và dùng thuyền để câu hoặc đi sang vùng khác. Các mốc và thông số dưới đây là đề xuất để thử dần. Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, diện tích trồng phụ thuộc mặt đất có thể tiếp cận.
+Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, diện tích trồng phụ thuộc mặt đất có thể tiếp cận. Đã chốt phím 4 và 5, trình tự mở đất, khoảng trống quanh vật cản và thời gian mọc lại cỏ. Thử lần lượt từng phần trước khi mở rộng.
 
 | Mốc thử | Thao tác và tác động | Điều kiện cần kiểm tra |
 | --- | --- | --- |
-| P1a · Mở đất | Chặt cây trong rừng có thể khai thác, nhận gỗ và cây giống. Dọn gốc để lấy đất trống. Dùng cuốc trên đất trống phù hợp để mở luống. Có thể san luống trống và trồng cây con để tạo rừng. | Một thân cây chỉ cho vật phẩm một lần. Cây non chưa cho gỗ. Lưu thay đổi qua lần mở lại. Không mất cây đang trồng khi bấm nhầm. |
+| P1a · Rừng | Dùng **5 · Rìu** chặt cây rừng có thể khai thác, nhận gỗ và hạt giống cây rừng. Khi đã dọn gốc, ô đó trở thành đất thường. Có thể gieo hạt rừng ở vị trí hợp lệ khác. | Mỗi cây chỉ cho vật phẩm một lần. Cây non chưa cho gỗ. Lưu vị trí cây đã chặt và cây mới trồng. Lấp luống trên đất từng có cây chỉ phục hồi cỏ. |
+| P1a · Mở đất | Dùng **4 · Cào đất** trên mọi ô đất thường hợp lệ để tạo luống chưa xới. Tiếp theo dùng **1 · Cuốc** rồi gieo, tưới, thu như G03. Dùng cào lần nữa trên luống trống để lấp. | Giữ 24 ô khởi đầu. Cho mở thêm ngoài bốn cụm gốc. Cuốc không mở luống trên cỏ. Cào không bỏ qua bước cuốc, không phá cây đang lớn hoặc chờ thu. |
 | P1a · Nước | Mỗi vị trí mang sẵn địa hình cao hoặc thấp và thuộc một lưu vực. Xới, san hoặc nâng cấp không thay đổi cao độ. Bãi thấp mở thêm trong vùng cống nhà cùng chịu tác động của cống và cùng chia hạn mức thưởng câu. | Dự báo tính trên toàn bộ bãi thực tế. Bảo vệ đường công cộng, mặt nước, nền công trình, cửa, cống và bến. Kiểm tra còn đường về nhà và tới các điểm thiết yếu khi cây trưởng thành. |
 | P1b · Cải tạo ô | Trả xu để nâng cấp riêng một ô. Thử cấp đầu tăng một đơn vị sản lượng cho vụ được chăm đủ và không ngập. Hiển thị chi phí, hiệu quả và ô đích trước khi xác nhận. Chỉ áp dụng từ vụ mới. | Cấp đất gắn với vị trí, giữ nguyên khi san hoặc trồng rừng. Không hoàn xu bằng thao tác lặp. Không dùng nâng cấp để xóa hậu quả ngập. Chốt giá sau khi đo lợi nhuận qua vài vụ. |
-| P2 · Ao và chuồng | Sau thử nghiệm một ao, một gà, mở rộng sức chứa từng công trình bằng xu. Thử chuồng 5 → 10 chỗ. Mở thêm gà, vịt, heo theo từng đợt. Ao có giới hạn riêng. | Nâng cấp mở chỗ trống, giữ nguyên vật nuôi và tiến độ. Thiếu xu, hủy, bấm lặp và tải lại không nhân thú hay trừ tiền hai lần. Hỗ trợ cho ăn theo đàn trước khi tăng sức chứa. |
+| P2 · Ao và chuồng | Sau thử nghiệm một ao, một gà, mở rộng sức chứa từng công trình bằng xu. Thử chuồng 5 → 10 chỗ. Mở thêm gà, vịt, bò, heo theo từng đợt. Ao có giới hạn riêng. | Nâng cấp mở chỗ trống, giữ nguyên vật nuôi và tiến độ. Thiếu xu, hủy, bấm lặp và tải lại không nhân thú hay trừ tiền hai lần. Hỗ trợ cho ăn theo đàn trước khi tăng sức chứa. |
 | P2 sau khi có bến · Thuyền | Lên xuống ở bến, chèo trên vùng nước thông nhau, dừng thuyền để thả cần. Lượt câu thuyền dùng cơ chế phao chung. Bổ sung tuyến tới bến vùng mới sau khi mở tuyến đó. | Mặt nước có thể chèo khác với ô ruộng ngập. Không dùng thuyền để bỏ qua điều kiện qua ải, sửa cầu hay nhận thưởng câu ruộng. Lưu bến an toàn gần nhất để phục hồi khi vị trí thuyền không hợp lệ. Cầu vẫn là đường bộ miễn phí. |
 
 Ưu tiên thử một khoảnh rừng và một tuyến sông ngắn. Nếu người chơi chỉ mở đất cao, đo công tưới và lợi ích đất thấp trước khi đổi giá hoặc thêm luật hạn chế. Không thay đổi chi phí và sản lượng gốc của bản thử hai ngày.
+
+#### P1a · Ô nào được cào và cách phục hồi cỏ
+
+- Chừa **một ô trống theo cả 8 hướng** quanh từng ô thuộc vật cản cố định, kể cả góc chéo. Tính từ mép nhà, khu NPC và quầy, hàng rào, cầu, bến, cống, mặt nước cố định và nền công trình. Bảo vệ đường công cộng và lối tương tác. Dùng diện tích chiếm đất của vật thể, tránh lấy cả phần mái hay tán cây trang trí làm vật cản.
+- Ví dụ, nếu hàng rào nằm ở (15, 6), không được cào (15, 7) hoặc (14, 7). Có thể cào (15, 8) nếu mọi điều kiện khác đều đạt. Các luống được nằm sát nhau. Cây rừng còn đứng phải chặt trước. Nước ngập tạm thời áp dụng luật cống, không tự biến các luống lân cận thành vùng cấm vĩnh viễn.
+- Lấp luống trống bằng cào → hiện **02:00** → cỏ mọc dần → đất cỏ bình thường sau **120 giây thực**, kể cả khi đóng game. Lưu thời điểm hoàn tất, dựng lại giai đoạn mọc cỏ khi mở game. Không tự phục hồi cây rừng, cộng gỗ hoặc trả xu. Độ cao, lưu vực và cấp cải tạo giữ nguyên.
+- **Đề xuất khi thử** dùng viền ô và dòng lý do để báo điểm cào không hợp lệ, xác nhận trước khi lấp và khóa thao tác trên ô đang hồi cỏ. Dùng AnimationPlayer cho động tác cào và chặt, các giai đoạn cỏ chỉnh được trong Godot. Kiểm tra cả đường đi tới từng luống để người chơi không tự nhốt mình hoặc tạo ô không thể thu.
+- **Nghiệm thu** thử mở ô thứ 25, cào sát góc nhà, chặt rồi trồng rừng ở chỗ khác, lấp đất từng có cây. Lấp lúc 10:00:00, mở lại lúc 10:01:30 còn 00:30, từ 10:02:00 đã có cỏ. Thử tải lại, lỗi ghi và bấm lặp ở từng bước.
+
+### P1a · Đồng hồ sinh trưởng và mở rộng cây trồng
+
+| Nhóm | Cách tính khi chơi và khi tắt game | Nội dung hiện trên cây |
+|---|---|---|
+| Cây ngắn ngày | Thử thời lượng riêng từng giống, tiếp tục đếm khi đóng game. Ví dụ 2 phút chỉ dành cho giống thử. Không cộng thêm một bước khi ngủ hoặc áp dụng lần nữa công thức 4 giờ nghỉ. | Hiện phút và giây ngay sau gieo, ví dụ 02:00 → 01:59 → 00:00. Khi chín, ẩn số và hiện giỏ thu hoạch có hoạt ảnh. |
+| Cây theo mùa | Giữ G03 và G06. Qua ngày được một bước, mỗi 4 giờ nghỉ hợp lệ thêm một bước, dùng hạn mức nghỉ chung 8 giờ trong ngày game. | Đề xuất hiện số bước còn lại kèm bộ đếm phút và giây tới lần lớn tiếp theo. Ghi rõ “bước tới” vì ngủ sớm và giờ nghỉ có thể đổi thời điểm thu. Khi chín chỉ hiện giỏ. |
+
+Đồng hồ chỉ hiển thị tiến độ của ô. Mở lại sau khi cây đã chín phải cho đúng một lượt thu với sản lượng đã khóa. Khi có nhiều luống sát nhau, thử hiển thị số trên từng cây ở mức phóng hiện tại và kiểm tra số không che cây, viền chọn, giọt nước hay giỏ ở hàng kế bên.
+
+Giữ bốn cây mùa vụ ban đầu rồi thêm **lúa, dưa hấu, nho**. Trước khi đưa từng giống vào chợ, chốt nhóm thời gian, mùa thuận, nhu cầu nước, phản ứng khi ngập, giá hạt, sản lượng và công thức nấu. Riêng nho cần thử phương án thu nhiều lứa. Chưa gán mặc định cả ba giống vào nhóm 2 phút.
+
+**Cần thử trước khi cân giá** một cây chín sau 2 phút có thể cho tới 6 lượt trong một ngày chơi liên tục 12 phút nếu gieo lại ngay. So sánh lãi sau tiền hạt và công chăm, tính cả lúc nghỉ. Kiểm tra cây ngắn ngày ở bãi thấp chín khi chưa chốt cống để giữ nguyên nguyên tắc tự xả an toàn, kể cả khi mở lại. Chốt lúc áp dụng thời tiết và cách xử lý thiếu tưới trước khi triển khai.
+
+### P1b · Vườn cây ăn quả
+
+Thêm **táo, cam, dừa, chuối và xoài**. Cây non → trưởng thành → có quả → hái quả → ra lứa tiếp. Mỗi ngày game chỉ sinh một lượng hữu hạn. Giữ quả chưa hái trên cây qua ngày đến mức chứa tối đa để người chơi không phải canh từng lần ra quả. Khi đầy, tạm dừng sinh thêm. Bán quả cho Dì Mận hoặc dùng làm nguyên liệu trong bếp.
+
+**Đề xuất thử** táo trước, sau đó dùng chung hệ thống cho bốn loại còn lại. Tách mức sinh mỗi ngày và sức chứa trên cây. Ví dụ thử 2 quả/ngày, chứa 6 quả. Sau ba ngày không hái có 6 quả, ngày thứ tư vẫn 6. Hái khi đã dùng hết hạn mức ngày không làm quả mọc lại ngay. Cần chốt tốc độ trưởng thành, mùa cho quả và ảnh hưởng giờ nghỉ. Đóng game không tự tăng số ngày phát quả.
+
+**Nghiệm thu** cây trưởng thành không chắn đường, cào không xóa cây đang có quả. Hái, bán, nấu hoặc tải lại sau lỗi lưu đều không nhân đôi quả. Đổi mùa và đổi tháng không làm rơi quả đã tích.
+
+### P1a đến P2 · Cá câu, ao nuôi và vật nuôi
+
+| Mốc | Nội dung triển khai cùng hệ thống cũ | Cách kiểm tra |
+|---|---|---|
+| P1a · Câu và sổ cá | Hợp nhất hai yêu cầu đa dạng cá câu. Giữ rô, diếc, thêm chép, lóc rồi mở rộng loài câu theo mùa, giờ và vùng nước. Đề xuất thử cá trê và cá mè ở đợt tiếp theo. | Sổ cá chỉ mở dấu tự câu khi giật thành công. Cá từ ao không thay thế thành tích câu. Luôn có cá thường để bán khi hết xu. |
+| P1b · Chợ và bếp | Phân biệt loài, kích thước, độ hiếm và nguồn gốc để dùng cho giá bán, món ăn và hiệu ứng câu cá. | Cá lớn chưa chắc hiếm. Không cộng thưởng ruộng khi bán, chế biến hoặc thu cá ao. |
+| P2 · Khu chăn nuôi | Gà cho trứng, bò cho sữa, heo cho thịt heo. Giữ vịt trong lộ trình. Sản phẩm dùng để bán hoặc nấu. Mở rộng từ một gà sau khi thử cho ăn, lớn khi tắt game và nâng chuồng. | Phân biệt thu trứng, vắt sữa theo lứa với thu thịt. Trước khi làm cần chốt cách nhận thịt và xác nhận nếu thao tác làm mất vật nuôi. |
+| P2 · Khu nuôi cá | Thả cá phù hợp vào ao để nuôi lớn. Cá nuôi cho thịt chất lượng cao hơn cá câu trực tiếp. Thêm trứng cá và cơ hội nuôi được cá hiếm có giá cao hơn cá thường. Cho phép giữ cá hiếm sống để làm cảnh. | Tách cá sống, thịt và trứng. Không thể vừa bán, vừa lấy thịt, vừa giữ cùng một con làm cảnh. Thử chuyển giữa ao và khu trưng bày khi đầy chỗ, hủy hoặc lưu lỗi. |
+
+**Đề xuất cân bằng P2** chốt kết quả hiếm một lần cho mỗi lứa, lưu lại để mở game nhiều lần không đổi kết quả. Thử lợi thế thịt cá nuôi bằng hạng nguyên liệu khi nấu trước khi tăng cả sản lượng lẫn giá. Chốt điều kiện lấy trứng, tỉ lệ hiếm, giá, sức chứa và vai trò của cá cảnh sau khi đo vòng nuôi đầu. Giữ phương án bán thẳng cá câu để người chơi chưa có ao vẫn kiếm được xu.
 
 ### Bếp, chợ và bến tàu
 
@@ -182,13 +231,13 @@ Khi đã mở tuyến, tự do quay lại bản đồ 1 mà không trả thêm x
 
 ### Lộ trình chung
 
-Phần này giữ tầm nhìn sản phẩm. Các mốc sau chỉ quy hoạch vị trí trên bản đồ P0-03. Chưa triển khai khai thác rừng, nâng cấp, nuôi hoặc chèo thuyền.
+Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Khai hoang, bếp, nâng cấp, chăn nuôi và chèo thuyền vẫn chờ các mốc bên dưới.
 
 | Mốc | Hệ thống liên kết | Lý do mới để chơi |
 |---|---|---|
-| P1a | 7 ngày/mùa, 28 ngày/năm. Xuân cà rốt và rô, Hạ ngô và lóc, Thu bí và chép, Đông bắp cải và diếc. Ngày êm, hạn, mưa lớn, rét. Đất, phù sa, dự báo hai ngày, giá rau ±15%, sổ cá và bình tưới. | Sắp vụ trước mưa, tìm đúng cá theo giờ, giữ nước để bồi một ô cho vụ sau. |
-| P1b | Thử riêng ô bèo và quầy Dì Mận. Sửa quầy trước để mở trưng bày. Sau đó cân nhắc mái, biển tên, nhật ký và chi phí tự nguyện. | Mỗi nghề đều có thể góp bến, trưng kỷ niệm và chọn lúc dừng. |
-| P2 | Một ao, một gà, Cầu Lau, ba ô Bãi Phù Sa, một ải quái bùn. Cây và vật nuôi đều lớn khi tắt game. | Gà cho trứng đổi phân, cá thường nuôi thành cá lớn. Qua ải hoặc góp đồ để sửa cầu. Khi cầu thông có thêm hướng dẫn nước sang bãi đông. |
+| P1a | 7 ngày/mùa, 28 ngày/tháng. Xuân cà rốt và rô, Hạ ngô và lóc, Thu bí và chép, Đông bắp cải và diếc. Ngày êm, hạn, mưa lớn, rét. Phù sa, dự báo hai ngày, giá rau ±15%, sổ cá và bình tưới. Thêm cào, rìu, trồng lại rừng, bộ đếm và mở rộng cây, cá theo đợt. | Sắp vụ trước mưa, tìm đúng cá theo giờ, mở đất và giữ nước để bồi một ô cho vụ sau. |
+| P1b | Cải tạo ô, vườn quả, bếp, chủ quán, thương nhân. Thử riêng ô bèo và quầy Dì Mận. Sửa quầy trước để mở trưng bày. Sau đó cân nhắc mái, biển tên, nhật ký và chi phí tự nguyện. | Bán quả hoặc nấu món, góp bến và trưng kỷ niệm. |
+| P2 | Thử một ao và một gà trước khi mở rộng đàn, sản phẩm chăn nuôi và cá hiếm. Cầu Lau, ba ô Bãi Phù Sa, một ải quái bùn, thuyền và tuyến bản đồ 2. Cây và vật nuôi đều lớn khi tắt game. | Gà cho trứng đổi phân, cá nuôi dùng cho bếp, bán hoặc làm cảnh. Qua ải hoặc góp đồ để sửa cầu. Khi cầu thông có thêm hướng dẫn nước sang bãi đông. |
 | P3 | Một điểm lặn nông, cá giống và kỷ vật. | Thêm cách lấy cá cho ao và vật trưng bày. |
 | P4 | Hai người chơi LAN trên bản sao thế giới, chủ quản lý tiến độ. Sau đó mới xét kết bạn Internet và Android. | Cùng chăm vườn. Chi phí dịch vụ trực tuyến chưa được cam kết. |
 
