@@ -26,7 +26,7 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-13 có ha
 
 Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Nếu đang câu, lần ghi định kỳ đợi lượt câu kết thúc.
 
-## Kiểm tra P0-13
+## Kiểm tra P0-14
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -47,6 +47,16 @@ godot --headless --path game --script res://tests/results.gd
 ```
 
 Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 12 phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+
+### Đo thời gian khung, lưu game và bộ nhớ
+
+Chạy riêng [bài đo P0-14](P0-14.md) trong cửa sổ có GPU. Giữ cửa sổ ở phía trước và không bấm phím trong lúc đo. Dùng Godot Standard cùng phiên bản với dự án. Bài đo dùng thư mục tạm, tự kết thúc và in `PROFILE failed=0` nếu các thao tác đều thành công.
+
+```powershell
+godot --path game --debug --profiling --gpu-profile --script res://tests/profile_farm.gd
+```
+
+Các dòng `TIMING` dùng microgiây. `MEM` ghi số đối tượng, node và bộ nhớ theo byte sau mỗi 50 lượt. `SIMULATED_FOCUS` đếm số lần bài đo phải gửi lại tín hiệu nhận tiêu điểm cho cảnh thử. Bỏ các cờ `--debug --profiling --gpu-profile` để đo đối chứng khi không bật profiler.
 
 [Thiết kế game](GDD.md) · [Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Tiến độ](P0.md) · [Kiểm thử trạng thái ban đầu](P0-04.md)
 

@@ -38,6 +38,7 @@ func _run() -> void:
 		_save_flow()
 		_recover()
 		_boundary()
+		_reopen_after_rest()
 	print("OFFLINE failed=", failed)
 	quit(1 if failed else 0)
 
@@ -142,6 +143,37 @@ func _seed(dir: String) -> void:
 	s.end_day(1)
 	var store := Store.new(dir)
 	check(store.commit(store.snapshot(s, HOME, Vector2i.UP, UTC)), "Tạo ngày mưa")
+
+func _reopen_after_rest() -> void:
+	for hours in [2, 4, 8, 9]:
+		var temp := DirAccess.create_temp("chill-rest-days")
+		var dir := temp.get_current_dir()
+		now = UTC
+		var scene := _open(dir)
+		if hours <= 4:
+			scene._physics_process(720.0)
+		else:
+			check(scene._save(), "Ghi vườn ngày 1")
+		scene.free()
+		now += hours * HOUR
+		scene = _open(dir)
+		var s: RefCounted = scene.session
+		match hours:
+			2:
+				check(s.day == 2 and s.gate == &"" and s.drain_after() == 2*HOUR, "KT06 nghỉ riêng 2 giờ, cống chưa chốt")
+			4:
+				check(s.day == 2 and s.gate == &"drain" and scene.notice.contains("xả") and s.gate_preview().drain == 4, "KT06 nghỉ riêng 4 giờ, báo tự xả")
+			8:
+				check(s.end_day(1) and s.choose_gate(&"hold") and s.end_day(2), "KT05 giữ được sau khi chín")
+				check(s.garden.plots[LOW].locked_yield + s.garden.plots[OTHER].locked_yield == 4, "KT05 đủ bốn bắp sau đêm 2")
+			9:
+				var saved: Dictionary = Store.new(dir).data
+				check(s.offline_seconds_used == 8*HOUR and s.last_utc == now, "KT08 nghỉ riêng 9 giờ, chỉ nhận 8 giờ")
+				for i in 3:
+					scene.free()
+					scene = _open(dir)
+					check(Store.new(dir).data == saved and scene.session.offline_seconds_used == 8*HOUR, "KT08 mở lại không nhận trùng")
+		scene.free()
 
 func _save_flow() -> void:
 	var temp := DirAccess.create_temp("chill-offline")

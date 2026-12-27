@@ -23,6 +23,7 @@ func _run() -> void:
 		_crops()
 		_rollover_error()
 		_full_day()
+		_manual_drain()
 	else:
 		check(false, "Thiếu đồng hồ và chuyển ngày")
 	_scene_flow()
@@ -81,6 +82,28 @@ func _open(dir: String) -> Node:
 	scene.save_dir = dir
 	root.add_child(scene)
 	return scene
+
+func _manual_drain() -> void:
+	var temp := DirAccess.create_temp("chill-manual-drain")
+	var scene := _open(temp.get_current_dir())
+	for day in [1, 2]:
+		if day == 2:
+			for x in [16,17]:
+				check(scene.board.plots[Vector2i(x,13)].progress == 1, "KT03 bắp cải 1/2 trước khi xả")
+			scene.cell = Vector2i(30,13)
+			scene.facing = Vector2i.RIGHT
+			_press(KEY_E)
+			_press(KEY_ENTER)
+			check(scene.session.drain_reason == &"manual", "KT03 tự chọn Xả")
+			scene.cell = HOME
+			scene.facing = Vector2i.UP
+		_press(KEY_E)
+		_press(KEY_DOWN)
+		_press(KEY_ENTER)
+	var count: int = scene.board.plots[LOW].locked_yield + scene.board.plots[LOW + Vector2i.RIGHT].locked_yield
+	check(scene.session.finished and count == 4 and count * Session.SELL[&"cabbage"] == 44, "KT03 bốn bắp trị giá 44 xu")
+	check(scene.session.coins == 40 and not scene.session.items.has(&"cabbage"), "KT03 rau còn trên luống, ví giữ 40 xu")
+	scene.free()
 
 func _press(key: Key) -> void:
 	for down in [true, false]:
