@@ -141,6 +141,41 @@ Chủ dự án đã bổ sung quyền chọn đất canh tác, trồng lại r�
 
 Ưu tiên thử một khoảnh rừng và một tuyến sông ngắn. Nếu người chơi chỉ mở đất cao, đo công tưới và lợi ích đất thấp trước khi đổi giá hoặc thêm luật hạn chế. Không thay đổi chi phí và sản lượng gốc của bản thử hai ngày.
 
+### Bếp, chợ và bến tàu
+
+Dì Mận đang mua rau, cá và bán hạt. Giữ nguyên quầy này để người chơi có thể bán nguyên liệu trực tiếp. Sau P0 bổ sung ba vai trò riêng. Đã chốt cách tính thời hạn món ăn, chu kỳ thương nhân và các điều kiện mở vùng. Công thức, giá, độ mạnh, số phút và chỉ tiêu nông trại cụ thể dưới đây là thông số thử.
+
+| Nhân vật | Giao dịch | Cách tránh làm người chơi mắc kẹt |
+|---|---|---|
+| Chủ quán ăn | Mua món đã nấu theo công thức và độ hoàn hảo. Xem giá trước khi bán. | Có mặt hằng ngày. Món chưa hoàn hảo vẫn bán được. |
+| Thương nhân lưu động | Mang theo vũ khí, dụng cụ nông trại, mồi đặc biệt và đồ hỗ trợ vượt ải. | Mỗi lần ghé, chọn ngẫu nhiên một khoảng 1, 2 hoặc 3 ngày game tới lần tiếp theo. Lưu ngày đến, hàng và số lượng còn lại. Tải lại không đổi hàng. Đồ bắt buộc để tiến triển luôn có đường kiếm cố định. |
+| Chủ bến tàu | Báo giá thuyền chèo, bán bằng xu, cho lên xuống và kiểm tra điều kiện mở tuyến mới. | Mua một lần. Có thể gọi lại thuyền ở bến an toàn. Trước khi mua, xem rõ việc nào mở ngay và việc nào còn thiếu. |
+
+**Một lượt nấu.** Tại bếp ở nhà, chọn công thức rồi xem số nguyên liệu đang có, giá trị bán thô, khoảng giá món và tác dụng khi ăn. Chọn thời điểm tắt bếp trên một thanh nhiệt có vùng chín rộng và tâm hoàn hảo. Có chế độ hỗ trợ nhấn từng bước. Hủy trước khi bắt đầu giữ nguyên đồ. Khi hoàn tất, trừ nguyên liệu và nhận đúng một phần ăn trong cùng lần lưu. Lưu từng loại món theo cả công thức và hạng. Một phần chỉ được ăn hoặc bán một lần.
+
+**Thử giá.** Lấy tổng giá bán nguyên liệu trong ngày làm mốc. Thử ba hạng lệch lửa, vừa chín và hoàn hảo lần lượt bằng 90%, 110% và 130%, làm tròn xuống một lần cuối. Ví dụ với giá gốc P0, 1 cá rô và 1 cà rốt bán thô được 14 xu. Nấu thành cá kho cà rốt bán được 12, 15 hoặc 18 xu. Nếu nấu luôn có lợi áp đảo, điều chỉnh thưởng trước khi thêm nguyên liệu hiếm. Giá món không tự cộng vào ví.
+
+| Món thử | Nguyên liệu | Tác dụng khi ăn |
+|---|---|---|
+| Canh rau củ | Cà rốt và bắp cải | Tăng tốc đi bộ nhẹ. Không thay đổi tốc độ đồng hồ. |
+| Cá kho cà rốt | Cá thường và cà rốt | Nới cửa sổ giật cần khi gặp cá lớn, hiếm hoặc đặc biệt. Vẫn phải thao tác đúng. |
+| Trứng cuộn rau | Trứng gà và bắp cải | Tăng sát thương trong ải. Chỉ mở khi đã có nguồn trứng và quái. |
+
+**Đồng hồ tác dụng đã chốt.** Chỉ trừ thời gian chơi thực sự. Dừng khi mở menu, mất tiêu điểm hoặc đóng game. Lưu số giây còn lại cùng lần tiêu món. Ngủ sớm hay chuyển vùng giữ thời lượng còn lại. Thử một hiệu ứng trong 5 phút, hiện biểu tượng và đếm ngược. Sau 2 phút chơi, đóng game 4 giờ rồi quay lại phải còn 3 phút, dù cây đã lớn một bước. Khi hết giờ gỡ hiệu ứng đúng một lần. Báo trước khi thay thế. Hạng món thay đổi giá bán, chưa nhân đồng thời cả sức mạnh và thời hạn.
+
+**Lịch ghé chợ.** Tính bằng số ngày game đã qua, kể cả khi đổi mùa. Ví dụ thương nhân ghé ngày 5 và rút khoảng 3 ngày thì lần tới là ngày 8. Đóng game 3 ngày thực vẫn giữ lịch đó. Thử cho thương nhân ở lại cả ngày và báo lịch tiếp theo tại quầy Dì Mận.
+
+**Thuyền và bản đồ 2 đã chốt.** Mua thuyền cho phép chèo trên tuyến sông tại bản đồ 1 và dừng để câu. Chỉ mở tuyến sang bản đồ 2 khi đồng thời sở hữu thuyền, hoàn thành mục tiêu nông trại bản đồ 1 và vượt ải đầu. Thử mục tiêu thu hoạch đủ 10 ô thuộc ít nhất 2 loại cây, tính cả những lần thu trước khi mua thuyền. Cho phép hoàn thành ba điều kiện theo mọi thứ tự. Chủ bến liệt kê tiến độ từng yêu cầu. Đặt ải đầu và nguồn vũ khí cơ bản ở bản đồ 1, luôn tiếp cận được trước khi mở tuyến.
+
+Khi đã mở tuyến, tự do quay lại bản đồ 1 mà không trả thêm xu hoặc đánh lại ải. Giữ vườn, vật nuôi, túi, xu và thời lượng hiệu ứng khi đổi vùng. Thử bản đồ 2 bằng một khoảnh đất tốt hơn, một nguyên liệu địa phương dùng trong món mới, một bãi quái và một món trang bị. Cầu Lau dẫn tới bãi đông nội vùng. Góp đồ sửa cầu vẫn hợp lệ, nhưng chưa đáp ứng điều kiện vượt ải để sang bản đồ 2.
+
+| Thứ tự sau P0 | Phạm vi cho một người phát triển | Kiểm tra trước khi mở rộng |
+|---|---|---|
+| P1b sau khi có nhiều ngày chơi | Bếp tại nhà, chủ quán, hai món từ cây và cá. Thử hiệu ứng đi bộ trước. | Nấu, ăn, bán, hủy, lưu lỗi và tải lại không nhân đồ. So sánh xu mỗi phút với bán thô. |
+| P1b sau khi ổn định chợ | Thương nhân với nông cụ và mồi. Mở tác dụng câu khi đã phân loại cá lớn và hiếm. | Thử khoảng ghé 1 và 3 ngày qua ranh giới mùa, không đổi hàng khi tải. Đo tỷ lệ trượt cá trước và sau khi ăn. |
+| P2 sau khi có gà và ải | Món trứng, tác dụng chiến đấu, vũ khí và vật phẩm đặc biệt. Chủ bến bán thuyền để thử chèo và câu nội vùng. | Thử hết hiệu lực giữa trận, mua thuyền lặp và lên xuống bến an toàn. |
+| Cuối P2 sau khi thử tuyến sông | Mở một điểm đến nhỏ ở bản đồ 2. | Thử đủ 8 tổ hợp của ba điều kiện. Chỉ mở khi đủ cả ba, lưu và quay về không mất tiến độ. |
+
 ### Lộ trình chung
 
 Phần này giữ tầm nhìn sản phẩm. Các mốc sau chỉ quy hoạch vị trí trên bản đồ P0-03. Chưa triển khai khai thác rừng, nâng cấp, nuôi hoặc chèo thuyền.

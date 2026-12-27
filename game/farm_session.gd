@@ -8,6 +8,7 @@ const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
 const MAX_INT := 9223372036854775807
 const START_MINUTE := 6 * 60
 const DAY_SECONDS := 720
+const REST_LIMIT := 8 * 3600
 const US_PER_MINUTE := 750000
 
 var garden := Garden.new()
@@ -50,6 +51,31 @@ func advance_time(seconds: float) -> bool:
 		return false
 	active_seconds = minf(DAY_SECONDS, active_seconds + seconds)
 	return not playable
+
+## 0 nếu không có cây bãi thấp nào có thể làm cống tự xả trong hạn mức.
+func drain_after() -> int:
+	if not playable or day != 2 or gate != &"":
+		return 0
+	var earliest := 0
+	for plot: Garden.Plot in garden.plots.values():
+		if plot.lowland:
+			var remaining := plot.seconds_to_ripe()
+			if remaining > 0 and remaining <= REST_LIMIT - offline_seconds_used:
+				earliest = remaining if earliest == 0 else mini(earliest, remaining)
+	return earliest
+
+func apply_rest(now: int) -> int:
+	if not playable or now <= last_utc:
+		return 0
+	var seconds := mini(now - last_utc, REST_LIMIT - offline_seconds_used)
+	var threshold := drain_after()
+	if threshold > 0 and seconds >= threshold:
+		choose_gate(&"drain")
+	for plot: Garden.Plot in garden.plots.values():
+		plot.grow_at_rest(seconds, day, gate)
+	offline_seconds_used += seconds
+	last_utc = now
+	return seconds
 
 func end_day(expected_day: int) -> bool:
 	if finished or day != expected_day:

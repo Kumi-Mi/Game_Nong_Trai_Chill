@@ -18,7 +18,8 @@ const NAMES := {
 }
 
 var _rng := RandomNumberGenerator.new()
-var session := FarmSession.new(int(Time.get_unix_time_from_system()), _rng.randi_range)
+var utc_now: Callable = Time.get_unix_time_from_system
+var session := FarmSession.new(int(utc_now.call()), _rng.randi_range)
 var board: Garden:
 	get:
 		return session.garden
@@ -35,7 +36,9 @@ var save_message := ""
 var save_actions := ""
 var sleep_selected := false
 var hold_selected := false
-var _rain := Rain.new()
+var _exit_warning := false
+var _rest_pending := false
+var _rest_notice := ""
 var _store: SaveStore
 var _pending: Dictionary = {}
 var _closing := false
@@ -46,6 +49,7 @@ var _resuming := false
 var _held: Array[Vector2i] = []
 var _remaining := 0.0
 var _leg := 0
+@onready var _rain := Rain.new()
 
 func _ready() -> void:
 	_rain.name = "Rain"
@@ -57,6 +61,7 @@ func _ready() -> void:
 	match _store.mode:
 		&"ready":
 			_restore()
+			_resume_garden()
 		&"recover":
 			var time := Time.get_datetime_string_from_unix_time(int(_store.data.utc), true)
 			_prompt("Khôi phục vườn?", "Bản chính bị thiếu hoặc hỏng. Bản trước lưu lúc %s UTC." % time, "Enter   Khôi phục      Esc   Thoát")
@@ -77,6 +82,23 @@ func _restore() -> void:
 	$Farmer.position = cell * 16
 	$Ground.queue_redraw()
 
+func _resume_garden() -> void:
+	var now := int(utc_now.call())
+	if not session.playable or now <= session.last_utc:
+		return
+	var before := _snapshot()
+	var seconds := session.apply_rest(now)
+	_rest_notice = ""
+	if before.gate == "" and session.gate == &"drain":
+		_rest_notice = "Tự xả vì cây bãi thấp chín khi bạn nghỉ"
+	elif seconds >= 60:
+		_rest_notice = "Vườn đã nghỉ   ·   %d giờ %02d phút" % [floori(seconds / 3600.0), floori(seconds / 60.0) % 60]
+	_rest_pending = true
+	if _save(before):
+		_rest_pending = false
+		notice = _rest_notice
+		$Ground.queue_redraw()
+
 func _prompt(title: String, message: String, actions: String) -> void:
 	panel = title
 	save_message = message
@@ -91,7 +113,8 @@ func _snapshot(utc: int = 0) -> Dictionary:
 	return _store.snapshot(session, cell, facing, utc)
 
 func _save(before: Dictionary = {}) -> bool:
-	_pending = _snapshot(int(Time.get_unix_time_from_system()))
+	# Mốc nghỉ đã được dùng để tính tiến độ. Không đọc giờ lần hai khi ghi.
+	_pending = _snapshot(session.last_utc if _rest_pending else int(utc_now.call()))
 	if _store.commit(_pending):
 		session.last_utc = int(_pending.utc)
 		_pending = {}
@@ -100,27 +123,42 @@ func _save(before: Dictionary = {}) -> bool:
 	if not before.is_empty():
 		SaveData.apply(before, session)
 	_prompt("Chưa lưu được", "Kiểm tra quyền ghi, dung lượng và các cửa sổ game khác.",
-		"Enter   Thử lại      Esc   Thoát không lưu" if _closing or not session.playable else "Enter   Thử lại      Esc   Hủy thay đổi")
+		"Enter   Thử lại      Esc   Thoát không lưu" if _closing or _rest_pending or not session.playable else "Enter   Thử lại      Esc   Hủy thay đổi")
 	return false
 
 func _save_input(event: InputEventKey) -> void:
+	if _exit_warning:
+		if event.is_action_pressed("back") or event.is_action_pressed("confirm"):
+			_exit_warning = false
+			save_message = ""
+			panel = ""
+			if event.is_action_pressed("confirm"):
+				_save_and_quit()
+		return
 	if event.is_action_pressed("back"):
-		if _closing or _pending.is_empty() or not session.playable:
+		if _closing or _rest_pending or _pending.is_empty() or not session.playable:
 			get_tree().quit()
 			return
 		_pending = {}
 		_save_elapsed = 0.0
 	elif event.is_action_pressed("confirm") and _store.mode != &"blocked":
+		var recovering := _store.mode == &"recover"
 		var next := _pending
 		if next.is_empty():
-			next = _store.data if _store.mode == &"recover" else _snapshot(int(Time.get_unix_time_from_system()))
+			next = _store.data if recovering else _snapshot(int(utc_now.call()))
 		if not _store.commit(next, true):
 			save_message = "Vẫn chưa lưu được. Kiểm tra quyền ghi và dung lượng rồi thử lại."
 			return
 		_pending = {}
 		_restore()
 		_save_elapsed = 0.0
-		notice = "Đã lưu vườn"
+		notice = _rest_notice if _rest_pending else "Đã lưu vườn"
+		_rest_pending = false
+		if recovering:
+			save_message = ""
+			panel = ""
+			_resume_garden()
+			return
 		if _closing:
 			get_tree().quit()
 	else:
@@ -129,6 +167,8 @@ func _save_input(event: InputEventKey) -> void:
 	panel = ""
 
 func _close_requested() -> void:
+	if _exit_warning:
+		return
 	if session.finished:
 		get_tree().quit()
 		return
@@ -140,6 +180,16 @@ func _close_requested() -> void:
 			save_actions = "Enter   Thử lại      Esc   Thoát không lưu"
 			_refresh()
 		return
+	var threshold := session.drain_after()
+	if threshold > 0:
+		_exit_warning = true
+		var duration := "%d giờ %02d phút %02d giây" % [floori(threshold / 3600.0), floori(threshold / 60.0) % 60, threshold % 60]
+		_prompt("Cây ở bãi thấp sắp chín", "Nghỉ thêm ít nhất %s, cống sẽ tự xả khi mở lại." % duration,
+			"Enter   Lưu và thoát      Esc   Trở lại chọn nước")
+		return
+	_save_and_quit()
+
+func _save_and_quit() -> void:
 	_closing = true
 	if _save():
 		get_tree().quit()

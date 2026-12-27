@@ -70,6 +70,8 @@ OOP và SOLID khả thi ở cả hai. Lợi thế thực tế của Godot cho d�
 
 ## 5. Lưu và phục hồi
 
+**P0-10.** [Cảnh](game/farm.gd) nhận nguồn UTC thay thế được khi thử. Chỉ tính nghỉ khi mở bản chính hợp lệ hoặc sau khi xác nhận phục hồi. [Phiên](game/farm_session.gd) dùng cùng ngưỡng chín sớm nhất để dự báo khi thoát và quyết định xả khi mở lại. [Ô đất](game/garden.gd) giữ giờ lẻ và xét chăm khi chín. Ghi tiến độ, hạn mức và đúng mốc đã tính trong một bản v3. Thử ghi lại dùng cùng bản chụp. Lỗi ghi lúc tải chặn vào vườn để không tiêu giờ hai lần. Xem [ca kiểm thử](P0-10.md).
+
 **Hiện trạng P0-08.** [SaveData](game/save_data.gd) đọc phiên bản 1–3. Phiên bản 2 bổ sung `rest_seconds`, `missed_days`, `care_day` theo vụ. Khi đọc bản 1, các trường này nhận 0. Phiên bản 3 thêm `elapsed_us` và `finished`. Các bản cũ suy thời gian từ phút trong ngày. Kiểm tra phút khớp với thời lượng đã chơi. Kết quả lưu ở ngày 2 lúc 22:00 với cống đã chốt. [SaveStore](game/save_store.gd) chỉ ghi mới phiên bản 3 và có thể khôi phục bản cũ từ dự phòng. [Cảnh chơi](game/farm.gd) điều phối thử lại, hủy và phục hồi. Xem [thử nghiệm chuyển ngày](P0-08.md).
 
 Dùng [lưu tệp cục bộ của Godot](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) dưới vùng dữ liệu người dùng. Đề xuất một tệp JSON nhỏ có phiên bản và một bản trước, dữ liệu thử tách khỏi tên và vị trí bản chính. Chỉ ghi giá trị cần thiết, không ghi trực tiếp Node, texture hay tham chiếu sống. Kiểm tra kiểu, miền số, 24 mã ô ban đầu duy nhất và quan hệ giữa ngày, hướng nước, lượt thưởng trước khi nhận.
@@ -120,6 +122,7 @@ Luật đất, giá và giờ có thể thử qua [Godot không cửa sổ](http
 | 04–13 | Cùng repo · `godot-gdscript` | Kiểu dữ liệu, signal, kiểm tra biên dịch và ranh giới lớp. Chỉ mở `godot-ui` nếu bảng điều khiển cần trợ giúp cụ thể. |
 | Từng lỗi hoặc kiểm tra trước khi giao | [obra/superpowers](https://github.com/obra/superpowers) · `systematic-debugging`, `test-driven-development`, `verification-before-completion` | Lưu cách tái hiện, bằng chứng thất bại, phần sửa nhỏ và kết quả chạy lại. Chỉ áp dụng bước phù hợp với chỉ dẫn của chủ dự án, không tự xóa mã, commit hay đổi phạm vi. |
 | Khi cần thêm hiệu ứng phao | [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | Ưu tiên xem trước gợn nước, xuất riêng sprite sheet nếu thật sự tiết kiệm công. Không cần đưa thư viện JS vào bản chạy Godot. |
+| Khi thử hiệu ứng trong ải | [effekseer-vfx](https://github.com/kanaworksai-hue/effekseer-vfx-skill/tree/b0eea1085f2e3e0fa0b5cc77c58c9a845f0bec96/skills/effekseer-vfx) · MIT | Phác hiệu ứng chém, hồi máu, tăng chỉ số. Thử riêng ở kích thước pixel thật trước khi tích hợp. Chưa kiểm chứng plugin với Godot 4.8 Compatibility trên game này. Giữ bản P0 độc lập với bộ công cụ dựng hiệu ứng. |
 | Khi gặp việc đặc biệt | [htdt/godogen](https://github.com/htdt/godogen) · `engine-guide`, [grndctrl/godot-skills](https://github.com/grndctrl/godot-skills) · `godot-project-organization` | Chỉ tham khảo khi vướng chụp cảnh hoặc sắp xếp dự án. Chưa cần công cụ dựng lại cấu trúc. |
 | Hoãn | [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) và `asset-gen` của Godogen | Các tuyến sinh ảnh hoặc video có thể dùng dịch vụ tính phí. Ba gói hình của GDD đã đủ để thử phong cách. |
 
