@@ -2,7 +2,7 @@
 
 [Luật G01–G06](GDD.md) · [Công việc và ca kiểm tra](P0.md)
 
-**Phạm vi.** Một chương trình Windows chạy offline, một thế giới cục bộ đang hoạt động, một người điều khiển. Đã có [cảnh di chuyển và chọn đích](P0-03.md), [trạng thái ban đầu G01](P0-04.md) cùng [thu hoạch, túi và giao dịch trong bộ nhớ](P0-05.md) trong `game/`. Chưa lưu tiến độ. GDD quyết định hành vi, tài liệu này quy định cách bảo vệ dữ liệu và kiểm chứng hành vi. Nếu hai tài liệu khác nhau, báo điểm vênh trước khi code.
+**Phạm vi.** Một chương trình Windows chạy offline, một thế giới cục bộ đang hoạt động, một người điều khiển. Đã có [cảnh di chuyển và chọn đích](P0-03.md), [trạng thái ban đầu G01](P0-04.md), [thu hoạch, túi và giao dịch](P0-05.md) cùng [lưu và phục hồi](P0-06.md) trong `game/`. GDD quyết định hành vi, tài liệu này quy định cách bảo vệ dữ liệu và kiểm chứng hành vi. Nếu hai tài liệu khác nhau, báo điểm vênh trước khi code.
 
 ## 1. Quyết định công nghệ
 
@@ -69,6 +69,8 @@ OOP và SOLID khả thi ở cả hai. Lợi thế thực tế của Godot cho d�
 - **Khi đổi ngày.** Khóa chốt ngày → xét chăm của ngày cũ → tăng trưởng → khóa sản lượng → ghi kết quả nếu hết ngày 2, nếu không thì mở ngày 2 với thời tiết mới, cống chưa chốt, lượt thưởng và hạn mức dùng bằng 0. Không cộng thêm giờ nghỉ do ngủ sớm. Ngày đã xét chăm nằm trên từng vụ, không gắn vĩnh viễn với ô.
 
 ## 5. Lưu và phục hồi
+
+**Hiện trạng P0-06.** [SaveData](game/save_data.gd) chụp và xác thực dữ liệu phiên bản 1. [SaveStore](game/save_store.gd) đọc, ghi và giữ bản trước. [Cảnh chơi](game/farm.gd) điều phối thử lại, hủy và phục hồi. Chỉ lưu các trường đang có trong phiên. Thêm trường cho gieo trồng, đồng hồ và kết quả ở mốc tương ứng, đồng thời kiểm tra tương thích với bản cũ.
 
 Dùng [lưu tệp cục bộ của Godot](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html) dưới vùng dữ liệu người dùng. Đề xuất một tệp JSON nhỏ có phiên bản và một bản trước, dữ liệu thử tách khỏi tên và vị trí bản chính. Chỉ ghi giá trị cần thiết, không ghi trực tiếp Node, texture hay tham chiếu sống. Kiểm tra kiểu, miền số, 24 mã ô ban đầu duy nhất và quan hệ giữa ngày, hướng nước, lượt thưởng trước khi nhận.
 

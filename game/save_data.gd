@@ -1,0 +1,93 @@
+extends RefCounted
+## Bản chụp chỉ chứa giá trị JSON. Kiểm tra trọn bản trước khi áp dụng vào phiên.
+const Session := preload("res://farm_session.gd")
+const Garden := preload("res://garden.gd")
+const VERSION := 1
+const WORLD := "home"
+# JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
+const SAFE_INT := 9007199254740991
+
+static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, serial: int) -> Dictionary:
+	var plots: Array[Dictionary] = []
+	for p: Vector2i in s.garden.plots:
+		var plot := s.garden.plots[p]
+		plots.append({
+			"cell": [p.x, p.y], "tilled": plot.tilled, "crop": String(plot.crop),
+			"progress": plot.progress, "watered": plot.watered, "locked_yield": plot.locked_yield
+		})
+	return {
+		"version": VERSION, "world": WORLD, "serial": serial, "utc": maxi(utc, s.last_utc),
+		"cell": [cell.x, cell.y], "facing": [facing.x, facing.y], "day": s.day,
+		"minute": s.minute_of_day, "gate": String(s.gate), "bonus_fish": s.bonus_fish,
+		"offline_seconds_used": s.offline_seconds_used, "coins": s.coins,
+		"items": s.items.duplicate(), "plots": plots
+	}
+
+static func apply(data: Dictionary, s: Session) -> void:
+	s.last_utc = int(data.utc)
+	s.day = int(data.day)
+	s.minute_of_day = int(data.minute)
+	s.weather = "Trời êm" if s.day == 1 else "Mưa lớn"
+	s.gate = StringName(data.gate)
+	s.bonus_fish = int(data.bonus_fish)
+	s.offline_seconds_used = int(data.offline_seconds_used)
+	s.coins = int(data.coins)
+	s.items.clear()
+	for item: String in data.items:
+		s.items[StringName(item)] = int(data.items[item])
+	for row: Dictionary in data.plots:
+		var plot := s.garden.plots[point(row.cell)]
+		plot.tilled = row.tilled
+		plot.crop = StringName(row.crop)
+		plot.progress = int(row.progress)
+		plot.watered = row.watered
+		plot.locked_yield = int(row.locked_yield)
+
+static func point(pair: Array) -> Vector2i:
+	return Vector2i(int(pair[0]), int(pair[1]))
+
+static func _integer(value: Variant, low: int, high: int) -> bool:
+	return (value is int or (value is float and value == floor(value))) and value >= low and value <= high
+
+static func _pair(value: Variant) -> bool:
+	return value is Array and value.size() == 2 and _integer(value[0], -1, 39) and _integer(value[1], -1, 22)
+
+static func valid(d: Dictionary) -> bool:
+	if not _integer(d.get("version"), VERSION, VERSION) or d.get("world") != WORLD:
+		return false
+	if not _integer(d.get("serial"), 1, SAFE_INT) or not _integer(d.get("utc"), 0, 253402300799):
+		return false
+	if not _integer(d.get("day"), 1, 2) or not _integer(d.get("minute"), 360, 1320):
+		return false
+	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
+		return false
+	if d.get("gate") not in ["", "drain", "hold"] or (d.day == 1 and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
+		return false
+	if not _integer(d.get("coins"), 0, SAFE_INT) or not d.get("items") is Dictionary:
+		return false
+	for key: Variant in d.items:
+		if not Session.BUY.has(key) and not Session.SELL.has(key):
+			return false
+		if not _integer(d.items[key], 1, SAFE_INT):
+			return false
+	if not _pair(d.get("cell")) or not _pair(d.get("facing")) or point(d.facing).length_squared() != 1:
+		return false
+	var layout := Garden.new()
+	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array or d.plots.size() != layout.plots.size():
+		return false
+	for row: Variant in d.plots:
+		if not row is Dictionary or not _pair(row.get("cell")) or not layout.plots.erase(point(row.cell)):
+			return false
+		if not _valid_crop(row):
+			return false
+	return true
+
+static func _valid_crop(row: Dictionary) -> bool:
+	if not row.get("tilled") is bool or not row.get("watered") is bool or row.get("crop") not in ["", "carrot", "cabbage"]:
+		return false
+	var stages := 1 if row.crop == "carrot" else 2
+	if not _integer(row.get("progress"), 0, stages) or not _integer(row.get("locked_yield"), 0, 3 if stages == 1 else 2):
+		return false
+	if row.crop == "":
+		return row.progress == 0 and row.locked_yield == 0 and not row.watered
+	return row.tilled and (row.progress == stages) == (row.locked_yield > 0)

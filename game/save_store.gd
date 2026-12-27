@@ -1,0 +1,111 @@
+extends RefCounted
+## Một thư mục cho một thế giới. Chỉ thay bản chính sau khi đọc lại tệp tạm.
+const Data := preload("res://save_data.gd")
+const Session := preload("res://farm_session.gd")
+var mode := &"blocked"
+var data: Dictionary = {}
+var _main: String
+var _backup: String
+var _original: Variant
+var _previous: Variant
+
+func _init(directory: String) -> void:
+	_main = directory.path_join("farm.json")
+	_backup = directory.path_join("previous.json")
+	_original = _read(_main)
+	_previous = _read(_backup)
+	if _original == null and _previous == null:
+		mode = &"empty"
+		return
+	var current := _parse(_original)
+	var prior := _parse(_previous)
+	if _original is bool or _previous is bool or _unknown(current) or _unknown(prior):
+		return
+	if Data.valid(current):
+		mode = &"ready"
+		data = current
+	elif Data.valid(prior):
+		mode = &"recover"
+		data = prior
+	else:
+		mode = &"damaged"
+
+func snapshot(s: Session, cell: Vector2i, facing: Vector2i, utc: int) -> Dictionary:
+	return Data.capture(s, cell, facing, utc, int(data.get("serial", 0)) + 1)
+
+func restore(s: Session) -> void:
+	Data.apply(data, s)
+
+func commit(next: Dictionary, confirmed := false) -> bool:
+	if mode == &"blocked" or (mode in [&"recover", &"damaged"] and not confirmed):
+		return false
+	if mode == &"recover":
+		if next != data:
+			return false
+	elif not Data.valid(next) or next.serial != data.get("serial", 0) + 1:
+		return false
+	# Không đè thay đổi do cửa sổ khác hoặc phiên bản khác vừa ghi.
+	if _read(_main) != _original or _read(_backup) != _previous:
+		return false
+	if DirAccess.make_dir_recursive_absolute(_main.get_base_dir()) != OK:
+		return false
+	var tmp := _main + ".tmp"
+	var text := JSON.stringify(next)
+	if not _stage(tmp, text):
+		return false
+	if mode == &"ready":
+		if not _stage(_backup + ".tmp", _original) or DirAccess.rename_absolute(_backup + ".tmp", _backup) != OK:
+			return false
+		_previous = _original
+	elif mode == &"damaged":
+		var suffix := ".broken-%d" % Time.get_ticks_usec()
+		if not _archive(_main, _original, suffix) or not _archive(_backup, _previous, suffix):
+			return false
+	if DirAccess.rename_absolute(tmp, _main) != OK:
+		return false
+	_original = text
+	data = next
+	mode = &"ready"
+	return true
+
+static func _archive(path: String, original: Variant, suffix: String) -> bool:
+	if original == null:
+		return true
+	var dest := path + suffix
+	return not FileAccess.file_exists(dest) and DirAccess.copy_absolute(path, dest) == OK and _read(dest) == original
+
+static func _stage(path: String, text: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	var written := file.store_string(text)
+	file.flush()
+	var clean := file.get_error() == OK
+	file.close()
+	var stored: Variant = _read(path)
+	return written and clean and stored == text and Data.valid(_parse(stored))
+
+# null = không tồn tại, false = không đọc được, chuỗi = nội dung đã đọc.
+static func _read(path: String) -> Variant:
+	if DirAccess.dir_exists_absolute(path):
+		return false
+	if not FileAccess.file_exists(path):
+		return null
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() > 1048576:
+		return false
+	var text := file.get_as_text()
+	var clean := file.get_error() == OK
+	file.close()
+	if not clean:
+		return false
+	return text
+
+static func _parse(text: Variant) -> Dictionary:
+	var json := JSON.new()
+	if text is String and json.parse(text) == OK and json.data is Dictionary:
+		return json.data
+	return {}
+
+static func _unknown(d: Dictionary) -> bool:
+	return (d.has("version") and not Data._integer(d.version, Data.VERSION, Data.VERSION)) or (d.has("world") and d.world != Data.WORLD)

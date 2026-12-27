@@ -2,6 +2,8 @@ extends Node2D
 ## Một bước chiếm 1/4 giây. Khi đang bước không có đích tương tác.
 const Garden := preload("res://garden.gd")
 const FarmSession := preload("res://farm_session.gd")
+const SaveStore := preload("res://save_store.gd")
+const SaveData := preload("res://save_data.gd")
 const DIRECTIONS := {
 	&"walk_up": Vector2i.UP, &"walk_right": Vector2i.RIGHT,
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
@@ -25,13 +27,109 @@ var panel := ""
 var market_row := -1
 var quantity := 1
 var notice := ""
+var save_dir := "user://farm"
+var save_message := ""
+var save_actions := ""
+var _store: SaveStore
+var _pending: Dictionary = {}
+var _closing := false
+var _save_elapsed := 0.0
+var _saved_cell := cell
+var _saved_facing := facing
 var _held: Array[Vector2i] = []
 var _remaining := 0.0
 var _leg := 0
 
 func _ready() -> void:
+	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir))
+	get_tree().auto_accept_quit = false
+	get_window().close_requested.connect(_close_requested)
+	match _store.mode:
+		&"ready":
+			_restore()
+		&"recover":
+			var time := Time.get_datetime_string_from_unix_time(int(_store.data.utc), true)
+			_prompt("Khôi phục vườn?", "Bản chính bị thiếu hoặc hỏng. Bản trước lưu lúc %s UTC." % time, "Enter   Khôi phục      Esc   Thoát")
+		&"damaged":
+			_prompt("Không còn bản lưu hợp lệ", "Tạo vườn mới sẽ giữ riêng các tệp hỏng.", "Enter   Tạo vườn mới      Esc   Thoát")
+		&"blocked":
+			_prompt("Không thể mở bản lưu", "Không đọc được tệp hoặc phiên bản không phù hợp. Tệp được giữ nguyên.", "Esc   Thoát")
 	$Farmer.position = cell * 16
 	_refresh()
+
+func _restore() -> void:
+	_store.restore(session)
+	cell = SaveData.point(_store.data.cell)
+	facing = SaveData.point(_store.data.facing)
+	_saved_cell = cell
+	_saved_facing = facing
+	$Farmer.position = cell * 16
+	$Ground.queue_redraw()
+
+func _prompt(title: String, message: String, actions: String) -> void:
+	panel = title
+	save_message = message
+	save_actions = actions
+	market_row = -1
+	_held.clear()
+	notice = ""
+	_refresh()
+
+func _snapshot(utc: int = 0) -> Dictionary:
+	return _store.snapshot(session, cell, facing, utc)
+
+func _save(before: Dictionary = {}) -> bool:
+	_pending = _snapshot(int(Time.get_unix_time_from_system()))
+	if _store.commit(_pending):
+		session.last_utc = int(_pending.utc)
+		_pending = {}
+		_saved_cell = cell
+		_saved_facing = facing
+		_save_elapsed = 0.0
+		return true
+	if not before.is_empty():
+		SaveData.apply(before, session)
+	_prompt("Chưa lưu được", "Kiểm tra quyền ghi, dung lượng và các cửa sổ game khác.",
+		"Enter   Thử lại      Esc   Thoát không lưu" if _closing else "Enter   Thử lại      Esc   Hủy thay đổi")
+	return false
+
+func _save_input(event: InputEventKey) -> void:
+	if event.is_action_pressed("back"):
+		if _closing or _pending.is_empty():
+			get_tree().quit()
+			return
+		_pending = {}
+		_save_elapsed = 0.0
+	elif event.is_action_pressed("confirm") and _store.mode != &"blocked":
+		var next := _pending
+		if next.is_empty():
+			next = _store.data if _store.mode == &"recover" else _snapshot(int(Time.get_unix_time_from_system()))
+		if not _store.commit(next, true):
+			save_message = "Vẫn chưa lưu được. Kiểm tra quyền ghi và dung lượng rồi thử lại."
+			return
+		_pending = {}
+		_restore()
+		_save_elapsed = 0.0
+		notice = "Đã lưu vườn"
+		if _closing:
+			get_tree().quit()
+	else:
+		return
+	save_message = ""
+	panel = ""
+
+func _close_requested() -> void:
+	if save_message != "":
+		if _pending.is_empty() or _closing:
+			get_tree().quit()
+		else:
+			_closing = true
+			save_actions = "Enter   Thử lại      Esc   Thoát không lưu"
+			_refresh()
+		return
+	_closing = true
+	if _save():
+		get_tree().quit()
 
 func target() -> String:
 	if _remaining > 0 or panel != "":
@@ -52,7 +150,10 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if panel != "":
-		if market_row >= 0:
+		if save_message != "":
+			_save_input(event)
+			_refresh()
+		elif market_row >= 0:
 			_market_input(event)
 			_refresh()
 		elif event.is_action_pressed("back") or event.is_action_pressed("confirm") or event.is_action_pressed("interact") or (panel == "Túi đồ" and event.is_action_pressed("bag")):
@@ -91,10 +192,11 @@ func _interact(p: Vector2i) -> void:
 	if p == Garden.MARKET:
 		market_row = 0
 		quantity = 1
-	elif board.plots.has(p):
+	elif board.plots.has(p) and board.plots[p].locked_yield > 0:
 		var crop := board.plots[p].crop
+		var before := _snapshot()
 		var amount := session.harvest(p)
-		if amount > 0:
+		if amount > 0 and _save(before):
 			panel = ""
 			notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
 			$Ground.queue_redraw()
@@ -114,15 +216,23 @@ func _market_input(event: InputEventKey) -> void:
 	elif event.is_action_pressed("confirm"):
 		var item: StringName = GOODS[market_row]
 		var buying := FarmSession.BUY.has(item)
+		var before := _snapshot()
 		var success := session.buy(item, quantity) if buying else session.sell(item, quantity)
-		if success:
+		if success and _save(before):
 			notice = "%s   ·   %s  ×  %d   ·   Còn %d xu" % [
 				"Đã mua" if buying else "Đã bán", NAMES[item], quantity, session.coins]
 			panel = ""
 			market_row = -1
 
 func _physics_process(delta: float) -> void:
-	if panel != "" or _remaining <= 0:
+	if panel != "":
+		return
+	_save_elapsed += delta
+	if _save_elapsed >= 60.0:
+		_save_elapsed = 0.0
+		if (cell != _saved_cell or facing != _saved_facing) and not _save():
+			return
+	if _remaining <= 0:
 		return
 	_remaining = maxf(0, _remaining - delta)
 	var progress := 1.0 - _remaining / STEP

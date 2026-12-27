@@ -1,0 +1,133 @@
+extends SceneTree
+## KT01, KT10. Mỗi ca dùng một thư mục tạm riêng.
+const Session := preload("res://farm_session.gd")
+const STORE := "res://save_store.gd"
+const HERE := Vector2i(7, 13)
+const ROOT := Vector2i(16, 8)
+const UTC := 1800000000
+var failed := 0
+var store_script: Script
+
+func check(ok: bool, reason: String) -> void:
+	if not ok:
+		failed += 1
+		printerr("FAIL ", reason)
+
+func _initialize() -> void:
+	if not ResourceLoader.exists(STORE):
+		check(false, "Chưa có kho lưu phiên bản và phục hồi")
+		quit(1)
+		return
+	store_script = load(STORE)
+	_round_trip()
+	_damage()
+	_interrupted()
+	print("SAVE failed=", failed)
+	quit(1 if failed else 0)
+
+func _write(path: String, contents: String) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	check(file != null and file.store_string(contents), "Ghi dữ liệu thử")
+	file.close()
+
+func _round_trip() -> void:
+	var temp := DirAccess.create_temp("chill-save")
+	var dir := temp.get_current_dir()
+	var store: RefCounted = store_script.new(dir)
+	var s := Session.new(UTC, Callable())
+	check(store.mode == &"empty", "Chưa có tệp")
+	s.harvest(ROOT)
+	s.sell(&"carrot", 3)
+	check(store.commit(store.snapshot(s, HERE, Vector2i.UP, UTC)), "Ghi ví 58")
+	s.buy(&"cabbage_seed", 1)
+	s.day = 2
+	s.minute_of_day = 775
+	s.gate = &"hold"
+	s.bonus_fish = 1
+	s.offline_seconds_used = 7200
+	s.garden.plots[Vector2i(16,13)].progress = 1
+	var next: Dictionary = store.snapshot(s, HERE, Vector2i.RIGHT, UTC + 60)
+	check(store.commit(next), "Ghi lượt 2")
+	var loaded: RefCounted = store_script.new(dir)
+	check(loaded.mode == &"ready" and loaded.data.serial == 2, "Nạp số thứ tự")
+	var copy := Session.new(0, Callable())
+	loaded.restore(copy)
+	check(copy.coins == 44 and copy.items == s.items and copy.harvest(ROOT) == 0, "Không nhân cây khi tải")
+	check(copy.day == 2 and copy.minute_of_day == 775 and copy.gate == &"hold" and copy.bonus_fish == 1, "Giờ, ngày, cống và thưởng")
+	check(copy.last_utc == UTC + 60 and copy.offline_seconds_used == 7200, "Mốc UTC, hạn mức")
+	check(copy.garden.plots[Vector2i(16,13)].progress == 1 and copy.garden.plots[ROOT].tilled, "Tiến độ và đất")
+	var good: Dictionary = loaded.snapshot(copy, HERE, Vector2i.UP, UTC)
+	check(good.utc == UTC + 60, "Không lùi mốc đã lưu")
+	for pair: Array in [["coins",-1], ["coins",1.5], ["coins",true], ["cell",[0,0]], ["facing",[1,1]],
+			["items",{"unknown":1}], ["items",{"carrot":-2}], ["day",1], ["gate","drain"],
+			["bonus_fish",3], ["offline_seconds_used",28801], ["version",2], ["world","other"],
+			["plots",null], ["cell",["7",13]], ["gate",false], ["minute",1321], ["items",[]]]:
+		var invalid := good.duplicate(true)
+		invalid[pair[0]] = pair[1]
+		check(not loaded.commit(invalid), "Từ chối %s" % pair[0])
+	var duplicate := good.duplicate(true)
+	duplicate.plots[0] = duplicate.plots[1]
+	check(not loaded.commit(duplicate), "Tọa độ trùng")
+	var inconsistent := good.duplicate(true)
+	inconsistent.plots[0].locked_yield = 3
+	check(not loaded.commit(inconsistent), "Đất trống không có sản lượng")
+	check(store_script.new(dir).data.serial == 2, "Từ chối không xoay bản dự phòng")
+
+func _damage() -> void:
+	var temp := DirAccess.create_temp("chill-damage")
+	var dir := temp.get_current_dir()
+	var main := dir.path_join("farm.json")
+	var backup := dir.path_join("previous.json")
+	var store: RefCounted = store_script.new(dir)
+	var s := Session.new(UTC, Callable())
+	s.harvest(ROOT)
+	store.commit(store.snapshot(s, HERE, Vector2i.UP, UTC))
+	s.sell(&"carrot", 3)
+	store.commit(store.snapshot(s, HERE, Vector2i.RIGHT, UTC + 1))
+	var before := FileAccess.get_file_as_string(backup)
+	_write(main, "{")
+	store = store_script.new(dir)
+	check(store.mode == &"recover" and store.data.utc == UTC, "Đề nghị bản trước đúng giờ")
+	check(not store.commit(store.data) and FileAccess.get_file_as_string(main) == "{", "Không tự phục hồi")
+	check(store.commit(store.data, true), "Xác nhận phục hồi")
+	check(FileAccess.get_file_as_string(backup) == before, "Không đẩy tệp hỏng sang dự phòng")
+	store = store_script.new(dir)
+	store.restore(s)
+	check(s.coins == 40 and s.items.get(&"carrot") == 3 and s.harvest(ROOT) == 0, "KT10 không trộn hai bản")
+	var future := JSON.stringify({"version": 99})
+	_write(main, future)
+	store = store_script.new(dir)
+	check(store.mode == &"blocked" and not store.commit(store.snapshot(s,HERE,Vector2i.UP,UTC), true), "Tệp mới hơn khóa ghi")
+	check(FileAccess.get_file_as_string(main) == future, "Giữ nguyên tệp mới hơn")
+	_write(main, "{")
+	_write(backup, "[]")
+	store = store_script.new(dir)
+	check(store.mode == &"damaged", "Hỏng cả hai")
+	var fresh: Dictionary = store.snapshot(Session.new(UTC, Callable()), HERE, Vector2i.UP, UTC)
+	check(not store.commit(fresh) and FileAccess.get_file_as_string(backup) == "[]", "Không tự đặt lại")
+	check(store.commit(fresh, true) and store_script.new(dir).mode == &"ready", "Tạo mới có xác nhận")
+	var preserved: Array[String] = []
+	for name in DirAccess.get_files_at(dir):
+		if name != "farm.json" and name != "previous.json":
+			preserved.append(FileAccess.get_file_as_string(dir.path_join(name)))
+	check("{" in preserved and "[]" in preserved, "Cả hai tệp lỗi được giữ riêng")
+
+func _interrupted() -> void:
+	var temp := DirAccess.create_temp("chill-interrupt")
+	var dir := temp.get_current_dir()
+	var s := Session.new(UTC, Callable())
+	var store: RefCounted = store_script.new(dir)
+	store.commit(store.snapshot(s,HERE,Vector2i.UP,UTC))
+	var main := dir.path_join("farm.json")
+	var backup := dir.path_join("previous.json")
+	var old := FileAccess.get_file_as_string(main)
+	s.harvest(ROOT)
+	var next: Dictionary = store.snapshot(s,HERE,Vector2i.UP,UTC+1)
+	_write(main + ".tmp", JSON.stringify(next))
+	check(store_script.new(dir).data.serial == 1, "Bỏ qua tệp tạm chưa xác nhận")
+	check(DirAccess.rename_absolute(main, backup) == OK, "Mô phỏng gián đoạn lúc thay bản chính")
+	check(store_script.new(dir).mode == &"recover", "Mất bản chính vẫn hỏi phục hồi")
+	_write(main, old)
+	_write(backup, JSON.stringify({"version":99}))
+	check(not store.commit(next) and FileAccess.get_file_as_string(main) == old, "Không ghi đè tệp thay đổi giữa phiên")
+	check(store_script.new(dir).mode == &"blocked", "Bảo vệ cả dự phòng mới hơn")

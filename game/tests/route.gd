@@ -17,6 +17,13 @@ func _run() -> void:
 		quit(1)
 		return
 	var scene: Node = load("res://farm.tscn").instantiate()
+	var sandbox := DirAccess.create_temp("chill-route")
+	if sandbox == null or scene.get("save_dir") == null:
+		check(false, "Cảnh phải nhận thư mục thử riêng trước khi chơi")
+		scene.free()
+		quit(1)
+		return
+	scene.save_dir = sandbox.get_current_dir()
 	root.add_child(scene)
 	if not scene.has_method("target"):
 		check(false, "Cảnh chưa có điều khiển và chọn đích")
@@ -100,6 +107,15 @@ func _run() -> void:
 		var corner := frame.get_pixelv(Vector2i(Vector2(129,113) * scale))
 		check(corner.r > 0.98 and corner.g > 0.94 and corner.b > 0.75, "Cần mốc sáng ở góc trên, xa vành nón")
 	_market_loop(scene)
+	scene.free()
+	var resumed: Node = load("res://farm.tscn").instantiate()
+	resumed.save_dir = sandbox.get_current_dir()
+	root.add_child(resumed)
+	check(resumed.session.coins == 44 and resumed.session.items == {&"carrot_seed": 2, &"cabbage_seed": 1}, "KT01 mở lại đúng ví và túi")
+	check(resumed.cell == Vector2i(7, 13) and resumed.facing == Vector2i.UP, "Tải vị trí và hướng tại sạp")
+	check(resumed.session.harvest(Vector2i(16, 8)) == 0, "Không thể thu lại sau tải")
+	check(resumed.board == resumed.get_node("Ground").board, "Vẽ đúng vườn vừa tải")
+	resumed.free()
 	print("ROUTE reachable=", seen.size(), " targets=", reached.size(), " failed=", failed)
 	quit(1 if failed else 0)
 

@@ -74,6 +74,13 @@ func _draw() -> void:
 
 func _modal(p: Vector2i) -> void:
 	draw_rect(Rect2(0,0,640,360), Color("0e273379"))
+	if farm.save_message != "":
+		_box(Rect2(104,118,432,124), PAPER, INK)
+		_text(Vector2(121,147), farm.panel, 14, RUST)
+		_text(Vector2(121,174), farm.save_message, 10)
+		_box(Rect2(120,194,400,31), INK, INK)
+		_text(Vector2(136,213), farm.save_actions, 10, PAPER)
+		return
 	if farm.market_row >= 0 or farm.panel == "Túi đồ":
 		_goods_panel()
 		return
