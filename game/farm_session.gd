@@ -153,6 +153,25 @@ func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
 		return false
 	var field := cell == Garden.BANK
 	line = FishingCast.new(field, not field and not pier_taught, random_int.call(2, 5))
+	line.water = Vector2(282,222) if field else (Vector2(134,312) if facing == Vector2i.LEFT else Vector2(221,312))
+	return true
+
+func cast_at(cell: Vector2i, point: Vector2) -> bool:
+	if not playable or line != null or not garden.can_walk(cell):
+		return false
+	if cell == Garden.BANK and Rect2(256,208,48,32).has_point(point):
+		if not cast_line(cell, Vector2i.LEFT):
+			return false
+	elif Garden.lakeside(cell) and Garden.open_water(point):
+		var origin := Vector2(cell * 16) + Vector2(8,8)
+		var landing := origin + (point - origin).limit_length(96.0)
+		if not Garden.open_water(landing):
+			return false
+		point = landing
+		line = FishingCast.new(false, Garden.PIER.has_point(cell) and not pier_taught, random_int.call(2,5))
+	else:
+		return false
+	line.water = point
 	return true
 
 func finish_cast() -> StringName:

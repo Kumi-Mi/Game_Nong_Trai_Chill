@@ -5,12 +5,83 @@ const DIRECTIONS := {Vector2i.DOWN: "down", Vector2i.LEFT: "left", Vector2i.RIGH
 @onready var hat_y: float = $Hat.position.y
 @onready var scarf_y: float = $Scarf.position.y
 
-func pose(direction: Vector2i, walking: bool) -> void:
+@onready var actions: AnimationPlayer = $Actions
+var action: StringName = &""
+var elapsed := 0.0
+var _held_tool := -1
+var _direction := Vector2i.UP
+
+func _ready() -> void:
+	actions.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+
+func pose(direction: Vector2i, walking: bool, tool: int) -> void:
+	_direction = direction
+	if tool != _held_tool:
+		stop_action()
+		_held_tool = tool
+		if tool >= 0:
+			perform(&"equip")
+	_equip()
 	var next := StringName(("walk_" if walking else "idle_") + DIRECTIONS[direction])
 	if body.animation != next:
 		body.animation = next
 		body.set_frame_and_progress(0, 0.0)
 		_accessories()
+
+func _equip() -> void:
+	var picking := action in [&"sow", &"harvest"]
+	$Grip.visible = _held_tool >= 0 or picking
+	$Grip/Swing/Hoe.visible = _held_tool == 0 and not picking
+	$Grip/Swing/Water.visible = _held_tool == 1 and not picking
+	$Grip/Swing/Rod.visible = _held_tool == 2 and not picking
+	var left := _direction == Vector2i.LEFT
+	$Grip.position = Vector2(2 if left else 13, 4 if _direction == Vector2i.UP else 7)
+	$Grip.scale.x = -1 if left else 1
+	$Grip.rotation = 0.0
+	if action in [&"hoe", &"water", &"sow", &"harvest"]:
+		$Grip.rotation = _direction.y * 1.38
+		if _direction.y != 0:
+			$Grip.position.x = 10
+	$Impact.position = Vector2(8,8) + Vector2(_direction) * 16.0
+
+func perform(name: StringName, crop: StringName = &"") -> void:
+	stop_action()
+	action = name
+	$Impact/Produce.region_rect.position.y = 96 if crop == &"cabbage" else 0
+	$Impact/Sprout.region_rect.position.y = $Impact/Produce.region_rect.position.y
+	_equip()
+	actions.play(name)
+	actions.seek(0.0, true)
+
+func stop_action() -> void:
+	if action == &"":
+		return
+	actions.play(&"RESET")
+	actions.advance(0.0)
+	actions.stop()
+	elapsed = 0.0
+	action = &""
+	_equip()
+
+## Trả tên động tác đúng một lần khi vượt mốc contact của clip.
+func advance_action(delta: float) -> StringName:
+	if action == &"":
+		return &""
+	var clip := actions.get_animation(action)
+	var hit: StringName = &""
+	var before := elapsed
+	elapsed += delta
+	if clip.has_marker(&"contact"):
+		var at := clip.get_marker_time(&"contact")
+		if before < at and elapsed >= at:
+			hit = action
+	actions.advance(delta)
+	if elapsed >= clip.length:
+		stop_action()
+	return hit
+
+func rod_tip() -> Vector2:
+	return $Grip/Swing/Rod/Tip.global_position
 
 func advance(delta: float) -> void:
 	var frames := body.sprite_frames
@@ -30,5 +101,9 @@ func advance(delta: float) -> void:
 
 func _accessories() -> void:
 	var bob := -int(body.frame % 2 == 1) if body.animation.begins_with("walk_") else int(body.frame >= 2)
+	if action != &"":
+		bob = roundi($Body.position.y + 8)
 	$Hat.position.y = hat_y + bob
 	$Scarf.position.y = scarf_y + bob
+	if action == &"":
+		$Grip.position.y = (4 if _direction == Vector2i.UP else 7) + bob

@@ -48,9 +48,21 @@ func can_walk(p: Vector2i) -> bool:
 			return false
 	return Rect2i(5, 3, 27, 15).has_point(p) or PIER.has_point(p)
 
+## Cầu, bến và cống nằm trên lớp nước. Bỏ cả phần mép cỏ của tile bờ.
+static func open_water(point: Vector2) -> bool:
+	if not Rect2(0,0,640,334).has_point(point) or (point.x < 520 and point.y < 296):
+		return false
+	for dock in [Rect2(157,282,38,42), Rect2(412,282,56,42), Rect2(494,198,52,31)]:
+		if dock.has_point(point):
+			return false
+	return true
+
+static func lakeside(p: Vector2i) -> bool:
+	return PIER.has_point(p) or p.x == 31 or p.y == 17
+
 func detail(p: Vector2i, moisture: String = "") -> String:
 	match p:
-		HOME: return "Sân nhà  ·  Lịch và nghỉ ngơi"
+		HOME: return "Đến giường để xem lịch và ngủ"
 		MARKET: return "Quầy rau, cá và hạt giống"
 		GATE: return "Cống điều tiết nước cho 12 ô bãi thấp"
 		FISHING: return "Điểm câu cá ở cuối cầu tre"

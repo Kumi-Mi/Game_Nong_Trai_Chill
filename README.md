@@ -11,22 +11,22 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-13 có ha
 1. Mở Godot 4.8 Standard và chọn **Import** → [game/project.godot](game/project.godot).
 2. Chờ Godot nhập tài nguyên rồi bấm **F5**. Dự án dùng GDScript và trình dựng hình Compatibility.
 3. Dùng WASD hoặc mũi tên để đi, E tương tác với đích phía trước, Tab mở túi, Esc đóng bảng.
-4. Đứng cạnh đất trống và quay về phía ô. Chọn cuốc bằng 1, bấm Space. Bấm E để chọn hạt, ↑/↓ để đổi loại và Enter để gieo. Chọn bình bằng 2, bấm Space để tưới. Bấm E xem dự báo hoặc thu cây có giỏ. Xem [hướng dẫn trồng cây](P0-07.md).
+4. Mặc định tay không. Nhấn 0 để cất dụng cụ. Đứng cạnh đất trống và quay về phía ô. Chọn cuốc bằng 1, bấm Space. Bấm E để chọn hạt, ↑/↓ để đổi loại và Enter để gieo. Chọn bình bằng 2, bấm Space để tưới. Bấm E xem dự báo hoặc thu cây có giỏ. Xem [hướng dẫn trồng cây](P0-07.md).
 5. Tại sạp, nhấn E, dùng ↑/↓ chọn hàng và ←/→ đổi số lượng. Enter xác nhận, Esc hủy. Xem [cách thử vụ đầu](P0-05.md).
 
-6. Quay về cửa nhà và nhấn E. Nhấn ↓ rồi Enter để ngủ sớm hoặc Esc để quay lại. Mỗi ngày kéo dài 12 phút hoạt động. Xem [đồng hồ và kết quả](P0-08.md).
+6. Nhấn E ở cửa để vào nhà. Đứng cạnh giường bên trái, quay về giường và nhấn E, sau đó ↓ và Enter để ngủ. Esc đóng bảng. Đứng trên thảm ở cửa dưới, nhìn xuống và nhấn E để ra sân. Mỗi ngày kéo dài 12 phút hoạt động. Xem [đồng hồ và kết quả](P0-08.md).
 
 7. Sáng ngày 2, theo đường ngang giữa vườn sang phải rồi rẽ xuống cống gỗ. Quay về phía cống, nhấn E, dùng ↑/↓ để chọn. Enter chốt một lần. E hoặc Esc để sau. Xem [cống và dấu trạng thái đất](P0-09.md).
 
 8. Đóng game để nghỉ. Cây lớn một bước mỗi 4 giờ thực, tối đa 8 giờ chung mỗi ngày game. Nếu bãi thấp có thể chín trong lúc vắng và chưa chọn nước, game cảnh báo trước khi thoát. Enter lưu và thoát, Esc quay lại. Xem [giờ nghỉ và tự xả](P0-10.md).
 
-9. Câu ngay từ ngày 1 ở cầu tre phía nam sạp. Chọn 3, nhấn rồi nhả Space. Chờ phao chìm và nhấn lại trong 1,5 giây. Esc hủy, Tab tạm dừng để xem túi. Xem [hướng dẫn câu ở cả hai điểm](P0-11.md).
+9. Chọn 3 khi đứng sát bờ đông, bờ nam hoặc trên cầu tre. Nhấp chuột trái vào nước để ném theo hướng đó, tối đa 6 ô. Ở điểm câu cũ có thể dùng Space. Chờ qua các nhịp nhấp mồi, thấy **Cá cắn!** thì nhấn chuột trái hoặc Space trong 1,5 giây. Esc thu cần, Tab dừng để xem túi. Lượt hướng dẫn chỉ có ở cầu tre.
 
 10. Ngày 2, chọn Giữ nước để câu ở bờ ruộng. Hai con đầu ở đây thưởng 5 xu mỗi con. Cá vẫn vào túi, có thể bán cho Dì Mận với giá 8 xu mỗi con. Xem [cách nhận thưởng và mua lại hạt khi hết xu](P0-12.md).
 
 11. Từ kết quả sáng ngày 3, nhấn Enter, dùng W/S chọn **Bãi trống** hoặc **Bãi đầy** rồi Enter để mở. Trong vườn thử, nhấn Esc rồi E để lưu và về menu. Khi đã kết thúc mẫu, nhấn Enter hai lần để chơi lại mẫu đó. Xem [cách tiếp tục từng vườn và đọc bảng kết quả](P0-13.md).
 
-Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Nếu đang câu, lần ghi định kỳ đợi lượt câu kết thúc.
+Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
 
 ## Kiểm tra P0-14
 
@@ -46,6 +46,8 @@ godot --headless --path game --script res://tests/water.gd
 godot --headless --path game --script res://tests/offline.gd
 godot --headless --path game --script res://tests/fishing.gd
 godot --headless --path game --script res://tests/results.gd
+godot --headless --path game --script res://tests/editor.gd
+godot --headless --path game --script res://tests/actions.gd
 ```
 
 Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 12 phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.

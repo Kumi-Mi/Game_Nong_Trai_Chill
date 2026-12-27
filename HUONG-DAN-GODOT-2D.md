@@ -11,7 +11,7 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 | [farm.tscn](game/farm.tscn) | NongTraiChill | Xem toàn cảnh. Biểu tượng scene cạnh Ground, Farmer và Overlay mở tệp gốc. |
 | [world.tscn](game/world.tscn) | Terrain, Water, Paths | Ba lớp TileMapLayer dùng chung [bộ ô 16 × 16](game/art/farm_tiles.tres). |
 | world.tscn | Trees, Flowers, Grass, Pond, Reeds | Kéo từng cây, hoa, bụi cỏ, lá súng và sậy. |
-| world.tscn | Ambience | Sửa chuyển động môi trường trong AnimationPlayer. |
+| world.tscn | Ambience | Sửa khói, gió, giỏ thu hoạch, gợn nước, lá súng và Dì Mận trong AnimationPlayer. |
 | [farmer.tscn](game/farmer.tscn) | Body, Hat, Scarf, Shadow | Sửa khung hình, nhịp đi và vị trí phụ kiện so với chân. |
 | [hud.tscn](game/hud.tscn) | HUD, Dialogs | Sửa các thanh thông tin và chín bảng bằng Control, Panel, Label và Sprite2D. |
 
@@ -21,14 +21,31 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 
 1. **Đổi đường.** Trong world, chọn Paths → bảng TileMap phía dưới → Tiles → tiles.png. Chọn mảnh đường thẳng hay góc phù hợp rồi nhấn chuột trái để tô, chuột phải để xóa. Đất bên dưới nằm ở Terrain. Chọn đúng lớp trước khi tô. Đường dùng từng mảnh nối thủ công. Chỉnh định nghĩa trong TileSet sẽ ảnh hưởng những nơi khác cùng dùng ô đó. Xem [quy trình TileMapLayer](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html).
 2. **Thêm cây.** Mở Trees, chọn Tree001 hoặc một cây khác, nhấn Ctrl+D, nhấn W rồi kéo bản sao. Chọn node cây để mang theo Shadow. Có thể nhập số nguyên ở Inspector → Transform → Position để tránh lệch pixel. Thử tương tự với Flowers. Đặt đồ trang trí ngoài lối đi. Ctrl+Z để hoàn tác, Ctrl+S để lưu, F5 chạy toàn game và F8 dừng.
-3. **Chỉnh hoạt ảnh.** Mở farmer, chọn Body → Inspector → Sprite Frames → nhấp tài nguyên. Trong bảng SpriteFrames, chọn `idle_down` hoặc `walk_right` và bấm phát. Có bốn hướng up, down, left, right cho cả idle và walk. Mỗi đoạn có bốn khung, mặc định 3 và 8 khung/giây. Đổi tốc độ từng đoạn ngay tại đây. Giữ tên đoạn và ít nhất một khung. Nhịp nón và khăn theo chỉ số khung khi chạy. Đổi tốc độ khung không đổi bước đi 0,25 giây mỗi ô. Trong world, chọn Ambience → Animation → `breeze`, kéo đầu đọc để xem cá, gợn nước, lá súng và Dì Mận trong sáu giây. Sửa vị trí của cá hoặc lá riêng ở node con vì timeline điều khiển cả nhóm. Giữ `RESET` làm tư thế gốc. Xem [hướng dẫn hoạt ảnh 2D](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html).
+3. **Chỉnh hoạt ảnh.** Mở farmer, chọn Body → Inspector → Sprite Frames → nhấp tài nguyên. Trong bảng SpriteFrames, chọn `idle_down` hoặc `walk_right` và bấm phát. Có bốn hướng up, down, left, right cho cả idle và walk. Mỗi đoạn có bốn khung, mặc định 3 và 8 khung/giây. Đổi tốc độ từng đoạn ngay tại đây. Giữ tên đoạn và ít nhất một khung. Nhịp nón và khăn theo chỉ số khung khi chạy. Đổi tốc độ khung không đổi bước đi 0,25 giây mỗi ô. Trong world, chọn Ambience → Animation → `breeze`, kéo đầu đọc để xem khói, giỏ thu hoạch, cây rừng, gợn nước, lá súng và Dì Mận trong sáu giây. Dùng Swimming → swim để chỉnh từng đường bơi và khóa đổi hướng flip_h của cá trong vòng lặp 18 giây. Giữ `RESET` làm tư thế gốc. Xem [hướng dẫn hoạt ảnh 2D](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html).
 4. **Chỉnh giao diện.** Trong hud, kéo HUD/Clock để di chuyển đồng hồ cùng các nhãn. Đổi cỡ chữ của Time tại Theme Overrides → Font Sizes. Bật mắt của Dialogs/Shop để xem sạp. Mở từng bảng riêng, tắt mắt sau khi xem để bố cục gọn. Chạy game sẽ tự ẩn các bảng xem thử. Các bảng còn lại gồm Bag, Home, Gate, Seeds, Results, Trials, Message và Save. Số xu, giờ, lựa chọn, mô tả trạng thái và chữ theo tình huống được cập nhật khi chơi. Dùng F5 để kiểm tra chữ dài và màu của dòng được chọn.
+
+## Chỉnh động tác và căn nhà
+
+| Mở trong FileSystem | Chọn node | Cách thử |
+|---|---|---|
+| [farmer.tscn](game/farmer.tscn) | Actions | Trong Animation chọn `hoe`, `water`, `sow`, `harvest`, `cast` hoặc `reel`. Bấm phát. `equip` dùng khi rút dụng cụ đã chọn. |
+| farmer.tscn | Grip → Swing | Hoe, Water và Rod là các dụng cụ. Tip ở đầu Rod là điểm nối dây. Bật mắt Grip và một dụng cụ để xem riêng, sau đó trả về RESET. |
+| farmer.tscn | Impact | Sửa vụn đất, giọt nước, mầm và hình nông sản bay lên. Hiệu ứng được đặt ở ô trước mặt khi chơi. |
+| [interior.tscn](game/interior.tscn) | Bed, Table, Bookshelf, Nightstand, Planter | Di chuyển cả node đồ đạc theo lưới 16 px. Đồ thuộc nhóm `furniture` chặn đi theo hình chữ nhật của node gốc. Giữ lối từ Entrance tới giường và cửa Exit. |
+| [angling.tscn](game/angling.tscn) | Float, Shadow, Alert, Catch, Line | Chỉnh hình phao, cá, dấu cắn, cá kéo lên và dây. Vị trí khi chơi phụ thuộc điểm thả. |
+| [hud.tscn](game/hud.tscn) | Bite | Bật mắt để chỉnh bảng giật và thanh thời gian. Khi chơi bảng chỉ hiện trong cửa sổ cá cắn. |
+
+**Đổi thời điểm dụng cụ chạm đích** bằng cách kéo marker `contact` trong mỗi clip làm vườn. Giữ tên marker và đặt giữa đầu và cuối clip. Với bản hiện tại, điểm chạm ở 0,24 giây. Trước điểm đó, đất, hạt và hàng trong túi chưa thay đổi. Khi thay đổi nhịp, chỉnh cả các khóa Impact cho khớp. F5 để xem theo bốn hướng. Thử thu một cây rồi mở lại game để chắc rằng chỉ nhận đúng một lần.
+
+**Thử vào nhà** bằng E ở cửa. Đi về phía giường bên trái, quay về giường và bấm E. Esc đóng lịch. Muốn ra sân, đến thảm nhỏ ở mép dưới, nhìn xuống và bấm E. Vị trí trong phòng là tạm thời. Khi lưu trong nhà, trò chơi ghi ô trước cửa ngoài sân để giữ định dạng cũ.
+
+**Thử câu** bằng phím 3 rồi nhấp chuột trái xuống hồ từ bờ đông, bờ nam hoặc cầu tre. Tầm từ tâm ô đứng đến điểm đáp tối đa 96 px. Cá bơi lại gần, nhấp mồi, sau đó xuất hiện dấu ! và thanh giật. Nhấp chuột trái hoặc nhấn Space trong 1,5 giây. Tab tạm dừng, Esc hủy. Chọn giữ nước ngày mưa để thử ở bờ ruộng. Xem [kiểm thử thao tác](game/tests/actions.gd).
 
 ## Ranh giới của lần chuyển này
 
 - Giữ nguyên các nhóm Plots, Beds, House, Shop, Fences, Gate, Pier và gốc Ground. Giữ tên, đường dẫn của node mà script hoặc timeline sử dụng. Vị trí 24 ô, cửa nhà, sạp, cống và cầu câu nằm trong [garden.gd](game/garden.gd). Dữ liệu lưu vẫn nhận diện ô theo tọa độ. Vẽ nước hay đặt cây trang trí không tự đổi vùng va chạm hoặc tạo điểm tương tác.
-- [farm.gd](game/farm.gd) đọc vị trí người từ phiên chơi. Muốn sửa ngoại hình, chỉnh các node con của Farmer. [ground.gd](game/ground.gd) cập nhật đất, cây trồng và cống. [overlay.gd](game/overlay.gd) cập nhật giao diện. Mưa, ô nhắm, lớp phủ tối, phao, cần và chỉ dẫn lúc câu vẫn được vẽ theo trạng thái. Xem bằng F5. F6 chỉ chạy scene đang mở, nên không có phiên chơi đầy đủ khi đang sửa một scene con.
-- Chưa có chuỗi động tác riêng cho cuốc, tưới hoặc vung cần. Không có thay đổi luật chơi, phiên bản lưu, vị trí điểm chơi hay gói Windows ở bước này.
+- [farm.gd](game/farm.gd) đọc vị trí người từ phiên chơi. Muốn sửa ngoại hình, chỉnh các node con của Farmer. [ground.gd](game/ground.gd) cập nhật đất, cây trồng và cống. [overlay.gd](game/overlay.gd) cập nhật giao diện. Mưa, ô nhắm, lớp phủ tối, vòng nước và chỉ dẫn phía dưới khi câu vẫn được vẽ theo trạng thái. Xem bằng F5. F6 chỉ chạy scene đang mở, nên không có phiên chơi đầy đủ khi đang sửa một scene con.
+- Giữ lưới đất, cửa và cống ở vị trí đã chốt. Biên hồ dùng cả lớp Water và giới hạn bờ, cầu, bến trong garden.gd. Nếu sửa hình dạng bờ, cần cập nhật giới hạn và kiểm thử tương ứng. Bản Windows mới chưa được xuất.
 
 ## Quy trình cho những lần làm tiếp
 
@@ -45,9 +62,14 @@ Chạy riêng bài kiểm tra scene trong PowerShell ở thư mục dự án sau
 
 Bài [editor.gd](game/tests/editor.gd) kiểm tra dữ liệu trước khi thêm scene vào cây chạy, trạng thái sau đổi ngày và tạm dừng. Bài này cũng kiểm tra bố cục gốc. Khi chủ động đổi số khung hoặc sử dụng tên node mới, cập nhật quy ước và kiểm thử liên quan cùng lúc.
 
-## Kiểm tra sau chuyển đổi
+## Kiểm tra lần đầu chuyển bốn scene, trước khi thêm hoạt ảnh và nội thất
 
 - Godot 4.8 Standard trên Windows. Đã mở bốn scene trong editor ở bản sao, dịch cây đầu tiên 16 px, xóa ô đường (12, 11), lưu và đọc lại từ đĩa. Hai sửa đổi tồn tại trong bản sao. Bản chính giữ bố cục. Khi bỏ script, scene vẫn có bản đồ, người và HUD.
 - 24 script qua kiểm tra cú pháp, 13 bộ kiểm thử không cửa sổ và 9 bộ kiểm thử đồ họa đều qua. Có 293 ô đi tới được và 28 đích, gồm 24 ô trồng. Đã thử tải lại vườn chính và hai vườn thử bằng dữ liệu tạm.
 - Lần đo cuối bằng [profile_farm.gd](game/tests/profile_farm.gd) trên RTX 3050 Laptop, Compatibility, 1280 × 720, khoảng 120 khung/giây ở trời êm, mưa, câu cá và túi đồ. P95 từ 8,49 đến 8,58 ms. Có một khung câu cá 25,39 ms. Khi thử ghi đĩa, 2/20 khung lưu cách quãng và 3/120 khung lưu liên tiếp vượt 16,67 ms. Số đo thay đổi theo tải máy.
 - Cây chạy có 1.081 node kể cả cửa sổ, nhiều hơn bản cũ. Số node giữ nguyên và không có node mồ côi trong ba loạt 200 vòng mở túi hoặc chuyển vườn thử. Cần đo lại khi mở rộng bản đồ. Chưa kiểm tra phiên dài trên máy yếu hay bản xuất P0-15.
+
+## Kiểm tra sau khi thêm hoạt ảnh và nội thất
+
+- Đã kiểm tra 27 script, 14 bộ không cửa sổ và 10 bộ đồ họa với dữ liệu tạm. Bao gồm bấm nhầm giao diện, tầm 6 ô, thao tác trước và sau khung chạm, lỗi lưu, vào nhà, ngủ, thử lại ngày mưa và hồi phục bản lưu cũ.
+- Trên RTX 3050 Laptop ở 1280 × 720, lần đo với hoạt ảnh cho khoảng 120 khung/giây, P95 từ 8,47 đến 8,52 ms ở trời êm, mưa, câu và mở túi. Khi ép ghi liên tục, 1/120 khung vượt 16,67 ms. Số node giữ ở 1.428 và không có node mồ côi trong ba loạt thử 200 vòng. Chưa đo trên máy yếu.

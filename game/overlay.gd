@@ -3,7 +3,6 @@ extends Control
 const FarmSession := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
 const FishingCast := preload("res://fishing_cast.gd")
-const FONT := preload("res://art/BeVietnamPro-Bold.ttf")
 const INK := Color("203d34")
 const PAPER := Color("fff6d9")
 const GOLD := Color("ffcf65")
@@ -32,16 +31,21 @@ func refresh() -> void:
 		clock.get_node("Weather").text = s.weather
 		clock.get_node("Elapsed").size.x = floorf(clock.get_node("Track").size.x * (s.minute_of_day - 360) / 960.0)
 		$HUD/Title/Name.text = "Thử · " + farm.TRIAL_NAMES[farm.trial_row] if farm.in_trial else _title
-		$HUD/Tool/Name.text = s.TOOLS[farm.tool]
+		$HUD/Tool/Name.text = "Tay không" if farm.tool < 0 else s.TOOLS[farm.tool]
+		$HUD/Tool/Hand.visible = farm.tool < 0
 		$HUD/Tool/Hoe.visible = farm.tool == 0
 		$HUD/Tool/Water.visible = farm.tool == 1
 		$HUD/Tool/Rod.visible = farm.tool == 2
-		$HUD/Tool/Cursor.position.x = 93 + farm.tool * 9
+		$HUD/Tool/Cursor.position.x = 83 + (farm.tool + 1) * 9
 		$HUD/Notice.visible = farm.notice != "" and s.line == null
 		$HUD/Notice/Text.text = farm.notice
 		$HUD/Hints.visible = farm.panel == "" and s.line == null
 		if $HUD/Hints.visible:
 			_hints()
+	$Bite.visible = s.line != null and s.line.biting and farm.panel == ""
+	if $Bite.visible:
+		var left := 1.0 - (s.line.elapsed - s.line.wait_seconds) / FishingCast.WINDOW
+		$Bite/Time.size.x = $Bite/Track.size.x * clampf(left, 0.0, 1.0)
 	if _active:
 		_active.hide()
 	_active = _dialog()
@@ -49,13 +53,11 @@ func refresh() -> void:
 		_active.show()
 	queue_redraw()
 
-func _box(r: Rect2, bg: Color, rim: Color) -> void:
-	draw_rect(Rect2(r.position + Vector2(0,2), r.size).grow(1), Color("18283144"))
-	draw_rect(r, rim)
-	draw_rect(r.grow(-1), bg)
-
-func _text(at: Vector2, s: String, size: int = 9, color: Color = INK) -> void:
-	draw_string(FONT, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+func covers(point: Vector2) -> bool:
+	for control: Control in $HUD.get_children():
+		if control.visible and control.get_global_rect().has_point(point):
+			return true
+	return false
 
 func _draw() -> void:
 	if farm == null:
@@ -66,8 +68,6 @@ func _draw() -> void:
 	var line: FishingCast = farm.session.line
 	if line != null:
 		_fishing(line)
-	else:
-		_float(Vector2(200,310), false)
 	if _active:
 		draw_rect(Rect2(0,0,640,360), Color("0e273379"))
 	elif line == null and farm.target() != "":
@@ -83,9 +83,13 @@ func _draw() -> void:
 
 func _hints() -> void:
 	var name_here: String = farm.target()
+	if farm.get_node("Interior").visible:
+		$HUD/Hints/Action.text = "E   " + name_here if name_here != "" else "WASD   Đi lại"
+		$HUD/Hints/Detail.text = "Giường bên trái để ngủ   ·   Cửa phía dưới để ra sân"
+		return
 	var p: Vector2i = farm.cell + farm.facing
 	if name_here != "":
-		var heading := "E   " + name_here
+		var heading := "E   Vào nhà" if p == Garden.HOME else "E   " + name_here
 		if farm.board.plots.has(p):
 			var plot: Garden.Plot = farm.board.plots[p]
 			if plot.locked_yield > 0:
@@ -99,27 +103,24 @@ func _hints() -> void:
 		var detail := _detail(p)
 		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
 			heading = "Space   Thả cần"
-			if p != Garden.FISHING:
+			if p == Garden.FISHING:
+				detail = "Chọn mặt nước bằng chuột trái hoặc Space để thả"
+			else:
 				detail = "Bờ câu ruộng   ·   " + detail
 		$HUD/Hints/Action.text = heading
 		$HUD/Hints/Detail.text = detail
 	else:
 		$HUD/Hints/Action.text = "WASD   Di chuyển"
+		if farm.tool == 2 and Garden.lakeside(farm.cell):
+			$HUD/Hints/Action.text = "Chuột trái   Câu"
+			$HUD/Hints/Detail.text = "Chọn mặt hồ   ·   Tầm ném tối đa 6 ô"
+			return
 		var place := ""
 		if farm.cell.y >= 16 and farm.cell.x in range(26,29):
 			place = "Bến thuyền · Chưa mở"
 		elif farm.cell.x == 5 or (farm.cell.y == 7 and farm.cell.x in range(25,30)):
 			place = "Rừng · Chưa khai thác"
 		$HUD/Hints/Detail.text = "E   Xem           Space   Dụng cụ           " + place
-
-func _float(at: Vector2, sunk: bool) -> void:
-	draw_rect(Rect2(at + Vector2(-7,0), Vector2(14,2)), Color("d2ffff"))
-	if sunk:
-		draw_rect(Rect2(at + Vector2(-2,1), Vector2(4,2)), Color("cc5c46"))
-		return
-	draw_rect(Rect2(at + Vector2(-3,-8), Vector2(6,10)), INK)
-	draw_rect(Rect2(at + Vector2(-2,-7), Vector2(4,8)), Color("fa5039"))
-	draw_rect(Rect2(at + Vector2(-2,-3), Vector2(4,2)), Color.WHITE)
 
 func _ripple(at: Vector2, phase: float) -> void:
 	var w := roundi(5 + 11 * phase)
@@ -132,53 +133,23 @@ func _ripple(at: Vector2, phase: float) -> void:
 		draw_rect(Rect2(at + Vector2(w-3,side*(h-1)), Vector2(3,1)), color)
 
 func _fishing(line: FishingCast) -> void:
-	var bite := line.biting
-	var t := line.elapsed
-	var left: bool = farm.facing == Vector2i.LEFT
-	var hand := Vector2(farm.cell * 16) + (Vector2(3,9) if left else Vector2(13,9))
-	var tip := hand + (Vector2(-19,-19) if left else Vector2(22,-20))
-	var water := Vector2(134,312) if left else Vector2(221,312)
-	if line.field:
-		water = Vector2(282,222)
-	var bob := water + Vector2(0,2 if bite else roundi(sin(t*5.0)*1.5))
-	draw_line(hand, tip, Color("553631"), 3)
-	draw_line(hand, tip, Color("f4bd68"), 1)
-	draw_line(tip, bob + Vector2(0,0 if bite else -7), Color("fff3d8dc"), 1)
-	var phase := fposmod(t * (2.5 if bite else 0.85), 1.0)
-	_ripple(water, phase)
-	if bite:
-		_ripple(water, fposmod(phase+0.5,1.0))
-		_box(Rect2(water.x-6,water.y-26,13,16), GOLD, INK)
-		_text(water + Vector2(-1.5,-14), "!", 11, RUST)
-	_float(bob, bite)
-	var accent := GOLD if bite else Color("9ae3f4")
-	var x := 331 if line.field else 254
-	var y := 193 if line.field else 269
-	_box(Rect2(x,y,156,49), INK, accent)
-	_text(Vector2(x+10,y+15), "BỜ RUỘNG" if line.field else "CẦU TRE", 8, accent)
-	if line.guided:
-		_text(Vector2(x+91,y+15), "Lần đầu", 8, GOLD)
-	elif line.field:
-		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
-		_text(Vector2(x+74,y+15), "Còn %d lượt thưởng" % remaining if remaining else "Đã hết thưởng", 8, GOLD)
-	_text(Vector2(x+10,y+32), "Cá cắn!   Giật ngay" if bite else "Chờ phao chìm…", 12, PAPER)
-	if bite:
-		var fraction := 1.0 - (t - line.wait_seconds) / FishingCast.WINDOW
-		draw_rect(Rect2(x+10,y+39,136,4), Color("4b6c63"))
-		draw_rect(Rect2(x+10,y+39,ceilf(136 * fraction),4), GOLD)
-	else:
-		for i in 3:
-			draw_rect(Rect2(x+10+i*8,y+39,5,3), accent if floori(t*3) % 3 == i else Color("587972"))
+	if line.elapsed >= 0.46:
+		var phase := fposmod(line.elapsed * (2.5 if line.biting else 0.85), 1.0)
+		_ripple(line.water, phase)
+		if line.biting:
+			_ripple(line.water, fposmod(phase + 0.5, 1.0))
 	draw_rect(Rect2(0,334,640,26), INK)
-	draw_rect(Rect2(0,334,640,1), accent)
-	var hint := "Nhả Space   ·   Chờ cá cắn rồi nhấn lại" if not bite else "Space   Giật cần ngay   ·   Nhấn hoặc giữ"
-	_text(Vector2(12,351), hint, 10, accent)
-	if not farm.session.playable:
-		_text(Vector2(264,351), "Lượt cuối ngày", 9, GOLD)
+	var hint := "Chuột trái / Space   Giật ngay!" if line.biting else "Chờ cá cắn hẳn…"
+	var info := "Hồ   ·   Esc hủy câu"
+	if line.field:
+		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
+		info = "Ruộng   ·   Còn %d lượt thưởng   ·   Esc hủy" % remaining
 	elif line.guided:
-		_text(Vector2(264,351), "Có hỗ trợ bắt cá", 9, GOLD)
-	_text(Vector2(440,351), "Tab   Túi đồ", 9, PAPER)
-	_text(Vector2(533,351), "Esc   Hủy câu", 9, PAPER)
+		info = "Lượt đầu có hỗ trợ   ·   Esc hủy"
+	if not farm.session.playable:
+		info = "Lượt cuối ngày   ·   Esc hủy"
+	draw_string(theme.default_font, Vector2(12,351), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, GOLD)
+	draw_string(theme.default_font, Vector2(344,351), info, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PAPER)
 
 func _detail(p: Vector2i) -> String:
 	var s: FarmSession = farm.session
@@ -209,7 +180,7 @@ func _dialog() -> Panel:
 		return $Dialogs/Results
 	if farm.panel == "":
 		return null
-	if farm.panel == farm.board.targets[Garden.HOME]:
+	if farm.panel == "Giường":
 		_home($Dialogs/Home)
 		return $Dialogs/Home
 	if farm.panel == farm.board.targets[Garden.GATE]:

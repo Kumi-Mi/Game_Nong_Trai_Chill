@@ -203,6 +203,9 @@ func _field_day(rest: bool) -> void:
 	scene.cell = Vector2i(8,8)
 	scene.facing = Vector2i.UP
 	_press(KEY_E)
+	scene.cell = Vector2i(16,11)
+	scene.get_node("Farmer").position = scene.cell * 16
+	_press(KEY_E)
 	_press(KEY_DOWN)
 	_press(KEY_ENTER)
 	scene.free()
@@ -405,7 +408,7 @@ func _visual() -> void:
 	scene._physics_process(720.0)
 	scene.session.choose_gate(&"hold")
 	_bank(scene)
-	var counter := Rect2i(405 * scale_px,195 * scale_px,79 * scale_px,16 * scale_px)
+	var counter := Rect2i(344 * scale_px,334 * scale_px,200 * scale_px,26 * scale_px)
 	_press(KEY_SPACE)
 	await RenderingServer.frame_post_draw
 	var first := root.get_texture().get_image().get_region(counter)

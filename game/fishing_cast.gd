@@ -2,6 +2,7 @@ extends RefCounted
 ## Một lượt duy nhất. Chỉ trả kết quả, không sửa túi hay ghi tệp.
 const WINDOW := 1.5
 
+var water := Vector2.ZERO
 var field: bool
 var guided: bool
 var wait_seconds: int

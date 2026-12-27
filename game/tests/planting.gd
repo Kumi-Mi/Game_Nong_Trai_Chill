@@ -33,6 +33,7 @@ func _run() -> void:
 	scene.facing = Vector2i.UP
 	_press(KEY_1)
 	_press(KEY_SPACE)
+	scene._physics_process(0.65)
 	check(scene.board.plots[P].tilled and scene.panel == "", "1 + Space cuốc ô phía trước")
 	_open()
 	check(scene.board.plots[P].tilled and scene.cell == Vector2i(16,10), "Mở lại sau cuốc")
@@ -49,6 +50,7 @@ func _run() -> void:
 	check(DirAccess.make_dir_recursive_absolute(blocker) == OK, "Chặn ghi thử")
 	_press(KEY_E)
 	_press(KEY_ENTER)
+	scene._physics_process(0.65)
 	check(scene.save_message != "" and scene.board.plots[P].crop == &"" and scene.session.items.get(&"carrot_seed") == 2, "Lỗi lưu trả lại hạt")
 	check(DirAccess.remove_absolute(blocker) == OK, "Gỡ chặn ghi")
 	_press(KEY_ENTER)
@@ -61,6 +63,7 @@ func _run() -> void:
 	_press(KEY_2)
 	_press(KEY_SPACE)
 	_press(KEY_SPACE)
+	scene._physics_process(0.65)
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		check(_above_plot() == above, "Dấu tưới hàng dưới không che cây ở ô phía trên")
@@ -70,9 +73,11 @@ func _run() -> void:
 	scene.cell = Vector2i(17,10)
 	_press(KEY_1)
 	_press(KEY_SPACE)
+	scene._physics_process(0.65)
 	_press(KEY_E)
 	_press(KEY_DOWN)
 	_press(KEY_ENTER)
+	scene._physics_process(0.65)
 	_open()
 	check(scene.board.plots[Vector2i(17,9)].crop == &"cabbage" and not scene.session.items.has(&"cabbage_seed"), "Gieo đúng hạt đã chọn")
 	scene.free()

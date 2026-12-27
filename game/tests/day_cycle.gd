@@ -83,6 +83,15 @@ func _open(dir: String) -> Node:
 	root.add_child(scene)
 	return scene
 
+func _bed(scene: Node) -> void:
+	if not scene.get_node("Interior").visible:
+		_press(KEY_E)
+		scene.cell = Vector2i(16,11)
+		scene.facing = Vector2i.UP
+		scene.get_node("Farmer").position = scene.cell * 16
+	_press(KEY_E)
+	check(scene.panel == "Giường", "Giường mở lịch")
+
 func _manual_drain() -> void:
 	var temp := DirAccess.create_temp("chill-manual-drain")
 	var scene := _open(temp.get_current_dir())
@@ -97,7 +106,7 @@ func _manual_drain() -> void:
 			check(scene.session.drain_reason == &"manual", "KT03 tự chọn Xả")
 			scene.cell = HOME
 			scene.facing = Vector2i.UP
-		_press(KEY_E)
+		_bed(scene)
 		_press(KEY_DOWN)
 		_press(KEY_ENTER)
 	var count: int = scene.board.plots[LOW].locked_yield + scene.board.plots[LOW + Vector2i.RIGHT].locked_yield
@@ -128,16 +137,16 @@ func _scene_flow() -> void:
 	check(scene.session.minute_of_day == 360 and scene.session.day == 1, "Không cộng khoảng nhảy khi trở lại")
 	scene._physics_process(45.0)
 	check(scene.session.minute_of_day == 420, "Chạy lại sau khi lấy tiêu điểm")
-	_press(KEY_E)
+	_bed(scene)
 	_press(KEY_DOWN)
 	scene._physics_process(60.0)
 	_press(KEY_ESCAPE)
 	check(scene.session.day == 1 and scene.session.minute_of_day == 420, "Lịch dừng đồng hồ, hủy không ngủ")
-	_press(KEY_E)
+	_bed(scene)
 	_press(KEY_DOWN)
 	_press(KEY_ENTER)
 	_press(KEY_ENTER)
-	check(scene.session.day == 2 and scene.session.minute_of_day == 360, "Ngủ sớm từ cửa nhà")
+	check(scene.session.day == 2 and scene.session.minute_of_day == 360, "Ngủ sớm tại giường")
 	for x in [16,17]:
 		check(scene.board.plots[Vector2i(x,13)].progress == 1, "Bắp cải 1/2 sáng mưa")
 	scene.free()
@@ -172,13 +181,13 @@ func _rollover_error() -> void:
 	_press(KEY_ENTER)
 	check(scene.session.day == 2 and scene.cell == HOME and scene.board.plots[LOW].progress == 1, "Thử lại đúng một lần")
 	check(DirAccess.make_dir_recursive_absolute(blocker) == OK, "Chặn ghi kết quả")
-	_press(KEY_E)
+	_bed(scene)
 	_press(KEY_DOWN)
 	_press(KEY_ENTER)
 	_press(KEY_ESCAPE)
 	check(not scene.session.finished and scene.session.gate == &"" and scene.board.plots[LOW].progress == 1, "Hủy ngủ khi lưu lỗi giữ ngày 2 và cống")
 	check(DirAccess.remove_absolute(blocker) == OK, "Gỡ chặn kết quả")
-	_press(KEY_E)
+	_bed(scene)
 	_press(KEY_DOWN)
 	_press(KEY_ENTER)
 	check(scene.session.finished and scene.panel != "", "Ngủ sớm đêm 2 vào kết quả")

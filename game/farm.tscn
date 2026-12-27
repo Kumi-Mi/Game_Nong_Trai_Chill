@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://brwf0ss76pqd3" path="res://farm.gd" id="1_vkr66"]
 [ext_resource type="PackedScene" uid="uid://3ux00ywbsb3v" path="res://world.tscn" id="2_07l7t"]
+[ext_resource type="PackedScene" uid="uid://c0t77qmh67fla" path="res://interior.tscn" id="3_dmuu5"]
 [ext_resource type="PackedScene" uid="uid://dc02vyvw10k7a" path="res://farmer.tscn" id="3_jynu1"]
 [ext_resource type="Script" uid="uid://bgfgxw7tf2bxg" path="res://rain.gd" id="4_dmuu5"]
+[ext_resource type="PackedScene" uid="uid://dpu3k0el88a2j" path="res://angling.tscn" id="5_kmnj1"]
 [ext_resource type="PackedScene" uid="uid://dpku87ao5p8k6" path="res://hud.tscn" id="5_v46g0"]
 
 [node name="NongTraiChill" type="Node2D" unique_id=1976323822]
@@ -11,8 +13,14 @@ script = ExtResource("1_vkr66")
 
 [node name="Ground" parent="." unique_id=1200843578 instance=ExtResource("2_07l7t")]
 
+[node name="Interior" parent="." unique_id=4893666 instance=ExtResource("3_dmuu5")]
+visible = false
+
 [node name="Farmer" parent="." unique_id=1231881187 instance=ExtResource("3_jynu1")]
 position = Vector2(128, 128)
+
+[node name="Angling" parent="." unique_id=1253864081 instance=ExtResource("5_kmnj1")]
+visible = false
 
 [node name="Rain" type="Node2D" parent="." unique_id=1156881556]
 visible = false

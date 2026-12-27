@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dpku87ao5p8k6"]
 
-[ext_resource type="FontFile" path="res://art/BeVietnamPro-Bold.ttf" id="1_rftc2"]
-[ext_resource type="Script" path="res://overlay.gd" id="2_61f8s"]
-[ext_resource type="Texture2D" path="res://art/details.png" id="3_g10ll"]
-[ext_resource type="Texture2D" path="res://art/hoe.png" id="4_gpiub"]
-[ext_resource type="Texture2D" path="res://art/water.png" id="5_amv7k"]
-[ext_resource type="Texture2D" path="res://art/basket.png" id="6_1fv7p"]
-[ext_resource type="Texture2D" path="res://art/plants.png" id="7_4u2vk"]
+[ext_resource type="FontFile" uid="uid://d27st2juboq6y" path="res://art/BeVietnamPro-Bold.ttf" id="1_rftc2"]
+[ext_resource type="Script" uid="uid://fq0ghx64xnlx" path="res://overlay.gd" id="2_61f8s"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_g10ll"]
+[ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="4_gpiub"]
+[ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="5_amv7k"]
+[ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="6_1fv7p"]
+[ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="7_4u2vk"]
 
 [sub_resource type="Theme" id="Theme_4q17s"]
 default_font = ExtResource("1_rftc2")
@@ -378,6 +378,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_615i1")
 
 [node name="Hoe" type="Sprite2D" parent="HUD/Tool" unique_id=961554778]
+visible = false
 position = Vector2(5, 2)
 texture = ExtResource("4_gpiub")
 centered = false
@@ -407,27 +408,76 @@ offset_right = 93.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-text = "Cuốc"
+text = "Tay không"
 vertical_alignment = 1
 
 [node name="Keys" type="Label" parent="HUD/Tool" unique_id=106165529]
 layout_mode = 0
-offset_left = 94.0
-offset_right = 124.0
+offset_left = 84.0
+offset_right = 114.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-text = "1  2  3"
+text = "0  1  2  3"
 vertical_alignment = 1
 
 [node name="Cursor" type="ColorRect" parent="HUD/Tool" unique_id=165789655]
 layout_mode = 0
-offset_left = 93.0
+offset_left = 83.0
 offset_top = 16.0
-offset_right = 100.0
+offset_right = 90.0
 offset_bottom = 17.0
 mouse_filter = 2
 color = Color(0.6745098, 0.31764707, 0.19215687, 1)
+
+[node name="Hand" type="Node2D" parent="HUD/Tool" unique_id=1511217940]
+position = Vector2(8, 6)
+
+[node name="Palm" type="ColorRect" parent="HUD/Tool/Hand" unique_id=1509802281]
+offset_top = 3.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.654902, 0.32941177, 0.21960784, 1)
+
+[node name="Inside" type="ColorRect" parent="HUD/Tool/Hand" unique_id=44543606]
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(1, 0.7490196, 0.44313726, 1)
+
+[node name="Finger" type="ColorRect" parent="HUD/Tool/Hand" unique_id=1788095423]
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 2.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Finger2" type="ColorRect" parent="HUD/Tool/Hand" unique_id=340052753]
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 4.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Finger3" type="ColorRect" parent="HUD/Tool/Hand" unique_id=1931176632]
+offset_left = 5.0
+offset_right = 6.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Finger4" type="ColorRect" parent="HUD/Tool/Hand" unique_id=1225078745]
+offset_left = 7.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
 
 [node name="Notice" type="Panel" parent="HUD" unique_id=97121256]
 visible = false
@@ -471,7 +521,7 @@ offset_right = 124.0
 offset_bottom = 26.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
-text = "E   Cửa nhà"
+text = "E   Vào nhà"
 vertical_alignment = 1
 
 [node name="Detail" type="Label" parent="HUD/Hints" unique_id=139344843]
@@ -481,7 +531,7 @@ offset_right = 469.0
 offset_bottom = 26.0
 theme_override_font_sizes/font_size = 9
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Sân nhà   ·   Lịch và nghỉ ngơi"
+text = "Đến giường để xem lịch và ngủ"
 vertical_alignment = 1
 
 [node name="Bag" type="Label" parent="HUD/Hints" unique_id=758736298]
@@ -1577,7 +1627,7 @@ offset_right = 373.0
 offset_bottom = 224.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-text = "1   Cuốc          2   Bình tưới          3   Cần tre"
+text = "0   Tay không       1   Cuốc       2   Bình tưới       3   Cần tre"
 vertical_alignment = 1
 
 [node name="Footer" type="ColorRect" parent="Dialogs/Bag" unique_id=2056133332]
@@ -3089,3 +3139,47 @@ theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 text = "E   /   Enter   /   Esc      Đóng bảng"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Bite" type="ColorRect" parent="." unique_id=481034044]
+visible = false
+layout_mode = 0
+offset_left = 234.0
+offset_top = 40.0
+offset_right = 406.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Rim" type="ColorRect" parent="Bite" unique_id=471793799]
+layout_mode = 0
+offset_right = 172.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(1, 0.8117647, 0.39607844, 1)
+
+[node name="Prompt" type="Label" parent="Bite" unique_id=1725273571]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 8.0
+offset_bottom = 5.0
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "Cá cắn!   Chuột trái / Space"
+
+[node name="Track" type="ColorRect" parent="Bite" unique_id=1482608368]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 164.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.28235295, 0.4, 0.34901962, 1)
+
+[node name="Time" type="ColorRect" parent="Bite" unique_id=2044308111]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 164.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(1, 0.8117647, 0.39607844, 1)

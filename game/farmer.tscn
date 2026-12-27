@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://dc02vyvw10k7a"]
 
-[ext_resource type="Script" path="res://farmer.gd" id="1_bshyv"]
-[ext_resource type="Texture2D" path="res://art/details.png" id="2_iae7c"]
-[ext_resource type="Texture2D" path="res://art/farmer.png" id="3_ysk5m"]
+[ext_resource type="Script" uid="uid://datxq1l3folvh" path="res://farmer.gd" id="1_bshyv"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="2_iae7c"]
+[ext_resource type="Texture2D" uid="uid://ds0myf2twy6c0" path="res://art/farmer.png" id="3_ysk5m"]
+[ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="4_1n1wv"]
+[ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="5_0tasj"]
+[ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="6_rpkfg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1n1wv"]
 atlas = ExtResource("3_ysk5m")
@@ -271,6 +274,1010 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="Animation" id="Animation_37tye"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-8.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact/Soil:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact/Drops:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Impact/Sprout:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Impact/Produce:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Impact/Produce:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-8, -8)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Impact/Soil:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Impact/Sprout:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Impact/Drops:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wadt5"]
+length = 0.48
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -1.08, 0.7, 0.51, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, -3), Vector2(5, 2), Vector2(3, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -9.0, -6.0, -7.0, -8.0]
+}
+
+[sub_resource type="Animation" id="Animation_ut7yn"]
+length = 0.19
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip/Swing:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.19),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-4, 5), Vector2(1, -2), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.19),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.22, -0.16, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cmjol"]
+length = 0.48
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"contact",
+"time": 0.24
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.4, 1.1, -0.45, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, -3), Vector2(5, 2), Vector2(3, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -9.0, -6.0, -7.0, -8.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact/Soil:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact/Drops:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Impact/Sprout:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Impact/Produce:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Impact/Produce:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.37, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-8, -8), Vector2(-8, -8), Vector2(-8, -27), Vector2(-8, -31)]
+}
+
+[sub_resource type="Animation" id="Animation_4kqr1"]
+length = 0.48
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"contact",
+"time": 0.24
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -1.15, 0.9, 0.65, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, -3), Vector2(5, 2), Vector2(3, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -9.0, -6.0, -7.0, -8.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact/Soil:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact/Drops:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Impact/Sprout:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Impact/Produce:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Impact/Soil:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.37, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -6), Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uqvlm"]
+length = 0.48
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.76, -0.98, -0.36, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, -3), Vector2(5, 2), Vector2(3, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -9.0, -6.0, -7.0, -8.0]
+}
+
+[sub_resource type="Animation" id="Animation_1fndi"]
+length = 0.48
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"contact",
+"time": 0.24
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.52, 0.74, 0.4, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, -3), Vector2(5, 2), Vector2(3, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -9.0, -6.0, -7.0, -8.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact/Soil:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact/Drops:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Impact/Sprout:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Impact/Produce:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Impact/Sprout:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.39, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.3, 0.1), Vector2(1.2, 1.25), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5wek1"]
+length = 0.6
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"contact",
+"time": 0.24
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grip:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grip/Swing/Hoe:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Grip/Swing/Water:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Grip/Swing/Rod:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Grip/Swing:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.25, 0.68, 0.77, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Grip/Swing:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, -3), Vector2(5, 2), Vector2(3, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.24, 0.34, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8.0, -9.0, -6.0, -7.0, -8.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Impact/Soil:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.59),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Impact/Drops:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.59),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Impact/Sprout:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.59),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Impact/Produce:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.59),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Impact/Drops:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.37, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, -6), Vector2(0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dbhgb"]
+_data = {
+&"RESET": SubResource("Animation_37tye"),
+&"cast": SubResource("Animation_wadt5"),
+&"equip": SubResource("Animation_ut7yn"),
+&"harvest": SubResource("Animation_cmjol"),
+&"hoe": SubResource("Animation_4kqr1"),
+&"reel": SubResource("Animation_uqvlm"),
+&"sow": SubResource("Animation_1fndi"),
+&"water": SubResource("Animation_5wek1")
+}
+
 [node name="Farmer" type="Node2D" unique_id=1384724527]
 script = ExtResource("1_bshyv")
 
@@ -300,3 +1307,358 @@ texture = ExtResource("2_iae7c")
 centered = false
 region_enabled = true
 region_rect = Rect2(125, 0, 8, 6)
+
+[node name="Grip" type="Node2D" parent="." unique_id=1947898363]
+visible = false
+position = Vector2(13, 6)
+
+[node name="Swing" type="Node2D" parent="Grip" unique_id=90449491]
+
+[node name="Hoe" type="Sprite2D" parent="Grip/Swing" unique_id=2096150413]
+visible = false
+position = Vector2(-1, -14)
+texture = ExtResource("4_1n1wv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Water" type="Sprite2D" parent="Grip/Swing" unique_id=1809875182]
+visible = false
+position = Vector2(-4, -9)
+texture = ExtResource("5_0tasj")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Spout" type="ColorRect" parent="Grip/Swing/Water" unique_id=122076677]
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 17.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.14117648, 0.28235295, 0.40392157, 1)
+
+[node name="Rim" type="ColorRect" parent="Grip/Swing/Water" unique_id=750941346]
+offset_left = 15.0
+offset_top = 4.0
+offset_right = 18.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(0.33333334, 0.8117647, 0.91764706, 1)
+
+[node name="Rod" type="Node2D" parent="Grip/Swing" unique_id=1057145483]
+visible = false
+
+[node name="Bamboo" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1061966221]
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1160123490]
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo2" type="ColorRect" parent="Grip/Swing/Rod" unique_id=688159047]
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 5.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed2" type="ColorRect" parent="Grip/Swing/Rod" unique_id=262502429]
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 4.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo3" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1761727234]
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 7.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed3" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1587797552]
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 6.0
+offset_bottom = -2.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo4" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1876465508]
+offset_left = 6.0
+offset_top = -6.0
+offset_right = 9.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed4" type="ColorRect" parent="Grip/Swing/Rod" unique_id=421468484]
+offset_left = 6.0
+offset_top = -6.0
+offset_right = 8.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo5" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1619304360]
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 11.0
+offset_bottom = -5.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed5" type="ColorRect" parent="Grip/Swing/Rod" unique_id=38633398]
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 10.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo6" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1665321056]
+offset_left = 10.0
+offset_top = -10.0
+offset_right = 13.0
+offset_bottom = -7.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed6" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1022176806]
+offset_left = 10.0
+offset_top = -10.0
+offset_right = 12.0
+offset_bottom = -8.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo7" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1235602783]
+offset_left = 12.0
+offset_top = -12.0
+offset_right = 15.0
+offset_bottom = -9.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed7" type="ColorRect" parent="Grip/Swing/Rod" unique_id=92291564]
+offset_left = 12.0
+offset_top = -12.0
+offset_right = 14.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo8" type="ColorRect" parent="Grip/Swing/Rod" unique_id=2003427117]
+offset_left = 14.0
+offset_top = -14.0
+offset_right = 17.0
+offset_bottom = -11.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed8" type="ColorRect" parent="Grip/Swing/Rod" unique_id=314762849]
+offset_left = 14.0
+offset_top = -14.0
+offset_right = 16.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo9" type="ColorRect" parent="Grip/Swing/Rod" unique_id=70381542]
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 19.0
+offset_bottom = -13.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed9" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1599245728]
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 18.0
+offset_bottom = -14.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo10" type="ColorRect" parent="Grip/Swing/Rod" unique_id=44172851]
+offset_left = 18.0
+offset_top = -18.0
+offset_right = 21.0
+offset_bottom = -15.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed10" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1634599692]
+offset_left = 18.0
+offset_top = -18.0
+offset_right = 20.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo11" type="ColorRect" parent="Grip/Swing/Rod" unique_id=1101819848]
+offset_left = 20.0
+offset_top = -20.0
+offset_right = 23.0
+offset_bottom = -17.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed11" type="ColorRect" parent="Grip/Swing/Rod" unique_id=773348090]
+offset_left = 20.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = -18.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Bamboo12" type="ColorRect" parent="Grip/Swing/Rod" unique_id=555102784]
+offset_left = 22.0
+offset_top = -22.0
+offset_right = 25.0
+offset_bottom = -19.0
+mouse_filter = 2
+color = Color(0.31764707, 0.2, 0.21960784, 1)
+
+[node name="Reed12" type="ColorRect" parent="Grip/Swing/Rod" unique_id=130452812]
+offset_left = 22.0
+offset_top = -22.0
+offset_right = 24.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.44705883, 1)
+
+[node name="Tip" type="Marker2D" parent="Grip/Swing/Rod" unique_id=540361797]
+position = Vector2(23, -22)
+
+[node name="Hand" type="Node2D" parent="Grip/Swing" unique_id=494720668]
+
+[node name="Edge" type="ColorRect" parent="Grip/Swing/Hand" unique_id=373949091]
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.31764707, 0.18431373, 0.1882353, 1)
+
+[node name="Palm" type="ColorRect" parent="Grip/Swing/Hand" unique_id=465971304]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(1, 0.8039216, 0.5294118, 1)
+
+[node name="Impact" type="Node2D" parent="." unique_id=1177907498]
+position = Vector2(24, 8)
+
+[node name="Soil" type="Node2D" parent="Impact" unique_id=2036440862]
+visible = false
+
+[node name="Clod" type="ColorRect" parent="Impact/Soil" unique_id=1958268878]
+offset_left = -7.0
+offset_top = -3.0
+offset_right = -5.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.96862745, 0.7921569, 0.45490196, 1)
+
+[node name="Clod2" type="ColorRect" parent="Impact/Soil" unique_id=278819061]
+offset_left = -4.0
+offset_top = -5.0
+offset_right = -2.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.57254905, 0.32941177, 0.21568628, 1)
+
+[node name="Clod3" type="ColorRect" parent="Impact/Soil" unique_id=1849944430]
+offset_left = -1.0
+offset_top = -7.0
+offset_right = 1.0
+offset_bottom = -5.0
+mouse_filter = 2
+color = Color(0.96862745, 0.7921569, 0.45490196, 1)
+
+[node name="Clod4" type="ColorRect" parent="Impact/Soil" unique_id=1322188300]
+offset_left = 2.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = -2.0
+mouse_filter = 2
+color = Color(0.57254905, 0.32941177, 0.21568628, 1)
+
+[node name="Clod5" type="ColorRect" parent="Impact/Soil" unique_id=1851869761]
+offset_left = 5.0
+offset_top = -6.0
+offset_right = 7.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.96862745, 0.7921569, 0.45490196, 1)
+
+[node name="Drops" type="Node2D" parent="Impact" unique_id=357111422]
+visible = false
+
+[node name="Drop" type="ColorRect" parent="Impact/Drops" unique_id=142837836]
+offset_left = -7.0
+offset_top = -4.0
+offset_right = -5.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Drop2" type="ColorRect" parent="Impact/Drops" unique_id=1527512437]
+offset_left = -4.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.5411765, 0.8980392, 1, 1)
+
+[node name="Drop3" type="ColorRect" parent="Impact/Drops" unique_id=881843780]
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Drop4" type="ColorRect" parent="Impact/Drops" unique_id=211941617]
+offset_left = 2.0
+offset_right = 4.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.5411765, 0.8980392, 1, 1)
+
+[node name="Drop5" type="ColorRect" parent="Impact/Drops" unique_id=9900324]
+offset_left = 5.0
+offset_top = -2.0
+offset_right = 7.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Sprout" type="Sprite2D" parent="Impact" unique_id=1023280771]
+visible = false
+position = Vector2(0, 5)
+texture = ExtResource("6_rpkfg")
+offset = Vector2(0, -6)
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="Produce" type="Sprite2D" parent="Impact" unique_id=649416585]
+visible = false
+position = Vector2(-8, -8)
+texture = ExtResource("6_rpkfg")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Actions" type="AnimationPlayer" parent="." unique_id=405497124]
+libraries/ = SubResource("AnimationLibrary_dbhgb")

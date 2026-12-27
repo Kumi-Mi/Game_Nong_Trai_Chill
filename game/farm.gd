@@ -26,7 +26,8 @@ var board: Garden:
 		return session.garden
 var cell := Garden.HOME + Vector2i.DOWN
 var facing := Vector2i.UP
-var tool := 0
+var tool := -1
+var _seed: StringName = &""
 var panel := ""
 var market_row := -1
 var seed_row := -1
@@ -125,7 +126,7 @@ func _results_input(event: InputEventKey) -> void:
 			_home_store = _store
 			var id: String = TRIAL_IDS[trial_row]
 			_store = SaveStore.new(ProjectSettings.globalize_path(save_dir.path_join(id)), id)
-			tool = 0
+			tool = -1
 			panel = ""
 			_load_store()
 	elif event.is_action_pressed("back"):
@@ -143,7 +144,20 @@ func _results_input(event: InputEventKey) -> void:
 		else:
 			restart_trial = true
 
+func _show_room(inside: bool) -> void:
+	$Interior.visible = inside
+	$Ground.visible = not inside
+	_held.clear()
+	_remaining = 0.0
+	cell = $Interior.entrance() if inside else Garden.HOME + Vector2i.DOWN
+	facing = Vector2i.UP if inside else Vector2i.DOWN
+	$Farmer.position = cell * 16
+	panel = ""
+	notice = ""
+
 func _restore() -> void:
+	_show_room(false)
+	_stop_motion()
 	_store.restore(session)
 	cell = SaveData.point(_store.data.cell)
 	facing = SaveData.point(_store.data.facing)
@@ -169,6 +183,8 @@ func _resume_garden() -> void:
 		$Ground.refresh()
 
 func _prompt(title: String, message: String, actions: String) -> void:
+	if _working():
+		_stop_motion()
 	panel = title
 	save_message = message
 	save_actions = actions
@@ -179,6 +195,8 @@ func _prompt(title: String, message: String, actions: String) -> void:
 	_refresh()
 
 func _snapshot(utc: int = 0) -> Dictionary:
+	if $Interior.visible:
+		return _store.snapshot(session, Garden.HOME + Vector2i.DOWN, Vector2i.UP, utc)
 	return _store.snapshot(session, cell, facing, utc)
 
 func _save(before: Dictionary = {}) -> bool:
@@ -294,8 +312,10 @@ func _leave_garden() -> void:
 		get_tree().quit()
 
 func target() -> String:
-	if _remaining > 0 or panel != "" or session.line != null:
+	if _remaining > 0 or panel != "" or session.line != null or _working():
 		return ""
+	if $Interior.visible:
+		return $Interior.target(cell + facing)
 	return board.targets.get(cell + facing, "")
 
 func _notification(what: int) -> void:
@@ -314,7 +334,12 @@ func _notification(what: int) -> void:
 			_resuming = true
 
 func _input(event: InputEvent) -> void:
-	if _suspended or not _focused or not event is InputEventKey or event.is_echo():
+	if _suspended or not _focused or _working():
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_mouse_cast(event.position)
+		return
+	if not event is InputEventKey or event.is_echo():
 		return
 	if not event.is_pressed():
 		for action: StringName in DIRECTIONS:
@@ -333,7 +358,7 @@ func _input(event: InputEvent) -> void:
 		elif in_trial and panel == "Tạm dừng" and event.is_action_pressed("interact"):
 			_request_leave(true)
 			_refresh()
-		elif panel == board.targets[Garden.HOME]:
+		elif panel == "Giường":
 			_home_input(event)
 			_refresh()
 		elif panel == board.targets[Garden.GATE]:
@@ -353,6 +378,8 @@ func _input(event: InputEvent) -> void:
 		_fishing_input(event)
 		_refresh()
 		return
+	if $Farmer.action == &"reel":
+		_stop_motion()
 	for action: StringName in DIRECTIONS:
 		if event.is_action_pressed(action):
 			var dir: Vector2i = DIRECTIONS[action]
@@ -365,6 +392,8 @@ func _input(event: InputEvent) -> void:
 		panel = "Tạm dừng"
 	elif event.is_action_pressed("bag"):
 		panel = "Túi đồ"
+	elif event.keycode == KEY_0 or event.keycode == KEY_KP_0:
+		tool = -1
 	elif event.is_action_pressed("hoe"):
 		tool = 0
 	elif event.is_action_pressed("water"):
@@ -372,18 +401,35 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("rod"):
 		tool = 2
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
-		if target() != "":
+		if $Interior.visible:
+			if event.is_action_pressed("interact"):
+				if target() == "Ra sân":
+					_show_room(false)
+				elif target() == "Giường":
+					panel = "Giường"
+					sleep_selected = false
+		elif event.is_action_pressed("use_tool") and tool < 0:
+			notice = "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
+		elif target() == board.targets[Garden.HOME]:
+			if event.is_action_pressed("interact"):
+				_show_room(true)
+		elif target() != "":
 			var p := cell + facing
 			if event.is_action_pressed("use_tool") and p == Garden.GATE:
 				notice = "Nhấn E để xem cống điều tiết"
 			elif event.is_action_pressed("use_tool") and tool == 2:
 				if session.cast_line(cell, facing):
-					_held.clear()
-					notice = ""
+					_begin_cast()
 				else:
 					notice = "Hãy tới cầu tre hoặc bờ câu ruộng ngập"
-			elif event.is_action_pressed("use_tool") and board.plots.has(p) and tool < 2 and board.plots[p].locked_yield == 0:
-				_work_soil(p)
+			elif event.is_action_pressed("use_tool") and board.plots.has(p) and tool in [0,1] and board.plots[p].locked_yield == 0:
+				var plot := board.plots[p]
+				if tool == 0 and plot.tilled:
+					notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
+				elif tool == 1 and (plot.crop == &"" or plot.watered or session.day != 1):
+					notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
+				else:
+					_start_work(&"hoe" if tool == 0 else &"water")
 			else:
 				panel = target()
 				sleep_selected = false
@@ -394,6 +440,31 @@ func _input(event: InputEvent) -> void:
 		_held.clear()
 		notice = ""
 	_refresh()
+
+func _mouse_cast(point: Vector2) -> void:
+	if $Interior.visible or panel != "" or tool != 2 or _remaining > 0 or session.finished or $Overlay.covers(point):
+		return
+	if session.line != null:
+		session.line.hook()
+		_resolve_cast()
+	else:
+		var origin := Vector2(cell * 16) + Vector2(8,8)
+		var landing := origin + (point - origin).limit_length(96.0)
+		var lake: bool = $Ground.lake_at(point) and $Ground.lake_at(landing)
+		if (lake or cell == Garden.BANK) and session.cast_at(cell, point):
+			var aim := point - origin
+			facing = Vector2i(signi(int(aim.x)),0) if absf(aim.x) >= absf(aim.y) else Vector2i(0,signi(int(aim.y)))
+			_begin_cast()
+		else:
+			notice = "Đứng sát hồ và chọn mặt nước trống"
+	_refresh()
+
+func _begin_cast() -> void:
+	_held.clear()
+	notice = ""
+	$Farmer.pose(facing, false, tool)
+	$Farmer.perform(&"cast")
+	$Angling.begin(session.line, $Farmer.rod_tip())
 
 func _fishing_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("bag"):
@@ -427,8 +498,12 @@ func _resolve_cast() -> void:
 	if not session.playable:
 		# Bản lưu không có trạng thái 22 giờ dở dang. Ghi cá và đổi ngày cùng lúc.
 		_end_day(before, notice)
-	elif caught:
-		_save(before)
+	elif caught and not _save(before):
+		_stop_motion()
+		return
+	if session.playable and $Angling.visible:
+		$Farmer.perform(&"reel")
+		$Angling.retrieve(result)
 
 func _gate_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("back") or event.is_action_pressed("interact"):
@@ -457,6 +532,7 @@ func _home_input(event: InputEventKey) -> void:
 		panel = ""
 
 func _end_day(before: Dictionary = {}, message: String = "") -> void:
+	_stop_motion()
 	if before.is_empty():
 		before = _snapshot()
 	if not session.end_day(session.day):
@@ -464,15 +540,18 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 	_remaining = 0.0
 	_held.clear()
 	sleep_selected = false
+	var old_cell := cell
+	var old_face := facing
 	cell = Garden.HOME + Vector2i.DOWN
 	facing = Vector2i.UP
 	if _save(before):
-		panel = ""
+		_show_room(false)
+		facing = Vector2i.UP
 		notice = message if message != "" else "Mưa lớn   ·   Chọn nước ở cống phía đông"
 		$Ground.refresh()
 	else:
-		cell = SaveData.point(before.cell)
-		facing = SaveData.point(before.facing)
+		cell = old_cell
+		facing = old_face
 	$Farmer.position = cell * 16
 	_refresh()
 
@@ -484,13 +563,41 @@ func _interact(p: Vector2i) -> void:
 		panel = "Chọn hạt giống"
 		seed_row = 0
 	elif board.plots.has(p) and board.plots[p].locked_yield > 0:
-		var crop := board.plots[p].crop
+		_start_work(&"harvest", board.plots[p].crop)
+
+func _working() -> bool:
+	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest"]
+
+func _stop_motion() -> void:
+	$Farmer.stop_action()
+	$Angling.hide()
+	_seed = &""
+
+func _start_work(name: StringName, crop: StringName = &"") -> void:
+	_held.clear()
+	notice = ""
+	panel = ""
+	$Farmer.perform(name, crop)
+
+func _contact(name: StringName) -> void:
+	var p := cell + facing
+	if name == &"hoe" or name == &"water":
+		_work_soil(p)
+	else:
 		var before := _snapshot()
-		var amount := session.harvest(p)
-		if amount > 0 and _save(before):
-			panel = ""
-			notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
+		if name == &"harvest":
+			var crop := board.plots[p].crop
+			var amount := session.harvest(p)
+			if amount > 0 and _save(before):
+				notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
+				$Ground.refresh()
+		elif name == &"sow" and session.sow(p, _seed) and _save(before):
+			notice = "Đã gieo   ·   %s" % NAMES[FarmSession.SEEDS[_seed]]
 			$Ground.refresh()
+		_seed = &""
+	if save_message != "":
+		_stop_motion()
+	_refresh()
 
 func _work_soil(p: Vector2i) -> void:
 	var before := _snapshot()
@@ -517,12 +624,10 @@ func _seed_input(event: InputEventKey) -> void:
 		seed_row = posmod(seed_row + step, SEED_CHOICES.size())
 	elif event.is_action_pressed("confirm"):
 		var seed: StringName = SEED_CHOICES[seed_row]
-		var before := _snapshot()
-		if session.sow(cell + facing, seed) and _save(before):
-			panel = ""
+		if session.items.get(seed, 0) > 0:
+			_seed = seed
 			seed_row = -1
-			notice = "Đã gieo   ·   %s" % NAMES[FarmSession.SEEDS[seed]]
-			$Ground.refresh()
+			_start_work(&"sow", FarmSession.SEEDS[seed])
 
 func _market_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("back"):
@@ -560,8 +665,22 @@ func _physics_process(delta: float) -> void:
 	if at_end and session.line == null:
 		_end_day()
 		return
-	$Ground.ambience.advance(delta)
+	if not $Interior.visible:
+		$Ground.advance(delta)
+	var busy := _working()
+	var hit: StringName = $Farmer.advance_action(delta)
 	$Farmer.advance(delta)
+	if hit != &"":
+		_contact(hit)
+		if save_message != "":
+			return
+	if busy and not _working():
+		_refresh()
+	if session.line == null and $Angling.visible:
+		if $Farmer.action == &"reel":
+			$Angling.pull($Farmer.rod_tip(), $Farmer.elapsed / $Farmer.actions.current_animation_length)
+		else:
+			$Angling.hide()
 	if _rain.visible:
 		_rain.advance(session.active_seconds)
 	if minute != session.minute_of_day:
@@ -570,13 +689,14 @@ func _physics_process(delta: float) -> void:
 	if session.line != null:
 		var frame := floori(session.line.elapsed * 30.0)
 		session.line.advance(delta)
+		$Angling.update_cast(session.line, $Farmer.rod_tip())
 		if session.line.result != &"":
 			_resolve_cast()
 			_refresh()
 		elif frame != floori(session.line.elapsed * 30.0):
 			$Overlay.refresh()
 		return
-	if _save_elapsed >= 60.0 and not _save():
+	if _save_elapsed >= 60.0 and not _working() and not _save():
 		return
 	if _remaining <= 0:
 		return
@@ -593,15 +713,15 @@ func _physics_process(delta: float) -> void:
 func _step(dir: Vector2i) -> void:
 	notice = ""
 	facing = dir
-	if board.can_walk(cell + dir):
+	if ($Interior.can_walk(cell + dir) if $Interior.visible else board.can_walk(cell + dir)):
 		cell += dir
 		_remaining = STEP
 	_refresh()
 
 func _refresh() -> void:
-	_rain.visible = session.day == 2 and not session.finished
+	_rain.visible = session.day == 2 and not session.finished and not $Interior.visible
 	if session.finished and save_message == "":
 		panel = "Sáng ngày 3"
 		notice = ""
-	$Farmer.pose(facing, _remaining > 0)
+	$Farmer.pose(facing, _remaining > 0, tool)
 	$Overlay.refresh()

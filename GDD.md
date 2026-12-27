@@ -20,14 +20,14 @@ Phiên bản 1.0 là phiên bản **tài liệu**. Chủ dự án đã duyệt A
 
 ### G01 · Bản đồ và lần đầu vào game
 
-Ở P0-03 dành chỗ cho rừng phía tây và bến thuyền phía nam. Hai khu này chưa có tương tác. Chỉ dựng cửa nhà, sạp Dì Mận, 24 ô đất trong bốn cụm 3 × 2, cống gỗ, mương và cầu tre. Không cần nội thất. Đứng ở cửa nhà có thể xem lịch và ngủ. Cầu tre là điểm câu miễn phí, luôn mở. Cầu Lau ở bờ đông thuộc P2. [Bản đồ tổng thể](BAN-DO.html) minh họa cả nội dung tương lai.
+Ở P0-03 dành chỗ cho rừng phía tây và bến thuyền phía nam. Hai khu này chưa có tương tác. Chỉ dựng cửa nhà, sạp Dì Mận, 24 ô đất trong bốn cụm 3 × 2, cống gỗ, mương và cầu tre. Sau P0-14, cửa dẫn vào một phòng. Đi đến giường để xem lịch và ngủ. Thời gian chạy khi đi trong phòng, dừng khi mở bảng giường. Chọn cửa dưới để ra sân. Ngủ hoặc tải bản lưu trong nhà sẽ trở lại sân. Cầu tre là điểm câu miễn phí, luôn mở. Cầu Lau ở bờ đông thuộc P2. [Bản đồ tổng thể](BAN-DO.html) minh họa cả nội dung tương lai.
 
 | Điểm xuất phát lúc 06 giờ ngày 1 | Trạng thái |
 |---|---|
 | Người chơi | 40 xu, 2 hạt cà rốt, cuốc, bình tưới một ô, cần tre. Chưa có rau hay cá trong túi. |
 | Bờ cao từ trái sang phải | 12 ô. Ô đầu đã xới có cà rốt chín, khóa sản lượng 3 củ. 11 ô trống chưa xới. |
 | Bãi thấp từ trái sang phải | 12 ô. Hai ô đầu đã xới có bắp cải 0/2 đã tưới. 10 ô trống chưa xới. |
-| Dì Mận và lịch | Có thể bán ngay. Tại cửa nhà chỉ dự báo ngày mai mưa. Ngày 2 không dự báo thêm. |
+| Dì Mận và lịch | Có thể bán ngay. Bảng ở giường chỉ dự báo ngày mai mưa. Ngày 2 không dự báo thêm. |
 
 **Ngày 1.** Nhổ cà rốt, mang ra sạp, bán hoặc giữ. Gieo và tưới nếu muốn. Thử phao ở cầu tre. Xem thời tiết rồi chủ động ngủ. Không ép hoàn thành hướng dẫn. Không có nhiệm vụ đổi rau lấy hạt trong P0.
 
@@ -41,7 +41,8 @@ Phiên bản 1.0 là phiên bản **tài liệu**. Chủ dự án đã duyệt A
 |---|---|
 | WASD hoặc mũi tên | Đi bốn hướng. Chỉ tô viền một đích ở trước mặt trong tầm. |
 | E | Tương tác với đích đang sáng, thu hoạch, chọn hạt trên luống trống đã xới, mở sạp, cống hoặc cửa nhà. |
-| 1, 2, 3 | Chọn cuốc, bình, cần. |
+| 0, 1, 2, 3 | Tay không mặc định, cuốc, bình, cần. |
+| Chuột trái | Khi cầm cần, chọn mặt nước để ném, nhấp lần nữa để giật. |
 | Space | Dùng dụng cụ, thả hoặc giật cần. Có lựa chọn giữ nút để hỗ trợ bắt cá. |
 | Tab, Esc | Xem túi. Esc đóng lớp đang mở, hủy lượt câu hoặc tạm dừng khi không còn thao tác. |
 
@@ -50,6 +51,8 @@ Khi mở một bảng, phím điều hướng, xác nhận và hủy chỉ tác 
 ## 3. Luật dùng chung
 
 ### G03 · Cây, đất và chợ
+
+Trong khi cuốc, tưới, gieo hoặc thu hoạch, giữ nguyên đích. Chỉ thay đổi dữ liệu ở mốc `contact` trong hoạt ảnh và ghi đúng một lần. Thoát sớm trước mốc này giữ nguyên trạng thái. Nếu ghi lỗi, hoàn tác và cho thử lại.
 
 | Cây | Hạt mua | Số lần lớn | Sản lượng chăm đủ trên đất thường mùa Xuân | Giá bán mỗi sản phẩm |
 |---|---:|---:|---:|---:|
@@ -65,8 +68,8 @@ Khi mở một bảng, phím điều hướng, xác nhận và hủy chỉ tác 
 
 | Chọn | Bãi thấp | Điểm câu | Thưởng |
 |---|---|---|---|
-| Xả | Vừa ẩm, có thể gieo | Cầu tre | Không có thưởng ruộng |
-| Giữ | Cả 12 ô bãi thấp bị ngập, cây chưa chín chịu ảnh hưởng | Cầu tre và bờ ruộng | Chỉ hai lần bắt thành công đầu tiên tại ruộng thêm 5 xu mỗi lần |
+| Xả | Vừa ẩm, có thể gieo | Cầu tre và mép hồ | Không có thưởng ruộng |
+| Giữ | Cả 12 ô bãi thấp bị ngập, cây chưa chín chịu ảnh hưởng | Cầu tre, mép hồ và bờ ruộng | Chỉ hai lần bắt thành công đầu tiên tại ruộng thêm 5 xu mỗi lần |
 
 Chỉ khóa khi người chơi xác nhận hoặc cơ chế an toàn kích hoạt. Đóng bảng chưa xác nhận vẫn có thể quay lại. Khi đi ngủ chưa chọn thì xả. Hiện trước số sản phẩm chênh lệch sau khi xét cây chín và mức tối thiểu, số ô không thể gieo và thưởng **tối đa**. Không ghi tiền thưởng khi chỉ gạt cống. Không có phù sa trong P0.
 
@@ -74,10 +77,10 @@ Chỉ khóa khi người chơi xác nhận hoặc cơ chế an toàn kích hoạ
 
 ### G05 · Câu cá
 
-- Đứng trên bờ khô, dùng cần tại điểm hợp lệ. Cầu tre không cần mồi mua. Lượt hướng dẫn đầu ở cầu hỗ trợ thành công nếu không hủy. Không có hướng dẫn sinh thưởng ruộng. Hai loài có xác suất bằng nhau, chưa dùng trọng số theo mùa.
-- Thả bằng Space rồi nhả phím. Thử chờ phao 2–5 giây. Khi phao chìm, nhấn hoặc bắt đầu giữ Space trong 1,5 giây. Giữ liên tục từ lúc thả không giật hộ. Ngoài lượt hướng dẫn, giật sớm tính là hụt, báo lý do và cho thả lại ngay. Lượt hướng dẫn ở cầu bỏ qua cú giật sớm và hỗ trợ bắt ở cuối thời hạn nếu chưa hủy. Hủy vẫn giữ quyền hướng dẫn.
+- Có thể đứng sát bờ đông hoặc bờ nam và trên cầu tre. Chọn mặt hồ bằng chuột, tầm tối đa 6 ô tính từ tâm ô đứng. Khi quá tầm, rút ngắn theo cùng hướng. Cả điểm bấm lẫn điểm phao đáp đều phải là nước, tránh bờ, cống, cầu, bến và giao diện. Tại bờ ruộng có thể chọn nước trên bãi thấp phía trước sau khi giữ nước. Cầu tre không cần mồi mua. Lượt hướng dẫn đầu ở cầu hỗ trợ thành công nếu không hủy. Không có hướng dẫn sinh thưởng ruộng. Hai loài có xác suất bằng nhau, chưa dùng trọng số theo mùa.
+- Ở hai điểm câu cũ, Space vẫn thả được theo hướng quy định. Thời gian chờ 2–5 giây bao gồm ném, cá bơi đến và nhấp mồi ba nhịp. Chỉ khi phao chìm mới hiện bảng giật. Nhấn chuột trái hoặc bắt đầu nhấn Space trong 1,5 giây. Giữ liên tục từ lúc thả không giật hộ. Ngoài lượt hướng dẫn, giật sớm tính là hụt, báo lý do và cho thả lại ngay. Lượt hướng dẫn ở cầu bỏ qua cú giật sớm và hỗ trợ bắt ở cuối thời hạn nếu chưa hủy. Hủy vẫn giữ quyền hướng dẫn.
 - Vòng nước, dấu chấm than và thanh thời gian giúp chơi khi tắt tiếng. Giữ nguyên điểm câu của lượt đã thả. Lượt trượt hoặc hủy không thêm cá, không trừ thưởng.
-- Bắt thành công ghi một cá vào túi. Nếu đủ điều kiện thưởng ruộng, cập nhật số lượt còn lại và cộng tiền cùng lúc. Bán cá là giao dịch riêng. Thoát khi chưa hoàn tất thì hủy lượt. Chờ phao và cửa sổ giật là thông số thử, không suy ra số giây trung bình mỗi cá.
+- Bắt thành công ghi một cá vào túi trước khi kéo về. Nếu đủ điều kiện thưởng ruộng, cập nhật số lượt còn lại và cộng tiền cùng lúc. Bán cá là giao dịch riêng. Thoát khi chưa hoàn tất thì hủy lượt. Chờ phao và cửa sổ giật là thông số thử, không suy ra số giây trung bình mỗi cá.
 
 ### G06 · Lịch và thời gian thực
 

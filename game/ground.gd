@@ -4,12 +4,24 @@ const Map := preload("res://garden.gd")
 const Session := preload("res://farm_session.gd")
 const SOILS := {&"dry": 0, &"moist": 1, &"pending": 2, &"flooded": 3}
 @onready var ambience: AnimationPlayer = $Ambience
+@onready var swimming: AnimationPlayer = $Swimming
 var board: Map
 var session: Session
 
 func _ready() -> void:
 	ambience.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	ambience.play(&"breeze")
+	swimming.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	swimming.play(&"swim")
+
+func advance(delta: float) -> void:
+	ambience.advance(delta)
+	swimming.advance(delta)
+
+func lake_at(point: Vector2) -> bool:
+	var water: TileMapLayer = $Water
+	var tile := water.local_to_map(water.to_local(point))
+	return water.get_cell_source_id(tile) != -1 and Map.open_water(point)
 
 func bind(active: Session) -> void:
 	session = active

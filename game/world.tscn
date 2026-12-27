@@ -13,7 +13,7 @@
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Fish:position")
+tracks/0/path = NodePath("Pond:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -25,7 +25,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Pond:position")
+tracks/1/path = NodePath("Ripples:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -37,38 +37,1682 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Ripples:position")
+tracks/2/path = NodePath("Ripples:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Ripples:modulate")
+tracks/3/path = NodePath("Shop/DiMan:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [171.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Shop/DiMan:position:y")
+tracks/4/path = NodePath("House/Smoke/Puff0:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [171.0]
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("House/Smoke/Puff0:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("House/Smoke/Puff0:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("House/Smoke/Puff1:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("House/Smoke/Puff1:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("House/Smoke/Puff1:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("House/Smoke/Puff2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("House/Smoke/Puff2:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("House/Smoke/Puff2:modulate:a")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Trees/Tree001:skew")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Trees/Tree002:skew")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Trees/Tree003:skew")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Trees/Tree004:skew")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Trees/Tree005:skew")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Trees/Tree006:skew")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Trees/Tree007:skew")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Trees/Tree008:skew")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Trees/Tree009:skew")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Trees/Tree010:skew")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Trees/Tree011:skew")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Trees/Tree012:skew")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Trees/Tree013:skew")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Trees/Tree014:skew")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Trees/Tree015:skew")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Trees/Tree016:skew")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Trees/Tree017:skew")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Trees/Tree018:skew")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Trees/Tree019:skew")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Trees/Tree020:skew")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Trees/Tree021:skew")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Trees/Tree022:skew")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Trees/Tree023:skew")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Trees/Tree024:skew")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Trees/Tree025:skew")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Trees/Tree026:skew")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Trees/Tree027:skew")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Trees/Tree028:skew")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Trees/Tree029:skew")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Trees/Tree030:skew")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Trees/Tree031:skew")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Trees/Tree032:skew")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Trees/Tree033:skew")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Trees/Tree034:skew")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Trees/Tree035:skew")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Trees/Tree036:skew")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Trees/Tree037:skew")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Trees/Tree038:skew")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Trees/Tree039:skew")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Trees/Tree040:skew")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Trees/Tree041:skew")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Trees/Tree042:skew")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Trees/Tree043:skew")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Trees/Tree044:skew")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("Trees/Tree045:skew")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("Trees/Tree046:skew")
+tracks/58/interp = 1
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Trees/Tree047:skew")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("Trees/Tree048:skew")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("Trees/Tree049:skew")
+tracks/61/interp = 1
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("Trees/Tree050:skew")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("Trees/Tree051:skew")
+tracks/63/interp = 1
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("Trees/Tree052:skew")
+tracks/64/interp = 1
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("Trees/Tree053:skew")
+tracks/65/interp = 1
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("Trees/Tree054:skew")
+tracks/66/interp = 1
+tracks/66/loop_wrap = true
+tracks/66/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("Trees/Tree055:skew")
+tracks/67/interp = 1
+tracks/67/loop_wrap = true
+tracks/67/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("Trees/Tree056:skew")
+tracks/68/interp = 1
+tracks/68/loop_wrap = true
+tracks/68/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("Trees/Tree057:skew")
+tracks/69/interp = 1
+tracks/69/loop_wrap = true
+tracks/69/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("Trees/Tree058:skew")
+tracks/70/interp = 1
+tracks/70/loop_wrap = true
+tracks/70/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("Trees/Tree059:skew")
+tracks/71/interp = 1
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("Trees/Tree060:skew")
+tracks/72/interp = 1
+tracks/72/loop_wrap = true
+tracks/72/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("Trees/Tree061:skew")
+tracks/73/interp = 1
+tracks/73/loop_wrap = true
+tracks/73/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("Trees/Tree062:skew")
+tracks/74/interp = 1
+tracks/74/loop_wrap = true
+tracks/74/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("Trees/Tree063:skew")
+tracks/75/interp = 1
+tracks/75/loop_wrap = true
+tracks/75/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("Trees/Tree064:skew")
+tracks/76/interp = 1
+tracks/76/loop_wrap = true
+tracks/76/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("Trees/Tree065:skew")
+tracks/77/interp = 1
+tracks/77/loop_wrap = true
+tracks/77/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("Trees/Tree066:skew")
+tracks/78/interp = 1
+tracks/78/loop_wrap = true
+tracks/78/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("Trees/Tree067:skew")
+tracks/79/interp = 1
+tracks/79/loop_wrap = true
+tracks/79/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("Trees/Tree068:skew")
+tracks/80/interp = 1
+tracks/80/loop_wrap = true
+tracks/80/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("Trees/Tree069:skew")
+tracks/81/interp = 1
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("Trees/Tree070:skew")
+tracks/82/interp = 1
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("Trees/Tree071:skew")
+tracks/83/interp = 1
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("Trees/Tree072:skew")
+tracks/84/interp = 1
+tracks/84/loop_wrap = true
+tracks/84/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("Trees/Tree073:skew")
+tracks/85/interp = 1
+tracks/85/loop_wrap = true
+tracks/85/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("Trees/Tree074:skew")
+tracks/86/interp = 1
+tracks/86/loop_wrap = true
+tracks/86/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("Trees/Tree075:skew")
+tracks/87/interp = 1
+tracks/87/loop_wrap = true
+tracks/87/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("Trees/Tree076:skew")
+tracks/88/interp = 1
+tracks/88/loop_wrap = true
+tracks/88/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("Trees/Tree077:skew")
+tracks/89/interp = 1
+tracks/89/loop_wrap = true
+tracks/89/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("Trees/Tree078:skew")
+tracks/90/interp = 1
+tracks/90/loop_wrap = true
+tracks/90/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("Trees/Tree079:skew")
+tracks/91/interp = 1
+tracks/91/loop_wrap = true
+tracks/91/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("Trees/Tree080:skew")
+tracks/92/interp = 1
+tracks/92/loop_wrap = true
+tracks/92/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("Trees/Tree081:skew")
+tracks/93/interp = 1
+tracks/93/loop_wrap = true
+tracks/93/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("Trees/Tree082:skew")
+tracks/94/interp = 1
+tracks/94/loop_wrap = true
+tracks/94/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("Trees/Tree083:skew")
+tracks/95/interp = 1
+tracks/95/loop_wrap = true
+tracks/95/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("Trees/Tree084:skew")
+tracks/96/interp = 1
+tracks/96/loop_wrap = true
+tracks/96/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("Trees/Tree085:skew")
+tracks/97/interp = 1
+tracks/97/loop_wrap = true
+tracks/97/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("Trees/Tree086:skew")
+tracks/98/interp = 1
+tracks/98/loop_wrap = true
+tracks/98/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("Trees/Tree087:skew")
+tracks/99/interp = 1
+tracks/99/loop_wrap = true
+tracks/99/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("Trees/Tree088:skew")
+tracks/100/interp = 1
+tracks/100/loop_wrap = true
+tracks/100/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("Trees/Tree089:skew")
+tracks/101/interp = 1
+tracks/101/loop_wrap = true
+tracks/101/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("Trees/Tree090:skew")
+tracks/102/interp = 1
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("Trees/Tree091:skew")
+tracks/103/interp = 1
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("Trees/Tree092:skew")
+tracks/104/interp = 1
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("Trees/Tree093:skew")
+tracks/105/interp = 1
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("Trees/Tree094:skew")
+tracks/106/interp = 1
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("Trees/Tree095:skew")
+tracks/107/interp = 1
+tracks/107/loop_wrap = true
+tracks/107/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/108/type = "value"
+tracks/108/imported = false
+tracks/108/enabled = true
+tracks/108/path = NodePath("Trees/Tree096:skew")
+tracks/108/interp = 1
+tracks/108/loop_wrap = true
+tracks/108/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/109/type = "value"
+tracks/109/imported = false
+tracks/109/enabled = true
+tracks/109/path = NodePath("Trees/Tree097:skew")
+tracks/109/interp = 1
+tracks/109/loop_wrap = true
+tracks/109/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/110/type = "value"
+tracks/110/imported = false
+tracks/110/enabled = true
+tracks/110/path = NodePath("Trees/Tree098:skew")
+tracks/110/interp = 1
+tracks/110/loop_wrap = true
+tracks/110/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/111/type = "value"
+tracks/111/imported = false
+tracks/111/enabled = true
+tracks/111/path = NodePath("Trees/Tree099:skew")
+tracks/111/interp = 1
+tracks/111/loop_wrap = true
+tracks/111/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/112/type = "value"
+tracks/112/imported = false
+tracks/112/enabled = true
+tracks/112/path = NodePath("Trees/Tree100:skew")
+tracks/112/interp = 1
+tracks/112/loop_wrap = true
+tracks/112/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/113/type = "value"
+tracks/113/imported = false
+tracks/113/enabled = true
+tracks/113/path = NodePath("Trees/Tree101:skew")
+tracks/113/interp = 1
+tracks/113/loop_wrap = true
+tracks/113/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/114/type = "value"
+tracks/114/imported = false
+tracks/114/enabled = true
+tracks/114/path = NodePath("Trees/Tree102:skew")
+tracks/114/interp = 1
+tracks/114/loop_wrap = true
+tracks/114/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/115/type = "value"
+tracks/115/imported = false
+tracks/115/enabled = true
+tracks/115/path = NodePath("Trees/Tree103:skew")
+tracks/115/interp = 1
+tracks/115/loop_wrap = true
+tracks/115/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/116/type = "value"
+tracks/116/imported = false
+tracks/116/enabled = true
+tracks/116/path = NodePath("Trees/Tree104:skew")
+tracks/116/interp = 1
+tracks/116/loop_wrap = true
+tracks/116/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/117/type = "value"
+tracks/117/imported = false
+tracks/117/enabled = true
+tracks/117/path = NodePath("Trees/Tree105:skew")
+tracks/117/interp = 1
+tracks/117/loop_wrap = true
+tracks/117/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/118/type = "value"
+tracks/118/imported = false
+tracks/118/enabled = true
+tracks/118/path = NodePath("Plots/Plot_16_8/Basket:position:y")
+tracks/118/interp = 1
+tracks/118/loop_wrap = true
+tracks/118/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/119/type = "value"
+tracks/119/imported = false
+tracks/119/enabled = true
+tracks/119/path = NodePath("Plots/Plot_17_8/Basket:position:y")
+tracks/119/interp = 1
+tracks/119/loop_wrap = true
+tracks/119/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/120/type = "value"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("Plots/Plot_18_8/Basket:position:y")
+tracks/120/interp = 1
+tracks/120/loop_wrap = true
+tracks/120/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/121/type = "value"
+tracks/121/imported = false
+tracks/121/enabled = true
+tracks/121/path = NodePath("Plots/Plot_16_9/Basket:position:y")
+tracks/121/interp = 1
+tracks/121/loop_wrap = true
+tracks/121/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/122/type = "value"
+tracks/122/imported = false
+tracks/122/enabled = true
+tracks/122/path = NodePath("Plots/Plot_17_9/Basket:position:y")
+tracks/122/interp = 1
+tracks/122/loop_wrap = true
+tracks/122/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/123/type = "value"
+tracks/123/imported = false
+tracks/123/enabled = true
+tracks/123/path = NodePath("Plots/Plot_18_9/Basket:position:y")
+tracks/123/interp = 1
+tracks/123/loop_wrap = true
+tracks/123/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/124/type = "value"
+tracks/124/imported = false
+tracks/124/enabled = true
+tracks/124/path = NodePath("Plots/Plot_21_8/Basket:position:y")
+tracks/124/interp = 1
+tracks/124/loop_wrap = true
+tracks/124/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/125/type = "value"
+tracks/125/imported = false
+tracks/125/enabled = true
+tracks/125/path = NodePath("Plots/Plot_22_8/Basket:position:y")
+tracks/125/interp = 1
+tracks/125/loop_wrap = true
+tracks/125/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/126/type = "value"
+tracks/126/imported = false
+tracks/126/enabled = true
+tracks/126/path = NodePath("Plots/Plot_23_8/Basket:position:y")
+tracks/126/interp = 1
+tracks/126/loop_wrap = true
+tracks/126/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/127/type = "value"
+tracks/127/imported = false
+tracks/127/enabled = true
+tracks/127/path = NodePath("Plots/Plot_21_9/Basket:position:y")
+tracks/127/interp = 1
+tracks/127/loop_wrap = true
+tracks/127/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/128/type = "value"
+tracks/128/imported = false
+tracks/128/enabled = true
+tracks/128/path = NodePath("Plots/Plot_22_9/Basket:position:y")
+tracks/128/interp = 1
+tracks/128/loop_wrap = true
+tracks/128/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/129/type = "value"
+tracks/129/imported = false
+tracks/129/enabled = true
+tracks/129/path = NodePath("Plots/Plot_23_9/Basket:position:y")
+tracks/129/interp = 1
+tracks/129/loop_wrap = true
+tracks/129/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/130/type = "value"
+tracks/130/imported = false
+tracks/130/enabled = true
+tracks/130/path = NodePath("Plots/Plot_16_13/Basket:position:y")
+tracks/130/interp = 1
+tracks/130/loop_wrap = true
+tracks/130/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/131/type = "value"
+tracks/131/imported = false
+tracks/131/enabled = true
+tracks/131/path = NodePath("Plots/Plot_17_13/Basket:position:y")
+tracks/131/interp = 1
+tracks/131/loop_wrap = true
+tracks/131/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/132/type = "value"
+tracks/132/imported = false
+tracks/132/enabled = true
+tracks/132/path = NodePath("Plots/Plot_18_13/Basket:position:y")
+tracks/132/interp = 1
+tracks/132/loop_wrap = true
+tracks/132/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/133/type = "value"
+tracks/133/imported = false
+tracks/133/enabled = true
+tracks/133/path = NodePath("Plots/Plot_16_14/Basket:position:y")
+tracks/133/interp = 1
+tracks/133/loop_wrap = true
+tracks/133/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/134/type = "value"
+tracks/134/imported = false
+tracks/134/enabled = true
+tracks/134/path = NodePath("Plots/Plot_17_14/Basket:position:y")
+tracks/134/interp = 1
+tracks/134/loop_wrap = true
+tracks/134/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/135/type = "value"
+tracks/135/imported = false
+tracks/135/enabled = true
+tracks/135/path = NodePath("Plots/Plot_18_14/Basket:position:y")
+tracks/135/interp = 1
+tracks/135/loop_wrap = true
+tracks/135/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/136/type = "value"
+tracks/136/imported = false
+tracks/136/enabled = true
+tracks/136/path = NodePath("Plots/Plot_21_13/Basket:position:y")
+tracks/136/interp = 1
+tracks/136/loop_wrap = true
+tracks/136/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/137/type = "value"
+tracks/137/imported = false
+tracks/137/enabled = true
+tracks/137/path = NodePath("Plots/Plot_22_13/Basket:position:y")
+tracks/137/interp = 1
+tracks/137/loop_wrap = true
+tracks/137/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/138/type = "value"
+tracks/138/imported = false
+tracks/138/enabled = true
+tracks/138/path = NodePath("Plots/Plot_23_13/Basket:position:y")
+tracks/138/interp = 1
+tracks/138/loop_wrap = true
+tracks/138/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/139/type = "value"
+tracks/139/imported = false
+tracks/139/enabled = true
+tracks/139/path = NodePath("Plots/Plot_21_14/Basket:position:y")
+tracks/139/interp = 1
+tracks/139/loop_wrap = true
+tracks/139/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/140/type = "value"
+tracks/140/imported = false
+tracks/140/enabled = true
+tracks/140/path = NodePath("Plots/Plot_22_14/Basket:position:y")
+tracks/140/interp = 1
+tracks/140/loop_wrap = true
+tracks/140/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/141/type = "value"
+tracks/141/imported = false
+tracks/141/enabled = true
+tracks/141/path = NodePath("Plots/Plot_23_14/Basket:position:y")
+tracks/141/interp = 1
+tracks/141/loop_wrap = true
+tracks/141/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_udxuc"]
@@ -77,68 +1721,1965 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Fish:position")
+tracks/0/path = NodePath("Pond:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(6, 1), Vector2(11, 2), Vector2(7, 1), Vector2(0, 0), Vector2(-5, -1), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, -1), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Pond:position")
+tracks/1/path = NodePath("Ripples:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, -1), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(4, 0), Vector2(0, 1), Vector2(-3, 0), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Ripples:position")
+tracks/2/path = NodePath("Ripples:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(4, 0), Vector2(0, 1), Vector2(-3, 0), Vector2(0, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.42), Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Ripples:modulate")
+tracks/3/path = NodePath("Shop/DiMan:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.42), Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 1)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Shop/DiMan:position:y")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [171.0, 170.0, 171.0, 170.0, 171.0, 170.0, 171.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("House/Smoke/Puff0:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(3.1884427, -1.5), Vector2(5.5824804, -3), Vector2(6.7278924, -4.5), Vector2(6.705151, -6), Vector2(6.0949626, -7.5), Vector2(5.7295923, -9), Vector2(6.3364687, -10.5), Vector2(8.226679, -12), Vector2(11.161754, -13.5), Vector2(14.455787, -15), Vector2(17.269157, -16.5), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("House/Smoke/Puff0:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.36, 0.36), Vector2(0.4725, 0.4725), Vector2(0.585, 0.585), Vector2(0.6975, 0.6975), Vector2(0.81, 0.81), Vector2(0.9225, 0.9225), Vector2(1.035, 1.035), Vector2(1.1475, 1.1475), Vector2(1.26, 1.26), Vector2(1.3725, 1.3725), Vector2(1.485, 1.485), Vector2(1.5975, 1.5975), Vector2(0.36, 0.36)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("House/Smoke/Puff0:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.7425, 0.675, 0.6075, 0.5400000000000001, 0.4725, 0.405, 0.33749999999999997, 0.2700000000000001, 0.2025, 0.13499999999999998, 0.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("House/Smoke/Puff1:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(6.705151, -6), Vector2(6.0949626, -7.5), Vector2(5.7295923, -9), Vector2(6.3364687, -10.5), Vector2(8.226679, -12), Vector2(11.161754, -13.5), Vector2(14.455787, -15), Vector2(17.269157, -16.5), Vector2(0, 0), Vector2(3.1884427, -1.5), Vector2(5.5824804, -3), Vector2(6.7278924, -4.5), Vector2(6.705151, -6)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("House/Smoke/Puff1:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.81, 0.81), Vector2(0.9225, 0.9225), Vector2(1.035, 1.035), Vector2(1.1475, 1.1475), Vector2(1.26, 1.26), Vector2(1.3725, 1.3725), Vector2(1.485, 1.485), Vector2(1.5975, 1.5975), Vector2(0.36, 0.36), Vector2(0.4725, 0.4725), Vector2(0.585, 0.585), Vector2(0.6975, 0.6975), Vector2(0.81, 0.81)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("House/Smoke/Puff1:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.5400000000000001, 0.4725, 0.405, 0.33749999999999997, 0.2700000000000001, 0.2025, 0.13499999999999998, 0.0, 0.0, 0.7425, 0.675, 0.6075, 0.5400000000000001]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("House/Smoke/Puff2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(8.226679, -12), Vector2(11.161754, -13.5), Vector2(14.455787, -15), Vector2(17.269157, -16.5), Vector2(0, 0), Vector2(3.1884427, -1.5), Vector2(5.5824804, -3), Vector2(6.7278924, -4.5), Vector2(6.705151, -6), Vector2(6.0949626, -7.5), Vector2(5.7295923, -9), Vector2(6.3364687, -10.5), Vector2(8.226679, -12)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("House/Smoke/Puff2:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.26, 1.26), Vector2(1.3725, 1.3725), Vector2(1.485, 1.485), Vector2(1.5975, 1.5975), Vector2(0.36, 0.36), Vector2(0.4725, 0.4725), Vector2(0.585, 0.585), Vector2(0.6975, 0.6975), Vector2(0.81, 0.81), Vector2(0.9225, 0.9225), Vector2(1.035, 1.035), Vector2(1.1475, 1.1475), Vector2(1.26, 1.26)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("House/Smoke/Puff2:modulate:a")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.2700000000000001, 0.2025, 0.13499999999999998, 0.0, 0.0, 0.7425, 0.675, 0.6075, 0.5400000000000001, 0.4725, 0.405, 0.33749999999999997, 0.2700000000000001]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Trees/Tree001:skew")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Trees/Tree002:skew")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Trees/Tree003:skew")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Trees/Tree004:skew")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Trees/Tree005:skew")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Trees/Tree006:skew")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Trees/Tree007:skew")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Trees/Tree008:skew")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Trees/Tree009:skew")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Trees/Tree010:skew")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Trees/Tree011:skew")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Trees/Tree012:skew")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Trees/Tree013:skew")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Trees/Tree014:skew")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Trees/Tree015:skew")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Trees/Tree016:skew")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Trees/Tree017:skew")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Trees/Tree018:skew")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Trees/Tree019:skew")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Trees/Tree020:skew")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Trees/Tree021:skew")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Trees/Tree022:skew")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Trees/Tree023:skew")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Trees/Tree024:skew")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Trees/Tree025:skew")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Trees/Tree026:skew")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Trees/Tree027:skew")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Trees/Tree028:skew")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Trees/Tree029:skew")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Trees/Tree030:skew")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Trees/Tree031:skew")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Trees/Tree032:skew")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Trees/Tree033:skew")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Trees/Tree034:skew")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Trees/Tree035:skew")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Trees/Tree036:skew")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Trees/Tree037:skew")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Trees/Tree038:skew")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Trees/Tree039:skew")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Trees/Tree040:skew")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Trees/Tree041:skew")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Trees/Tree042:skew")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Trees/Tree043:skew")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Trees/Tree044:skew")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("Trees/Tree045:skew")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("Trees/Tree046:skew")
+tracks/58/interp = 1
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Trees/Tree047:skew")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("Trees/Tree048:skew")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("Trees/Tree049:skew")
+tracks/61/interp = 1
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("Trees/Tree050:skew")
+tracks/62/interp = 1
+tracks/62/loop_wrap = true
+tracks/62/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("Trees/Tree051:skew")
+tracks/63/interp = 1
+tracks/63/loop_wrap = true
+tracks/63/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("Trees/Tree052:skew")
+tracks/64/interp = 1
+tracks/64/loop_wrap = true
+tracks/64/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("Trees/Tree053:skew")
+tracks/65/interp = 1
+tracks/65/loop_wrap = true
+tracks/65/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("Trees/Tree054:skew")
+tracks/66/interp = 1
+tracks/66/loop_wrap = true
+tracks/66/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("Trees/Tree055:skew")
+tracks/67/interp = 1
+tracks/67/loop_wrap = true
+tracks/67/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("Trees/Tree056:skew")
+tracks/68/interp = 1
+tracks/68/loop_wrap = true
+tracks/68/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("Trees/Tree057:skew")
+tracks/69/interp = 1
+tracks/69/loop_wrap = true
+tracks/69/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("Trees/Tree058:skew")
+tracks/70/interp = 1
+tracks/70/loop_wrap = true
+tracks/70/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("Trees/Tree059:skew")
+tracks/71/interp = 1
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("Trees/Tree060:skew")
+tracks/72/interp = 1
+tracks/72/loop_wrap = true
+tracks/72/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("Trees/Tree061:skew")
+tracks/73/interp = 1
+tracks/73/loop_wrap = true
+tracks/73/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("Trees/Tree062:skew")
+tracks/74/interp = 1
+tracks/74/loop_wrap = true
+tracks/74/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("Trees/Tree063:skew")
+tracks/75/interp = 1
+tracks/75/loop_wrap = true
+tracks/75/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("Trees/Tree064:skew")
+tracks/76/interp = 1
+tracks/76/loop_wrap = true
+tracks/76/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("Trees/Tree065:skew")
+tracks/77/interp = 1
+tracks/77/loop_wrap = true
+tracks/77/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("Trees/Tree066:skew")
+tracks/78/interp = 1
+tracks/78/loop_wrap = true
+tracks/78/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("Trees/Tree067:skew")
+tracks/79/interp = 1
+tracks/79/loop_wrap = true
+tracks/79/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("Trees/Tree068:skew")
+tracks/80/interp = 1
+tracks/80/loop_wrap = true
+tracks/80/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("Trees/Tree069:skew")
+tracks/81/interp = 1
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("Trees/Tree070:skew")
+tracks/82/interp = 1
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("Trees/Tree071:skew")
+tracks/83/interp = 1
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("Trees/Tree072:skew")
+tracks/84/interp = 1
+tracks/84/loop_wrap = true
+tracks/84/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("Trees/Tree073:skew")
+tracks/85/interp = 1
+tracks/85/loop_wrap = true
+tracks/85/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("Trees/Tree074:skew")
+tracks/86/interp = 1
+tracks/86/loop_wrap = true
+tracks/86/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("Trees/Tree075:skew")
+tracks/87/interp = 1
+tracks/87/loop_wrap = true
+tracks/87/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("Trees/Tree076:skew")
+tracks/88/interp = 1
+tracks/88/loop_wrap = true
+tracks/88/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("Trees/Tree077:skew")
+tracks/89/interp = 1
+tracks/89/loop_wrap = true
+tracks/89/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("Trees/Tree078:skew")
+tracks/90/interp = 1
+tracks/90/loop_wrap = true
+tracks/90/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("Trees/Tree079:skew")
+tracks/91/interp = 1
+tracks/91/loop_wrap = true
+tracks/91/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("Trees/Tree080:skew")
+tracks/92/interp = 1
+tracks/92/loop_wrap = true
+tracks/92/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("Trees/Tree081:skew")
+tracks/93/interp = 1
+tracks/93/loop_wrap = true
+tracks/93/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("Trees/Tree082:skew")
+tracks/94/interp = 1
+tracks/94/loop_wrap = true
+tracks/94/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("Trees/Tree083:skew")
+tracks/95/interp = 1
+tracks/95/loop_wrap = true
+tracks/95/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("Trees/Tree084:skew")
+tracks/96/interp = 1
+tracks/96/loop_wrap = true
+tracks/96/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("Trees/Tree085:skew")
+tracks/97/interp = 1
+tracks/97/loop_wrap = true
+tracks/97/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("Trees/Tree086:skew")
+tracks/98/interp = 1
+tracks/98/loop_wrap = true
+tracks/98/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("Trees/Tree087:skew")
+tracks/99/interp = 1
+tracks/99/loop_wrap = true
+tracks/99/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("Trees/Tree088:skew")
+tracks/100/interp = 1
+tracks/100/loop_wrap = true
+tracks/100/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("Trees/Tree089:skew")
+tracks/101/interp = 1
+tracks/101/loop_wrap = true
+tracks/101/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("Trees/Tree090:skew")
+tracks/102/interp = 1
+tracks/102/loop_wrap = true
+tracks/102/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("Trees/Tree091:skew")
+tracks/103/interp = 1
+tracks/103/loop_wrap = true
+tracks/103/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("Trees/Tree092:skew")
+tracks/104/interp = 1
+tracks/104/loop_wrap = true
+tracks/104/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("Trees/Tree093:skew")
+tracks/105/interp = 1
+tracks/105/loop_wrap = true
+tracks/105/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("Trees/Tree094:skew")
+tracks/106/interp = 1
+tracks/106/loop_wrap = true
+tracks/106/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("Trees/Tree095:skew")
+tracks/107/interp = 1
+tracks/107/loop_wrap = true
+tracks/107/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/108/type = "value"
+tracks/108/imported = false
+tracks/108/enabled = true
+tracks/108/path = NodePath("Trees/Tree096:skew")
+tracks/108/interp = 1
+tracks/108/loop_wrap = true
+tracks/108/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/109/type = "value"
+tracks/109/imported = false
+tracks/109/enabled = true
+tracks/109/path = NodePath("Trees/Tree097:skew")
+tracks/109/interp = 1
+tracks/109/loop_wrap = true
+tracks/109/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/110/type = "value"
+tracks/110/imported = false
+tracks/110/enabled = true
+tracks/110/path = NodePath("Trees/Tree098:skew")
+tracks/110/interp = 1
+tracks/110/loop_wrap = true
+tracks/110/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/111/type = "value"
+tracks/111/imported = false
+tracks/111/enabled = true
+tracks/111/path = NodePath("Trees/Tree099:skew")
+tracks/111/interp = 1
+tracks/111/loop_wrap = true
+tracks/111/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/112/type = "value"
+tracks/112/imported = false
+tracks/112/enabled = true
+tracks/112/path = NodePath("Trees/Tree100:skew")
+tracks/112/interp = 1
+tracks/112/loop_wrap = true
+tracks/112/keys = {
+"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/113/type = "value"
+tracks/113/imported = false
+tracks/113/enabled = true
+tracks/113/path = NodePath("Trees/Tree101:skew")
+tracks/113/interp = 1
+tracks/113/loop_wrap = true
+tracks/113/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
+}
+tracks/114/type = "value"
+tracks/114/imported = false
+tracks/114/enabled = true
+tracks/114/path = NodePath("Trees/Tree102:skew")
+tracks/114/interp = 1
+tracks/114/loop_wrap = true
+tracks/114/keys = {
+"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
+}
+tracks/115/type = "value"
+tracks/115/imported = false
+tracks/115/enabled = true
+tracks/115/path = NodePath("Trees/Tree103:skew")
+tracks/115/interp = 1
+tracks/115/loop_wrap = true
+tracks/115/keys = {
+"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+}
+tracks/116/type = "value"
+tracks/116/imported = false
+tracks/116/enabled = true
+tracks/116/path = NodePath("Trees/Tree104:skew")
+tracks/116/interp = 1
+tracks/116/loop_wrap = true
+tracks/116/keys = {
+"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
+}
+tracks/117/type = "value"
+tracks/117/imported = false
+tracks/117/enabled = true
+tracks/117/path = NodePath("Trees/Tree105:skew")
+tracks/117/interp = 1
+tracks/117/loop_wrap = true
+tracks/117/keys = {
+"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
+}
+tracks/118/type = "value"
+tracks/118/imported = false
+tracks/118/enabled = true
+tracks/118/path = NodePath("Plots/Plot_16_8/Basket:position:y")
+tracks/118/interp = 1
+tracks/118/loop_wrap = true
+tracks/118/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/119/type = "value"
+tracks/119/imported = false
+tracks/119/enabled = true
+tracks/119/path = NodePath("Plots/Plot_17_8/Basket:position:y")
+tracks/119/interp = 1
+tracks/119/loop_wrap = true
+tracks/119/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/120/type = "value"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("Plots/Plot_18_8/Basket:position:y")
+tracks/120/interp = 1
+tracks/120/loop_wrap = true
+tracks/120/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/121/type = "value"
+tracks/121/imported = false
+tracks/121/enabled = true
+tracks/121/path = NodePath("Plots/Plot_16_9/Basket:position:y")
+tracks/121/interp = 1
+tracks/121/loop_wrap = true
+tracks/121/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/122/type = "value"
+tracks/122/imported = false
+tracks/122/enabled = true
+tracks/122/path = NodePath("Plots/Plot_17_9/Basket:position:y")
+tracks/122/interp = 1
+tracks/122/loop_wrap = true
+tracks/122/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/123/type = "value"
+tracks/123/imported = false
+tracks/123/enabled = true
+tracks/123/path = NodePath("Plots/Plot_18_9/Basket:position:y")
+tracks/123/interp = 1
+tracks/123/loop_wrap = true
+tracks/123/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/124/type = "value"
+tracks/124/imported = false
+tracks/124/enabled = true
+tracks/124/path = NodePath("Plots/Plot_21_8/Basket:position:y")
+tracks/124/interp = 1
+tracks/124/loop_wrap = true
+tracks/124/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/125/type = "value"
+tracks/125/imported = false
+tracks/125/enabled = true
+tracks/125/path = NodePath("Plots/Plot_22_8/Basket:position:y")
+tracks/125/interp = 1
+tracks/125/loop_wrap = true
+tracks/125/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/126/type = "value"
+tracks/126/imported = false
+tracks/126/enabled = true
+tracks/126/path = NodePath("Plots/Plot_23_8/Basket:position:y")
+tracks/126/interp = 1
+tracks/126/loop_wrap = true
+tracks/126/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/127/type = "value"
+tracks/127/imported = false
+tracks/127/enabled = true
+tracks/127/path = NodePath("Plots/Plot_21_9/Basket:position:y")
+tracks/127/interp = 1
+tracks/127/loop_wrap = true
+tracks/127/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/128/type = "value"
+tracks/128/imported = false
+tracks/128/enabled = true
+tracks/128/path = NodePath("Plots/Plot_22_9/Basket:position:y")
+tracks/128/interp = 1
+tracks/128/loop_wrap = true
+tracks/128/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/129/type = "value"
+tracks/129/imported = false
+tracks/129/enabled = true
+tracks/129/path = NodePath("Plots/Plot_23_9/Basket:position:y")
+tracks/129/interp = 1
+tracks/129/loop_wrap = true
+tracks/129/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/130/type = "value"
+tracks/130/imported = false
+tracks/130/enabled = true
+tracks/130/path = NodePath("Plots/Plot_16_13/Basket:position:y")
+tracks/130/interp = 1
+tracks/130/loop_wrap = true
+tracks/130/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/131/type = "value"
+tracks/131/imported = false
+tracks/131/enabled = true
+tracks/131/path = NodePath("Plots/Plot_17_13/Basket:position:y")
+tracks/131/interp = 1
+tracks/131/loop_wrap = true
+tracks/131/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/132/type = "value"
+tracks/132/imported = false
+tracks/132/enabled = true
+tracks/132/path = NodePath("Plots/Plot_18_13/Basket:position:y")
+tracks/132/interp = 1
+tracks/132/loop_wrap = true
+tracks/132/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/133/type = "value"
+tracks/133/imported = false
+tracks/133/enabled = true
+tracks/133/path = NodePath("Plots/Plot_16_14/Basket:position:y")
+tracks/133/interp = 1
+tracks/133/loop_wrap = true
+tracks/133/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/134/type = "value"
+tracks/134/imported = false
+tracks/134/enabled = true
+tracks/134/path = NodePath("Plots/Plot_17_14/Basket:position:y")
+tracks/134/interp = 1
+tracks/134/loop_wrap = true
+tracks/134/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/135/type = "value"
+tracks/135/imported = false
+tracks/135/enabled = true
+tracks/135/path = NodePath("Plots/Plot_18_14/Basket:position:y")
+tracks/135/interp = 1
+tracks/135/loop_wrap = true
+tracks/135/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/136/type = "value"
+tracks/136/imported = false
+tracks/136/enabled = true
+tracks/136/path = NodePath("Plots/Plot_21_13/Basket:position:y")
+tracks/136/interp = 1
+tracks/136/loop_wrap = true
+tracks/136/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/137/type = "value"
+tracks/137/imported = false
+tracks/137/enabled = true
+tracks/137/path = NodePath("Plots/Plot_22_13/Basket:position:y")
+tracks/137/interp = 1
+tracks/137/loop_wrap = true
+tracks/137/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/138/type = "value"
+tracks/138/imported = false
+tracks/138/enabled = true
+tracks/138/path = NodePath("Plots/Plot_23_13/Basket:position:y")
+tracks/138/interp = 1
+tracks/138/loop_wrap = true
+tracks/138/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/139/type = "value"
+tracks/139/imported = false
+tracks/139/enabled = true
+tracks/139/path = NodePath("Plots/Plot_21_14/Basket:position:y")
+tracks/139/interp = 1
+tracks/139/loop_wrap = true
+tracks/139/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/140/type = "value"
+tracks/140/imported = false
+tracks/140/enabled = true
+tracks/140/path = NodePath("Plots/Plot_22_14/Basket:position:y")
+tracks/140/interp = 1
+tracks/140/loop_wrap = true
+tracks/140/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
+}
+tracks/141/type = "value"
+tracks/141/imported = false
+tracks/141/enabled = true
+tracks/141/path = NodePath("Plots/Plot_23_14/Basket:position:y")
+tracks/141/interp = 1
+tracks/141/loop_wrap = true
+tracks/141/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8, 5.4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ikiii"]
 _data = {
 &"RESET": SubResource("Animation_2u3nc"),
 &"breeze": SubResource("Animation_udxuc")
+}
+
+[sub_resource type="Animation" id="Animation_gbfbk"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish/Fish:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(553, 59)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish/Fish:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish/Fish2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(575, 144)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Fish/Fish2:flip_h")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fish/Fish3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(532, 264)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Fish/Fish3:flip_h")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Fish/Fish4:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(280, 312)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Fish/Fish4:flip_h")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fish/Fish5:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(90, 307)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Fish/Fish5:flip_h")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ioo17"]
+length = 18.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish/Fish:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(553, 59), Vector2(534, 90), Vector2(569, 116), Vector2(606, 90), Vector2(584, 42), Vector2(553, 59)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fish/Fish:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false, false, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fish/Fish2:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(575, 144), Vector2(619, 183), Vector2(587, 221), Vector2(549, 174), Vector2(535, 127), Vector2(575, 144)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Fish/Fish2:flip_h")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, false, true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fish/Fish3:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(532, 264), Vector2(574, 299), Vector2(610, 273), Vector2(594, 243), Vector2(560, 238), Vector2(532, 264)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Fish/Fish3:flip_h")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, false, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Fish/Fish4:position")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(280, 312), Vector2(213, 301), Vector2(254, 322), Vector2(372, 310), Vector2(313, 300), Vector2(280, 312)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Fish/Fish4:flip_h")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false, false, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fish/Fish5:position")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(90, 307), Vector2(139, 315), Vector2(74, 323), Vector2(21, 309), Vector2(55, 300), Vector2(90, 307)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Fish/Fish5:flip_h")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 3.1, 7.5, 11.7, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wse8f"]
+_data = {
+&"RESET": SubResource("Animation_gbfbk"),
+&"swim": SubResource("Animation_ioo17")
 }
 
 [node name="Ground" type="Node2D" unique_id=441774808]
@@ -1067,1575 +4608,1680 @@ region_rect = Rect2(145, 46, 10, 2)
 [node name="Trees" type="Node2D" parent="." unique_id=1748280466]
 
 [node name="Tree001" type="Sprite2D" parent="Trees" unique_id=1099300516]
-position = Vector2(-12, -42)
+position = Vector2(-12, 4)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree001" unique_id=310079186]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree002" type="Sprite2D" parent="Trees" unique_id=870922053]
-position = Vector2(18, -37)
+position = Vector2(18, 9)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree002" unique_id=1485553379]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree003" type="Sprite2D" parent="Trees" unique_id=398868950]
-position = Vector2(41, -36)
+position = Vector2(41, 10)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree003" unique_id=1665782797]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree004" type="Sprite2D" parent="Trees" unique_id=878108397]
-position = Vector2(62, -41)
+position = Vector2(62, 5)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree004" unique_id=247236811]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree005" type="Sprite2D" parent="Trees" unique_id=1215765480]
-position = Vector2(91, -39)
+position = Vector2(91, 7)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree005" unique_id=1778784333]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree006" type="Sprite2D" parent="Trees" unique_id=570069320]
-position = Vector2(112, -35)
+position = Vector2(112, 11)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree006" unique_id=1960068790]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree007" type="Sprite2D" parent="Trees" unique_id=1837264922]
-position = Vector2(138, -36)
+position = Vector2(138, 10)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree007" unique_id=1271672685]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree008" type="Sprite2D" parent="Trees" unique_id=1437354625]
-position = Vector2(166, -40)
+position = Vector2(166, 6)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree008" unique_id=1496426590]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree009" type="Sprite2D" parent="Trees" unique_id=973301130]
-position = Vector2(192, -41)
+position = Vector2(192, 5)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree009" unique_id=1764085011]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree010" type="Sprite2D" parent="Trees" unique_id=1492226560]
-position = Vector2(212, -42)
+position = Vector2(212, 4)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree010" unique_id=746410450]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree011" type="Sprite2D" parent="Trees" unique_id=964017423]
-position = Vector2(241, -35)
+position = Vector2(241, 11)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree011" unique_id=26023810]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree012" type="Sprite2D" parent="Trees" unique_id=1403532640]
-position = Vector2(268, -37)
+position = Vector2(268, 9)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree012" unique_id=263996134]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree013" type="Sprite2D" parent="Trees" unique_id=1890994046]
-position = Vector2(291, -35)
+position = Vector2(291, 11)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree013" unique_id=1839298265]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree014" type="Sprite2D" parent="Trees" unique_id=663643859]
-position = Vector2(314, -40)
+position = Vector2(314, 6)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree014" unique_id=523780322]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree015" type="Sprite2D" parent="Trees" unique_id=1323567980]
-position = Vector2(337, -39)
+position = Vector2(337, 7)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree015" unique_id=1113386722]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree016" type="Sprite2D" parent="Trees" unique_id=606189481]
-position = Vector2(362, -41)
+position = Vector2(362, 5)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree016" unique_id=566785745]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree017" type="Sprite2D" parent="Trees" unique_id=456763783]
-position = Vector2(392, -36)
+position = Vector2(392, 10)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree017" unique_id=823849028]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree018" type="Sprite2D" parent="Trees" unique_id=2112943795]
-position = Vector2(418, -39)
+position = Vector2(418, 7)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree018" unique_id=715042693]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree019" type="Sprite2D" parent="Trees" unique_id=1882028901]
-position = Vector2(440, -40)
+position = Vector2(440, 6)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree019" unique_id=1864994852]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree020" type="Sprite2D" parent="Trees" unique_id=1965637592]
-position = Vector2(466, -42)
+position = Vector2(466, 4)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree020" unique_id=388230961]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree021" type="Sprite2D" parent="Trees" unique_id=1896370701]
-position = Vector2(-9, -16)
+position = Vector2(-9, 30)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree021" unique_id=1119525125]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree022" type="Sprite2D" parent="Trees" unique_id=316643995]
-position = Vector2(15, -21)
+position = Vector2(15, 25)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree022" unique_id=320867237]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree023" type="Sprite2D" parent="Trees" unique_id=208697761]
-position = Vector2(39, -19)
+position = Vector2(39, 27)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree023" unique_id=1150152562]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree024" type="Sprite2D" parent="Trees" unique_id=778287915]
-position = Vector2(65, -19)
+position = Vector2(65, 27)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree024" unique_id=1702661281]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree025" type="Sprite2D" parent="Trees" unique_id=461824000]
-position = Vector2(88, -18)
+position = Vector2(88, 28)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree025" unique_id=1273482672]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree026" type="Sprite2D" parent="Trees" unique_id=1020354172]
-position = Vector2(117, -20)
+position = Vector2(117, 26)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree026" unique_id=149782782]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree027" type="Sprite2D" parent="Trees" unique_id=2140231737]
-position = Vector2(142, -21)
+position = Vector2(142, 25)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree027" unique_id=1119907319]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree028" type="Sprite2D" parent="Trees" unique_id=1296924562]
-position = Vector2(167, -21)
+position = Vector2(167, 25)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree028" unique_id=1155679225]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree029" type="Sprite2D" parent="Trees" unique_id=1614677319]
-position = Vector2(187, -19)
+position = Vector2(187, 27)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree029" unique_id=1277076165]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree030" type="Sprite2D" parent="Trees" unique_id=1560283283]
-position = Vector2(217, -14)
+position = Vector2(217, 32)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree030" unique_id=82179326]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree031" type="Sprite2D" parent="Trees" unique_id=2090870517]
-position = Vector2(240, -21)
+position = Vector2(240, 25)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree031" unique_id=1682750360]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree032" type="Sprite2D" parent="Trees" unique_id=837821878]
-position = Vector2(267, -19)
+position = Vector2(267, 27)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree032" unique_id=1569798047]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree033" type="Sprite2D" parent="Trees" unique_id=1712727161]
-position = Vector2(292, -17)
+position = Vector2(292, 29)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree033" unique_id=2014587106]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree034" type="Sprite2D" parent="Trees" unique_id=1035378836]
-position = Vector2(313, -15)
+position = Vector2(313, 31)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree034" unique_id=1433100956]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree035" type="Sprite2D" parent="Trees" unique_id=1812872656]
-position = Vector2(338, -20)
+position = Vector2(338, 26)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree035" unique_id=110307680]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree036" type="Sprite2D" parent="Trees" unique_id=99449668]
-position = Vector2(368, -17)
+position = Vector2(368, 29)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree036" unique_id=2080354810]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree037" type="Sprite2D" parent="Trees" unique_id=699333826]
-position = Vector2(390, -20)
+position = Vector2(390, 26)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree037" unique_id=569298713]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree038" type="Sprite2D" parent="Trees" unique_id=2115958338]
-position = Vector2(416, -20)
+position = Vector2(416, 26)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree038" unique_id=1510070899]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree039" type="Sprite2D" parent="Trees" unique_id=1757127121]
-position = Vector2(438, -14)
+position = Vector2(438, 32)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree039" unique_id=624076400]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree040" type="Sprite2D" parent="Trees" unique_id=1762318863]
-position = Vector2(467, -21)
+position = Vector2(467, 25)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree040" unique_id=496089972]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree041" type="Sprite2D" parent="Trees" unique_id=782248905]
-position = Vector2(-12, 1)
+position = Vector2(-12, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree041" unique_id=503312311]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree042" type="Sprite2D" parent="Trees" unique_id=277020954]
-position = Vector2(16, 7)
+position = Vector2(16, 53)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree042" unique_id=1751077583]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree043" type="Sprite2D" parent="Trees" unique_id=223201605]
-position = Vector2(43, 5)
+position = Vector2(43, 51)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree043" unique_id=718323903]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree044" type="Sprite2D" parent="Trees" unique_id=494733044]
-position = Vector2(65, 2)
+position = Vector2(65, 48)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree044" unique_id=313636494]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree045" type="Sprite2D" parent="Trees" unique_id=1235819006]
-position = Vector2(91, 1)
+position = Vector2(91, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree045" unique_id=1362402809]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree046" type="Sprite2D" parent="Trees" unique_id=736678107]
-position = Vector2(118, 1)
+position = Vector2(118, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree046" unique_id=1738170209]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree047" type="Sprite2D" parent="Trees" unique_id=1017254059]
-position = Vector2(141, 1)
+position = Vector2(141, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree047" unique_id=1817378419]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree048" type="Sprite2D" parent="Trees" unique_id=1165705523]
-position = Vector2(165, 2)
+position = Vector2(165, 48)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree048" unique_id=884887520]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree049" type="Sprite2D" parent="Trees" unique_id=1587430624]
-position = Vector2(193, 0)
+position = Vector2(193, 46)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree049" unique_id=1857768949]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree050" type="Sprite2D" parent="Trees" unique_id=1970663070]
-position = Vector2(216, 6)
+position = Vector2(216, 52)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree050" unique_id=1910030865]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree051" type="Sprite2D" parent="Trees" unique_id=1589002230]
-position = Vector2(239, 1)
+position = Vector2(239, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree051" unique_id=1603293621]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree052" type="Sprite2D" parent="Trees" unique_id=1117925828]
-position = Vector2(265, 1)
+position = Vector2(265, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree052" unique_id=1838187921]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree053" type="Sprite2D" parent="Trees" unique_id=780190919]
-position = Vector2(292, 0)
+position = Vector2(292, 46)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree053" unique_id=1048822364]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree054" type="Sprite2D" parent="Trees" unique_id=313168793]
-position = Vector2(316, 6)
+position = Vector2(316, 52)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree054" unique_id=1696268297]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree055" type="Sprite2D" parent="Trees" unique_id=1758376038]
-position = Vector2(341, 4)
+position = Vector2(341, 50)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree055" unique_id=2123867698]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree056" type="Sprite2D" parent="Trees" unique_id=1633832174]
-position = Vector2(365, 2)
+position = Vector2(365, 48)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree056" unique_id=632341112]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree057" type="Sprite2D" parent="Trees" unique_id=625474761]
-position = Vector2(393, 6)
+position = Vector2(393, 52)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree057" unique_id=382018299]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree058" type="Sprite2D" parent="Trees" unique_id=1048635264]
-position = Vector2(413, 1)
+position = Vector2(413, 47)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree058" unique_id=103601743]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree059" type="Sprite2D" parent="Trees" unique_id=1867023709]
-position = Vector2(439, 2)
+position = Vector2(439, 48)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree059" unique_id=1980988572]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree060" type="Sprite2D" parent="Trees" unique_id=687813719]
-position = Vector2(468, 7)
+position = Vector2(468, 53)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree060" unique_id=366424881]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree061" type="Sprite2D" parent="Trees" unique_id=2055181133]
-position = Vector2(0, 17)
+position = Vector2(0, 63)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree061" unique_id=1859697389]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree062" type="Sprite2D" parent="Trees" unique_id=593023221]
-position = Vector2(21, 22)
+position = Vector2(21, 68)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree062" unique_id=628504566]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree063" type="Sprite2D" parent="Trees" unique_id=777429797]
-position = Vector2(46, 16)
+position = Vector2(46, 62)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree063" unique_id=952847100]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree064" type="Sprite2D" parent="Trees" unique_id=1783375928]
-position = Vector2(-3, 37)
+position = Vector2(-3, 83)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree064" unique_id=425314273]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree065" type="Sprite2D" parent="Trees" unique_id=1119254972]
-position = Vector2(26, 42)
+position = Vector2(26, 88)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree065" unique_id=2068403430]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree066" type="Sprite2D" parent="Trees" unique_id=1195742013]
-position = Vector2(51, 36)
+position = Vector2(51, 82)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree066" unique_id=1299699699]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree067" type="Sprite2D" parent="Trees" unique_id=1985758038]
-position = Vector2(1, 56)
+position = Vector2(1, 102)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree067" unique_id=409114939]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree068" type="Sprite2D" parent="Trees" unique_id=1147488648]
-position = Vector2(22, 61)
+position = Vector2(22, 107)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree068" unique_id=1485907922]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree069" type="Sprite2D" parent="Trees" unique_id=194758230]
-position = Vector2(50, 59)
+position = Vector2(50, 105)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree069" unique_id=1372943050]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree070" type="Sprite2D" parent="Trees" unique_id=723096843]
-position = Vector2(-2, 77)
+position = Vector2(-2, 123)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree070" unique_id=638659762]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree071" type="Sprite2D" parent="Trees" unique_id=453808916]
-position = Vector2(26, 85)
+position = Vector2(26, 131)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree071" unique_id=1023174763]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree072" type="Sprite2D" parent="Trees" unique_id=1110603122]
-position = Vector2(47, 81)
+position = Vector2(47, 127)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree072" unique_id=1424153952]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree073" type="Sprite2D" parent="Trees" unique_id=1717914382]
-position = Vector2(-1, 104)
+position = Vector2(-1, 150)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree073" unique_id=1259191488]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree074" type="Sprite2D" parent="Trees" unique_id=1557097772]
-position = Vector2(21, 103)
+position = Vector2(21, 149)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree074" unique_id=317464757]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree075" type="Sprite2D" parent="Trees" unique_id=1830617686]
-position = Vector2(49, 99)
+position = Vector2(49, 145)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree075" unique_id=1991078492]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree076" type="Sprite2D" parent="Trees" unique_id=198708832]
-position = Vector2(-2, 127)
+position = Vector2(-2, 173)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree076" unique_id=1899176336]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree077" type="Sprite2D" parent="Trees" unique_id=159519821]
-position = Vector2(27, 119)
+position = Vector2(27, 165)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree077" unique_id=233897979]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree078" type="Sprite2D" parent="Trees" unique_id=632685904]
-position = Vector2(51, 127)
+position = Vector2(51, 173)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree078" unique_id=897277795]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree079" type="Sprite2D" parent="Trees" unique_id=719460107]
-position = Vector2(-1, 148)
+position = Vector2(-1, 194)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree079" unique_id=581285503]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree080" type="Sprite2D" parent="Trees" unique_id=118645719]
-position = Vector2(27, 142)
+position = Vector2(27, 188)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree080" unique_id=1486717432]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree081" type="Sprite2D" parent="Trees" unique_id=975533192]
-position = Vector2(48, 145)
+position = Vector2(48, 191)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree081" unique_id=1109690049]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree082" type="Sprite2D" parent="Trees" unique_id=2077131764]
-position = Vector2(-2, 161)
+position = Vector2(-2, 207)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree082" unique_id=366776328]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree083" type="Sprite2D" parent="Trees" unique_id=771316594]
-position = Vector2(27, 162)
+position = Vector2(27, 208)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree083" unique_id=1950402721]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree084" type="Sprite2D" parent="Trees" unique_id=1029587556]
-position = Vector2(51, 163)
+position = Vector2(51, 209)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree084" unique_id=1119764752]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree085" type="Sprite2D" parent="Trees" unique_id=1095511911]
-position = Vector2(-3, 189)
+position = Vector2(-3, 235)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree085" unique_id=1140694188]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree086" type="Sprite2D" parent="Trees" unique_id=1880056227]
-position = Vector2(25, 187)
+position = Vector2(25, 233)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree086" unique_id=2048519491]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree087" type="Sprite2D" parent="Trees" unique_id=223420366]
-position = Vector2(51, 187)
+position = Vector2(51, 233)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree087" unique_id=816131172]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree088" type="Sprite2D" parent="Trees" unique_id=1192069987]
-position = Vector2(1, 209)
+position = Vector2(1, 255)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree088" unique_id=1095311082]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree089" type="Sprite2D" parent="Trees" unique_id=347166706]
-position = Vector2(21, 206)
+position = Vector2(21, 252)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree089" unique_id=193506999]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree090" type="Sprite2D" parent="Trees" unique_id=1201087576]
-position = Vector2(50, 205)
+position = Vector2(50, 251)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree090" unique_id=1240507380]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree091" type="Sprite2D" parent="Trees" unique_id=472132770]
-position = Vector2(-2, 230)
+position = Vector2(-2, 276)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree091" unique_id=775871347]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree092" type="Sprite2D" parent="Trees" unique_id=237983292]
-position = Vector2(26, 229)
+position = Vector2(26, 275)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree092" unique_id=1230336156]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree093" type="Sprite2D" parent="Trees" unique_id=795324961]
-position = Vector2(45, 225)
+position = Vector2(45, 271)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree093" unique_id=536585992]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree094" type="Sprite2D" parent="Trees" unique_id=1692397133]
-position = Vector2(397, 15)
+position = Vector2(397, 61)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree094" unique_id=1932294300]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree095" type="Sprite2D" parent="Trees" unique_id=1585828382]
-position = Vector2(419, 14)
+position = Vector2(419, 60)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree095" unique_id=1897876549]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree096" type="Sprite2D" parent="Trees" unique_id=2026653352]
-position = Vector2(444, 16)
+position = Vector2(444, 62)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree096" unique_id=911598740]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree097" type="Sprite2D" parent="Trees" unique_id=402842897]
-position = Vector2(469, 17)
+position = Vector2(469, 63)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree097" unique_id=892165937]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree098" type="Sprite2D" parent="Trees" unique_id=1136253330]
-position = Vector2(400, 38)
+position = Vector2(400, 84)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree098" unique_id=1364189433]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree099" type="Sprite2D" parent="Trees" unique_id=318976499]
-position = Vector2(421, 39)
+position = Vector2(421, 85)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree099" unique_id=23139918]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree100" type="Sprite2D" parent="Trees" unique_id=243623841]
-position = Vector2(444, 41)
+position = Vector2(444, 87)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree100" unique_id=2012707451]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree101" type="Sprite2D" parent="Trees" unique_id=576286687]
-position = Vector2(466, 41)
+position = Vector2(466, 87)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree101" unique_id=1811294670]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree102" type="Sprite2D" parent="Trees" unique_id=2095059434]
-position = Vector2(396, 64)
+position = Vector2(396, 110)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(32, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree102" unique_id=1156379150]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree103" type="Sprite2D" parent="Trees" unique_id=410513489]
-position = Vector2(421, 61)
+position = Vector2(421, 107)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree103" unique_id=1007894266]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree104" type="Sprite2D" parent="Trees" unique_id=1892997270]
-position = Vector2(444, 62)
+position = Vector2(444, 108)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree104" unique_id=928980599]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
 [node name="Tree105" type="Sprite2D" parent="Trees" unique_id=1110930307]
-position = Vector2(469, 64)
+position = Vector2(469, 110)
 texture = ExtResource("4_ic0uy")
 centered = false
+offset = Vector2(0, -46)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 48)
 
 [node name="Shadow" type="Sprite2D" parent="Trees/Tree105" unique_id=1324342577]
 show_behind_parent = true
-position = Vector2(5, 41)
+position = Vector2(5, -5)
 texture = ExtResource("3_wse8f")
 centered = false
 region_enabled = true
@@ -3849,6 +7495,90 @@ texture = ExtResource("4_ic0uy")
 centered = false
 region_enabled = true
 region_rect = Rect2(128, 32, 16, 32)
+
+[node name="Smoke" type="Node2D" parent="House" unique_id=1113025124]
+position = Vector2(104, 41)
+
+[node name="Puff0" type="Node2D" parent="House/Smoke" unique_id=1076719933]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Mist" type="ColorRect" parent="House/Smoke/Puff0" unique_id=2020300431]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.93333334, 0.8862745, 0.7764706, 1)
+
+[node name="Cloud" type="ColorRect" parent="House/Smoke/Puff0" unique_id=1282757655]
+offset_left = -2.0
+offset_top = -4.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0.96862745, 0.88235295, 1)
+
+[node name="Shade" type="ColorRect" parent="House/Smoke/Puff0" unique_id=1221758463]
+offset_left = -4.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.7647059, 0.73333335, 0.7529412, 1)
+
+[node name="Puff1" type="Node2D" parent="House/Smoke" unique_id=2057209266]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Mist" type="ColorRect" parent="House/Smoke/Puff1" unique_id=1345557830]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.93333334, 0.8862745, 0.7764706, 1)
+
+[node name="Cloud" type="ColorRect" parent="House/Smoke/Puff1" unique_id=735888987]
+offset_left = -2.0
+offset_top = -4.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0.96862745, 0.88235295, 1)
+
+[node name="Shade" type="ColorRect" parent="House/Smoke/Puff1" unique_id=1267178132]
+offset_left = -4.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.7647059, 0.73333335, 0.7529412, 1)
+
+[node name="Puff2" type="Node2D" parent="House/Smoke" unique_id=1754560557]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Mist" type="ColorRect" parent="House/Smoke/Puff2" unique_id=45342681]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.93333334, 0.8862745, 0.7764706, 1)
+
+[node name="Cloud" type="ColorRect" parent="House/Smoke/Puff2" unique_id=2032982017]
+offset_left = -2.0
+offset_top = -4.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0.96862745, 0.88235295, 1)
+
+[node name="Shade" type="ColorRect" parent="House/Smoke/Puff2" unique_id=983219495]
+offset_left = -4.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.7647059, 0.73333335, 0.7529412, 1)
 
 [node name="Shop" type="Node2D" parent="." unique_id=18597473]
 metadata/_edit_lock_ = true
@@ -5579,3 +9309,6 @@ region_rect = Rect2(96, 53, 40, 29)
 
 [node name="Ambience" type="AnimationPlayer" parent="." unique_id=1317636109]
 libraries/ = SubResource("AnimationLibrary_ikiii")
+
+[node name="Swimming" type="AnimationPlayer" parent="." unique_id=1995700189]
+libraries/ = SubResource("AnimationLibrary_wse8f")

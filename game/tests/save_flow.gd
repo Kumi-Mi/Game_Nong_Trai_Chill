@@ -48,6 +48,7 @@ func _run() -> void:
 	scene.session.last_utc = 1700000000
 	check(DirAccess.make_dir_recursive_absolute(blocker) == OK, "Chặn mở tệp tạm")
 	_key(KEY_E)
+	scene._physics_process(0.65)
 	check(scene.session.last_utc == 1700000000, "Ghi lỗi không đổi mốc UTC đã xác nhận")
 	check(scene.panel != "" and scene.board.plots[CARROT].locked_yield == 3 and not scene.session.items.has(&"carrot"), "Ghi lỗi chưa mất cây")
 	_key(KEY_ENTER)

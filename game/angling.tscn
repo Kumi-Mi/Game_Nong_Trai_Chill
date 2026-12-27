@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dpu3k0el88a2j"]
+
+[ext_resource type="Script" uid="uid://cd831un48ofmp" path="res://angling.gd" id="1_vn8au"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="2_n6bc5"]
+
+[node name="Angling" type="Node2D" unique_id=1692334444]
+script = ExtResource("1_vn8au")
+
+[node name="Line" type="Line2D" parent="." unique_id=950642844]
+points = PackedVector2Array(12, -10, 46, 10)
+width = 1.0
+default_color = Color(1, 0.95686275, 0.8039216, 1)
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=658052978]
+position = Vector2(53, 11)
+texture = ExtResource("2_n6bc5")
+region_enabled = true
+region_rect = Rect2(147, 2, 15, 6)
+
+[node name="Float" type="Node2D" parent="." unique_id=1067595991]
+position = Vector2(46, 16)
+
+[node name="Water" type="ColorRect" parent="Float" unique_id=1659274559]
+offset_left = -7.0
+offset_right = 7.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.8235294, 1, 1, 1)
+
+[node name="Rim" type="ColorRect" parent="Float" unique_id=422906299]
+offset_left = -3.0
+offset_top = -8.0
+offset_right = 3.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Paint" type="ColorRect" parent="Float" unique_id=1233962053]
+offset_left = -2.0
+offset_top = -7.0
+offset_right = 2.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.98039216, 0.3137255, 0.22352941, 1)
+
+[node name="Stripe" type="ColorRect" parent="Float" unique_id=1239160202]
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 2.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(1, 0.9647059, 0.8509804, 1)
+
+[node name="Alert" type="Node2D" parent="." unique_id=67904517]
+visible = false
+position = Vector2(46, -4)
+
+[node name="Rim" type="ColorRect" parent="Alert" unique_id=65011596]
+offset_left = -6.0
+offset_top = -8.0
+offset_right = 6.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Face" type="ColorRect" parent="Alert" unique_id=2092347857]
+offset_left = -5.0
+offset_top = -7.0
+offset_right = 5.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(1, 0.8117647, 0.39607844, 1)
+
+[node name="Bar" type="ColorRect" parent="Alert" unique_id=434304934]
+offset_left = -1.0
+offset_top = -5.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.5803922, 0.21568628, 0.15686275, 1)
+
+[node name="Dot" type="ColorRect" parent="Alert" unique_id=1851291837]
+offset_left = -1.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.5803922, 0.21568628, 0.15686275, 1)
+
+[node name="Catch" type="Sprite2D" parent="." unique_id=1740906426]
+visible = false
+position = Vector2(46, 8)
+texture = ExtResource("2_n6bc5")
+region_enabled = true
+region_rect = Rect2(216, 0, 16, 16)
