@@ -1,8 +1,8 @@
 # Nông Trại Chill
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-12 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-13 có hai ngày chơi. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở cầu tre và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-12 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại vườn chỉ hiện kết quả. Bản thử chưa có nút chơi lại.
+**Sao lưu trước khi mở vườn cũ nếu cần quay về P0-10.** P0-13 đọc bản 1–4 và ghi bản 4 từ lần lưu đầu, kể cả khi tính giờ nghỉ. P0-10 không đọc được bản 4. Đóng game và sao chép cả [thư mục lưu](P0-06.md). Sau đêm 2, mở lại game sẽ hiện kết quả vườn chính. Hai vườn thử có tệp lưu riêng.
 
 ## Chạy từ mã nguồn
 
@@ -22,9 +22,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P0-12 có ha
 
 10. Ngày 2, chọn Giữ nước để câu ở bờ ruộng. Hai con đầu ở đây thưởng 5 xu mỗi con. Cá vẫn vào túi, có thể bán cho Dì Mận với giá 8 xu mỗi con. Xem [cách nhận thưởng và mua lại hạt khi hết xu](P0-12.md).
 
+11. Từ kết quả sáng ngày 3, nhấn Enter, dùng W/S chọn **Bãi trống** hoặc **Bãi đầy** rồi Enter để mở. Trong vườn thử, nhấn Esc rồi E để lưu và về menu. Khi đã kết thúc mẫu, nhấn Enter hai lần để chơi lại mẫu đó. Xem [cách tiếp tục từng vườn và đọc bảng kết quả](P0-13.md).
+
 Game tự lưu sau khi cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Nếu đang câu, lần ghi định kỳ đợi lượt câu kết thúc.
 
-## Kiểm tra P0-12
+## Kiểm tra P0-13
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -41,9 +43,10 @@ godot --headless --path game --script res://tests/day_cycle.gd
 godot --headless --path game --script res://tests/water.gd
 godot --headless --path game --script res://tests/offline.gd
 godot --headless --path game --script res://tests/fishing.gd
+godot --headless --path game --script res://tests/results.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 11 phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd` và `fishing.gd` để kiểm tra dấu tưới, mưa và phao trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 12 phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 [Thiết kế game](GDD.md) · [Thiết kế kỹ thuật](THIET-KE-KY-THUAT.md) · [Tiến độ](P0.md) · [Kiểm thử trạng thái ban đầu](P0-04.md)
 

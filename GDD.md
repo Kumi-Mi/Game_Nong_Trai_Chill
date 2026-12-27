@@ -97,7 +97,7 @@ Một ngày từ 06 đến 22 giờ kéo dài 12 phút hoạt động. Hai ngày
 
 ## 4. Tiêu chí quyết định P0 có đáng mở rộng
 
-Dùng bản chính và hai bản mẫu độc lập cùng sáng mưa. Đề xuất mẫu đầy có 12 cây bắp cải 1/2. Hai ô ban đầu trong bản chính vẫn cho 4 hoặc 2 bắp cải. Mẫu trống không có cây trên bãi. Không chuyển xu hay vật phẩm từ các mẫu sang bản chính. So lựa chọn khi muốn giữ rau, khi chỉ muốn câu và khi định gieo lại. Việc luôn xả ở cảnh đầu có thể hợp lý. Cần người chơi dự đoán đúng hậu quả và tìm được điểm câu khi giữ.
+Chỉ mở hai mẫu từ bảng kết quả vườn chính. Cả hai bắt đầu lúc 06:00 ngày mưa. Mẫu đầy có 12 cây bắp cải 1/2 trên bãi thấp. Mẫu trống có 12 ô bãi thấp chưa xới. Mỗi mẫu có bản lưu, dự phòng và giờ nghỉ riêng. Mở lại game vào kết quả chính, chọn mẫu để tiếp tục. Chỉ chơi lại mẫu đã kết thúc sau khi xác nhận. Không chuyển xu hay vật phẩm giữa các vườn. Hai ô ban đầu trong vườn chính vẫn cho 4 hoặc 2 bắp cải. So lựa chọn khi muốn giữ rau, khi chỉ muốn câu và khi định gieo lại. Cần người chơi dự đoán đúng hậu quả và tìm được điểm câu khi giữ.
 
 Đối chiếu [mười ca nghiệm thu](P0.md). Mục tiêu thử gồm giao dịch đầu dưới 3 phút nếu muốn bán, đọc được kết quả khi tắt tiếng, không mất hay nhân đồ, có lý do tự chọn hướng nước. Đo phút thật cho cả đi lại, thao tác, câu hụt, bán và ngủ. Chưa chốt giá dài hạn hoặc thời lượng chơi lại bằng những phép tính trên giấy.
 

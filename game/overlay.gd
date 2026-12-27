@@ -25,15 +25,18 @@ func _text(at: Vector2, s: String, size: int = 9, color: Color = INK) -> void:
 	draw_string(FONT, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 func _draw() -> void:
-	if farm.session.finished:
-		_results()
+	if farm.session.finished and farm.save_message == "":
+		if farm.trial_menu:
+			_trial_menu()
+		else:
+			_results()
 		return
 	_box(Rect2(9,7,112,21), PAPER, INK)
 	draw_rect(Rect2(20,10,2,15), Color("cd813e"))
 	draw_rect(Rect2(14,17,15,2), Color("cd813e"))
 	draw_circle(Vector2(21,17), 5, Color("c16c39"))
 	draw_circle(Vector2(21,17), 4, GOLD)
-	_text(Vector2(32,21), "Nông Trại Chill", 10)
+	_text(Vector2(32,21), "Thử · " + farm.TRIAL_NAMES[farm.trial_row] if farm.in_trial else "Nông Trại Chill", 10)
 	_clock()
 	_box(Rect2(506,7,125,21), PAPER, INK)
 	if farm.tool < 2:
@@ -283,29 +286,68 @@ func _results() -> void:
 	for plot: Garden.Plot in s.garden.plots.values():
 		if plot.locked_yield > 0:
 			totals[plot.crop] += plot.locked_yield
-	draw_rect(Rect2(0,0,640,360), Color("0e273384"))
-	_box(Rect2(137,72,366,216), PAPER, INK)
-	draw_rect(Rect2(139,74,362,41), INK)
-	draw_texture(BASKET, Vector2(154,86))
-	_text(Vector2(179,100), "Sáng ngày 3", 15, PAPER)
-	_text(Vector2(355,99), "Đã kết thúc lượt chơi", 11, GOLD)
-	_text(Vector2(157,139), "Rau chín trên đất", 11, LEAF)
-	_text(Vector2(387,139), "Giữ nước" if s.gate == &"hold" else "Xả nước", 10)
+	draw_rect(Rect2(0,0,640,360), Color("0e273399"))
+	_box(Rect2(92,22,456,316), PAPER, INK)
+	draw_rect(Rect2(94,24,452,39), INK)
+	draw_texture(BASKET, Vector2(111,35))
+	_text(Vector2(137,49), "Sáng ngày 3", 16, PAPER)
+	var title: String = "Vườn thử   ·   " + farm.TRIAL_NAMES[farm.trial_row] if farm.in_trial else "Vườn chính"
+	_text(Vector2(401,48), title, 11, GOLD)
+	var reason := "Bạn đã chọn giữ nước. Điểm câu ở bờ ruộng đã mở."
+	match s.drain_reason:
+		&"night": reason = "Tự xả vì hết ngày 2 mà bạn chưa chọn hướng nước."
+		&"rest": reason = "Tự xả vì cây ở bãi thấp chín khi bạn nghỉ."
+		&"manual": reason = "Bạn đã chọn xả nước cho 12 ô bãi thấp."
+		&"unknown": reason = "Đã xả nước. Bản lưu cũ không ghi lý do."
+	_text(Vector2(111,84), reason, 11, Color("255871"))
+	_text(Vector2(111,106), "RAU CHÍN TRÊN LUỐNG", 9, LEAF)
 	for i in 2:
-		var crop: StringName = &"carrot" if i == 0 else &"cabbage"
-		var x := 157 + i * 167
-		_box(Rect2(x,149,159,47), Color("fffdf0"), LINE)
-		_icon(crop, Vector2(x+6,156), 2)
-		_text(Vector2(x+47,177), "%s   × %d" % [farm.NAMES[crop], totals[crop]], 11)
-	_text(Vector2(157,218), "Trong ví   ·   %d xu" % s.coins, 12)
-	_text(Vector2(289,218), "Cá rô × %d    Cá diếc × %d" % [s.items.get(&"perch",0), s.items.get(&"crucian",0)], 10, LEAF)
-	if s.gate == &"hold":
-		_text(Vector2(157,238), "Ví đã gồm %d xu thưởng câu ruộng. Cá chưa bán ở trong túi." % [
-			s.bonus_fish * FarmSession.FIELD_BONUS], 10, LEAF)
+		var crop: StringName = farm.GOODS[i]
+		var x := 111 + i * 214
+		_box(Rect2(x,112,204,36), Color("fffdf0"), LINE)
+		_icon(crop, Vector2(x+5,114), 2)
+		_text(Vector2(x+45,134), "%s    × %d" % [farm.NAMES[crop], totals[crop]], 12)
+	_text(Vector2(111,166), "TRONG TÚI", 9, LEAF)
+	for i: int in farm.GOODS.size():
+		var item: StringName = farm.GOODS[i]
+		var x := 111 + (i % 2) * 214
+		var y := 170 + floori(i / 2.0) * 22
+		_icon(item, Vector2(x+2,y+2), 1)
+		_text(Vector2(x+26,y+14), farm.NAMES[item], 10)
+		_text(Vector2(x+103,y+14), "× %d" % s.items.get(item, 0), 10, LEAF)
+	draw_rect(Rect2(111,240,418,1), LINE)
+	_text(Vector2(111,263), "Ví    %d xu" % s.coins, 13, RUST)
+	var bonus := s.bonus_fish * FarmSession.FIELD_BONUS
+	_text(Vector2(323,262), "Đã gồm %d xu thưởng câu ruộng" % bonus if bonus else "Chưa nhận thưởng câu ruộng", 10, LEAF)
+	draw_rect(Rect2(94,301,452,35), INK)
+	if farm.restart_trial:
+		_text(Vector2(111,285), "Chơi lại sẽ thay kết quả của riêng vườn thử này.", 10, RUST)
+		_text(Vector2(111,322), "Enter   Xác nhận chơi lại               Esc   Giữ kết quả", 11, GOLD)
 	else:
-		_text(Vector2(157,238), "Rau chưa bán vẫn ở trên luống. Kết quả đã được lưu.", 10, LEAF)
-	draw_rect(Rect2(139,254,362,32), INK)
-	_text(Vector2(276,274), "Esc   Thoát game", 10, PAPER)
+		_text(Vector2(111,285), "Rau và cá chưa bán không tính vào ví.", 10, LEAF)
+		var action := "Enter   Chơi lại mẫu này               Esc   Về menu" if farm.in_trial else "Enter   Thử lại ngày mưa               Esc   Thoát game"
+		_text(Vector2(111,322), action, 11, GOLD)
+
+func _trial_menu() -> void:
+	draw_rect(Rect2(0,0,640,360), Color("0e273399"))
+	_box(Rect2(117,51,406,258), PAPER, INK)
+	draw_rect(Rect2(119,53,402,39), INK)
+	_text(Vector2(138,79), "Thử lại ngày mưa", 15, PAPER)
+	_text(Vector2(394,78), "Ngày 2   ·   Xuân", 11, GOLD)
+	_text(Vector2(138,113), "Mỗi mẫu lưu riêng. Vườn chính giữ nguyên kết quả.", 10, LEAF)
+	for i in 2:
+		var y := 124 + i * 58
+		var selected: bool = farm.trial_row == i
+		_box(Rect2(136,y,368,52), Color("ffe198") if selected else Color("fffdf0"), RUST if selected else LINE)
+		if selected:
+			draw_rect(Rect2(136,y,4,52), RUST)
+			_text(Vector2(451,y+29), "Enter", 11, RUST)
+		_text(Vector2(153,y+21), farm.TRIAL_NAMES[i], 12)
+		var initial := "12 ô bãi thấp chưa xới" if i == 0 else "12 cây bắp cải đã lớn 1/2"
+		_text(Vector2(153,y+39), "Lúc đầu   ·   " + initial, 10, LEAF)
+	_text(Vector2(138,258), "Chọn mẫu đã chơi để tiếp tục hoặc xem kết quả.", 10)
+	draw_rect(Rect2(119,273,402,34), INK)
+	_text(Vector2(138,294), "W/S   Chọn         Enter   Mở vườn         Esc   Về kết quả", 10, GOLD)
 
 func _modal(p: Vector2i) -> void:
 	draw_rect(Rect2(0,0,640,360), Color("0e273379"))
@@ -339,6 +381,12 @@ func _modal(p: Vector2i) -> void:
 		"Cầu tre":
 			status = "Nhả Space, chờ phao chìm rồi nhấn lại để giật."
 		"Tạm dừng":
+			if farm.in_trial:
+				_text(Vector2(199,168), "Vườn thử   ·   " + farm.TRIAL_NAMES[farm.trial_row], 11, LEAF)
+				_text(Vector2(199,185), "Vườn sẽ tính giờ nghỉ từ lúc rời đi.", 10)
+				_box(Rect2(197,199,246,24), INK, INK)
+				_text(Vector2(208,215), "E   Lưu và về menu       Esc   Tiếp tục chơi", 9, PAPER)
+				return
 			line = "WASD hoặc phím mũi tên để đi bốn hướng."
 		_:
 			line = _detail(p)

@@ -8,8 +8,10 @@ var _main: String
 var _backup: String
 var _original: Variant
 var _previous: Variant
+var _world: String
 
-func _init(directory: String) -> void:
+func _init(directory: String, world: String = Data.WORLD) -> void:
+	_world = world
 	_main = directory.path_join("farm.json")
 	_backup = directory.path_join("previous.json")
 	_original = _read(_main)
@@ -21,17 +23,19 @@ func _init(directory: String) -> void:
 	var prior := _parse(_previous)
 	if _original is bool or _previous is bool or _unknown(current) or _unknown(prior):
 		return
-	if Data.valid(current):
+	if Data.valid(current, _world):
 		mode = &"ready"
 		data = current
-	elif Data.valid(prior):
+	elif Data.valid(prior, _world):
 		mode = &"recover"
 		data = prior
 	else:
 		mode = &"damaged"
 
 func snapshot(s: Session, cell: Vector2i, facing: Vector2i, utc: int) -> Dictionary:
-	return Data.capture(s, cell, facing, utc, int(data.get("serial", 0)) + 1)
+	var next := Data.capture(s, cell, facing, utc, int(data.get("serial", 0)) + 1)
+	next.world = _world
+	return next
 
 func restore(s: Session) -> void:
 	Data.apply(data, s)
@@ -42,7 +46,7 @@ func commit(next: Dictionary, confirmed := false) -> bool:
 	if mode == &"recover":
 		if next != data:
 			return false
-	elif not Data.valid(next) or next.version != Data.VERSION or next.serial != data.get("serial", 0) + 1:
+	elif not Data.valid(next, _world) or next.version != Data.VERSION or next.serial != data.get("serial", 0) + 1:
 		return false
 	# Không đè thay đổi do cửa sổ khác hoặc phiên bản khác vừa ghi.
 	if _read(_main) != _original or _read(_backup) != _previous:
@@ -74,7 +78,7 @@ static func _archive(path: String, original: Variant, suffix: String) -> bool:
 	var dest := path + suffix
 	return not FileAccess.file_exists(dest) and DirAccess.copy_absolute(path, dest) == OK and _read(dest) == original
 
-static func _stage(path: String, text: String) -> bool:
+func _stage(path: String, text: String) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		return false
@@ -83,7 +87,7 @@ static func _stage(path: String, text: String) -> bool:
 	var clean := file.get_error() == OK
 	file.close()
 	var stored: Variant = _read(path)
-	return written and clean and stored == text and Data.valid(_parse(stored))
+	return written and clean and stored == text and Data.valid(_parse(stored), _world)
 
 # null = không tồn tại, false = không đọc được, chuỗi = nội dung đã đọc.
 static func _read(path: String) -> Variant:
@@ -107,5 +111,5 @@ static func _parse(text: Variant) -> Dictionary:
 		return json.data
 	return {}
 
-static func _unknown(d: Dictionary) -> bool:
-	return (d.has("version") and not Data._integer(d.version, 1, Data.VERSION)) or (d.has("world") and d.world != Data.WORLD)
+func _unknown(d: Dictionary) -> bool:
+	return (d.has("version") and not Data._integer(d.version, 1, Data.VERSION)) or (d.has("world") and d.world != _world)

@@ -10,6 +10,8 @@ const DIRECTIONS := {
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
 }
 const STEP := 0.25
+const TRIAL_IDS := ["trial-empty", "trial-full"]
+const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed"]
 const GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
 const NAMES := {
@@ -37,9 +39,17 @@ var save_actions := ""
 var sleep_selected := false
 var hold_selected := false
 var _exit_warning := false
+var _to_menu := false
 var _rest_pending := false
 var _rest_notice := ""
 var _store: SaveStore
+var _home_store: SaveStore
+var in_trial: bool:
+	get:
+		return _home_store != null
+var trial_menu := false
+var trial_row := 0
+var restart_trial := false
 var _pending: Dictionary = {}
 var _closing := false
 var _save_elapsed := 0.0
@@ -58,21 +68,83 @@ func _ready() -> void:
 	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir))
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
+	_load_store()
+
+func _load_store() -> void:
+	var cancel := "Về menu" if in_trial else "Thoát"
 	match _store.mode:
 		&"ready":
 			_restore()
 			_resume_garden()
 		&"recover":
 			var time := Time.get_datetime_string_from_unix_time(int(_store.data.utc), true)
-			_prompt("Khôi phục vườn?", "Bản chính bị thiếu hoặc hỏng. Bản trước lưu lúc %s UTC." % time, "Enter   Khôi phục      Esc   Thoát")
+			_prompt("Khôi phục vườn?", "Bản hiện tại bị thiếu hoặc hỏng. Bản trước lưu lúc %s UTC." % time, "Enter   Khôi phục      Esc   " + cancel)
 		&"damaged":
-			_prompt("Không còn bản lưu hợp lệ", "Tạo vườn mới sẽ giữ riêng các tệp hỏng.", "Enter   Tạo vườn mới      Esc   Thoát")
+			_prompt("Không còn bản lưu hợp lệ", "Tạo vườn mới sẽ giữ riêng các tệp hỏng.", "Enter   Tạo vườn mới      Esc   " + cancel)
 		&"blocked":
-			_prompt("Không thể mở bản lưu", "Không đọc được tệp hoặc phiên bản không phù hợp. Tệp được giữ nguyên.", "Esc   Thoát")
+			_prompt("Không thể mở bản lưu", "Không đọc được tệp hoặc phiên bản không phù hợp. Tệp được giữ nguyên.", "Esc   " + cancel)
+		&"empty":
+			if in_trial:
+				_new_trial()
 	$Farmer.position = cell * 16
 	if save_message == "" and not session.playable and not session.finished:
 		_end_day()
 	_refresh()
+
+func _new_trial() -> void:
+	var now := int(utc_now.call())
+	var fresh := FarmSession.rainy_trial(trial_row == 1, now, _rng.randi_range)
+	var next := _store.snapshot(fresh, Garden.HOME + Vector2i.DOWN, Vector2i.UP, now)
+	if not _store.commit(next, true):
+		_prompt("Chưa tạo được vườn thử", "Kiểm tra quyền ghi và cửa sổ game khác.", "Enter   Thử lại      Esc   Về menu")
+		return
+	restart_trial = false
+	save_message = ""
+	panel = ""
+	_restore()
+	notice = "Mưa lớn   ·   Chọn nước ở cống phía đông"
+
+func _return_to_menu() -> void:
+	_to_menu = false
+	_store = _home_store
+	_home_store = null
+	restart_trial = false
+	trial_menu = true
+	save_message = ""
+	_save_elapsed = 0.0
+	_held.clear()
+	_restore()
+
+func _results_input(event: InputEventKey) -> void:
+	if trial_menu:
+		if event.is_action_pressed("back"):
+			trial_menu = false
+		elif event.is_action_pressed("walk_down"):
+			trial_row = 1
+		elif event.is_action_pressed("walk_up"):
+			trial_row = 0
+		elif event.is_action_pressed("confirm"):
+			trial_menu = false
+			_home_store = _store
+			var id: String = TRIAL_IDS[trial_row]
+			_store = SaveStore.new(ProjectSettings.globalize_path(save_dir.path_join(id)), id)
+			tool = 0
+			panel = ""
+			_load_store()
+	elif event.is_action_pressed("back"):
+		if restart_trial:
+			restart_trial = false
+		elif in_trial:
+			_return_to_menu()
+		else:
+			get_tree().quit()
+	elif event.is_action_pressed("confirm"):
+		if not in_trial:
+			trial_menu = true
+		elif restart_trial:
+			_new_trial()
+		else:
+			restart_trial = true
 
 func _restore() -> void:
 	_store.restore(session)
@@ -127,19 +199,29 @@ func _save(before: Dictionary = {}) -> bool:
 	return false
 
 func _save_input(event: InputEventKey) -> void:
+	if in_trial and _pending.is_empty() and not _exit_warning:
+		if event.is_action_pressed("back"):
+			_return_to_menu()
+			return
+		if event.is_action_pressed("confirm") and (_store.mode in [&"empty", &"damaged"] or restart_trial):
+			_new_trial()
+			return
 	if _exit_warning:
 		if event.is_action_pressed("back") or event.is_action_pressed("confirm"):
 			_exit_warning = false
 			save_message = ""
 			panel = ""
 			if event.is_action_pressed("confirm"):
-				_save_and_quit()
+				_leave_garden()
+			else:
+				_to_menu = false
 		return
 	if event.is_action_pressed("back"):
 		if _closing or _rest_pending or _pending.is_empty() or not session.playable:
 			get_tree().quit()
 			return
 		_pending = {}
+		_to_menu = false
 		_save_elapsed = 0.0
 	elif event.is_action_pressed("confirm") and _store.mode != &"blocked":
 		var recovering := _store.mode == &"recover"
@@ -161,6 +243,8 @@ func _save_input(event: InputEventKey) -> void:
 			return
 		if _closing:
 			get_tree().quit()
+		elif _to_menu:
+			_return_to_menu()
 	else:
 		return
 	save_message = ""
@@ -177,19 +261,29 @@ func _close_requested() -> void:
 			get_tree().quit()
 		else:
 			_closing = true
+			_to_menu = false
 			save_actions = "Enter   Thử lại      Esc   Thoát không lưu"
 			_refresh()
 		return
+	_request_leave(false)
+
+func _request_leave(to_menu: bool) -> void:
+	_to_menu = to_menu
 	var threshold := session.drain_after()
 	if threshold > 0:
 		_exit_warning = true
 		var duration := "%d giờ %02d phút %02d giây" % [floori(threshold / 3600.0), floori(threshold / 60.0) % 60, threshold % 60]
+		var action := "Lưu và về menu" if to_menu else "Lưu và thoát"
 		_prompt("Cây ở bãi thấp sắp chín", "Nghỉ thêm ít nhất %s, cống sẽ tự xả khi mở lại." % duration,
-			"Enter   Lưu và thoát      Esc   Trở lại chọn nước")
+			"Enter   %s      Esc   Trở lại chọn nước" % action)
 		return
-	_save_and_quit()
+	_leave_garden()
 
-func _save_and_quit() -> void:
+func _leave_garden() -> void:
+	if _to_menu:
+		if _save():
+			_return_to_menu()
+		return
 	_closing = true
 	if session.line != null:
 		session.line.cancel()
@@ -231,13 +325,16 @@ func _input(event: InputEvent) -> void:
 				_held.erase(DIRECTIONS[action])
 		return
 	get_viewport().set_input_as_handled()
-	if session.finished:
-		if event.is_action_pressed("back"):
-			get_tree().quit()
+	if session.finished and save_message == "":
+		_results_input(event)
+		_refresh()
 		return
 	if panel != "":
 		if save_message != "":
 			_save_input(event)
+			_refresh()
+		elif in_trial and panel == "Tạm dừng" and event.is_action_pressed("interact"):
+			_request_leave(true)
 			_refresh()
 		elif panel == board.targets[Garden.HOME]:
 			_home_input(event)
@@ -507,7 +604,7 @@ func _step(dir: Vector2i) -> void:
 
 func _refresh() -> void:
 	_rain.visible = session.day == 2 and not session.finished
-	if session.finished:
+	if session.finished and save_message == "":
 		panel = "Sáng ngày 3"
 		notice = ""
 	$Farmer.pose(facing, 0 if _remaining <= 0 else 4 + _leg)

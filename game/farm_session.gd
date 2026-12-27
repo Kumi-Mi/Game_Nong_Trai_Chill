@@ -36,6 +36,7 @@ var weather: String:
 	get:
 		return "Trời êm" if day == 1 else "Mưa lớn"
 var gate := &""
+var drain_reason := &""
 var bonus_fish := 0
 var pier_taught := false
 var line: FishingCast
@@ -46,6 +47,16 @@ var random_int: Callable
 func _init(start_utc: int, roll: Callable) -> void:
 	last_utc = start_utc
 	random_int = roll
+
+static func rainy_trial(full: bool, now: int, roll: Callable) -> RefCounted:
+	var sample := new(now, roll)
+	for plot: Garden.Plot in sample.garden.plots.values():
+		if plot.lowland:
+			plot.tilled = full
+			plot.crop = &"cabbage" if full else &""
+			plot.watered = full
+	sample.end_day(1)
+	return sample
 
 static func minute_at(microseconds: int) -> int:
 	@warning_ignore("integer_division")
@@ -76,6 +87,7 @@ func apply_rest(now: int) -> int:
 	var threshold := drain_after()
 	if threshold > 0 and seconds >= threshold:
 		choose_gate(&"drain")
+		drain_reason = &"rest"
 	for plot: Garden.Plot in garden.plots.values():
 		plot.grow_at_rest(seconds, day, gate)
 	offline_seconds_used += seconds
@@ -87,6 +99,7 @@ func end_day(expected_day: int) -> bool:
 		return false
 	if day == 2 and gate == &"":
 		gate = &"drain"
+		drain_reason = &"night"
 	for plot: Garden.Plot in garden.plots.values():
 		plot.grow_for_day(day, gate)
 		if day == 1 and not plot.lowland and plot.crop != &"" and plot.locked_yield == 0:
@@ -121,6 +134,8 @@ func choose_gate(choice: StringName) -> bool:
 	if not playable or day != 2 or gate != &"" or choice not in [&"drain", &"hold"]:
 		return false
 	gate = choice
+	if gate == &"drain":
+		drain_reason = &"manual"
 	for plot: Garden.Plot in garden.plots.values():
 		if plot.lowland and plot.crop != &"" and plot.locked_yield == 0:
 			plot.watered = gate == &"drain"

@@ -21,6 +21,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		"cell": [cell.x, cell.y], "facing": [facing.x, facing.y], "day": s.day,
 		"elapsed_us": s.elapsed_us, "finished": s.finished,
 		"minute": s.minute_of_day, "gate": String(s.gate), "bonus_fish": s.bonus_fish,
+		"drain_reason": String(s.drain_reason),
 		"pier_taught": s.pier_taught,
 		"offline_seconds_used": s.offline_seconds_used, "coins": s.coins,
 		"items": s.items.duplicate(), "plots": plots
@@ -35,6 +36,7 @@ static func apply(data: Dictionary, s: Session) -> void:
 	else:
 		s.minute_of_day = int(data.minute)
 	s.gate = StringName(data.gate)
+	s.drain_reason = StringName(data.get("drain_reason", "unknown" if s.gate == &"drain" else ""))
 	s.bonus_fish = int(data.bonus_fish)
 	s.pier_taught = data.get("pier_taught", false)
 	s.line = null
@@ -64,17 +66,27 @@ static func _integer(value: Variant, low: int, high: int) -> bool:
 static func _pair(value: Variant) -> bool:
 	return value is Array and value.size() == 2 and _integer(value[0], -1, 39) and _integer(value[1], -1, 22)
 
-static func valid(d: Dictionary) -> bool:
-	if not _integer(d.get("version"), 1, VERSION) or d.get("world") != WORLD:
+static func valid(d: Dictionary, world: String = WORLD) -> bool:
+	if not _integer(d.get("version"), 1, VERSION) or d.get("world") != world:
 		return false
 	if not _integer(d.get("serial"), 1, SAFE_INT) or not _integer(d.get("utc"), 0, 253402300799):
 		return false
 	if not _integer(d.get("day"), 1, 2) or not _integer(d.get("minute"), 360, 1320):
 		return false
+	if world != WORLD and d.day != 2:
+		return false
 	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
 		return false
 	if d.get("gate") not in ["", "drain", "hold"] or (d.day == 1 and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
 		return false
+	if d.has("drain_reason"):
+		if d.gate == "drain":
+			if d.drain_reason not in ["manual", "night", "rest", "unknown"]:
+				return false
+			if d.drain_reason == "night" and d.get("finished") != true:
+				return false
+		elif d.drain_reason != "":
+			return false
 	if d.version >= 4:
 		if not d.get("pier_taught") is bool:
 			return false
