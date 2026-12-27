@@ -44,10 +44,10 @@ var season: String:
 		return Calendar.season(day)
 var raining: bool:
 	get:
-		return Calendar.rains_on(day)
+		return weather == Calendar.RAIN
 var weather: String:
 	get:
-		return "Mưa lớn" if raining else "Trời êm"
+		return weather_on(day)
 var gate := &""
 var drain_reason := &""
 var bonus_fish := 0
@@ -61,6 +61,11 @@ func _init(start_utc: int, roll: Callable, long_game := false) -> void:
 	continuous = long_game
 	last_utc = start_utc
 	random_int = roll
+	if continuous:
+		garden.calendar.configure(roll.call(1, Calendar.MAX_SEED))
+
+func weather_on(date: int) -> String:
+	return garden.calendar.weather_on(date)
 
 static func rainy_trial(full: bool, now: int, roll: Callable) -> RefCounted:
 	var sample := new(now, roll)
@@ -117,7 +122,7 @@ func end_day(expected_day: int) -> bool:
 	for plot: Garden.Plot in garden.plots.values():
 		plot.grow_for_day(day, gate)
 		if plot.crop != &"" and plot.locked_yield == 0:
-			plot.watered = Calendar.rains_on(day + 1) and not plot.lowland
+			plot.watered = weather_on(day + 1) == Calendar.RAIN and not plot.lowland
 	if day == 2 and not continuous:
 		finished = true
 		active_seconds = DAY_SECONDS
@@ -237,12 +242,21 @@ func sow(cell: Vector2i, seed: StringName) -> bool:
 	return true
 
 func water(cell: Vector2i) -> bool:
-	if not playable or raining or not garden.plots.has(cell):
+	if not playable or not garden.plots.has(cell):
 		return false
 	var plot := garden.plots[cell]
-	if plot.crop == &"" or plot.locked_yield > 0 or plot.watered:
+	if not plot.needs_water(day, gate):
 		return false
 	plot.watered = true
+	return true
+
+func cover(cell: Vector2i) -> bool:
+	if not playable or not garden.plots.has(cell):
+		return false
+	var plot := garden.plots[cell]
+	if not plot.needs_cover(day):
+		return false
+	plot.covered = true
 	return true
 
 func harvest(cell: Vector2i) -> int:

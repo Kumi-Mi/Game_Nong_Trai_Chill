@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-01 đến P1a-03.** Chơi mới, tiếp tục vườn P1a và chơi qua tháng thứ hai. P1a-04 sẽ bổ sung thời tiết theo mùa và dự báo hai ngày.
+**Đã hoàn thành P1a-04.** Mỗi vườn có lịch thời tiết theo mùa. Nhấn Esc khi đang đi lại hoặc mở bảng giường để xem hai ngày tiếp theo.
 
 ## 1. Phạm vi và quyết định
 
@@ -36,8 +36,8 @@ Quyết định mới thay phương án chuyển dữ liệu của P1a-00. Bản
 
 - **Chơi mới** mở vườn lúc 06:00 ngày 1 mùa Xuân với 24 ô, 40 xu và 2 hạt cà rốt. Khi đã có vườn, bảng xác nhận mặc định chọn **Hủy**. Esc cũng hủy. Chỉ vào sân khi ghi thành công.
 - **Tiếp tục** mở vườn P1a và tính thời gian nghỉ. Khi chưa có bản lưu, nút này bị khóa. Mở menu rồi thoát hoặc hủy đặt lại không thay đổi tệp.
-- **Lưu riêng** trong `user://farm-p1a` với `farm.json` và `previous.json`, phiên bản 5. Nếu tệp chính hỏng, chọn Tiếp tục để xem đề nghị phục hồi. Khi cả hai hỏng, game đề nghị giữ riêng tệp hỏng rồi tạo mới. Sai phiên bản hoặc sai vườn sẽ chặn ghi. [Bản P0-15](P0-15.md) vẫn dùng `user://farm` và hai mẫu riêng.
-- **Chơi dài ngày** với ngày 1 trời êm, ngày 2 mưa lớn, từ ngày 3 luôn trời êm trong bản thử. Sau đêm 2 có thể thu hoạch, bán rau và gieo tiếp. Cống và lượt thưởng câu ruộng được đặt lại. Ngày 8 sang Hạ, 15 sang Thu, 22 sang Đông và 29 là ngày 1 tháng 2 mùa Xuân. Giá và sản lượng cơ sở vẫn theo P0.
+- **Lưu riêng** trong `user://farm-p1a` với `farm.json` và `previous.json`, phiên bản 6. Nếu tệp chính hỏng, chọn Tiếp tục để xem đề nghị phục hồi. Khi cả hai hỏng, game đề nghị giữ riêng tệp hỏng rồi tạo mới. Sai phiên bản hoặc sai vườn sẽ chặn ghi. [Bản P0-15](P0-15.md) vẫn dùng `user://farm` và hai mẫu riêng.
+- **Chơi dài ngày** với ngày 1 trời êm, ngày 2 mưa lớn, từ ngày 3 theo lịch từng mùa. Sau đêm 2 có thể thu hoạch, bán rau và gieo tiếp. Cống và lượt thưởng câu ruộng được đặt lại. Ngày 8 sang Hạ, 15 sang Thu, 22 sang Đông và 29 là ngày 1 tháng 2 mùa Xuân. Giá và sản lượng cơ sở vẫn theo P0.
 
 ## 4. Thiết kế đất chỉnh được trong Godot 2D
 
@@ -86,7 +86,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 01 | Menu Chơi mới và Tiếp tục | Tạo vườn ngày 1. Hủy đặt lại giữ nguyên cả hai tệp. |
 | [x] 02 | Lưu riêng, tải và khôi phục P1a | Thử ghi lỗi, khôi phục có xác nhận và chặn bản không tương thích. |
 | [x] 03 | Chơi tiếp sau đêm 2 và đổi mùa mỗi 7 ngày | Thu, bán rau ngày 3, mở lại ngày 4, kiểm tra lịch đến ngày 29. |
-| [ ] 04 | Lịch mùa, dự báo hai ngày, trời êm, hạn, mưa lớn, rét | Kiểm tra bốn ranh giới mùa, dự báo qua tháng, hai ngày đầu êm rồi mưa, tải lại không bốc lại thời tiết. Mưa ngoài ngày 2 vẫn mở cống. Hạn và rét phải có cách chăm rõ ràng. |
+| [x] 04 | Lịch mùa, dự báo hai ngày, trời êm, hạn, mưa lớn, rét | Kiểm tra bốn ranh giới mùa, dự báo qua tháng, hai ngày đầu êm rồi mưa, tải lại không bốc lại thời tiết. Mưa ngoài ngày 2 vẫn mở cống. Hạn và rét phải có cách chăm rõ ràng. |
 | [ ] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
 | [ ] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
 | [ ] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
@@ -105,9 +105,26 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 
 | Trước mốc | Điểm chưa quyết định | Đề xuất để thử |
 | --- | --- | --- |
-| 04 | Phân bố thời tiết, cách chống rét, chi phí chăm lúc hạn | Dùng bảng mùa [v0.3](PLAN.md) làm mẫu thử, giữ chu kỳ 28 ngày là **tháng**. |
 | 06 | Lấp khi ngập, điểm câu nếu lấp ô bên trái và khi bãi trống | Chặn lấp luống đang ngập, xác nhận khi lấp luống trống. Chỉ câu ở ô thật sự ngập trong tầm. |
 | 07–09 | Khoảnh rừng, số nhát chặt, gỗ và hạt, tuổi cây, ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Bắt đầu một loại cây rừng. Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
 | 10–11 | Cây nào đếm phút, có chạy trong menu, xét nước khi nào, cá nào thuận giờ nào | Thử một giống riêng. Báo trước nếu cây sắp chín khiến cống tự xả khi chơi hoặc mở lại. Chốt trước khi áp dụng cho cây bán ở chợ. |
 
-Tiếp theo là P1a-04. Giữ bản Windows P0 làm mốc so sánh khi thử thời tiết và cân bằng.
+## 7. P1a-04 · Thời tiết và chăm cây
+
+| Mùa | Trời êm | Hạn | Mưa lớn | Rét |
+| --- | ---: | ---: | ---: | ---: |
+| Xuân | 4 | 1 | 2 | 0 |
+| Hạ | 3 | 3 | 1 | 0 |
+| Thu | 3 | 1 | 2 | 1 |
+| Đông | 3 | 1 | 0 | 3 |
+
+[Lịch](game/calendar.gd) chọn một tuần hợp lệ cho từng mùa theo mã ngẫu nhiên của vườn và tuần tuyệt đối. Ngày cuối mùa luôn êm. Hai ngày liền không lặp cùng loại thời tiết bất lợi và không có ba ngày bất lợi liên tiếp. Hai ngày mở đầu chỉ cố định ở tháng đầu tiên. Mở lại, xem lịch và câu cá đều không đổi dự báo.
+
+- **Hạn** có nắng cam. Bờ cao cần tưới một lần. Bãi thấp có giọt nước và tự đủ ẩm nhờ mương. Không tốn xu.
+- **Rét** có bông tuyết. Bắp cải có dấu khiên và tự chịu rét. Quay về ô cà rốt non, nhấn 0 rồi Space để phủ miễn phí từng ô. Rơm vàng xuất hiện khi tay chạm đích. Tưới không thay được rơm. E vẫn xem cây và thu. Thiếu chăm trừ một đơn vị sản lượng ở bước xét chăm, tối thiểu còn một. Cây đã chín giữ nguyên sản lượng.
+- **Mưa lớn** kích hoạt lại cống, câu ruộng và thưởng của ngày mưa. Nếu chưa chốt, cống tự xả khi kết ngày hoặc trước khi một cây bãi thấp chín lúc nghỉ.
+- **Lưu v6** ghi mã lịch và rơm từng ô. Bản v5 giữ thời tiết hiện tại tới hết ngày đang chơi, sau đó dùng lịch mới. Mùa chuyển tiếp có thể không đủ số ngày theo bảng. Sao lưu trước khi dùng nếu còn cần mở lại bằng P1a-03.
+
+[Test thời tiết](game/tests/weather.gd) kiểm tra 20 mã vườn trong 3 tháng, dự báo qua mùa và tháng, cống sau ngày 2, chăm khi nghỉ, phủ rơm theo hoạt ảnh, lỗi ghi và đọc v5. Gói Windows cục bộ ở `build/P1a-04/NongTraiChill-P1a-04-Windows-x64.zip`.
+
+Tiếp theo là P1a-05, gồm lớp địa hình, luống mẫu và đi xuyên luống.

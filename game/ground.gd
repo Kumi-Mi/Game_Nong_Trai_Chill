@@ -2,7 +2,10 @@ extends Node2D
 ## Cảnh lưu sẵn bố cục. Chỉ thay hình trạng thái theo phiên đang chơi.
 const Map := preload("res://garden.gd")
 const Session := preload("res://farm_session.gd")
-const SOILS := {&"dry": 0, &"moist": 1, &"pending": 2, &"flooded": 3}
+const SOILS := {&"dry": 0, &"moist": 1, &"pending": 2, &"flooded": 3, &"cold": 1, &"covered": 1, &"hardy": 1}
+const COLD_ICONS := {&"cold": 0, &"covered": 16, &"hardy": 32}
+const WEATHER := preload("res://art/weather.svg")
+const DETAILS := preload("res://art/details.png")
 @onready var ambience: AnimationPlayer = $Ambience
 @onready var swimming: AnimationPlayer = $Swimming
 var board: Map
@@ -29,6 +32,10 @@ func bind(active: Session) -> void:
 	refresh()
 
 func refresh() -> void:
+	match session.weather:
+		Session.Calendar.COLD: modulate = Color("d2e6ff")
+		Session.Calendar.DROUGHT: modulate = Color("ffe3be")
+		_: modulate = Color.WHITE
 	$Gate/Hold.visible = session.gate == &"hold"
 	$Gate/Drain.visible = session.gate == &"drain"
 	$Plots/Bank.visible = session.gate == &"hold"
@@ -44,6 +51,14 @@ func refresh() -> void:
 			var stage := 3 if plot.locked_yield > 0 else 1 + plot.progress
 			crop.region_rect.position = Vector2(stage * 16, 0 if plot.crop == &"carrot" else 96)
 		var status: Sprite2D = tile.get_node("Status")
-		status.visible = surface == &"flooded" or (surface != &"dry" and plot.locked_yield == 0)
-		status.region_rect.position.x = 112 + SOILS[surface] * 16
+		if COLD_ICONS.has(surface):
+			tile.self_modulate = Color("b6daff") if surface == &"cold" else Color.WHITE
+			status.visible = crop.visible and plot.locked_yield == 0
+			status.texture = WEATHER
+			status.region_rect.position = Vector2(COLD_ICONS[surface], 0)
+		else:
+			tile.self_modulate = Color.WHITE
+			status.visible = surface == &"flooded" or (surface != &"dry" and plot.locked_yield == 0)
+			status.texture = DETAILS
+			status.region_rect.position = Vector2(112 + SOILS[surface] * 16, 136)
 		tile.get_node("Basket").visible = plot.locked_yield > 0

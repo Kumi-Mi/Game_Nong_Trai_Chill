@@ -1,4 +1,5 @@
 extends RefCounted
+const Calendar := preload("res://calendar.gd")
 ## Tọa độ ô cũng là định danh của đích trong bản đồ bờ nhà.
 const HOME := Vector2i(8, 7)
 const MARKET := Vector2i(7, 12)
@@ -15,6 +16,7 @@ const BEDS := [Vector2i(16,8), Vector2i(21,8), Vector2i(16,13), Vector2i(21,13)]
 const STAGES := {&"carrot": 1, &"cabbage": 2}
 const SPRING_YIELD := {&"carrot": 3, &"cabbage": 2}
 
+var calendar := Calendar.new()
 var plots: Dictionary[Vector2i, Plot] = {}
 var targets: Dictionary[Vector2i, String] = {
 	HOME: "Cửa nhà", MARKET: "Sạp Dì Mận", GATE: "Cống điều tiết", FISHING: "Cầu tre"
@@ -25,7 +27,7 @@ func _init() -> void:
 		for row in 2:
 			for col in 3:
 				var p := origin + Vector2i(col, row)
-				var plot := Plot.new(p.y >= 13)
+				var plot := Plot.new(p.y >= 13, calendar)
 				plots[p] = plot
 				targets[p] = "Bãi thấp" if plot.lowland else "Bờ cao"
 
@@ -81,42 +83,57 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, STAGES[plot.crop]]
 
 class Plot:
-	const Calendar := preload("res://calendar.gd")
+	var calendar: Calendar
 	const REST_STEP := 4 * 3600
 	var lowland: bool
 	var tilled := false
 	var crop := &""
 	var progress := 0
 	var watered := false
+	var covered := false
 	var locked_yield := 0
 	var rest_seconds := 0
 	var missed_days := 0
 	var care_day := 0
 
-	func _init(is_lowland: bool) -> void:
+	func _init(is_lowland: bool, schedule: Calendar) -> void:
 		lowland = is_lowland
+		calendar = schedule
 
 	# Nước trên mặt đất còn phụ thuộc trời mưa, kể cả khi ô không có cây.
 	func surface(day: int, gate: StringName) -> StringName:
-		if not Calendar.rains_on(day):
+		var weather := calendar.weather_on(day)
+		if weather == Calendar.COLD:
+			if covered:
+				return &"covered"
+			return &"hardy" if crop == &"cabbage" and locked_yield == 0 else &"cold"
+		if weather == Calendar.DROUGHT and lowland:
+			return &"moist"
+		if weather != Calendar.RAIN:
 			return &"moist" if watered else &"dry"
 		if not lowland or gate == &"drain":
 			return &"moist"
 		return &"flooded" if gate == &"hold" else &"pending"
 
 	func can_sow(day: int, gate: StringName) -> bool:
-		return tilled and crop == &"" and (not Calendar.rains_on(day) or surface(day, gate) == &"moist")
+		return tilled and crop == &"" and surface(day, gate) not in [&"pending", &"flooded"]
+
+	func needs_cover(day: int) -> bool:
+		return crop != &"" and locked_yield == 0 and surface(day, &"") == &"cold"
+
+	func needs_water(day: int, gate: StringName) -> bool:
+		return crop != &"" and locked_yield == 0 and surface(day, gate) == &"dry"
 
 	# Giả sử kết thúc hôm nay với mức chăm hiện tại và chăm đủ các ngày sau.
 	func forecast(day: int, gate: StringName) -> int:
 		if crop == &"" or locked_yield > 0:
 			return locked_yield
-		if Calendar.rains_on(day) and lowland and gate == &"":
+		if surface(day, gate) == &"pending":
 			return 0
 		return maxi(1, SPRING_YIELD[crop] - _misses(day, gate))
 
 	func _misses(day: int, gate: StringName) -> int:
-		var neglected := lowland and gate == &"hold" if Calendar.rains_on(day) else not watered
+		var neglected := surface(day, gate) in [&"dry", &"cold", &"flooded"]
 		return mini(2, missed_days + int(neglected and care_day < day))
 
 	func seconds_to_ripe() -> int:
@@ -144,11 +161,12 @@ class Plot:
 		progress = STAGES[crop]
 		rest_seconds = 0
 		watered = false
+		covered = false
 
 	func grow_for_day(day: int, gate: StringName) -> bool:
 		if day <= care_day or crop == &"" or locked_yield > 0:
 			return false
-		if Calendar.rains_on(day) and lowland and gate == &"":
+		if surface(day, gate) == &"pending":
 			return false
 		if progress + 1 == STAGES[crop]:
 			_finish_growth(day, gate)
@@ -157,12 +175,14 @@ class Plot:
 		care_day = day
 		progress += 1
 		watered = false
+		covered = false
 		return true
 
 	func clear_crop() -> void:
 		crop = &""
 		progress = 0
 		watered = false
+		covered = false
 		locked_yield = 0
 		rest_seconds = 0
 		missed_days = 0

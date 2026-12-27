@@ -8,7 +8,11 @@ const PAPER := Color("fff6d9")
 const GOLD := Color("ffcf65")
 const RUST := Color("984428")
 const LEAF := Color("356643")
-const MOISTURE := {&"dry": "Đất khô", &"moist": "Đủ ẩm", &"pending": "Chờ chọn nước", &"flooded": "Ngập nước"}
+const Calendar := FarmSession.Calendar
+const MOISTURE := {
+	&"dry": "Đất khô", &"moist": "Đủ ẩm", &"pending": "Chờ chọn nước", &"flooded": "Ngập nước",
+	&"cold": "Đất lạnh", &"covered": "Đã phủ rơm", &"hardy": "Tự chịu rét"
+}
 var farm: Node
 var _active: Panel
 @onready var _title: String = $HUD/Title/Name.text
@@ -24,7 +28,9 @@ func refresh() -> void:
 	if $HUD.visible:
 		var clock := $HUD/Clock
 		var rain := s.raining
-		clock.get_node("Sun").visible = not rain
+		clock.get_node("Sun").visible = not rain and s.weather != Calendar.COLD
+		clock.get_node("Sun").self_modulate = Color("ff9056") if s.weather == Calendar.DROUGHT else Color.WHITE
+		clock.get_node("Frost").visible = s.weather == Calendar.COLD
 		clock.get_node("Cloud").visible = rain
 		clock.get_node("Day").text = "%s  ·  Ngày %d" % [s.season, s.day_of_month]
 		clock.get_node("Time").text = _time_text()
@@ -98,7 +104,9 @@ func _hints() -> void:
 				heading = "1 + Space   Cuốc"
 			elif plot.can_sow(farm.session.day, farm.session.gate):
 				heading = "E   Chọn hạt"
-			elif plot.crop != &"" and not plot.watered and not farm.session.raining:
+			elif plot.needs_cover(farm.session.day):
+				heading = "0 + Space   Phủ rơm"
+			elif plot.needs_water(farm.session.day, farm.session.gate):
 				heading = "2 + Space   Tưới"
 		var detail := _detail(p)
 		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
@@ -120,7 +128,7 @@ func _hints() -> void:
 			place = "Bến thuyền · Chưa mở"
 		elif farm.cell.x == 5 or (farm.cell.y == 7 and farm.cell.x in range(25,30)):
 			place = "Rừng · Chưa khai thác"
-		$HUD/Hints/Detail.text = "E   Xem           Space   Dụng cụ           " + place
+		$HUD/Hints/Detail.text = "E   Xem      Space   Dụng cụ      " + (place if place != "" else "Esc   Dự báo")
 
 func _ripple(at: Vector2, phase: float) -> void:
 	var w := roundi(5 + 11 * phase)
@@ -207,12 +215,17 @@ func _select(page: Panel, selected: int) -> void:
 	page.get_node("Row0/Selected").visible = selected == 0
 	page.get_node("Row1/Selected").visible = selected == 1
 
+func _forecast(s: FarmSession) -> String:
+	var dates: PackedStringArray = []
+	for day in [s.day + 1, s.day + 2]:
+		dates.append("%d/%d  %s" % [Calendar.day_of_month(day), Calendar.month(day), s.weather_on(day)])
+	return "Dự báo    " + "    ·    ".join(dates)
+
 func _home(page: Panel) -> void:
 	var s: FarmSession = farm.session
 	var last := not s.continuous and s.day == 2
 	page.get_node("Right").text = "Ngày %d/%d  ·  %s" % [s.day_of_month, s.month, _time_text()]
-	var tomorrow := "Mưa lớn" if FarmSession.Calendar.rains_on(s.day + 1) else "Trời êm"
-	page.get_node("Summary").text = "Đêm cuối   ·   Ngủ sẽ kết thúc lượt chơi" if last else "Dự báo ngày mai   ·   " + tomorrow
+	page.get_node("Summary").text = _forecast(s) if s.continuous else ("Đêm cuối   ·   Ngủ sẽ kết thúc lượt chơi" if last else "Dự báo ngày mai   ·   Mưa lớn")
 	page.get_node("Summary").add_theme_color_override("font_color", RUST if last else LEAF)
 	var tip := "Ngủ đến 06:00. Cây chưa chín sẽ lớn thêm một bước."
 	if last:
@@ -248,8 +261,8 @@ func _gate(page: Panel) -> void:
 		"Xả   ·   Bãi thấp đủ ẩm, có thể gieo hạt.", "Giữ   ·   Ngập bãi, giảm sản lượng, mở điểm câu ruộng.",
 		"", "Hết ngày mưa mà chưa chọn, cống sẽ tự xả."
 	]
-	if not FarmSession.Calendar.rains_on(s.day + 1):
-		lines[0] = "Trời êm"
+	if s.weather_on(s.day + 1) != Calendar.RAIN:
+		lines[0] = s.weather
 		lines[1] = "Chỉ chọn hướng nước vào ngày mưa lớn."
 	if s.raining:
 		lines = [
@@ -311,7 +324,7 @@ func _message(page: Panel, p: Vector2i) -> void:
 				page.get_node("Status").text = "Vườn sẽ tính giờ nghỉ từ lúc rời đi."
 				page.get_node("Keys").text = "E   Lưu và về menu       Esc   Tiếp tục chơi"
 				return
-			line = "WASD hoặc phím mũi tên để đi bốn hướng."
+			line = _forecast(session) if session.continuous else "WASD hoặc phím mũi tên để đi bốn hướng."
 		_:
 			line = _detail(p)
 			if session.garden.plots.has(p):
@@ -349,7 +362,14 @@ func _seeds(page: Panel) -> void:
 		row.get_node("Stages").text = str(Garden.STAGES[crop])
 		row.get_node("Yield").text = "%d %s" % [Garden.SPRING_YIELD[crop], "củ" if crop == &"carrot" else "bắp"]
 	var available: bool = farm.session.items.get(farm.SEED_CHOICES[farm.seed_row], 0) > 0
-	page.get_node("Tip").text = "Mưa đã cấp đủ nước" if farm.session.raining else "Sau khi gieo, chọn bình tưới bằng phím 2 rồi nhấn Space."
+	var tip := "Sau khi gieo, chọn bình tưới bằng phím 2 rồi nhấn Space."
+	if farm.session.raining:
+		tip = "Mưa đã cấp đủ nước"
+	elif farm.session.weather == Calendar.COLD:
+		tip = "Bắp cải chịu rét. Phủ rơm cà rốt bằng 0 rồi Space."
+	elif farm.session.weather == Calendar.DROUGHT and farm.board.plots[farm.cell + farm.facing].lowland:
+		tip = "Bãi thấp đã đủ ẩm nhờ mương."
+	page.get_node("Tip").text = tip
 	page.get_node("Keys").text = "W/S   Chọn hạt         %s         Esc   Hủy" % ("Enter   Gieo 1 hạt" if available else "Hết hạt · Mua ở sạp")
 
 func _market(page: Panel) -> void:

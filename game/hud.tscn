@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://d27st2juboq6y" path="res://art/BeVietnamPro-Bold.ttf" id="1_rftc2"]
 [ext_resource type="Script" uid="uid://fq0ghx64xnlx" path="res://overlay.gd" id="2_61f8s"]
 [ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_g10ll"]
+[ext_resource type="Texture2D" path="res://art/weather.svg" id="4_61f8s"]
 [ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="4_gpiub"]
 [ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="5_amv7k"]
 [ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="6_1fv7p"]
@@ -367,6 +368,14 @@ offset_right = 3.0
 offset_bottom = 23.0
 mouse_filter = 2
 color = Color(1, 0.8117647, 0.39607844, 1)
+
+[node name="Frost" type="Sprite2D" parent="HUD/Clock" unique_id=1750331924]
+visible = false
+position = Vector2(16, 11)
+scale = Vector2(2, 2)
+texture = ExtResource("4_61f8s")
+region_enabled = true
+region_rect = Rect2(8, 0, 7, 9)
 
 [node name="Tool" type="Panel" parent="HUD" unique_id=1209653677]
 layout_mode = 0

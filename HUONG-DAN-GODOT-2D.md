@@ -29,9 +29,11 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 
 | Mở trong FileSystem | Chọn node | Cách thử |
 |---|---|---|
-| [farmer.tscn](game/farmer.tscn) | Actions | Trong Animation chọn `hoe`, `water`, `sow`, `harvest`, `cast` hoặc `reel`. Bấm phát. `equip` dùng khi rút dụng cụ đã chọn. |
+| [farmer.tscn](game/farmer.tscn) | Actions | Trong Animation chọn `hoe`, `water`, `sow`, `cover`, `harvest`, `cast` hoặc `reel`. Bấm phát. `equip` dùng khi rút dụng cụ đã chọn. |
 | farmer.tscn | Grip → Swing | Hoe, Water và Rod là các dụng cụ. Tip ở đầu Rod là điểm nối dây. Bật mắt Grip và một dụng cụ để xem riêng, sau đó trả về RESET. |
 | farmer.tscn | Impact | Sửa vụn đất, giọt nước, mầm và hình nông sản bay lên. Hiệu ứng được đặt ở ô trước mặt khi chơi. |
+| farmer.tscn | Impact → Straw | Chọn clip `cover` trong Actions. Rơm chạm ô ở mốc `contact` 0,24 giây. |
+| hud.tscn | HUD → Clock → Frost | Biểu tượng rét dùng [weather.svg](game/art/weather.svg). Bảng dự báo dùng Dialogs → Home → Summary và Dialogs → Message → Info. |
 | [interior.tscn](game/interior.tscn) | Bed, Table, Bookshelf, Nightstand, Planter | Di chuyển cả node đồ đạc theo lưới 16 px. Đồ thuộc nhóm `furniture` chặn đi theo hình chữ nhật của node gốc. Giữ lối từ Entrance tới giường và cửa Exit. |
 | [angling.tscn](game/angling.tscn) | Float, Shadow, Alert, Catch, Line | Chỉnh hình phao, cá, dấu cắn, cá kéo lên và dây. Vị trí khi chơi phụ thuộc điểm thả. |
 | [hud.tscn](game/hud.tscn) | Bite | Bật mắt để chỉnh bảng giật và thanh thời gian. Khi chơi bảng chỉ hiện trong cửa sổ cá cắn. |

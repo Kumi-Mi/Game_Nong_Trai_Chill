@@ -453,7 +453,13 @@ func _input(event: InputEvent) -> void:
 					panel = "Giường"
 					sleep_selected = false
 		elif event.is_action_pressed("use_tool") and tool < 0:
-			notice = "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
+			var plot := board.plots.get(cell + facing) as Garden.Plot
+			if target() != "" and plot and plot.needs_cover(session.day):
+				_start_work(&"cover")
+			elif plot and plot.covered:
+				notice = "Ô này đã phủ rơm"
+			else:
+				notice = "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
 		elif target() == board.targets[Garden.HOME]:
 			if event.is_action_pressed("interact"):
 				_show_room(true)
@@ -470,7 +476,9 @@ func _input(event: InputEvent) -> void:
 				var plot := board.plots[p]
 				if tool == 0 and plot.tilled:
 					notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
-				elif tool == 1 and (plot.crop == &"" or plot.watered or session.raining):
+				elif tool == 1 and plot.needs_cover(session.day):
+					notice = "Trời rét   ·   0 rồi Space để phủ rơm"
+				elif tool == 1 and not plot.needs_water(session.day, session.gate):
 					notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
 				else:
 					_start_work(&"hoe" if tool == 0 else &"water")
@@ -593,7 +601,11 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 		facing = Vector2i.UP
 		notice = message
 		if notice == "":
-			notice = "Mưa lớn   ·   Chọn nước ở cống phía đông" if session.raining else "Tháng %d   ·   %s   ·   Ngày %d" % [session.month, session.season, session.day_of_month]
+			match session.weather:
+				FarmSession.Calendar.RAIN: notice = "Mưa lớn   ·   Chọn nước ở cống phía đông"
+				FarmSession.Calendar.DROUGHT: notice = "Hạn   ·   Tưới bờ cao, bãi thấp đã đủ ẩm"
+				FarmSession.Calendar.COLD: notice = "Rét   ·   0 rồi Space phủ rơm cho cà rốt"
+				_: notice = "Tháng %d   ·   %s   ·   Ngày %d" % [session.month, session.season, session.day_of_month]
 		$Ground.refresh()
 	else:
 		cell = old_cell
@@ -612,7 +624,7 @@ func _interact(p: Vector2i) -> void:
 		_start_work(&"harvest", board.plots[p].crop)
 
 func _working() -> bool:
-	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest"]
+	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest", &"cover"]
 
 func _stop_motion() -> void:
 	$Farmer.stop_action()
@@ -627,7 +639,7 @@ func _start_work(name: StringName, crop: StringName = &"") -> void:
 
 func _contact(name: StringName) -> void:
 	var p := cell + facing
-	if name == &"hoe" or name == &"water":
+	if name in [&"hoe", &"water", &"cover"]:
 		_work_soil(p)
 	else:
 		var before := _snapshot()
@@ -648,7 +660,11 @@ func _contact(name: StringName) -> void:
 func _work_soil(p: Vector2i) -> void:
 	var before := _snapshot()
 	var plot := board.plots[p]
-	if tool == 0:
+	if tool < 0:
+		if not session.cover(p):
+			return
+		notice = "Đã phủ rơm   ·   Giữ ấm đến sáng mai"
+	elif tool == 0:
 		if not session.till(p):
 			notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
 			return

@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 5
+const P1A_VERSION := 6
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -19,7 +19,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			"progress": plot.progress, "watered": plot.watered, "locked_yield": plot.locked_yield,
 			"rest_seconds": plot.rest_seconds, "missed_days": plot.missed_days, "care_day": plot.care_day
 		})
-	return {
+		if s.continuous:
+			plots[-1].covered = plot.covered
+	var snapshot := {
 		"version": P1A_VERSION if s.continuous else VERSION, "world": P1A if s.continuous else WORLD,
 		"serial": serial, "utc": maxi(utc, s.last_utc),
 		"cell": [cell.x, cell.y], "facing": [facing.x, facing.y], "day": s.day,
@@ -30,10 +32,20 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		"offline_seconds_used": s.offline_seconds_used, "coins": s.coins,
 		"items": s.items.duplicate(), "plots": plots
 	}
+	if s.continuous:
+		snapshot.weather_seed = s.garden.calendar.weather_seed
+		snapshot.calm_until = s.garden.calendar.calm_until
+	return snapshot
 
 static func apply(data: Dictionary, s: Session) -> void:
 	s.last_utc = int(data.utc)
 	s.day = int(data.day)
+	if data.world == P1A:
+		if data.version == 5:
+			# Bản cũ đang chơi dở giữ nguyên trời êm sau đêm 2 tới hết hôm nay.
+			s.garden.calendar.configure(1 + int(data.utc) % Calendar.MAX_SEED, s.day)
+		else:
+			s.garden.calendar.configure(int(data.weather_seed), int(data.calm_until))
 	s.finished = data.get("finished", false)
 	if data.version >= 3:
 		s.active_seconds = int(data.elapsed_us) / 1000000.0
@@ -55,6 +67,7 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.crop = StringName(row.crop)
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
+		plot.covered = row.get("covered", false)
 		plot.locked_yield = int(row.locked_yield)
 		# Bản 1 chưa có giờ lẻ và lịch chăm theo vụ.
 		plot.rest_seconds = int(row.get("rest_seconds", 0))
@@ -72,7 +85,7 @@ static func _pair(value: Variant) -> bool:
 
 static func supports_version(value: Variant, world: String) -> bool:
 	if world == P1A:
-		return _integer(value, P1A_VERSION, P1A_VERSION)
+		return _integer(value, 5, P1A_VERSION)
 	return _integer(value, 1, VERSION)
 
 static func valid(d: Dictionary, world: String = WORLD) -> bool:
@@ -86,7 +99,15 @@ static func valid(d: Dictionary, world: String = WORLD) -> bool:
 		return false
 	if not _integer(d.get("bonus_fish"), 0, 2) or not _integer(d.get("offline_seconds_used"), 0, 28800):
 		return false
-	if d.get("gate") not in ["", "drain", "hold"] or (not Calendar.rains_on(int(d.day)) and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
+	var layout := Garden.new()
+	if d.version >= 6:
+		if not _integer(d.get("weather_seed"), 1, Calendar.MAX_SEED) or not _integer(d.get("calm_until"), 0, int(d.day)):
+			return false
+		layout.calendar.configure(int(d.weather_seed), int(d.calm_until))
+	elif d.has("weather_seed") or d.has("calm_until"):
+		return false
+	var weather := layout.calendar.weather_on(int(d.day))
+	if d.get("gate") not in ["", "drain", "hold"] or (weather != Calendar.RAIN and d.gate != "") or (d.gate != "hold" and d.bonus_fish != 0):
 		return false
 	if d.has("drain_reason"):
 		if d.gate == "drain":
@@ -119,13 +140,19 @@ static func valid(d: Dictionary, world: String = WORLD) -> bool:
 			return false
 	if not _pair(d.get("cell")) or not _pair(d.get("facing")) or point(d.facing).length_squared() != 1:
 		return false
-	var layout := Garden.new()
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array or d.plots.size() != layout.plots.size():
 		return false
 	for row: Variant in d.plots:
 		if not row is Dictionary or not _pair(row.get("cell")) or not layout.plots.erase(point(row.cell)):
 			return false
 		if not _valid_crop(row, int(d.version), int(d.day)):
+			return false
+		if d.version >= 6:
+			if not row.get("covered") is bool or (weather == Calendar.COLD and row.watered):
+				return false
+			if row.covered and (weather != Calendar.COLD or row.crop != "carrot" or row.locked_yield > 0):
+				return false
+		elif row.has("covered"):
 			return false
 	return true
 

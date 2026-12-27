@@ -68,9 +68,9 @@ func _play() -> void:
 	_sleep()
 	var s: RefCounted = scene.session
 	check(s.day == 3 and s.playable and scene.panel == "" and s.gate == &"" and s.drain_reason == &"", "Sáng 3 chơi được")
-	check(not scene.get_node("Rain").visible and s.weather == "Trời êm" and not s.choose_gate(&"hold"), "Ngày 3 khô ráo")
+	check(not scene.get_node("Rain").visible and s.weather in ["Trời êm", "Hạn"] and not s.choose_gate(&"hold"), "Ngày 3 không mưa liên tiếp")
 	check(s.harvest(LOW) == 2 and s.harvest(LOW + Vector2i.RIGHT) == 2 and s.sell(&"cabbage", 4) and s.coins == 84, "Xả rồi bán 4 bắp")
-	check(s.sow(LOW, &"carrot_seed") and s.water(LOW), "Gieo và tưới sau mưa")
+	check(s.sow(LOW, &"carrot_seed") and (s.weather == "Hạn" or s.water(LOW)), "Gieo và tưới sau mưa")
 	scene._physics_process(720.0)
 	check(s.day == 4 and s.garden.plots[LOW].locked_yield == 3, "Ngày 4 chín đúng vụ")
 	_open()
@@ -83,7 +83,7 @@ func _play() -> void:
 		else:
 			scene._physics_process(720.0)
 		check(s.day == day and s.playable and s.minute_of_day == 360, "Lịch ngày %d" % day)
-		check(s.weather == "Trời êm" and s.gate == &"", "Trời êm sau ngày 2")
+		check(s.raining == scene.get_node("Rain").visible and s.gate == &"", "Hiệu ứng mưa và cống ngày mới")
 		var season := "Xuân"
 		if day >= 8 and day <= 14:
 			season = "Hạ"
@@ -99,7 +99,7 @@ func _reload_and_reset() -> void:
 	var saved := FileAccess.get_file_as_string(file)
 	var backup := FileAccess.get_file_as_string(dir.path_join("previous.json"))
 	var record: Dictionary = JSON.parse_string(saved)
-	check(record.version == 5 and record.day == 29 and not record.finished, "Lưu P1a phiên bản 5")
+	check(record.version == 6 and record.day == 29 and not record.finished, "Lưu P1a phiên bản 6")
 	now += 14400
 	_open()
 	_key(KEY_S)
@@ -161,7 +161,7 @@ func _recovery() -> void:
 	_key(KEY_ENTER)
 	check(scene.session.day == 2 and scene.save_message == "", "Khôi phục ngày 2 từ dự phòng")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	for change in [{"version": 6}, {"world": "home"}]:
+	for change in [{"version": 7}, {"world": "home"}]:
 		var other := JSON.stringify(data.merged(change, true))
 		file = FileAccess.open(path, FileAccess.WRITE)
 		file.store_string(other)

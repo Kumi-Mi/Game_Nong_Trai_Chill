@@ -133,7 +133,7 @@ Với từng gói chọn dùng, giữ tên tác giả, URL, ngày lấy, tên t�
 
 Các mục dưới đây là đầu việc cho những giai đoạn sau. P0 vẫn dùng bản thử hai ngày, 24 ô ban đầu và luật G01–G06. Khi tách việc triển khai, đưa cả yêu cầu mới và các ca kiểm tra tương ứng vào cùng mốc. Giá, tỉ lệ, số lượng và thứ tự thử ghi là **đề xuất** cần được cân bằng khi chơi thử.
 
-**[P1a-01 đến P1a-03](P1a.md)** mở menu Chơi mới và Tiếp tục, lưu riêng từ sáng ngày 1 và xác nhận trước khi thay vườn. P0 và hai mẫu thử vẫn ở bản P0-15. Lịch đổi mùa mỗi 7 ngày, một tháng 28 ngày. Bản thử có mưa lớn vào ngày 2, các ngày khác trời êm cho tới khi triển khai thời tiết P1a-04.
+**[P1a-01 đến P1a-04](P1a.md)** mở menu Chơi mới và Tiếp tục, lưu riêng từ sáng ngày 1 và xác nhận trước khi thay vườn. P0 và hai mẫu thử vẫn ở bản P0-15. Lịch đổi mùa mỗi 7 ngày, một tháng 28 ngày. Ngày đầu trời êm, ngày 2 mưa lớn. Dự báo miễn phí hai ngày ở giường và khi tạm dừng. Ngày hạn, bãi thấp tự đủ ẩm và bờ cao cần tưới một lần. Ngày rét, bắp cải tự chịu lạnh, cà rốt cần phủ rơm miễn phí từng ô bằng 0 rồi Space. Mưa lớn mở lại lựa chọn cống mỗi ngày mưa.
 
 ### P1a · Lịch bốn mùa
 
