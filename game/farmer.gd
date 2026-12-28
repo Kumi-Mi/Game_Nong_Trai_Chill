@@ -1,6 +1,10 @@
 extends Node2D
 ## Dùng thời gian của phiên để chuyển khung, kể cả khi dừng giữa một bước.
-const DIRECTIONS := {Vector2i.DOWN: "down", Vector2i.LEFT: "left", Vector2i.RIGHT: "right", Vector2i.UP: "up"}
+const DIRECTIONS := {
+	Vector2i.DOWN: "down", Vector2i.LEFT: "left", Vector2i.RIGHT: "right", Vector2i.UP: "up",
+	Vector2i(-1,-1): "up_left", Vector2i(1,-1): "up_right",
+	Vector2i(-1,1): "down_left", Vector2i(1,1): "down_right"
+}
 @onready var body: AnimatedSprite2D = $Body
 @onready var hat_y: float = $Hat.position.y
 @onready var scarf_y: float = $Scarf.position.y
@@ -22,8 +26,7 @@ func pose(direction: Vector2i, walking: bool, tool: int) -> void:
 		if tool >= 0:
 			perform(&"equip")
 	_equip()
-	var sprite_dir := Vector2i(direction.x, 0) if direction.x else direction
-	var next := StringName(("walk_" if walking else "idle_") + DIRECTIONS[sprite_dir])
+	var next := StringName(("walk_" if walking else "idle_") + DIRECTIONS[direction])
 	if body.animation != next:
 		body.animation = next
 		body.set_frame_and_progress(0, 0.0)
@@ -38,11 +41,11 @@ func _equip() -> void:
 	$Grip/Swing/Rake.visible = _held_tool == 3 and not picking
 	$Grip/Swing/Axe.visible = _held_tool == 4 and not picking
 	var left := _direction.x < 0
-	$Grip.position = Vector2(2 if left else 13, 4 if _direction == Vector2i.UP else 7)
+	$Grip.position = Vector2(2 if left else 13, 4 if _direction.y < 0 else 7)
 	$Grip.scale.x = -1 if left else 1
 	$Grip.rotation = 0.0
 	if picking or action in [&"hoe", &"water", &"rake", &"fill", &"chop"]:
-		$Grip.rotation = _direction.y * (0.78 if _direction.x else 1.38)
+		$Grip.rotation = _direction.y * (-0.78 if left else 0.78 if _direction.x else 1.38)
 		if _direction.y != 0 and not _direction.x:
 			$Grip.position.x = 10
 	$Impact.position = Vector2(8,8) + Vector2(_direction) * 16.0
@@ -117,4 +120,4 @@ func _accessories() -> void:
 	$Hat.position.y = hat_y + bob
 	$Scarf.position.y = scarf_y + bob
 	if action == &"":
-		$Grip.position.y = (4 if _direction == Vector2i.UP else 7) + bob
+		$Grip.position.y = (4 if _direction.y < 0 else 7) + bob

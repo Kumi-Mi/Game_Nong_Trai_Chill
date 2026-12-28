@@ -36,9 +36,9 @@ func _run() -> void:
 		var pixels := fish.texture.get_image().get_region(Rect2i(fish.region_rect))
 		check(pixels.get_used_rect().has_area(), "Bóng cá phải có điểm ảnh trong vùng sprite")
 		scene.get_node("Screen/Overlay/Dialogs/Shop").show()
-		for dir in ["up", "down", "left", "right"]:
+		for dir in ["up", "down", "left", "right", "up_left", "up_right", "down_left", "down_right"]:
 			for mode in ["idle_", "walk_"]:
-				check(body.sprite_frames.get_frame_count(mode + dir) >= 4, "Đủ khung " + mode + dir)
+				check(body.sprite_frames.has_animation(mode + dir) and body.sprite_frames.get_frame_count(mode + dir) >= 4, "Đủ khung " + mode + dir)
 		var temp := DirAccess.create_temp("chill-editor")
 		scene.session.continuous = false
 		scene.save_dir = temp.get_current_dir()
