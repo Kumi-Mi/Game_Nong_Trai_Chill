@@ -1,0 +1,303 @@
+[gd_scene format=3 uid="uid://chuynk48w0b2h"]
+
+[ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="1_8qfqb"]
+[ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="2_i0ydy"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_1wn5y"]
+[ext_resource type="Texture2D" uid="uid://c7sfcmj5qoew0" path="res://art/rake.svg" id="4_tfk00"]
+[ext_resource type="Texture2D" uid="uid://kbq3c77caqnh" path="res://art/forest.svg" id="5_bgjyl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bfihh"]
+bg_color = Color(0.88235295, 0.6666667, 0.47058824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.5294118, 0.32156864, 0.21176471, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2r8vq"]
+bg_color = Color(1, 0.8117647, 0.38431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.95686275, 0.7411765, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r1aso"]
+bg_color = Color(1, 0.8901961, 0.6784314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.78039217, 0.5294118, 0.28627452, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[node name="ToolStrip" type="Control" unique_id=828047633]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 207.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="Slot0" type="Button" parent="." unique_id=341623156]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 30.0
+tooltip_text = "Tay không"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+button_pressed = true
+
+[node name="Icon" type="Node2D" parent="Slot0" unique_id=511138049]
+position = Vector2(12, 9)
+
+[node name="Palm" type="ColorRect" parent="Slot0/Icon" unique_id=532392543]
+offset_top = 3.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.654902, 0.32941177, 0.21960784, 1)
+
+[node name="Inside" type="ColorRect" parent="Slot0/Icon" unique_id=521090895]
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(1, 0.7490196, 0.44313726, 1)
+
+[node name="Finger" type="ColorRect" parent="Slot0/Icon" unique_id=789331319]
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 2.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Finger2" type="ColorRect" parent="Slot0/Icon" unique_id=1411968765]
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 4.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Finger3" type="ColorRect" parent="Slot0/Icon" unique_id=1965337777]
+offset_left = 5.0
+offset_right = 6.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Finger4" type="ColorRect" parent="Slot0/Icon" unique_id=488128488]
+offset_left = 7.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.92156863, 0.59607846, 0.3372549, 1)
+
+[node name="Key" type="Label" parent="Slot0" unique_id=2127941121]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "0"
+vertical_alignment = 1
+
+[node name="Slot1" type="Button" parent="." unique_id=450408946]
+layout_mode = 0
+offset_left = 35.0
+offset_right = 67.0
+offset_bottom = 30.0
+tooltip_text = "Cuốc"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+
+[node name="Icon" type="Sprite2D" parent="Slot1" unique_id=1157238286]
+position = Vector2(10, 6)
+texture = ExtResource("1_8qfqb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Key" type="Label" parent="Slot1" unique_id=1839482004]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "1"
+vertical_alignment = 1
+
+[node name="Slot2" type="Button" parent="." unique_id=2086775421]
+layout_mode = 0
+offset_left = 70.0
+offset_right = 102.0
+offset_bottom = 30.0
+tooltip_text = "Bình tưới"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+
+[node name="Icon" type="Sprite2D" parent="Slot2" unique_id=666418070]
+position = Vector2(10, 6)
+texture = ExtResource("2_i0ydy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Key" type="Label" parent="Slot2" unique_id=436853421]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "2"
+vertical_alignment = 1
+
+[node name="Slot3" type="Button" parent="." unique_id=1440871657]
+layout_mode = 0
+offset_left = 105.0
+offset_right = 137.0
+offset_bottom = 30.0
+tooltip_text = "Cần tre"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+
+[node name="Icon" type="Sprite2D" parent="Slot3" unique_id=1249159904]
+position = Vector2(10, 6)
+texture = ExtResource("3_1wn5y")
+centered = false
+region_enabled = true
+region_rect = Rect2(37, 109, 16, 16)
+
+[node name="Key" type="Label" parent="Slot3" unique_id=147346159]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "3"
+vertical_alignment = 1
+
+[node name="Slot4" type="Button" parent="." unique_id=38029707]
+layout_mode = 0
+offset_left = 140.0
+offset_right = 172.0
+offset_bottom = 30.0
+tooltip_text = "Cào đất"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+
+[node name="Icon" type="Sprite2D" parent="Slot4" unique_id=993525118]
+position = Vector2(10, 6)
+texture = ExtResource("4_tfk00")
+centered = false
+
+[node name="Key" type="Label" parent="Slot4" unique_id=1304989357]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "4"
+vertical_alignment = 1
+
+[node name="Slot5" type="Button" parent="." unique_id=1958190426]
+layout_mode = 0
+offset_left = 175.0
+offset_right = 207.0
+offset_bottom = 30.0
+tooltip_text = "Rìu"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+
+[node name="Icon" type="Sprite2D" parent="Slot5" unique_id=55169673]
+position = Vector2(10, 6)
+texture = ExtResource("5_bgjyl")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Key" type="Label" parent="Slot5" unique_id=1863991705]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "5"
+vertical_alignment = 1

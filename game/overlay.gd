@@ -21,6 +21,35 @@ func bind(controller: Node) -> void:
 	farm = controller
 	for page: Panel in $Dialogs.get_children():
 		page.hide()
+		if page.has_node("Close"):
+			page.get_node("Close").pressed.connect(farm.command.bind(&"back"))
+		if page.has_node("Confirm"):
+			page.get_node("Confirm").pressed.connect(farm.command.bind(&"confirm"))
+			for i in 2:
+				page.get_node("Row%d/Pick" % i).pressed.connect(_choose_row.bind(page, i))
+	for strip: Control in [$HUD/Hints/Bar, $Dialogs/Bag/Tools]:
+		for slot: Button in strip.get_children():
+			slot.pressed.connect(farm.select_tool.bind(slot.get_index()))
+	$Dialogs/Bag.bind(farm.BAG_ITEMS)
+	for i: int in farm.GOODS.size():
+		$Dialogs/Shop.get_node("Row%d/Pick" % i).pressed.connect(_choose_row.bind($Dialogs/Shop, i))
+	$HUD/Hints/Bag.pressed.connect(farm.command.bind(&"bag"))
+	$HUD/Pause.pressed.connect(farm.command.bind(&"back"))
+	$Dialogs/Shop/UpgradeHint/Pick.pressed.connect(farm.command.bind(&"water"))
+	$Dialogs/Shop/Order/Minus.pressed.connect(farm.command.bind(&"walk_left"))
+	$Dialogs/Shop/Order/Plus.pressed.connect(farm.command.bind(&"walk_right"))
+	$Dialogs/Shop/Order/Action/Pick.pressed.connect(farm.command.bind(&"confirm"))
+
+func _choose_row(page: Panel, index: int) -> void:
+	if page == $Dialogs/Shop:
+		farm.market_row = index
+		farm.quantity = 1
+	elif page == $Dialogs/Seeds:
+		farm.seed_row = index
+	else:
+		farm.command(&"walk_up" if index == 0 else &"walk_down")
+		return
+	refresh()
 
 func refresh() -> void:
 	var s: FarmSession = farm.session
@@ -46,11 +75,18 @@ func refresh() -> void:
 		$HUD/Tool/Hoe.visible = farm.tool == 0
 		$HUD/Tool/Water.visible = farm.tool == 1
 		$HUD/Tool/Rod.visible = farm.tool == 2
-		$HUD/Tool/Cursor.position.x = 83 + (farm.tool + 1) * 9
+		$HUD/Tool/Coins.text = str(s.coins) if s.coins < 100000 else "99k+"
+		for strip: Control in [$HUD/Hints/Bar, $Dialogs/Bag/Tools]:
+			for slot: Button in strip.get_children():
+				slot.set_pressed_no_signal(slot.get_index() == farm.tool + 1)
+				slot.disabled = s.line != null or farm._working() or (not s.continuous and slot.get_index() > 3)
 		$HUD/Notice.visible = farm.notice != "" and s.line == null
 		$HUD/Notice/Text.text = farm.notice
-		$HUD/Hints.visible = farm.panel == "" and s.line == null
-		if $HUD/Hints.visible:
+		$HUD/Hints.visible = farm.panel == ""
+		$HUD/Pause.visible = $HUD/Hints.visible and s.line == null
+		if s.line != null:
+			_fishing_hints(s.line)
+		elif $HUD/Hints.visible:
 			_hints()
 	$Bite.visible = s.line != null and s.line.biting and farm.panel == ""
 	if $Bite.visible:
@@ -190,7 +226,7 @@ func _hints() -> void:
 			place = "Rừng · Chưa khai thác"
 		elif farm.cell.y == 7 and farm.cell.x in range(25,30):
 			place = "5   Rìu chặt cây"
-		$HUD/Hints/Detail.text = "E   Xem      Space   Dụng cụ      " + (place if place != "" else "Esc   Dự báo")
+		$HUD/Hints/Detail.text = place if place != "" else "Chuột trái / Space   Dụng cụ      Chuột phải / E   Tương tác"
 
 func _ripple(at: Vector2, phase: float) -> void:
 	var w := roundi(5 + 11 * phase)
@@ -208,18 +244,19 @@ func _fishing(line: FishingCast) -> void:
 		_ripple(line.water, phase)
 		if line.biting:
 			_ripple(line.water, fposmod(phase + 0.5, 1.0))
-	draw_rect(Rect2(0,334,640,26), INK)
+
+func _fishing_hints(line: FishingCast) -> void:
 	var hint := "Chuột trái / Space   Giật ngay!" if line.biting else "Chờ cá cắn hẳn…"
-	var info := "Hồ   ·   Esc hủy câu"
+	var info := "Hồ"
 	if line.field:
 		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
-		info = "Ruộng   ·   Còn %d lượt thưởng   ·   Esc hủy" % remaining
+		info = "Ruộng   ·   Còn %d lượt thưởng" % remaining
 	elif line.guided:
-		info = "Lượt đầu có hỗ trợ   ·   Esc hủy"
+		info = "Lượt đầu có hỗ trợ"
 	if not farm.session.playable:
-		info = "Lượt cuối ngày   ·   Esc hủy"
-	draw_string(theme.default_font, Vector2(12,351), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, GOLD)
-	draw_string(theme.default_font, Vector2(344,351), info, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, PAPER)
+		info = "Lượt cuối ngày"
+	$HUD/Hints/Action.text = hint
+	$HUD/Hints/Detail.text = info + "   ·   Chuột phải / Esc   Hủy câu"
 
 func _detail(p: Vector2i) -> String:
 	var s: FarmSession = farm.session
@@ -270,12 +307,7 @@ func _dialog() -> Panel:
 		_market($Dialogs/Shop)
 		return $Dialogs/Shop
 	if farm.panel == "Túi đồ":
-		$Dialogs/Bag/Right.text = "%d xu" % farm.session.coins
-		for i: int in farm.BAG_ITEMS.size():
-			var count: Label = $Dialogs/Bag.get_node("Row%d/Count" % i)
-			var stock: int = farm.session.items.get(farm.BAG_ITEMS[i], 0)
-			count.text = "× %d" % stock
-			count.add_theme_color_override("font_color", LEAF if stock else Color("806f59"))
+		$Dialogs/Bag.refresh(farm.session)
 		return $Dialogs/Bag
 	_message($Dialogs/Message, farm.cell + farm.facing)
 	return $Dialogs/Message
@@ -315,7 +347,9 @@ func _gate(page: Panel) -> void:
 	for part in ["Summary", "Row0", "Row1", "Cost", "Bonus", "Tip"]:
 		page.get_node(part).visible = choosing
 	page.get_node("Info").visible = not choosing
-	page.get_node("Keys").text = "W/S   Chọn        Enter   Chốt        E / Esc   Để sau" if choosing else "E   /   Enter   /   Esc      Đóng bảng"
+	page.get_node("Keys").text = "W/S   Chọn hướng" if choosing else "Chuột phải để đóng"
+	page.get_node("Confirm").visible = choosing
+	page.get_node("Confirm").text = "Chốt   Enter"
 	if choosing:
 		var preview := s.gate_preview()
 		var tip := "Chỉ chốt một lần. Nếu chưa chọn, cuối ngày sẽ tự xả."
@@ -390,7 +424,7 @@ func _results(page: Panel) -> void:
 
 func _message(page: Panel, p: Vector2i) -> void:
 	page.get_node("Title").text = farm.panel
-	page.get_node("Keys").text = "E   /   Enter   /   Esc      Đóng bảng"
+	page.get_node("Keys").text = "Chuột phải để đóng"
 	var line: String
 	var session: FarmSession = farm.session
 	var status := "%s  ·  Ngày %d  ·  %02d:%02d  ·  %s" % [
@@ -403,7 +437,7 @@ func _message(page: Panel, p: Vector2i) -> void:
 			if farm.in_trial:
 				page.get_node("Info").text = "Vườn thử   ·   " + farm.TRIAL_NAMES[farm.trial_row]
 				page.get_node("Status").text = "Vườn sẽ tính giờ nghỉ từ lúc rời đi."
-				page.get_node("Keys").text = "E   Lưu và về menu       Esc   Tiếp tục chơi"
+				page.get_node("Keys").text = "E   Lưu và về menu"
 				return
 			line = _forecast(session) if session.continuous else "WASD hoặc phím mũi tên để đi bốn hướng."
 		_:
@@ -458,7 +492,9 @@ func _seeds(page: Panel) -> void:
 			tip = "Đã đủ ẩm." if farm.session.raining or farm.session.weather == Calendar.DROUGHT else "Nhớ tưới sau khi gieo."
 		tip = "Ô này sẽ dùng phù sa (+1)   ·   " + tip
 	page.get_node("Tip").text = tip
-	page.get_node("Keys").text = "W/S   Chọn hạt         %s         Esc   Hủy" % ("Enter   Gieo 1 hạt" if available else "Hết hạt · Mua ở sạp")
+	page.get_node("Keys").text = "W/S   Chọn hạt" if available else "Hết hạt · Mua ở sạp"
+	page.get_node("Confirm").text = "Gieo   Enter"
+	page.get_node("Confirm").disabled = not available
 
 func _upgrade(page: Panel) -> void:
 	var s: FarmSession = farm.session
@@ -475,6 +511,7 @@ func _market(page: Panel) -> void:
 	page.get_node("Right").text = "%d xu" % farm.session.coins
 	var hint := page.get_node("UpgradeHint")
 	hint.visible = farm.session.continuous
+	hint.get_node("Pick").visible = not farm.session.wide_can
 	hint.text = "Đã có bình 3 ô" if farm.session.wide_can else "Phím 2   Bình 3 ô   ·   %d xu" % FarmSession.CAN_PRICE
 	for i: int in farm.GOODS.size():
 		var key: StringName = farm.GOODS[i]
@@ -493,7 +530,7 @@ func _order(order: Panel, item: StringName, price: int, buying: bool) -> void:
 	var stock: int = farm.session.items.get(item, 0)
 	var balance: int = farm.session.coins + (-total if buying else total)
 	order.get_node("Name").text = ("Mua " if buying else "Bán ") + farm.NAMES[item].to_lower()
-	order.get_node("Quantity").text = "Số lượng     %d" % farm.quantity
+	order.get_node("Quantity").text = str(farm.quantity)
 	order.get_node("Total").text = ("Trả  %d xu" if buying else "Nhận  %d xu") % total
 	order.get_node("Total").add_theme_color_override("font_color", RUST if buying else LEAF)
 	var warning := ""
@@ -503,4 +540,5 @@ func _order(order: Panel, item: StringName, price: int, buying: bool) -> void:
 		warning = "Không đủ hàng"
 	order.get_node("Balance").text = "Số dư mới   %d xu" % balance if warning == "" else ""
 	order.get_node("Action").color = LEAF if warning == "" else RUST
+	order.get_node("Action/Pick").visible = warning == ""
 	order.get_node("Action/Text").text = "Enter   Xác nhận" if warning == "" else warning

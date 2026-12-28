@@ -154,6 +154,12 @@ Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, di
 | P2 · Ao và chuồng | Sau thử nghiệm một ao, một gà, mở rộng sức chứa từng công trình bằng xu. Thử chuồng 5 → 10 chỗ. Mở thêm gà, vịt, bò, heo theo từng đợt. Ao có giới hạn riêng. | Nâng cấp mở chỗ trống, giữ nguyên vật nuôi và tiến độ. Thiếu xu, hủy, bấm lặp và tải lại không nhân thú hay trừ tiền hai lần. Hỗ trợ cho ăn theo đàn trước khi tăng sức chứa. |
 | P2 sau khi có bến · Thuyền | Lên xuống ở bến, chèo trên vùng nước thông nhau, dừng thuyền để thả cần. Lượt câu thuyền dùng cơ chế phao chung. Bổ sung tuyến tới bến vùng mới sau khi mở tuyến đó. | Mặt nước có thể chèo khác với ô ruộng ngập. Không dùng thuyền để bỏ qua điều kiện qua ải, sửa cầu hay nhận thưởng câu ruộng. Lưu bến an toàn gần nhất để phục hồi khi vị trí thuyền không hợp lệ. Cầu vẫn là đường bộ miễn phí. |
 
+**Hướng đã duyệt cho cả hai bản đồ** · Xem [sổ đề xuất R01–R04](SO-DE-XUAT.md). Năm cây là số khởi đầu ở vườn nhà. Không giới hạn số cây rừng ngoài diện tích hợp lệ và điều kiện giữ lối đi. Bổ sung nguồn hạt để trồng nhiều hơn số đã chặt. Chưa chốt mua hạt hay rơi thêm khi khai thác.
+
+- Dùng gỗ làm hàng rào, xây chuồng, nâng công trình và sửa thuyền. Thử từng công dụng khi có công trình tương ứng. Chưa thu gỗ hay xu cho các tính năng này ở P1a.
+- Thử khai hoang, đào ao và dẫn nước để nuôi cá trên bản đồ 1 trước. Dùng cùng quy tắc cho bản đồ 2. Phần lớn đất mới ban đầu là rừng. Giữ lối từ bến vào khu khai hoang, cho phép quay về tự do. Dọn cây và gốc trước khi mở đất. Việc trồng lại rừng là lựa chọn của người chơi.
+- Giữ ba điều kiện sang bản đồ 2 gồm có thuyền, hoàn thành mục tiêu nông trại và vượt ải đầu. Rừng, ao và luống lưu độc lập theo từng bản đồ.
+
 Ưu tiên thử một khoảnh rừng và một tuyến sông ngắn. Nếu người chơi chỉ mở đất cao, đo công tưới và lợi ích đất thấp trước khi đổi giá hoặc thêm luật hạn chế. Không thay đổi chi phí và sản lượng gốc của bản thử hai ngày.
 
 #### P1a · Ô nào được cào và cách phục hồi cỏ

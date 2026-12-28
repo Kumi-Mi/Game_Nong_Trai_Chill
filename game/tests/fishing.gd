@@ -409,14 +409,17 @@ func _visual() -> void:
 	scene._physics_process(720.0)
 	scene.session.choose_gate(&"hold")
 	_bank(scene)
-	var counter := Rect2i(344 * scale_px,334 * scale_px,200 * scale_px,26 * scale_px)
+	var detail: Label = scene.get_node("Overlay/HUD/Hints/Detail")
+	var counter := Rect2i(Vector2i(detail.global_position) * scale_px, Vector2i(detail.size) * scale_px)
 	_press(KEY_SPACE)
 	await RenderingServer.frame_post_draw
+	check(detail.text.contains("Còn 2 lượt"), "Bắt đầu với hai lượt thưởng")
 	var first := root.get_texture().get_image().get_region(counter)
 	scene._physics_process(2.0)
 	_press(KEY_SPACE)
 	_press(KEY_SPACE)
 	await RenderingServer.frame_post_draw
 	var second := root.get_texture().get_image().get_region(counter)
+	check(detail.text.contains("Còn 1 lượt"), "Một lượt thưởng sau con đầu")
 	check(first.get_data() != second.get_data(), "Bảng câu ruộng cập nhật số lượt thưởng còn lại")
 	scene.free()

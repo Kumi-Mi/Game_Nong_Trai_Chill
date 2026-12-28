@@ -9,6 +9,7 @@ const DIRECTIONS := {
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
 }
 const STEP := 0.25
+const TOOL_ACTIONS := [&"hoe", &"water", &"rod", &"rake", &"axe"]
 const UPGRADE := "Bình tưới 3 ô"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
@@ -161,7 +162,7 @@ func _return_to_menu() -> void:
 	_held.clear()
 	_restore()
 
-func _results_input(event: InputEventKey) -> void:
+func _results_input(event: InputEvent) -> void:
 	if trial_menu:
 		if event.is_action_pressed("back"):
 			trial_menu = false
@@ -261,7 +262,7 @@ func _save(before: Dictionary = {}) -> bool:
 		"Enter   Thử lại      Esc   Thoát không lưu" if _closing or _rest_pending or not session.playable else "Enter   Thử lại      Esc   Hủy thay đổi")
 	return false
 
-func _save_input(event: InputEventKey) -> void:
+func _save_input(event: InputEvent) -> void:
 	if in_trial and _pending.is_empty() and not _exit_warning:
 		if event.is_action_pressed("back"):
 			_return_to_menu()
@@ -388,7 +389,7 @@ func _use_rake(p: Vector2i) -> void:
 	else:
 		_start_work(&"rake")
 
-func _confirm_work_input(event: InputEventKey) -> void:
+func _confirm_work_input(event: InputEvent) -> void:
 	if event.is_action_pressed("walk_down"):
 		work_selected = true
 	elif event.is_action_pressed("walk_up"):
@@ -436,8 +437,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if _suspended or not _focused or _working():
 		return
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_mouse_cast(event.position)
+	if event is InputEventMouseButton and event.pressed:
+		_pointer(event)
 		return
 	if not event is InputEventKey or event.is_echo():
 		return
@@ -447,6 +448,78 @@ func _input(event: InputEvent) -> void:
 				_held.erase(DIRECTIONS[action])
 		return
 	get_viewport().set_input_as_handled()
+	if panel == "Túi đồ":
+		for action: StringName in DIRECTIONS:
+			if event.is_action_pressed(action):
+				$Overlay/Dialogs/Bag.move_cursor(DIRECTIONS[action])
+				return
+	if (panel == "" or (session.continuous and panel == "Túi đồ")) and session.line == null and not session.finished:
+		if event.keycode in [KEY_0, KEY_KP_0]:
+			select_tool(0)
+			return
+		for i in TOOL_ACTIONS.size():
+			if event.is_action_pressed(TOOL_ACTIONS[i]):
+				select_tool(i + 1)
+				return
+	_dispatch(event)
+
+## Nút giao diện dùng cùng hành động với bàn phím, kể cả xác nhận và hoàn tác.
+func command(action: StringName) -> void:
+	if _suspended or not _focused or _working() or $StartMenu.visible:
+		return
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	_dispatch(event)
+
+func select_tool(slot: int) -> void:
+	if _suspended or not _focused or _working() or session.line != null or session.finished:
+		return
+	if panel not in ["", "Túi đồ"] or slot < 0 or slot > (5 if session.continuous else 3):
+		return
+	if $Farmer.action == &"reel":
+		_stop_motion()
+	panel = ""
+	notice = ""
+	tool = slot - 1
+	_refresh()
+
+func _pointer(event: InputEventMouseButton) -> void:
+	var right := event.button_index == MOUSE_BUTTON_RIGHT
+	if not right and event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if session.finished or save_message != "":
+		return
+	if panel != "":
+		if right:
+			get_viewport().set_input_as_handled()
+			command(&"back")
+		return
+	var point := event.position
+	if $Overlay.covers(point) or _remaining > 0:
+		return
+	get_viewport().set_input_as_handled()
+	if session.line != null:
+		command(&"back" if right else &"use_tool")
+		return
+	if tool == 2 and not right and not $Interior.visible:
+		_mouse_cast(point)
+		return
+	var dir := Vector2i((point / 16.0).floor()) - cell
+	if dir.length_squared() != 1:
+		notice = "Đứng cạnh ô cần dùng   ·   Đi bằng WASD hoặc phím mũi tên"
+		_refresh()
+		return
+	_held.clear()
+	notice = ""
+	facing = dir
+	$Farmer.pose(facing, false, tool)
+	var plot := board.plots.get(cell + dir) as Garden.Plot
+	var cover: bool = plot != null and plot.needs_cover(session.day)
+	var interact: bool = right or $Interior.visible or (tool < 0 and not cover)
+	command(&"interact" if interact else &"use_tool")
+
+func _dispatch(event: InputEvent) -> void:
 	if session.finished and save_message == "":
 		_results_input(event)
 		_refresh()
@@ -486,7 +559,7 @@ func _input(event: InputEvent) -> void:
 	for action: StringName in DIRECTIONS:
 		if event.is_action_pressed(action):
 			var dir: Vector2i = DIRECTIONS[action]
-			if session.continuous and not $Interior.visible and (event.shift_pressed or Input.is_key_pressed(KEY_SHIFT)):
+			if session.continuous and not $Interior.visible and event is InputEventKey and (event.shift_pressed or Input.is_key_pressed(KEY_SHIFT)):
 				_held.clear()
 				if _remaining > 0:
 					_turn_after_step = dir
@@ -504,20 +577,6 @@ func _input(event: InputEvent) -> void:
 		panel = "Tạm dừng"
 	elif event.is_action_pressed("bag"):
 		panel = "Túi đồ"
-	elif event.keycode == KEY_0 or event.keycode == KEY_KP_0:
-		tool = -1
-	elif event.is_action_pressed("hoe"):
-		tool = 0
-	elif event.is_action_pressed("water"):
-		tool = 1
-	elif event.is_action_pressed("rod"):
-		tool = 2
-	elif session.continuous and event.is_action_pressed("rake"):
-		tool = 3
-		notice = ""
-	elif session.continuous and event.is_action_pressed("axe"):
-		tool = 4
-		notice = ""
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
 		if $Interior.visible:
 			if event.is_action_pressed("interact"):
@@ -615,7 +674,7 @@ func _begin_cast(point := Vector2.ZERO) -> void:
 	$Farmer.perform(&"cast")
 	$Angling.begin(session.line, $Farmer.rod_tip())
 
-func _fishing_input(event: InputEventKey) -> void:
+func _fishing_input(event: InputEvent) -> void:
 	if event.is_action_pressed("bag"):
 		panel = "Túi đồ"
 		return
@@ -654,7 +713,7 @@ func _resolve_cast() -> void:
 		$Farmer.perform(&"reel")
 		$Angling.retrieve(result)
 
-func _gate_input(event: InputEventKey) -> void:
+func _gate_input(event: InputEvent) -> void:
 	if event.is_action_pressed("back") or event.is_action_pressed("interact"):
 		panel = ""
 	elif event.is_action_pressed("walk_down"):
@@ -671,7 +730,7 @@ func _gate_input(event: InputEventKey) -> void:
 			notice = "Đã giữ nước   ·   %d ô ngập" % count if hold_selected else "Đã xả nước   ·   %d ô bãi thấp đủ ẩm" % count
 			$Ground.refresh()
 
-func _home_input(event: InputEventKey) -> void:
+func _home_input(event: InputEvent) -> void:
 	if event.is_action_pressed("walk_down"):
 		sleep_selected = true
 	elif event.is_action_pressed("walk_up"):
@@ -801,7 +860,7 @@ func _work_soil(p: Vector2i) -> void:
 	if _save(before):
 		$Ground.refresh()
 
-func _seed_input(event: InputEventKey) -> void:
+func _seed_input(event: InputEvent) -> void:
 	if event.is_action_pressed("back"):
 		panel = ""
 		seed_row = -1
@@ -815,7 +874,7 @@ func _seed_input(event: InputEventKey) -> void:
 			seed_row = -1
 			_start_work(&"sow", FarmSession.SEEDS[seed])
 
-func _market_input(event: InputEventKey) -> void:
+func _market_input(event: InputEvent) -> void:
 	if panel == UPGRADE:
 		if event.is_action_pressed("walk_down"):
 			work_selected = session.harvested.size() >= FarmSession.CAN_CROPS and session.coins >= FarmSession.CAN_PRICE

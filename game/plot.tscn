@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c537kfopifu5w"]
 
-[ext_resource type="Texture2D" path="res://art/details.png" id="1_w1p4b"]
-[ext_resource type="Script" path="res://plot.gd" id="2_c2jwi"]
-[ext_resource type="Texture2D" path="res://art/plants.png" id="3_bhrig"]
-[ext_resource type="Texture2D" path="res://art/basket.png" id="4_lbukb"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="1_w1p4b"]
+[ext_resource type="Script" uid="uid://ryulpjnocf0r" path="res://plot.gd" id="2_c2jwi"]
+[ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="3_bhrig"]
+[ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="4_lbukb"]
 
 [sub_resource type="Animation" id="Animation_1oo2w"]
 tracks/0/type = "value"
@@ -64,19 +64,13 @@ region_rect = Rect2(128, 136, 16, 16)
 
 [node name="Basket" type="Sprite2D" parent="." unique_id=487907560]
 visible = false
+self_modulate = Color(0.8352941, 0.68235296, 0.49019608, 1)
 position = Vector2(7, 1)
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_lbukb")
 centered = false
+offset = Vector2(-3, -7)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
-
-[node name="Backing" type="Sprite2D" parent="Basket" unique_id=523903484]
-show_behind_parent = true
-texture = ExtResource("1_w1p4b")
-centered = false
-region_enabled = true
-region_rect = Rect2(232, 32, 16, 16)
 
 [node name="Border" type="NinePatchRect" parent="." unique_id=2113071951]
 show_behind_parent = true

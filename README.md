@@ -4,9 +4,17 @@
 
 Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-08 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Chơi bản Windows P1a-08** · Giải nén gói cục bộ `build/P1a-08/NongTraiChill-P1a-08-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
+**Chơi bản Windows P1a-08 UI** · Giải nén gói cục bộ `build/P1a-08-UI/NongTraiChill-P1a-08-UI-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
 
 **Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn nằm ở `user://farm-p1a`. P1a-08 đọc v5–v9 và ghi v10 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-07, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v10. Vườn cũ bắt đầu ghi nhận loại cây tự thu từ lần nâng bản. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
+
+## Thanh công cụ và chuột
+
+- Đi bằng WASD hoặc phím hướng. Bấm ô công cụ phía dưới hoặc nhấn 0–5. Mở **Túi** hoặc Tab để xem số lượng, chọn ô bằng chuột hoặc phím hướng, chọn công cụ để cầm.
+- Bấm trái vào một trong bốn ô kề để tự quay và dùng dụng cụ. Tay không tương tác, riêng cây cần rơm thì bấm trái để phủ. Bấm phải để xem, tương tác như E hoặc đóng bảng. Bấm xa không tự đi.
+- Chọn dòng trong bảng rồi bấm nút xác nhận. Ở sạp, dùng +/− chỉnh số lượng, bấm dòng bình 3 ô để xem nâng cấp. Khi câu, chuột trái thả hoặc giật, chuột phải hủy. Túi tạm dừng câu, đóng túi để tiếp tục.
+
+Xem [sổ đề xuất và quyết định](SO-DE-XUAT.md) trước khi lên mốc tiếp theo.
 
 ## Thử P1a-08
 
@@ -67,9 +75,10 @@ godot --headless --path game --script res://tests/land.gd
 godot --headless --path game --script res://tests/rake.gd
 godot --headless --path game --script res://tests/forest.gd
 godot --headless --path game --script res://tests/silt.gd
+godot --headless --path game --script res://tests/pointer.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 20 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 21 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 

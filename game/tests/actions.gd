@@ -152,7 +152,8 @@ func _lake() -> void:
 	click(Vector2(575,155))
 	check(scene.session.line == null, "Không thả từ sân")
 	warp(Vector2i(31,10), Vector2i.RIGHT)
-	for p in [Vector2(470,160),Vector2(600,16),Vector2(530,215),Vector2(620,340)]:
+	# Phần phải thanh dưới đã là nút mở túi. Kiểm tra vùng gợi ý không nhận bấm.
+	for p in [Vector2(470,160),Vector2(600,16),Vector2(530,215),Vector2(300,340)]:
 		click(p)
 		check(scene.session.line == null, "Chặn đất, HUD, cống " + str(p))
 	click(Vector2(625,168))

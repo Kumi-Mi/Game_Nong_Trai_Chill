@@ -51,6 +51,13 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 3. **Chỉnh hoạt ảnh.** Mở farmer, chọn Body → Inspector → Sprite Frames → nhấp tài nguyên. Trong bảng SpriteFrames, chọn `idle_down` hoặc `walk_right` và bấm phát. Có bốn hướng up, down, left, right cho cả idle và walk. Mỗi đoạn có bốn khung, mặc định 3 và 8 khung/giây. Đổi tốc độ từng đoạn ngay tại đây. Giữ tên đoạn và ít nhất một khung. Nhịp nón và khăn theo chỉ số khung khi chạy. Đổi tốc độ khung không đổi bước đi 0,25 giây mỗi ô. Trong world, chọn Ambience → Animation → `breeze`, kéo đầu đọc để xem khói, cây rừng, gợn nước, lá súng và Dì Mận trong sáu giây. Dùng Swimming → swim để chỉnh từng đường bơi và khóa đổi hướng flip_h của cá trong vòng lặp 18 giây. Giữ `RESET` làm tư thế gốc. Xem [hướng dẫn hoạt ảnh 2D](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html).
 4. **Chỉnh giao diện.** Trong hud, kéo HUD/Clock để di chuyển đồng hồ cùng các nhãn. Đổi cỡ chữ của Time tại Theme Overrides → Font Sizes. Bật mắt của Dialogs/Shop để xem sạp. Mở từng bảng riêng, tắt mắt sau khi xem để bố cục gọn. Chạy game sẽ tự ẩn các bảng xem thử. Các bảng còn lại gồm Bag, Home, Gate, Seeds, Results, Trials, Message và Save. Số xu, giờ, lựa chọn, mô tả trạng thái và chữ theo tình huống được cập nhật khi chơi. Dùng F5 để kiểm tra chữ dài và màu của dòng được chọn.
 
+## Thanh công cụ, túi và giỏ thu hoạch
+
+- Mở [tool_strip.tscn](game/tool_strip.tscn). Mỗi Button từ Slot0 đến Slot5 có Icon và Key. Giữ thứ tự vì chỉ số con khớp phím tắt. Chỉnh StyleBox trong Theme Overrides để đổi màu nền, viền và trạng thái đang chọn. Lưu rồi mở lại [hud.tscn](game/hud.tscn) để xem cả hai lần dùng ở HUD/Hints/Bar và Dialogs/Bag/Tools.
+- Bật mắt Dialogs/Bag. Các ô Row0–Row7 có Icon, Count và nút Pick phủ kín ô. Tên vật phẩm lấy từ Tooltip Text của Pick. Chỉnh phần xem lớn trong Detail. Các hình Art0–Art7 hiện luân phiên theo ô đã chọn. Tắt mắt bảng trước khi xem bảng khác.
+- Chỉnh nút chọn dòng tại Row…/Pick. Nút Confirm và Close nằm ở chân bảng. Ở sạp, Order/Minus và Order/Plus đổi số lượng, Order/Action/Pick chốt đơn. Thử bấm ở mép nút để kiểm tra không xuyên xuống bản đồ.
+- Trong [plot.tscn](game/plot.tscn), bật mắt Basket để xem riêng giỏ. Phần trong suốt để lộ cây phía sau. Giữ đường dẫn Basket cho hoạt ảnh nhấp nhô. Chạy F5, mở túi để kiểm tra giỏ tạm dừng.
+
 ## Chỉnh động tác và căn nhà
 
 | Mở trong FileSystem | Chọn node | Cách thử |

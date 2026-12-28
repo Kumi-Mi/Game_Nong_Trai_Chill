@@ -1,0 +1,30 @@
+# Nông Trại Chill · Sổ đề xuất
+
+Đọc sổ này khi bắt đầu và kết thúc mỗi mốc P. Sau mỗi tính năng, ghi đề xuất mới kèm lý do, cách thử, mốc xem lại và trạng thái. Khi người chơi chốt, chuyển quyết định vào GDD và cập nhật dòng tương ứng. Chỉ đánh dấu đã làm khi có bản chơi hoặc test xác nhận.
+
+## Đã duyệt hướng thiết kế
+
+| Mã | Ý tưởng và lý do | Lúc xem lại | Kiểm tra khi triển khai |
+|---|---|---|---|
+| R01 | Mở rộng rừng vượt số cây ban đầu. Hiện có 5 cây trưởng thành, mỗi cây chỉ hoàn 1 hạt. Cần nguồn hạt bổ sung. | P1b, khi làm chợ hoặc thương nhân. Chốt mua hạt, cơ hội rơi thêm hoặc kết hợp. | Từ 5 cây tạo được ít nhất 6 cây cùng tồn tại, lưu và mở lại. Cho trồng tiếp khi còn đất hợp lệ và lối đi. |
+| R02 | Dùng gỗ xây chuồng, nâng công trình, chế tạo hàng rào và sửa thuyền. | P1b thử hàng rào, P2 thử chuồng và thuyền. Chưa chốt lượng gỗ và xu. | Xem trước vật liệu, hủy không mất đồ. Chặn hàng rào khóa lối. Không tính sửa thuyền thành điều kiện mở bản đồ 2 mới. |
+| R03 | Khai hoang ở cả hai bản đồ. Bản đồ 2 chủ yếu là rừng. Chặt, dọn gốc, cào rồi cuốc để mở vườn hoặc trồng rừng trở lại. | P1b thử mở rộng rừng bản đồ 1, cuối P2 dùng lại luật cho bản đồ 2. | Giữ lối cập bến và quay về. Lưu riêng phần rừng đã chặt của từng bản đồ. Đất đã dọn và lấp chỉ mọc cỏ. |
+| R04 | Đào ao, dẫn nước và nuôi cá ở cả hai bản đồ. | P2 thử một ao ở bản đồ 1 trước khi nhân rộng. | Kiểm tra nguồn nước, lối đi và đường về. Thử ao thiếu nước, đào rồi tải lại, chặn lấp ao khi còn cá. Chốt luật kênh trước khi viết code. |
+
+Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm giao dịch hạt rừng, tiêu gỗ, đào ao hoặc bản đồ 2.
+
+## Chờ xem xét
+
+| Mã | Đề xuất | Căn cứ và phép thử | Xem lại |
+|---|---|---|---|
+| Y01 | Giữ nguyên thưởng cá trong lúc thử giá mới. Nếu luôn dùng phù sa cho bí, thử bảo vệ một lần thiếu nước thay cho cộng sản lượng. | [Thử gameplay](THU-GAMEPLAY.md) và [P1a-08](P1a.md). Cùng lịch, số cá và tiền hạt, đo chênh lệch giữa Xả và Giữ theo từng mùa. | Sau P1a-09, tổng kết P1a-12 |
+| Y02 | Thử phân trang túi theo loại khi có thêm rau, hạt, cá. | Lưới đang có 8 ô hiển thị. Thử ở 720p, giữ số lượng và ô đang chọn khi chuyển trang. Tránh giới hạn sức chứa chỉ vì thiếu chỗ hiển thị. | Trước khi nối danh mục P1a-09 |
+| Y03 | Thử cho một ô mương đổi công dụng ngoài ngày mưa. | [Thử gameplay](THU-GAMEPLAY.md). Xem người chơi có quay lại cống khi trời êm hay chỉ thấy thêm việc. | Tổng kết P1a |
+| Y04 | Cân nhắc thuê chăm ba ô cùng vụ, bảng kỷ niệm tại bến. | [Kinh tế §2.1](TIEN-TRINH-VA-KINH-TE.md). Đo công tưới sau khi đã có bình 3 ô trước khi thêm dịch vụ. Thử bảng khi đã mở bến. | Sau quầy P1b và bến P2 |
+| Y05 | Ưu tiên thử nguồn hạt mua được với giá cố định. | Rơi ngẫu nhiên có thể khiến người muốn trồng rừng phải chặt cây liên tục. So thời gian để có cây thứ sáu bằng hai cách trước khi chốt. | Cùng R01 |
+
+Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
+
+## Đã thực hiện
+
+- **P1a-08 UI** · Thanh 6 ô dùng chung trong sân và túi, lưới vật phẩm, chuột cho các thao tác thường ngày và giỏ thu hoạch trong suốt. Theo dõi [bài thử chuột](game/tests/pointer.gd).

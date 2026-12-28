@@ -162,4 +162,10 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 - Save v10 lưu phần chờ, dấu bồi từng cây, danh sách loại rau đã thu và quyền dùng bình. Đọc v5–v9 với các giá trị mới để trống. Sao lưu trước khi mở nếu muốn quay lại v9. Không đổi hồ sơ P0 và vườn mẫu.
 - [Test P1a-08](game/tests/silt.gd) so sánh Xả và Giữ, tưới bốn hướng, mô phỏng lỗi ghi, thử lại giao dịch và đọc v9. Bản Windows cục bộ nằm tại `build/P1a-08/NongTraiChill-P1a-08-Windows-x64.zip`.
 
+## 12. Đợt giao diện sau P1a-08
+
+Thanh công cụ 0–5 và túi dùng chung [tool_strip.tscn](game/tool_strip.tscn). Túi 4 cột hiển thị 8 loại hiện có. Xem chi tiết bằng chuột hoặc phím hướng. Chuột trái dùng dụng cụ ở ô kề, chuột phải tương tác hoặc đóng bảng. Câu cá vẫn nhắm mặt nước. [Kiểm thử](game/tests/pointer.gd) dùng hồ sơ riêng. Save giữ v10.
+
+Trước và sau mỗi mốc, rà [sổ đề xuất](SO-DE-XUAT.md). Cuối P1a, tổng hợp các mục còn chờ để người chơi chọn. Gỗ, hạt rừng bổ sung và khai hoang hai bản đồ đã ghi trong GDD, chưa triển khai trong đợt giao diện.
+
 Mốc kế tiếp là P1a-09, danh mục bốn cây mùa và giá rau theo ngày.
