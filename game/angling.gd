@@ -44,12 +44,28 @@ func update_cast(line: Cast, tip: Vector2) -> void:
 	$Float/Water.scale.x = 1.0 + nibble * 0.45
 	$Float/Water.position.x = -7.0 * $Float/Water.scale.x
 	$Float.modulate.a = 0.32 if line.biting else 1.0
+	# Gợn khi phao đáp, khi cá nhấp mồi và một vòng lớn khi cắn.
+	var age := t - 0.46
+	var duration := 0.48
+	if line.biting:
+		age = -remaining
+		duration = 0.72
+	elif remaining <= 1.0:
+		age = fposmod(1.0 - remaining, 1.0 / 3.0)
+		duration = 0.32
+	$Ripple.visible = age >= 0 and age < duration
+	if $Ripple.visible:
+		var phase := age / duration
+		$Ripple.position = line.water
+		$Ripple.scale = Vector2.ONE * (0.5 + phase * (1.2 if line.biting else 0.55))
+		$Ripple.modulate.a = 1.0 - phase
 	_connect_line(tip, point)
 
 func retrieve(result: StringName) -> void:
 	_start = $Float.position
 	$Alert.hide()
 	$Shadow.hide()
+	$Ripple.hide()
 	$Float/Water.hide()
 	$Float.modulate.a = 1.0
 	var index := preload("res://fish_book.gd").SPECIES.find(result)

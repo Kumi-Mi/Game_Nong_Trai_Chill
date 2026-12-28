@@ -76,6 +76,7 @@ var _turn_after_step := Vector2i.ZERO
 @onready var _rain: Node2D = $Screen/Rain
 
 func _ready() -> void:
+	$Ground.daylight_changed.connect(_update_player_light)
 	$Ground.bind(session)
 	$Screen/Overlay.bind(self)
 	$Screen/Overlay/Dialogs/Contributions.transfer_requested.connect(_transfer_fund)
@@ -206,6 +207,7 @@ func _results_input(event: InputEvent) -> void:
 func _show_room(inside: bool) -> void:
 	$Interior.visible = inside
 	$Ground.visible = not inside
+	_update_player_light()
 	_held.clear()
 	_remaining = 0.0
 	cell = $Interior.entrance() if inside else Garden.HOME + Vector2i.DOWN
@@ -1214,6 +1216,11 @@ func toggle_map() -> void:
 		return
 	_overview = not _overview
 	_refresh()
+
+func _update_player_light() -> void:
+	$Farmer.modulate = Color.WHITE if $Interior.visible else $Ground.modulate
+	var shift := 0.0 if $Interior.visible else lerpf(1.5, -1.5, session.active_seconds / FarmSession.DAY_SECONDS)
+	$Farmer/Shadow.position.x = 1.0 + shift
 
 func _refresh() -> void:
 	$Ground.reveal_player($Farmer.position)

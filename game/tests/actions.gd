@@ -55,9 +55,50 @@ func _run() -> void:
 		_room()
 		_lake()
 		_nature()
+		_motion()
 	scene.free()
 	print("ACTIONS failed=", failed)
 	quit(1 if failed else 0)
+
+func _motion() -> void:
+	temp = DirAccess.create_temp("chill-motion")
+	open_farm()
+	var farm := scene.get_node("Ground")
+	var player := scene.get_node("Farmer")
+	for tool in [0, 1, 3, 4]:
+		var clip: StringName = [&"hoe", &"water", &"", &"rake", &"chop"][tool]
+		player.pose(Vector2i.RIGHT, false, tool)
+		player.perform(clip)
+		var hit: float = player.actions.get_animation(clip).get_marker_time(&"contact")
+		player.advance_action(hit + 0.04)
+		check(player.body.skew > 0, "Nghiêng về đích " + clip)
+		var fx := player.get_node("Impact/Drops/Center" if tool == 1 else "Impact/Soil")
+		check(fx.scale.x != 1.0, "Văng theo nhịp " + clip)
+		player.advance_action(1.0)
+		check(player.body.skew == 0 and fx.scale == Vector2.ONE, "Hồi tư thế " + clip)
+	var morning: Color = farm.modulate
+	var shadow := farm.get_node("Forest/Oak_25_4/Crown/Shadow") as Sprite2D
+	var start := shadow.position
+	scene.session.minute_of_day = 1200
+	farm.advance(0.6)
+	check(farm.modulate != morning and shadow.position != start, "Đổi nắng và bóng theo giờ")
+	check(player.modulate == farm.modulate, "Người và sân nhận cùng ánh sáng")
+	scene._show_room(true)
+	check(player.modulate == Color.WHITE, "Trong nhà có đèn riêng")
+	scene._show_room(false)
+	for path in ["Reeds/Reed", "Flowers/Plant", "Plots/Plot_16_8/Crop"]:
+		check(farm.get_node(path).skew != 0, "Gió lay " + path)
+	var cast := preload("res://fishing_cast.gd").new(false, false, 2)
+	cast.water = Vector2(560, 200)
+	var fishing := scene.get_node("Angling")
+	fishing.begin(cast, Vector2.ZERO)
+	var ring := fishing.get_node_or_null("Ripple") as Line2D
+	check(ring != null and not ring.visible, "Phao đang bay")
+	cast.advance(2.1)
+	fishing.update_cast(cast, Vector2.ZERO)
+	check(ring != null and ring.visible and ring.position == cast.water, "Vòng nước khi cá cắn")
+	fishing.retrieve(&"early")
+	check(ring != null and not ring.visible, "Thu cần hết gợn")
 
 func _actions() -> void:
 	for i in 3:

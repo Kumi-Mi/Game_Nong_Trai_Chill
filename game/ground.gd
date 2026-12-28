@@ -1,4 +1,5 @@
 extends Node2D
+signal daylight_changed
 ## Cảnh lưu sẵn bố cục. Chỉ thay hình trạng thái theo phiên đang chơi.
 const Map := preload("res://garden.gd")
 const Session := preload("res://farm_session.gd")
@@ -21,8 +22,20 @@ var _baskets: Array[AnimationPlayer] = []
 var board: Map
 var session: Session
 var map_error := ""
+@export var daylight: Gradient
+@export_range(0.0, 0.15) var breeze_strength := 0.085
+var _plants: Array[Sprite2D] = []
+var _crops: Array[Sprite2D] = []
+var _weather_color := Color.WHITE
+var _light_minute := -1
+var _wind_time := 0.0
+var _next_gust := 0.0
 
 func _ready() -> void:
+	for group in [$Grass, $Flowers, $Reeds]:
+		for plant in group.get_children():
+			if plant is Sprite2D:
+				_plants.append(plant)
 	$Rules.hide()
 	ambience.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	ambience.play(&"breeze")
@@ -30,12 +43,36 @@ func _ready() -> void:
 	swimming.play(&"swim")
 
 func advance(delta: float) -> void:
+	if session.minute_of_day != _light_minute:
+		_update_light()
+	_wind_time += delta
+	if _wind_time >= _next_gust:
+		_next_gust = _wind_time + 1.0 / 24.0
+		_sway(_plants)
+		_sway(_crops)
 	ambience.advance(delta)
 	swimming.advance(delta)
 	for pulse in _baskets:
 		pulse.advance(delta)
 	for p in _trees:
 		_trees[p].advance(delta)
+
+func _sway(plants: Array[Sprite2D]) -> void:
+	for plant in plants:
+		var phase := _wind_time * TAU / 4.0 - plant.global_position.dot(Vector2(0.0304, 0.0167))
+		var bend := breeze_strength * (sin(phase) + 0.24 * sin(phase * 2.3))
+		plant.skew = bend
+		# Giữ chân sprite tại chỗ khi phần ngọn nghiêng theo gió.
+		plant.offset.x = plant.region_rect.size.y * sin(bend)
+
+func _update_light() -> void:
+	_light_minute = session.minute_of_day
+	var progress := session.active_seconds / Session.DAY_SECONDS
+	modulate = _weather_color * daylight.sample(progress)
+	var shift := lerpf(3.0, -3.0, progress)
+	for tree in _trees.values():
+		tree.get_node("Crown/Shadow").position.x = -11.0 + shift
+	daylight_changed.emit()
 
 func lake_at(point: Vector2) -> bool:
 	var water: TileMapLayer = $Water
@@ -150,9 +187,9 @@ func _sync_plots() -> void:
 func refresh() -> void:
 	$Shop/Trim.present(session.fund.color, session.fund.icon)
 	match session.weather:
-		Session.Calendar.COLD: modulate = Color("d2e6ff")
-		Session.Calendar.DROUGHT: modulate = Color("ffe3be")
-		_: modulate = Color.WHITE
+		Session.Calendar.COLD: _weather_color = Color("d2e6ff")
+		Session.Calendar.DROUGHT: _weather_color = Color("ffe3be")
+		_: _weather_color = Color.WHITE
 	$Gate/Hold.visible = session.gate == &"hold"
 	$Gate/Drain.visible = session.gate == &"drain"
 	$Plots/Bank.visible = session.gate == &"hold" and session.nearest_field() != Map.BANK
@@ -164,10 +201,14 @@ func refresh() -> void:
 		_sync_trees()
 		_sync_plots()
 		sync_grass(session.last_utc)
+	_update_light()
+	_crops.clear()
 	for p in _views:
 		var view := _views[p]
 		var plot := board.plots[p]
 		view.refresh(plot, session.day, session.gate, session.continuous)
+		if plot.crop != &"":
+			_crops.append(view.get_node("Crop"))
 		view.get_node("Duckweed").visible = session.weed.occupies(p)
 		if plot.ripe_at > 0:
 			_timed.append(p)

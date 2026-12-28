@@ -8,6 +8,8 @@ const DIRECTIONS := {
 @onready var body: AnimatedSprite2D = $Body
 @onready var hat_y: float = $Hat.position.y
 @onready var scarf_y: float = $Scarf.position.y
+@onready var hat_x: float = $Hat.position.x
+@onready var scarf_x: float = $Scarf.position.x
 
 @onready var actions: AnimationPlayer = $Actions
 var action: StringName = &""
@@ -73,6 +75,8 @@ func stop_action() -> void:
 	actions.play(&"RESET")
 	actions.advance(0.0)
 	actions.stop()
+	_lean(0.0)
+	_scatter(0.0)
 	elapsed = 0.0
 	action = &""
 	_equip()
@@ -90,9 +94,36 @@ func advance_action(delta: float) -> StringName:
 		if before < at and elapsed >= at:
 			hit = action
 	actions.advance(delta)
+	if clip.has_marker(&"contact"):
+		# Dùng nhịp cúi người trên timeline để lấy đà rồi dồn trọng tâm.
+		_lean(body.position.y + 8.0)
+		var contact := clip.get_marker_time(&"contact")
+		if elapsed >= contact:
+			_scatter(clampf((elapsed - contact) / (clip.length - contact), 0.0, 1.0))
 	if elapsed >= clip.length:
 		stop_action()
 	return hit
+
+func _lean(amount: float) -> void:
+	var reach := _direction.x * amount
+	body.skew = reach / 24.0
+	body.position.x = reach
+	$Hat.position.x = hat_x + reach
+	$Scarf.position.x = scarf_x + reach * 0.4
+	$Hat.rotation = reach * 0.025
+
+func _scatter(progress: float) -> void:
+	var spread := 1.0 - (1.0 - progress) ** 2
+	var fade := 1.0 - smoothstep(0.58, 1.0, progress)
+	if action == &"water":
+		for drops in $Impact/Drops.get_children():
+			drops.scale = Vector2(0.55 + spread * 0.65, 1.0 - spread * 0.38) if progress > 0 else Vector2.ONE
+		$Impact/Drops.modulate.a = fade
+	elif action in [&"hoe", &"rake", &"fill", &"chop"]:
+		var wood := action == &"chop"
+		$Impact/Soil.scale = Vector2(0.4 + spread, 0.6 if wood else 1.0) if progress > 0 else Vector2.ONE
+		$Impact/Soil.modulate.a = fade
+		$Impact/Soil.rotation = _direction.x * spread * 0.55 if wood else 0.0
 
 func rod_tip() -> Vector2:
 	return $Grip/Swing/Rod/Tip.global_position

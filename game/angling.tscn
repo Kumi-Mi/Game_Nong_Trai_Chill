@@ -17,6 +17,13 @@ texture = ExtResource("2_n6bc5")
 region_enabled = true
 region_rect = Rect2(147, 2, 15, 6)
 
+[node name="Ripple" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(-10, 0, -8, -2, -4, -3, 4, -3, 8, -2, 10, 0, 8, 2, 4, 3, -4, 3, -8, 2)
+closed = true
+width = 1.0
+default_color = Color(0.82, 0.98, 1, 0.85)
+
 [node name="Float" type="Node2D" parent="." unique_id=1067595991]
 position = Vector2(46, 16)
 
