@@ -37,7 +37,8 @@ func refresh() -> void:
 		clock.get_node("Weather").text = s.weather
 		clock.get_node("Elapsed").size.x = floorf(clock.get_node("Track").size.x * (s.minute_of_day - 360) / 960.0)
 		$HUD/Title/Name.text = "Thử · " + farm.TRIAL_NAMES[farm.trial_row] if farm.in_trial else _title
-		$HUD/Tool/Name.text = "Cào đất" if farm.tool == 3 else ("Tay không" if farm.tool < 0 else s.TOOLS[farm.tool])
+		$HUD/Tool/Name.text = ["Tay không","Cuốc","Bình tưới","Cần tre","Cào đất","Rìu"][farm.tool + 1]
+		$HUD/Tool/Axe.visible = farm.tool == 4
 		$HUD/Tool/Rake.visible = farm.tool == 3
 		$HUD/Tool/Hand.visible = farm.tool < 0
 		$HUD/Tool/Hoe.visible = farm.tool == 0
@@ -80,16 +81,25 @@ func _draw() -> void:
 	elif line == null and farm.aiming_outside() and farm.at_field_bank():
 		if farm.session.can_fish(farm.cell, farm.facing):
 			draw_rect(Rect2(Vector2(farm.session.nearest_field() * 16), Vector2(16,16)), GOLD, false, 1.5)
-	elif line == null and (farm.target() != "" or (farm.tool == 3 and farm.aiming_outside())):
+	elif line == null and (farm.target() != "" or (farm.aiming_outside() and (farm.tool in [3,4] or _tree_aim()))):
 		var p: Vector2i = farm.cell + farm.facing
 		var rect := Rect2(Vector2(p*16), Vector2(16,16))
 		draw_rect(rect.grow(1), INK, false, 1)
-		draw_rect(rect, Color("f07856") if farm.tool == 3 and farm.rake_hint() != "" else GOLD, false, 1.5)
+		var blocked: bool = farm.tool == 3 and farm.rake_hint() != ""
+		if farm.tool == 4:
+			blocked = not farm.board.trees.has(p) or not farm.board.trees[p].mature()
+		elif farm.tool < 0 and _tree_aim() and not farm.board.trees.has(p):
+			blocked = farm.session.tree_site(p) != ""
+		draw_rect(rect, Color("f07856") if blocked else GOLD, false, 1.5)
 		draw_rect(rect.grow(-1), Color("ffed811c"))
 		# Hai góc sáng vẫn thấy được khi vành nón che nửa ô phía trên.
 		for x in [0,12]:
 			draw_rect(Rect2(rect.position + Vector2(x,0),Vector2(4,2)),PAPER)
 			draw_rect(Rect2(rect.position + Vector2(x if x == 0 else 14,0),Vector2(2,4)),PAPER)
+
+func _tree_aim() -> bool:
+	var p: Vector2i = farm.cell + farm.facing
+	return farm.board.trees.has(p) or (farm.tool < 0 and farm.session.items.has(&"forest_seed") and not farm.board.targets.has(p))
 
 func _hints() -> void:
 	var name_here: String = farm.target()
@@ -98,6 +108,20 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Giường bên trái để ngủ   ·   Cửa phía dưới để ra sân"
 		return
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.board.trees.has(p) and farm.tool != 3:
+		var tree: Garden.ForestTree = farm.board.trees[p]
+		$HUD/Hints/Action.text = "5 + Space   Chặt" if tree.mature() else "Cây non"
+		$HUD/Hints/Detail.text = tree.detail()
+		return
+	if farm.tool == 4 and name_here == "":
+		$HUD/Hints/Action.text = "5   Rìu"
+		$HUD/Hints/Detail.text = "Tìm cây đai vàng phía đông bắc   ·   Space chặt"
+		return
+	if farm.tool < 0 and _tree_aim():
+		var why: String = farm.session.tree_site(p)
+		$HUD/Hints/Action.text = "E   Trồng cây" if why == "" else "Hạt rừng"
+		$HUD/Hints/Detail.text = "Dùng 1 hạt rừng   ·   Cây chặn lối khi trồng" if why == "" else why
+		return
 	if farm.tool == 3:
 		var reason: String = farm.rake_hint()
 		var existing: bool = farm.board.plots.has(p)
@@ -149,8 +173,10 @@ func _hints() -> void:
 		var place := ""
 		if farm.cell.y >= 16 and farm.cell.x in range(26,29):
 			place = "Bến thuyền · Chưa mở"
-		elif farm.cell.x == 5 or (farm.cell.y == 7 and farm.cell.x in range(25,30)):
+		elif farm.cell.x == 5:
 			place = "Rừng · Chưa khai thác"
+		elif farm.cell.y == 7 and farm.cell.x in range(25,30):
+			place = "5   Rìu chặt cây"
 		$HUD/Hints/Detail.text = "E   Xem      Space   Dụng cụ      " + (place if place != "" else "Esc   Dự báo")
 
 func _ripple(at: Vector2, phase: float) -> void:
@@ -214,9 +240,10 @@ func _dialog() -> Panel:
 	if farm.panel == "Giường":
 		_home($Dialogs/Home)
 		return $Dialogs/Home
-	if farm.panel == "Lấp luống?":
-		_select($Dialogs/Fill, int(farm.fill_selected))
-		return $Dialogs/Fill
+	if farm.CONFIRM_WORK.has(farm.panel):
+		var page: Panel = {&"fill": $Dialogs/Fill, &"plant_tree": $Dialogs/PlantTree, &"uproot": $Dialogs/Uproot}[farm.CONFIRM_WORK[farm.panel]]
+		_select(page, int(farm.work_selected))
+		return page
 	if farm.panel == farm.board.targets[Garden.GATE]:
 		_gate($Dialogs/Gate)
 		return $Dialogs/Gate
@@ -228,9 +255,9 @@ func _dialog() -> Panel:
 		return $Dialogs/Shop
 	if farm.panel == "Túi đồ":
 		$Dialogs/Bag/Right.text = "%d xu" % farm.session.coins
-		for i: int in farm.GOODS.size():
+		for i: int in farm.BAG_ITEMS.size():
 			var count: Label = $Dialogs/Bag.get_node("Row%d/Count" % i)
-			var stock: int = farm.session.items.get(farm.GOODS[i], 0)
+			var stock: int = farm.session.items.get(farm.BAG_ITEMS[i], 0)
 			count.text = "× %d" % stock
 			count.add_theme_color_override("font_color", LEAF if stock else Color("806f59"))
 		return $Dialogs/Bag

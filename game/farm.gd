@@ -12,6 +12,8 @@ const STEP := 0.25
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed"]
+const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
+const BAG_ITEMS := GOODS + FarmSession.FOREST_ITEMS
 const GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
 const NAMES := {
 	&"carrot": "Cà rốt", &"cabbage": "Bắp cải", &"perch": "Cá rô", &"crucian": "Cá diếc",
@@ -38,7 +40,7 @@ var save_message := ""
 var save_actions := ""
 var sleep_selected := false
 var hold_selected := false
-var fill_selected := false
+var work_selected := false
 var _grass_time := -1
 var _exit_warning := false
 var _to_menu := false
@@ -101,6 +103,7 @@ func _start_game(fresh: bool) -> void:
 		# Menu chưa nạp vườn cũ. Chỉ vào sân sau khi đã ghi vườn mới.
 		var now := int(utc_now.call())
 		var first := FarmSession.new(now, _rng.randi_range, true)
+		first.garden.use_land(board.land)
 		if not _store.commit(_store.snapshot(first, cell, facing, now)):
 			$StartMenu.show_error()
 			return
@@ -380,19 +383,34 @@ func _use_rake(p: Vector2i) -> void:
 		return
 	if board.plots.has(p):
 		panel = "Lấp luống?"
-		fill_selected = false
+		work_selected = false
 	else:
 		_start_work(&"rake")
 
-func _fill_input(event: InputEventKey) -> void:
+func _confirm_work_input(event: InputEventKey) -> void:
 	if event.is_action_pressed("walk_down"):
-		fill_selected = true
+		work_selected = true
 	elif event.is_action_pressed("walk_up"):
-		fill_selected = false
-	elif event.is_action_pressed("confirm") and fill_selected:
-		_start_work(&"fill")
+		work_selected = false
+	elif event.is_action_pressed("confirm") and work_selected:
+		_start_work(CONFIRM_WORK[panel])
 	elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
 		panel = ""
+
+func _tree_input(p: Vector2i) -> void:
+	work_selected = false
+	if board.trees.has(p):
+		if board.trees[p].mature():
+			notice = "Dùng 5 rồi Space để chặt"
+		else:
+			panel = "Nhổ cây non?"
+		return
+	notice = session.tree_site(p)
+	if notice == "":
+		if not board.keeps_access(cell,p):
+			notice = "Cây sẽ chắn lối   ·   Chọn ô khác"
+		else:
+			panel = "Trồng cây rừng?"
 
 func _notification(what: int) -> void:
 	match what:
@@ -442,8 +460,8 @@ func _input(event: InputEvent) -> void:
 		elif panel == "Giường":
 			_home_input(event)
 			_refresh()
-		elif panel == "Lấp luống?":
-			_fill_input(event)
+		elif CONFIRM_WORK.has(panel):
+			_confirm_work_input(event)
 			_refresh()
 		elif panel == board.targets[Garden.GATE]:
 			_gate_input(event)
@@ -496,6 +514,9 @@ func _input(event: InputEvent) -> void:
 	elif session.continuous and event.is_action_pressed("rake"):
 		tool = 3
 		notice = ""
+	elif session.continuous and event.is_action_pressed("axe"):
+		tool = 4
+		notice = ""
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
 		if $Interior.visible:
 			if event.is_action_pressed("interact"):
@@ -504,6 +525,14 @@ func _input(event: InputEvent) -> void:
 				elif target() == "Giường":
 					panel = "Giường"
 					sleep_selected = false
+		elif _remaining <= 0 and event.is_action_pressed("use_tool") and tool == 4:
+			var tree := board.trees.get(cell + facing) as Garden.ForestTree
+			if tree and tree.mature():
+				_start_work(&"chop")
+			else:
+				notice = "Cây non chưa cho gỗ" if tree else "Nhắm vào thân cây có đai vàng hoặc gốc"
+		elif _remaining <= 0 and tool < 0 and event.is_action_pressed("interact") and target() == "" and (board.trees.has(cell + facing) or session.items.has(&"forest_seed")):
+			_tree_input(cell + facing)
 		elif event.is_action_pressed("use_tool") and tool == 3 and _remaining <= 0:
 			_use_rake(cell + facing)
 		elif event.is_action_pressed("use_tool") and at_field_bank() and _remaining <= 0:
@@ -518,7 +547,7 @@ func _input(event: InputEvent) -> void:
 			elif plot and plot.covered:
 				notice = "Ô này đã phủ rơm"
 			else:
-				notice = "Tay không   ·   Chọn dụng cụ bằng phím 1–4" if session.continuous else "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
+				notice = "Tay không   ·   Chọn dụng cụ bằng phím 1–5" if session.continuous else "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
 		elif target() == board.targets[Garden.HOME]:
 			if event.is_action_pressed("interact"):
 				_show_room(true)
@@ -688,7 +717,7 @@ func _interact(p: Vector2i) -> void:
 		_start_work(&"harvest", board.plots[p].crop)
 
 func _working() -> bool:
-	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill"]
+	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill", &"chop", &"plant_tree", &"uproot"]
 
 func _stop_motion() -> void:
 	$Farmer.stop_action()
@@ -707,7 +736,19 @@ func _contact(name: StringName) -> void:
 		_work_soil(p)
 	else:
 		var before := _snapshot()
-		if name in [&"rake", &"fill"]:
+		if name == &"chop":
+			var result := session.chop(p)
+			if result != "" and _save(before):
+				notice = result
+				$Ground.refresh()
+				$Ground.strike(p)
+		elif name == &"plant_tree" and session.plant_tree(p,cell) and _save(before):
+			notice = "Đã trồng cây   ·   3 đêm hoặc 12 giờ nghỉ"
+			$Ground.refresh()
+		elif name == &"uproot" and session.uproot(p) and _save(before):
+			notice = "Đã nhổ cây non   ·   Nhận lại 1 hạt rừng"
+			$Ground.refresh()
+		elif name in [&"rake", &"fill"]:
 			var fill := name == &"fill"
 			if session.reshape(p, fill, int(utc_now.call())) and _save(before):
 				notice = "Đã lấp luống" if fill else "Luống mới   ·   1 rồi Space để cuốc"

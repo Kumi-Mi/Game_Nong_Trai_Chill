@@ -29,17 +29,18 @@ func pose(direction: Vector2i, walking: bool, tool: int) -> void:
 		_accessories()
 
 func _equip() -> void:
-	var picking := action in [&"sow", &"harvest", &"cover"]
+	var picking := action in [&"sow", &"harvest", &"cover", &"plant_tree", &"uproot"]
 	$Grip.visible = _held_tool >= 0 or picking
 	$Grip/Swing/Hoe.visible = _held_tool == 0 and not picking
 	$Grip/Swing/Water.visible = _held_tool == 1 and not picking
 	$Grip/Swing/Rod.visible = _held_tool == 2 and not picking
 	$Grip/Swing/Rake.visible = _held_tool == 3 and not picking
+	$Grip/Swing/Axe.visible = _held_tool == 4 and not picking
 	var left := _direction == Vector2i.LEFT
 	$Grip.position = Vector2(2 if left else 13, 4 if _direction == Vector2i.UP else 7)
 	$Grip.scale.x = -1 if left else 1
 	$Grip.rotation = 0.0
-	if action in [&"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill"]:
+	if picking or action in [&"hoe", &"water", &"rake", &"fill", &"chop"]:
 		$Grip.rotation = _direction.y * 1.38
 		if _direction.y != 0:
 			$Grip.position.x = 10

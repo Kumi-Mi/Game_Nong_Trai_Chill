@@ -39,6 +39,14 @@ func _init(directory: String, world: String = Data.WORLD, land: Garden.Land = nu
 		data = prior
 	else:
 		mode = &"damaged"
+	# Kiểm tra lối đi một lần khi mở vườn đã lưu, kể cả sau khi chỉnh bản đồ.
+	if _land and _world == Data.P1A and not data.is_empty():
+		var probe := Session.new(0, func(low: int, _high: int) -> int: return low, true)
+		probe.garden.use_land(_land)
+		Data.apply(data,probe)
+		if not probe.garden.keeps_access(Data.point(data.cell)):
+			mode = &"blocked"
+			map_error = "Cây hoặc vật cản chắn lối. Kiểm tra bản đồ."
 
 ## Khi bản đồ thay đổi, không coi tệp bị xung đột là hỏng rồi đề nghị ghi đè.
 func _conflicts(record: Dictionary) -> bool:
@@ -48,7 +56,7 @@ func _conflicts(record: Dictionary) -> bool:
 	if not _land.can_walk(p, Garden.PIER.has_point(p)):
 		map_error = "Ô đã lưu %s bị chặn. Esc để thoát." % p
 		return true
-	for key in ["plots", "regrowing"]:
+	for key in ["plots", "regrowing", "trees"]:
 		if record.get(key) is Array:
 			for row: Variant in record[key]:
 				if row is Dictionary and Data.is_pair(row.get("cell")):

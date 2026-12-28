@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://doyrgrcjwwxtq"]
+
+[ext_resource type="Script" uid="uid://mrbsp24dqmg6" path="res://forest_tree.gd" id="1_ikyyc"]
+[ext_resource type="Texture2D" uid="uid://dmsq2q8ng2q3l" path="res://art/props.png" id="2_6akpy"]
+[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_x5ci0"]
+[ext_resource type="Texture2D" uid="uid://kbq3c77caqnh" path="res://art/forest.svg" id="4_p0dob"]
+
+[sub_resource type="Animation" id="Animation_bg7e5"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crown:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crown:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vr0jr"]
+length = 0.38
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crown:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.32, 0.38),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.06, 1.16, 1.38]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.38),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xqx0o"]
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crown:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.13, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.095, -0.07, 0.03, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crown:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jd60l"]
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crown:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.3, 3.2, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.033, -0.027, 0.017, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crown:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crown:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2vlha"]
+_data = {
+&"RESET": SubResource("Animation_bg7e5"),
+&"fall": SubResource("Animation_vr0jr"),
+&"hit": SubResource("Animation_xqx0o"),
+&"sway": SubResource("Animation_jd60l")
+}
+
+[node name="ForestTree" type="Node2D" unique_id=1948967098]
+script = ExtResource("1_ikyyc")
+
+[node name="Crown" type="Sprite2D" parent="." unique_id=13776140]
+position = Vector2(8, 14)
+texture = ExtResource("2_6akpy")
+centered = false
+offset = Vector2(-16, -46)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Crown" unique_id=1825016308]
+show_behind_parent = true
+position = Vector2(-11, -5)
+texture = ExtResource("3_x5ci0")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 100, 26, 5)
+
+[node name="Stump" type="Sprite2D" parent="." unique_id=1401673931]
+visible = false
+texture = ExtResource("4_p0dob")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Sprout" type="Sprite2D" parent="." unique_id=1103202387]
+visible = false
+texture = ExtResource("4_p0dob")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 16, 16)
+
+[node name="Band" type="Sprite2D" parent="." unique_id=967401617]
+texture = ExtResource("4_p0dob")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="Motion" type="AnimationPlayer" parent="." unique_id=436798760]
+callback_mode_process = 2
+libraries/ = SubResource("AnimationLibrary_2vlha")

@@ -8,7 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://ds0myf2twy6c0" path="res://art/farmer.png" id="6_2o6r5"]
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="7_70uel"]
 [ext_resource type="PackedScene" path="res://plot.tscn" id="8_ioo17"]
-[ext_resource type="Texture2D" path="res://art/land_marks.svg" id="9_wse8f"]
+[ext_resource type="Texture2D" uid="uid://d102wg3fus3vp" path="res://art/land_marks.svg" id="9_wse8f"]
+[ext_resource type="PackedScene" uid="uid://doyrgrcjwwxtq" path="res://forest_tree.tscn" id="10_wse8f"]
 
 [sub_resource type="Animation" id="Animation_2u3nc"]
 tracks/0/type = "value"
@@ -1283,150 +1284,6 @@ tracks/105/keys = {
 "update": 0,
 "values": [0.0]
 }
-tracks/106/type = "value"
-tracks/106/imported = false
-tracks/106/enabled = true
-tracks/106/path = NodePath("Trees/Tree094:skew")
-tracks/106/interp = 1
-tracks/106/loop_wrap = true
-tracks/106/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/107/type = "value"
-tracks/107/imported = false
-tracks/107/enabled = true
-tracks/107/path = NodePath("Trees/Tree095:skew")
-tracks/107/interp = 1
-tracks/107/loop_wrap = true
-tracks/107/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/108/type = "value"
-tracks/108/imported = false
-tracks/108/enabled = true
-tracks/108/path = NodePath("Trees/Tree096:skew")
-tracks/108/interp = 1
-tracks/108/loop_wrap = true
-tracks/108/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/109/type = "value"
-tracks/109/imported = false
-tracks/109/enabled = true
-tracks/109/path = NodePath("Trees/Tree097:skew")
-tracks/109/interp = 1
-tracks/109/loop_wrap = true
-tracks/109/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/110/type = "value"
-tracks/110/imported = false
-tracks/110/enabled = true
-tracks/110/path = NodePath("Trees/Tree098:skew")
-tracks/110/interp = 1
-tracks/110/loop_wrap = true
-tracks/110/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/111/type = "value"
-tracks/111/imported = false
-tracks/111/enabled = true
-tracks/111/path = NodePath("Trees/Tree099:skew")
-tracks/111/interp = 1
-tracks/111/loop_wrap = true
-tracks/111/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/112/type = "value"
-tracks/112/imported = false
-tracks/112/enabled = true
-tracks/112/path = NodePath("Trees/Tree100:skew")
-tracks/112/interp = 1
-tracks/112/loop_wrap = true
-tracks/112/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/113/type = "value"
-tracks/113/imported = false
-tracks/113/enabled = true
-tracks/113/path = NodePath("Trees/Tree101:skew")
-tracks/113/interp = 1
-tracks/113/loop_wrap = true
-tracks/113/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/114/type = "value"
-tracks/114/imported = false
-tracks/114/enabled = true
-tracks/114/path = NodePath("Trees/Tree102:skew")
-tracks/114/interp = 1
-tracks/114/loop_wrap = true
-tracks/114/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/115/type = "value"
-tracks/115/imported = false
-tracks/115/enabled = true
-tracks/115/path = NodePath("Trees/Tree103:skew")
-tracks/115/interp = 1
-tracks/115/loop_wrap = true
-tracks/115/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/116/type = "value"
-tracks/116/imported = false
-tracks/116/enabled = true
-tracks/116/path = NodePath("Trees/Tree104:skew")
-tracks/116/interp = 1
-tracks/116/loop_wrap = true
-tracks/116/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/117/type = "value"
-tracks/117/imported = false
-tracks/117/enabled = true
-tracks/117/path = NodePath("Trees/Tree105:skew")
-tracks/117/interp = 1
-tracks/117/loop_wrap = true
-tracks/117/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
 
 [sub_resource type="Animation" id="Animation_udxuc"]
 length = 6.0
@@ -1621,7 +1478,7 @@ tracks/15/keys = {
 "times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
+"values": [0.0, 0.025, -0.02, 0.018, -0.025, 0.0]
 }
 tracks/16/type = "value"
 tracks/16/imported = false
@@ -2702,150 +2559,6 @@ tracks/105/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
-}
-tracks/106/type = "value"
-tracks/106/imported = false
-tracks/106/enabled = true
-tracks/106/path = NodePath("Trees/Tree094:skew")
-tracks/106/interp = 1
-tracks/106/loop_wrap = true
-tracks/106/keys = {
-"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
-}
-tracks/107/type = "value"
-tracks/107/imported = false
-tracks/107/enabled = true
-tracks/107/path = NodePath("Trees/Tree095:skew")
-tracks/107/interp = 1
-tracks/107/loop_wrap = true
-tracks/107/keys = {
-"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
-}
-tracks/108/type = "value"
-tracks/108/imported = false
-tracks/108/enabled = true
-tracks/108/path = NodePath("Trees/Tree096:skew")
-tracks/108/interp = 1
-tracks/108/loop_wrap = true
-tracks/108/keys = {
-"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
-}
-tracks/109/type = "value"
-tracks/109/imported = false
-tracks/109/enabled = true
-tracks/109/path = NodePath("Trees/Tree097:skew")
-tracks/109/interp = 1
-tracks/109/loop_wrap = true
-tracks/109/keys = {
-"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
-}
-tracks/110/type = "value"
-tracks/110/imported = false
-tracks/110/enabled = true
-tracks/110/path = NodePath("Trees/Tree098:skew")
-tracks/110/interp = 1
-tracks/110/loop_wrap = true
-tracks/110/keys = {
-"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
-}
-tracks/111/type = "value"
-tracks/111/imported = false
-tracks/111/enabled = true
-tracks/111/path = NodePath("Trees/Tree099:skew")
-tracks/111/interp = 1
-tracks/111/loop_wrap = true
-tracks/111/keys = {
-"times": PackedFloat32Array(0, 0.15, 1.55, 2.75, 4.45, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
-}
-tracks/112/type = "value"
-tracks/112/imported = false
-tracks/112/enabled = true
-tracks/112/path = NodePath("Trees/Tree100:skew")
-tracks/112/interp = 1
-tracks/112/loop_wrap = true
-tracks/112/keys = {
-"times": PackedFloat32Array(0, 0.37, 1.77, 2.97, 4.67, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
-}
-tracks/113/type = "value"
-tracks/113/imported = false
-tracks/113/enabled = true
-tracks/113/path = NodePath("Trees/Tree101:skew")
-tracks/113/interp = 1
-tracks/113/loop_wrap = true
-tracks/113/keys = {
-"times": PackedFloat32Array(0, 0.59, 1.99, 3.19, 4.89, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.019, -0.0152, 0.01368, -0.019, 0.0]
-}
-tracks/114/type = "value"
-tracks/114/imported = false
-tracks/114/enabled = true
-tracks/114/path = NodePath("Trees/Tree102:skew")
-tracks/114/interp = 1
-tracks/114/loop_wrap = true
-tracks/114/keys = {
-"times": PackedFloat32Array(0, 0.81, 2.21, 3.41, 5.11, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.022, -0.0176, 0.01584, -0.022, 0.0]
-}
-tracks/115/type = "value"
-tracks/115/imported = false
-tracks/115/enabled = true
-tracks/115/path = NodePath("Trees/Tree103:skew")
-tracks/115/interp = 1
-tracks/115/loop_wrap = true
-tracks/115/keys = {
-"times": PackedFloat32Array(0, 1.03, 2.43, 3.63, 5.33, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.025, -0.020000000000000004, 0.018, -0.025, 0.0]
-}
-tracks/116/type = "value"
-tracks/116/imported = false
-tracks/116/enabled = true
-tracks/116/path = NodePath("Trees/Tree104:skew")
-tracks/116/interp = 1
-tracks/116/loop_wrap = true
-tracks/116/keys = {
-"times": PackedFloat32Array(0, 1.25, 2.65, 3.85, 5.55, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.028, -0.022400000000000003, 0.02016, -0.028, 0.0]
-}
-tracks/117/type = "value"
-tracks/117/imported = false
-tracks/117/enabled = true
-tracks/117/path = NodePath("Trees/Tree105:skew")
-tracks/117/interp = 1
-tracks/117/loop_wrap = true
-tracks/117/keys = {
-"times": PackedFloat32Array(0, 1.47, 2.87, 4.07, 5.77, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.031, -0.024800000000000003, 0.02232, -0.031, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ikiii"]
@@ -5530,198 +5243,6 @@ centered = false
 region_enabled = true
 region_rect = Rect2(21, 100, 26, 5)
 
-[node name="Tree094" type="Sprite2D" parent="Trees" unique_id=1692397133]
-position = Vector2(397, 61)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree094" unique_id=1932294300]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree095" type="Sprite2D" parent="Trees" unique_id=1585828382]
-position = Vector2(419, 60)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree095" unique_id=1897876549]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree096" type="Sprite2D" parent="Trees" unique_id=2026653352]
-position = Vector2(444, 62)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree096" unique_id=911598740]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree097" type="Sprite2D" parent="Trees" unique_id=402842897]
-position = Vector2(469, 63)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree097" unique_id=892165937]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree098" type="Sprite2D" parent="Trees" unique_id=1136253330]
-position = Vector2(400, 84)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(32, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree098" unique_id=1364189433]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree099" type="Sprite2D" parent="Trees" unique_id=318976499]
-position = Vector2(421, 85)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree099" unique_id=23139918]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree100" type="Sprite2D" parent="Trees" unique_id=243623841]
-position = Vector2(444, 87)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree100" unique_id=2012707451]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree101" type="Sprite2D" parent="Trees" unique_id=576286687]
-position = Vector2(466, 87)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree101" unique_id=1811294670]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree102" type="Sprite2D" parent="Trees" unique_id=2095059434]
-position = Vector2(396, 110)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(32, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree102" unique_id=1156379150]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree103" type="Sprite2D" parent="Trees" unique_id=410513489]
-position = Vector2(421, 107)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree103" unique_id=1007894266]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree104" type="Sprite2D" parent="Trees" unique_id=1892997270]
-position = Vector2(444, 108)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree104" unique_id=928980599]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
-[node name="Tree105" type="Sprite2D" parent="Trees" unique_id=1110930307]
-position = Vector2(469, 110)
-texture = ExtResource("4_ic0uy")
-centered = false
-offset = Vector2(0, -46)
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
-
-[node name="Shadow" type="Sprite2D" parent="Trees/Tree105" unique_id=1324342577]
-show_behind_parent = true
-position = Vector2(5, -5)
-texture = ExtResource("3_wse8f")
-centered = false
-region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
-
 [node name="Flowers" type="Node2D" parent="." unique_id=1489568774]
 
 [node name="Plant" type="Sprite2D" parent="Flowers" unique_id=1630310168]
@@ -8121,12 +7642,29 @@ tile_map_data = PackedByteArray("AAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAA
 tile_set = SubResource("TileSet_k3n1d")
 
 [node name="Obstacles" type="TileMapLayer" parent="Rules" unique_id=2129219519]
-tile_map_data = PackedByteArray("AAAFAAMAAAACAAAAAAAGAAMAAAACAAAAAAAHAAMAAAACAAAAAAAIAAMAAAACAAAAAAAJAAMAAAACAAAAAAAKAAMAAAACAAAAAAALAAMAAAACAAAAAAAZAAMAAAACAAAAAAAaAAMAAAACAAAAAAAbAAMAAAACAAAAAAAcAAMAAAACAAAAAAAdAAMAAAACAAAAAAAFAAQAAAACAAAAAAAGAAQAAAACAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAZAAQAAAACAAAAAAAaAAQAAAACAAAAAAAbAAQAAAACAAAAAAAcAAQAAAACAAAAAAAdAAQAAAACAAAAAAAFAAUAAAACAAAAAAAGAAUAAAACAAAAAAAHAAUAAAACAAAAAAAIAAUAAAACAAAAAAAJAAUAAAACAAAAAAAKAAUAAAACAAAAAAALAAUAAAACAAAAAAAZAAUAAAACAAAAAAAaAAUAAAACAAAAAAAbAAUAAAACAAAAAAAcAAUAAAACAAAAAAAdAAUAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAACAAAAAAAHAAYAAAACAAAAAAAIAAYAAAACAAAAAAAJAAYAAAACAAAAAAAKAAYAAAACAAAAAAALAAYAAAACAAAAAAAPAAYAAAACAAAAAAAQAAYAAAACAAAAAAARAAYAAAACAAAAAAASAAYAAAACAAAAAAATAAYAAAACAAAAAAAUAAYAAAACAAAAAAAVAAYAAAACAAAAAAAWAAYAAAACAAAAAAAXAAYAAAACAAAAAAAYAAYAAAACAAAAAAAZAAYAAAACAAAAAAAaAAYAAAACAAAAAAAbAAYAAAACAAAAAAAcAAYAAAACAAAAAAAdAAYAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAcAAAACAAAAAAAFAAoAAAACAAAAAAAGAAoAAAACAAAAAAAHAAoAAAACAAAAAAAIAAoAAAACAAAAAAAJAAoAAAACAAAAAAAFAAsAAAACAAAAAAAGAAsAAAACAAAAAAAHAAsAAAACAAAAAAAIAAsAAAACAAAAAAAJAAsAAAACAAAAAAAFAAwAAAACAAAAAAAGAAwAAAACAAAAAAAHAAwAAAACAAAAAAAIAAwAAAACAAAAAAAJAAwAAAACAAAAAAAfAA0AAAACAAAAAAAPABAAAAACAAAAAAAQABAAAAACAAAAAAARABAAAAACAAAAAAASABAAAAACAAAAAAATABAAAAACAAAAAAAUABAAAAACAAAAAAAVABAAAAACAAAAAAAWABAAAAACAAAAAAAXABAAAAACAAAAAAAYABAAAAACAAAAAAA=")
+tile_map_data = PackedByteArray("AAAFAAMAAAACAAAAAAAGAAMAAAACAAAAAAAHAAMAAAACAAAAAAAIAAMAAAACAAAAAAAJAAMAAAACAAAAAAAKAAMAAAACAAAAAAALAAMAAAACAAAAAAAZAAMA//////////8aAAMA//////////8bAAMA//////////8cAAMA//////////8dAAMA//////////8FAAQAAAACAAAAAAAGAAQAAAACAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAZAAQA//////////8aAAQA//////////8bAAQA//////////8cAAQA//////////8dAAQA//////////8FAAUAAAACAAAAAAAGAAUAAAACAAAAAAAHAAUAAAACAAAAAAAIAAUAAAACAAAAAAAJAAUAAAACAAAAAAAKAAUAAAACAAAAAAALAAUAAAACAAAAAAAZAAUA//////////8aAAUA//////////8bAAUA//////////8cAAUA//////////8dAAUA//////////8FAAYAAAACAAAAAAAGAAYAAAACAAAAAAAHAAYAAAACAAAAAAAIAAYAAAACAAAAAAAJAAYAAAACAAAAAAAKAAYAAAACAAAAAAALAAYAAAACAAAAAAAPAAYAAAACAAAAAAAQAAYAAAACAAAAAAARAAYAAAACAAAAAAASAAYAAAACAAAAAAATAAYAAAACAAAAAAAUAAYAAAACAAAAAAAVAAYAAAACAAAAAAAWAAYAAAACAAAAAAAXAAYAAAACAAAAAAAYAAYAAAACAAAAAAAZAAYA//////////8aAAYA//////////8bAAYA//////////8cAAYA//////////8dAAYA//////////8FAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAcAAAACAAAAAAAFAAoAAAACAAAAAAAGAAoAAAACAAAAAAAHAAoAAAACAAAAAAAIAAoAAAACAAAAAAAJAAoAAAACAAAAAAAFAAsAAAACAAAAAAAGAAsAAAACAAAAAAAHAAsAAAACAAAAAAAIAAsAAAACAAAAAAAJAAsAAAACAAAAAAAFAAwAAAACAAAAAAAGAAwAAAACAAAAAAAHAAwAAAACAAAAAAAIAAwAAAACAAAAAAAJAAwAAAACAAAAAAAfAA0AAAACAAAAAAAPABAAAAACAAAAAAAQABAAAAACAAAAAAARABAAAAACAAAAAAASABAAAAACAAAAAAATABAAAAACAAAAAAAUABAAAAACAAAAAAAVABAAAAACAAAAAAAWABAAAAACAAAAAAAXABAAAAACAAAAAAAYABAAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_k3n1d")
 
 [node name="Protected" type="TileMapLayer" parent="Rules" unique_id=461158183]
 tile_map_data = PackedByteArray("AAAIAAgAAAADAAAAAAAHAA0AAAADAAAAAAAeAA0AAAADAAAAAAATAA0AAAADAAAAAAAKABEAAAADAAAAAAAbABEAAAADAAAAAAAKABIAAAADAAAAAAALABIAAAADAAAAAAALABMAAAADAAAAAAA=")
 tile_set = SubResource("TileSet_k3n1d")
+
+[node name="Forest" type="Node2D" parent="." unique_id=1704854093]
+
+[node name="Oak_25_4" parent="Forest" unique_id=1948967098 instance=ExtResource("10_wse8f")]
+position = Vector2(400, 64)
+
+[node name="Oak_27_4" parent="Forest" unique_id=653934120 instance=ExtResource("10_wse8f")]
+position = Vector2(432, 64)
+
+[node name="Oak_29_4" parent="Forest" unique_id=1384038331 instance=ExtResource("10_wse8f")]
+position = Vector2(464, 64)
+
+[node name="Oak_26_6" parent="Forest" unique_id=1297456183 instance=ExtResource("10_wse8f")]
+position = Vector2(416, 96)
+
+[node name="Oak_28_6" parent="Forest" unique_id=1562603228 instance=ExtResource("10_wse8f")]
+position = Vector2(448, 96)
 
 [editable path="Plots/Plot_16_8"]
 [editable path="Plots/Plot_17_8"]

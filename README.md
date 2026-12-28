@@ -2,11 +2,11 @@
 
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 
-Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-06 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
+Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-07 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
 
-**Chơi bản Windows P1a-06** · Giải nén gói cục bộ `build/P1a-06/NongTraiChill-P1a-06-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
+**Chơi bản Windows P1a-07** · Giải nén gói cục bộ `build/P1a-07/NongTraiChill-P1a-07-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
 
-**Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn nằm ở `user://farm-p1a`. P1a-06 đọc v5, v6, v7 và ghi v8 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-05, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v8. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
+**Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn nằm ở `user://farm-p1a`. P1a-07 đọc v5–v8 và ghi v9 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-06, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v9. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
 
 ## Chạy từ mã nguồn
 
@@ -20,7 +20,7 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-06 chơi
 
 7. Sáng ngày 2, theo đường ngang giữa vườn sang phải rồi rẽ xuống cống gỗ. Quay về phía cống, nhấn E, dùng ↑/↓ để chọn. Enter chốt một lần. E hoặc Esc để sau. Xem [cống và dấu trạng thái đất](P0-09.md).
 
-8. Đóng game để nghỉ. Cây lớn một bước mỗi 4 giờ thực, tối đa 8 giờ chung mỗi ngày game. Nếu bãi thấp có thể chín trong lúc vắng và chưa chọn nước, game cảnh báo trước khi thoát. Enter lưu và thoát, Esc quay lại. Xem [giờ nghỉ và tự xả](P0-10.md).
+8. Đóng game để nghỉ. Rau lớn một bước mỗi 4 giờ thực, tối đa 8 giờ chung mỗi ngày game. Nếu bãi thấp có thể chín trong lúc vắng và chưa chọn nước, game cảnh báo trước khi thoát. Enter lưu và thoát, Esc quay lại. Xem [giờ nghỉ và tự xả](P0-10.md).
 
 9. Chọn 3 khi đứng sát bờ đông, bờ nam hoặc trên cầu tre. Nhấp chuột trái vào nước để ném theo hướng đó, tối đa 6 ô. Ở điểm câu cũ có thể dùng Space. Chờ qua các nhịp nhấp mồi, thấy **Cá cắn!** thì nhấn chuột trái hoặc Space trong 1,5 giây. Esc thu cần, Tab dừng để xem túi. Lượt hướng dẫn chỉ có ở cầu tre.
 
@@ -32,9 +32,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-06 chơi
 
 13. Chọn **4** và hướng về cỏ. Viền vàng cho phép **Space** mở luống, viền đỏ kèm lý do. Cuốc trước khi gieo. **4 rồi Space** trên luống trống chưa ngập sẽ hỏi trước khi lấp. Mặc định Hủy, nhấn S rồi Enter để lấp. Hướng cào vào ô vừa lấp để xem thời gian còn lại. Cỏ hồi sau 120 giây thực kể cả khi đóng game.
 
-Game tự lưu sau khi cào, lấp, cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
+14. **Rừng đông bắc** có 5 cây đai vàng phía trên cống. Chọn **5**, nhấn Space từng nhát. Nhát 3 nhận 3 gỗ và 1 hạt, nhát 4 dọn gốc. Chọn **0** rồi nhấn **E** vào ô cỏ để trồng hoặc cây non để nhổ lấy lại hạt. Nhấn S và Enter để xác nhận. Cây trưởng thành sau 3 đêm hoặc 12 giờ nghỉ, có thể cộng dồn. Gỗ và hạt rừng chỉ có trong túi, chưa giao dịch ở sạp.
 
-## Kiểm tra P1a-06 và hồi quy P0
+Game tự lưu sau mỗi nhát rìu, trồng hoặc nhổ cây rừng, cào, lấp, cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
+
+## Kiểm tra P1a-07 và hồi quy P0
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -58,9 +60,10 @@ godot --headless --path game --script res://tests/p1a.gd
 godot --headless --path game --script res://tests/weather.gd
 godot --headless --path game --script res://tests/land.gd
 godot --headless --path game --script res://tests/rake.gd
+godot --headless --path game --script res://tests/forest.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 18 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 19 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 

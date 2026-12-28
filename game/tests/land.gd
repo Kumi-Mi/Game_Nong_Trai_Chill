@@ -90,7 +90,7 @@ func _layout() -> void:
 			if not reached.has(next) and scene.board.can_walk(next):
 				reached[next] = true
 				pending.append(next)
-	check(reached.size() == 317, "317 ô đi được, thực tế %d" % reached.size())
+	check(reached.size() == 332, "317 ô cũ và 15 lối trong rừng, thực tế %d" % reached.size())
 	var low := 0
 	for p: Vector2i in scene.board.plots:
 		var view: Sprite2D = scene.get_node("Ground/Plots/Plot_%d_%d" % [p.x,p.y])
@@ -141,8 +141,9 @@ func _walk() -> void:
 	scene._physics_process(0.6)
 	check(scene.board.plots[NEXT + Vector2i.DOWN].tilled and not scene.board.plots[NEXT].tilled, "Cuốc ô bên cạnh")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(temp.get_current_dir().path_join("farm.json")))
-	check(saved.version == 8 and Data.valid(saved, Data.P1A), "Bản lưu trên luống hợp lệ")
+	check(saved.version == 9 and Data.valid(saved, Data.P1A, scene.board.land), "Bản lưu trên luống hợp lệ")
 	saved.version = 6
+	saved.erase("trees")
 	saved.erase("layout_id")
 	saved.erase("regrowing")
 	check(not Data.valid(saved, Data.P1A), "V6 vẫn kiểm tra theo luật cũ")

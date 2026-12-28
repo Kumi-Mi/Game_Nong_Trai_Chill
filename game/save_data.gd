@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 8
+const P1A_VERSION := 9
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -34,6 +34,10 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 	}
 	if s.continuous:
 		snapshot.layout_id = Garden.Land.ID
+		snapshot.trees = []
+		for p in s.garden.trees:
+			var tree := s.garden.trees[p]
+			snapshot.trees.append({"cell": [p.x,p.y], "age": tree.age, "hits": tree.hits})
 		snapshot.regrowing = []
 		for p in s.garden.regrowing:
 			snapshot.regrowing.append({"cell": [p.x, p.y], "until": s.garden.regrowing[p]})
@@ -66,6 +70,12 @@ static func apply(data: Dictionary, s: Session) -> void:
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
 	if data.world == P1A:
+		if data.version < 9:
+			s.garden.start_forest()
+		else:
+			s.garden.trees.clear()
+			for row: Dictionary in data.trees:
+				s.garden.trees[point(row.cell)] = Garden.ForestTree.new(int(row.age), int(row.hits))
 		for p: Vector2i in s.garden.plots.keys():
 			s.garden.remove_plot(p)
 		s.garden.regrowing.clear()
@@ -154,7 +164,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	if not _integer(d.get("coins"), 0, SAFE_INT) or not d.get("items") is Dictionary:
 		return false
 	for key: Variant in d.items:
-		if not Session.BUY.has(key) and not Session.SELL.has(key):
+		if not Session.BUY.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
@@ -163,6 +173,23 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array:
 		return false
 	var seen: Dictionary[Vector2i, bool] = {}
+	if d.version >= 9:
+		if not d.get("trees") is Array:
+			return false
+		for row: Variant in d.trees:
+			if not _claim(row,layout,seen) or point(row.cell) == point(d.cell):
+				return false
+			if not _integer(row.get("age"),0,Garden.ForestTree.MATURE):
+				return false
+			if not _integer(row.get("hits"),0, Garden.ForestTree.STUMP if row.age == Garden.ForestTree.MATURE else 0):
+				return false
+	elif d.has("trees"):
+		return false
+	elif land and world == P1A:
+		for p in land.starting_trees:
+			if p == point(d.cell):
+				return false
+			seen[p] = true
 	if d.version >= 8:
 		if not d.get("regrowing") is Array:
 			return false

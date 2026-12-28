@@ -6,6 +6,9 @@ const Land := preload("res://land.gd")
 const PlotView := preload("res://plot.gd")
 const PLOT := preload("res://plot.tscn")
 const GRASS := preload("res://regrowth.tscn")
+const TREE := preload("res://forest_tree.tscn")
+const TreeView := preload("res://forest_tree.gd")
+var _trees: Dictionary[Vector2i, TreeView] = {}
 var _grass: Dictionary[Vector2i, Sprite2D] = {}
 var _views: Dictionary[Vector2i, PlotView] = {}
 var _baskets: Array[AnimationPlayer] = []
@@ -27,6 +30,8 @@ func advance(delta: float) -> void:
 	swimming.advance(delta)
 	for pulse in _baskets:
 		pulse.advance(delta)
+	for p in _trees:
+		_trees[p].advance(delta)
 
 func lake_at(point: Vector2) -> bool:
 	var water: TileMapLayer = $Water
@@ -37,7 +42,15 @@ func bind(active: Session) -> void:
 	session = active
 	board = active.garden
 	if active.continuous:
-		board.use_land(Land.new($Rules/Elevation, $Rules/Obstacles, $Rules/Protected, $Terrain, $Water, $Paths))
+		var land := Land.new($Rules/Elevation, $Rules/Obstacles, $Rules/Protected, $Terrain, $Water, $Paths)
+		for view in $Forest.get_children():
+			var p := Vector2i(view.position / 16.0)
+			if not view is TreeView or view.position != Vector2(p * 16) or _trees.has(p) or board.plots.has(p) or land.restriction(p) != "":
+				map_error = "Kiểm tra cây rừng %s trong bản đồ." % p
+				continue
+			land.starting_trees.append(p)
+			_trees[p] = view
+		board.use_land(land)
 	for view in $Plots.get_children():
 		if view is PlotView:
 			var p := Vector2i(view.position / 16.0)
@@ -53,7 +66,26 @@ func bind(active: Session) -> void:
 				break
 		if not board.can_walk(Map.HOME + Vector2i.DOWN):
 			map_error = "Lối ra trước cửa (8, 8) bị chặn."
+		elif map_error == "" and not board.keeps_access(Map.HOME + Vector2i.DOWN):
+			map_error = "Bản đồ chặn lối đi. Kiểm tra cây và vật cản."
 	refresh()
+
+func _sync_trees() -> void:
+	for p: Vector2i in _trees.keys():
+		if not board.trees.has(p):
+			_trees[p].free()
+			_trees.erase(p)
+	for p in board.trees:
+		if not _trees.has(p):
+			var view := TREE.instantiate() as TreeView
+			view.position = p * 16
+			$Forest.add_child(view)
+			_trees[p] = view
+		_trees[p].refresh(board.trees[p])
+
+func strike(p: Vector2i) -> void:
+	if _trees.has(p):
+		_trees[p].strike()
 
 func sync_grass(now: int) -> void:
 	for p: Vector2i in _grass.keys():
@@ -99,6 +131,7 @@ func refresh() -> void:
 	$Plots/Bank.visible = session.gate == &"hold" and session.nearest_field() != Map.BANK
 	_baskets.clear()
 	if session.continuous and map_error == "":
+		_sync_trees()
 		_sync_plots()
 		sync_grass(session.last_utc)
 	for p in _views:

@@ -3,6 +3,8 @@ extends RefCounted
 const Garden := preload("res://garden.gd")
 const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
+const FOREST_ITEMS := [&"wood", &"forest_seed"]
+const WOOD_YIELD := 3
 const BUY := {&"carrot_seed": 8, &"cabbage_seed": 14}
 const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
 const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
@@ -108,6 +110,8 @@ func apply_rest(now: int) -> int:
 	if not playable or now <= last_utc:
 		return 0
 	var seconds := mini(now - last_utc, REST_LIMIT - offline_seconds_used)
+	for tree in garden.trees.values():
+		tree.grow(now - last_utc)
 	var threshold := drain_after()
 	if threshold > 0 and seconds >= threshold:
 		choose_gate(&"drain")
@@ -121,6 +125,8 @@ func apply_rest(now: int) -> int:
 func end_day(expected_day: int) -> bool:
 	if finished or day != expected_day or line != null:
 		return false
+	for tree in garden.trees.values():
+		tree.grow(Garden.ForestTree.DAY)
 	if raining and gate == &"":
 		gate = &"drain"
 		drain_reason = &"night"
@@ -168,9 +174,53 @@ func choose_gate(choice: StringName) -> bool:
 			plot.watered = gate == &"drain"
 	return true
 
+func chop(p: Vector2i) -> String:
+	var tree := garden.trees.get(p) as Garden.ForestTree
+	if not playable or not tree or not tree.mature():
+		return ""
+	if tree.hits == Garden.ForestTree.STUMP:
+		garden.trees.erase(p)
+		return "Đã dọn gốc   ·   4 rồi Space để cào"
+	if tree.hits + 1 == Garden.ForestTree.STUMP:
+		items[&"wood"] = items.get(&"wood",0) + WOOD_YIELD
+		items[&"forest_seed"] = items.get(&"forest_seed",0) + 1
+		tree.hits += 1
+		return "Nhận 3 gỗ và 1 hạt rừng   ·   Chặt thêm để dọn gốc"
+	tree.hits += 1
+	return "Đã chặt   ·   %d/3 nhát" % tree.hits
+
+func tree_site(p: Vector2i) -> String:
+	if not continuous or not playable or not garden.land or line != null:
+		return "Chưa thể trồng cây"
+	if garden.trees.has(p) or garden.plots.has(p) or garden.regrowing.has(p):
+		return "Cần ô cỏ trống đã mọc đủ"
+	if garden.land.restriction(p) != "":
+		return "Chừa đường, bờ câu và khoảng trống quanh vật cản"
+	if items.get(&"forest_seed",0) < 1:
+		return "Chưa có hạt rừng"
+	return ""
+
+func plant_tree(p: Vector2i, player: Vector2i) -> bool:
+	if p.distance_squared_to(player) != 1 or tree_site(p) != "" or not garden.keeps_access(player,p):
+		return false
+	garden.trees[p] = Garden.ForestTree.new()
+	items[&"forest_seed"] -= 1
+	if items[&"forest_seed"] == 0:
+		items.erase(&"forest_seed")
+	return true
+
+func uproot(p: Vector2i) -> bool:
+	if not playable or not garden.trees.has(p) or garden.trees[p].mature():
+		return false
+	garden.trees.erase(p)
+	items[&"forest_seed"] = items.get(&"forest_seed",0) + 1
+	return true
+
 func rake_reason(p: Vector2i, now: int) -> String:
 	if not continuous or not garden.land or not playable or line != null:
 		return "Chưa thể cào đất"
+	if garden.trees.has(p):
+		return "Dùng rìu dọn cây và gốc trước" if garden.trees[p].mature() else "Tay không rồi E để nhổ cây non"
 	if garden.plots.has(p):
 		var plot := garden.plots[p]
 		if plot.crop != &"":

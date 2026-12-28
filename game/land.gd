@@ -3,6 +3,7 @@ extends RefCounted
 const ID := "home-1"
 const HIGH := Vector2i(0, 0)
 const LOW := Vector2i(1, 0)
+var starting_trees: Array[Vector2i] = []
 
 var _heights: Dictionary[Vector2i, bool] = {}
 var _obstacles: Dictionary[Vector2i, bool] = {}

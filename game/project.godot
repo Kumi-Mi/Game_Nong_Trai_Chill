@@ -50,6 +50,10 @@ rake={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"keycode":52)]
 }
+axe={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":53)]
+}
 use_tool={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"keycode":32)]

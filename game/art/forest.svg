@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="16" shape-rendering="crispEdges">
+<!-- Rìu -->
+<path stroke="#583627" stroke-width="3" d="M1 15L13 3"/>
+<path stroke="#eba459" stroke-width="1.4" d="M1 15L13 3"/>
+<path fill="#253f43" d="M7 3h2V1h3v2h2v2h2v4h-2v2h-3V9h-1V7H8V5H7z"/>
+<path fill="#86a8a2" d="M8 3h3V2h1v2h2v2h1v3h-3V7h-2V5H8z"/>
+<path fill="#e4f2da" d="M11 7h2V6h2v2h-1v1h-2V8h-1z"/>
+<path fill="#ffcf65" d="M7 6h2v2H7z"/>
+<!-- Gỗ -->
+<g transform="translate(16)">
+<path fill="#633327" d="M1 8h2V6h3V4h3V2h5v2h1v7h-3v2H9v2H2v-2H1z"/>
+<path fill="#ab5c34" d="M3 8h2V6h3V4h3V3h2v2h1v5h-3v2H9v1H4z"/>
+<path fill="#e39652" d="M5 7h2V6h2V5h3v1h-2v2H7v1H5z"/>
+<path fill="#ffce7a" d="M2 9h5v1h1v3H7v1H3v-1H2z"/>
+<path fill="#bc6b3a" d="M4 10h2v1h1v1H5v1H4z"/>
+</g>
+<!-- Hạt rừng -->
+<g transform="translate(32)">
+<path fill="#673c28" d="M3 6h4V2h2v3h3v2h2v4h-2v2h-2v2H6v-2H4v-2H2V7h1z"/>
+<path fill="#d98d3b" d="M4 9h8v2h-2v2H6v-2H4z"/>
+<path fill="#ffe296" d="M5 9h2v3H5z"/>
+<path fill="#8c542d" d="M4 6h7v1h2v1H3V7h1z"/>
+<path fill="#4f8a45" d="M8 3h2V1h5v2h-2v2H9V4H8z"/>
+<path fill="#a4d356" d="M10 2h4v1h-4z"/>
+</g>
+<!-- Gốc -->
+<g transform="translate(48)">
+<path fill="#523727" d="M1 11h2V6h2V4h6v1h2v5h2v4H1z"/>
+<path fill="#905538" d="M2 12h2V7h8v4h2v2H2z"/>
+<path fill="#d88a4a" d="M5 8h2v4H5zM10 9h1v3h-1z"/>
+<path fill="#ffd277" d="M4 6h2V5h5v1h1v2H4z"/>
+<path fill="#b77343" d="M7 6h3v1H7z"/>
+</g>
+<!-- Cây non -->
+<g transform="translate(64)">
+<path fill="#573726" d="M4 13h3V5h2v8h3v2H4z"/>
+<path fill="#bf8144" d="M8 7h1v7H8z"/>
+<path fill="#28533a" d="M1 4h5v2h2v4H4V9H2V7H1zM8 8V4h2V2h5v4h-2v2z"/>
+<path fill="#78ac4c" d="M2 5h4v2h1v2H5V8H3V7H2zM9 7V5h2V3h3v2h-2v2z"/>
+<path fill="#cee37a" d="M2 5h3v1H2zM11 3h3v1h-3z"/>
+</g>
+<!-- Vạch đánh dấu thân cây khai thác -->
+<g transform="translate(80)">
+<path fill="#723723" d="M4 5h8v5H4z"/>
+<path fill="#ffbf48" d="M5 6h6v3H5z"/>
+<path fill="#fffaaf" d="M6 6h2v2H6z"/>
+</g>
+</svg>

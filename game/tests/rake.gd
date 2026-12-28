@@ -135,7 +135,7 @@ func _crop_and_fill() -> void:
 
 func _water() -> void:
 	var s: RefCounted = scene.session
-	for p in [Vector2i(14,7),Vector2i(15,7),Vector2i(19,13),Vector2i(19,11),Vector2i(10,18),Vector2i(31,17),Vector2i(26,4),Vector2i(8,7)]:
+	for p in [Vector2i(14,7),Vector2i(15,7),Vector2i(19,13),Vector2i(19,11),Vector2i(10,18),Vector2i(31,17),Vector2i(25,4),Vector2i(8,7)]:
 		check(not s.reshape(p, false, now), "Không cào %s" % p)
 	check(s.gate_preview().blocked == 12 and s.reshape(LOW, false, now) and s.gate_preview().blocked == 13, "12 thành 13")
 	check(s.reshape(OLD, true, now), "Lấp ô câu cũ trước khi chốt")
@@ -194,14 +194,16 @@ func _save_validation() -> void:
 	var full: Dictionary = scene._snapshot(now)
 	var size := JSON.stringify(full).to_utf8_buffer().size()
 	print("FULL plots=", full.plots.size(), " bytes=", size)
-	check(size < 1048576 and full.version == 8 and scene._save(), "Ghi vườn đầy")
+	check(size < 1048576 and full.version == 9 and scene._save(), "Ghi vườn đầy")
 	var land: RefCounted = s.garden.land
 	var legacy := full.duplicate(true)
 	legacy.version = 7
+	legacy.erase("trees")
 	legacy.erase("regrowing")
 	check(not Data.valid(legacy,Data.P1A,land), "v7 không cho luống động")
 	var old := Data.capture(scene.FarmSession.new(now, s.random_int, true), Vector2i(8,8), Vector2i.UP, now, 1)
 	old.version = 7
+	old.erase("trees")
 	old.erase("regrowing")
 	check(Data.valid(old,Data.P1A,land), "Đọc v7 cũ")
 	var grass := full.duplicate(true)

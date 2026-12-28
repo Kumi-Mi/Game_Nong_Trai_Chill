@@ -4,7 +4,7 @@
 
 **Kế hoạch sau P0** nằm ở [mục 6 của GDD](GDD.md#6-hướng-phát-triển-sau-p0). Khi lập việc cho P1a, P1b và P2, dùng lịch 28 ngày mỗi tháng, quy trình rìu → cào → cuốc, đồng hồ trên cây, danh mục cây và cá mở rộng, vườn quả, chuồng và ao trong mục này. Bản lưu trữ dưới đây dùng từ “năm” cho chu kỳ 28 ngày và giữ các phép tính cũ để đối chiếu.
 
-**Đã xong [P1a-06](P1a.md).** Cào, lấp, hồi cỏ, điều tiết nước theo luống và câu ruộng trong tầm. Tiếp theo là P1a-07 với rìu và trồng lại một khoảnh rừng.
+**Đã xong [P1a-07](P1a.md).** Rìu, khai thác và trồng lại rừng đông bắc. Tiếp theo là P1a-08 với phù sa cho vụ sau và bình tưới theo hàng.
 
 ## Lưu trữ · Thiết kế 0.3
 

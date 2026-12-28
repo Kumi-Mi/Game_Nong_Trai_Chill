@@ -36,6 +36,14 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 - [hud.tscn](game/hud.tscn) → **Dialogs → Fill** là bảng xác nhận. Bật mắt để xem rồi tắt lại. **HUD → Tool** chứa biểu tượng cào và nhãn phím. Muốn gán phím khác, mở **Project → Project Settings → Input Map → rake** và sửa cả nhãn phím.
 - Trong editor vẫn có 24 luống mặc định. Khi chơi, mở **Scene → Remote → NongTraiChill → Ground → Plots** để xem các luống của vườn đang chạy.
 
+## Chỉnh rừng trong P1a-07
+
+1. Trong [world.tscn](game/world.tscn), chọn **Forest** rồi chọn một cây. Bật bắt dính lưới 16 × 16. Vị trí scene là góc trên trái ô gốc. Dùng **Ctrl + D** để nhân bản cây trên cỏ hợp lệ. Không tô thêm dấu đỏ Obstacles ở gốc. Khi dọn gốc, ô đó cần trở lại đất đi được.
+2. **Trees** chỉ chứa cây trang trí. Danh sách trong Forest dùng để khởi tạo vườn mới và nâng save cũ lên v9. Muốn thử bố cục mới, dùng bản sao vườn riêng. Vườn v9 đang chơi giữ cây đã lưu.
+3. Trong [forest_tree.tscn](game/forest_tree.tscn), chỉnh **Crown** (tán và thân), **Band** (đai vàng), **Sprout** (mầm), **Stump** (gốc). Chọn **Motion** để xem `sway`, `hit` và `fall`.
+4. Trong [farmer.tscn](game/farmer.tscn), chỉnh **Grip → Swing → Axe** và **Actions** với `chop`, `plant_tree`, `uproot`. Giữ marker `contact`. Phím 5 nằm ở **Project Settings → Input Map → axe**.
+5. Trong [hud.tscn](game/hud.tscn), chỉnh **Dialogs → PlantTree**, **Uproot**, **Bag → Row6/Row7**. Hình các vật phẩm dùng [forest.svg](game/art/forest.svg).
+
 ## Bốn thao tác nên thử
 
 1. **Đổi đường.** Trong world, chọn Paths → bảng TileMap phía dưới → Tiles → tiles.png. Chọn mảnh đường thẳng hay góc phù hợp rồi nhấn chuột trái để tô, chuột phải để xóa. Đất bên dưới nằm ở Terrain. Chọn đúng lớp trước khi tô. Đường dùng từng mảnh nối thủ công. Chỉnh định nghĩa trong TileSet sẽ ảnh hưởng những nơi khác cùng dùng ô đó. Xem [quy trình TileMapLayer](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html).

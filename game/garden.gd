@@ -20,6 +20,7 @@ const GRASS_SECONDS := 120
 
 var calendar := Calendar.new()
 var land: Land
+var trees: Dictionary[Vector2i, ForestTree] = {}
 var walk_plots := false
 var plots: Dictionary[Vector2i, Plot] = {}
 var regrowing: Dictionary[Vector2i, int] = {}
@@ -47,9 +48,16 @@ func _init() -> void:
 
 func use_land(layout: Land) -> void:
 	land = layout
+	start_forest()
 	for p in plots:
 		plots[p].lowland = land.is_low(p)
 		targets[p] = "Bãi thấp" if plots[p].lowland else "Bờ cao"
+
+func start_forest() -> void:
+	trees.clear()
+	if land:
+		for p in land.starting_trees:
+			trees[p] = ForestTree.new(ForestTree.MATURE)
 
 func lowland_count() -> int:
 	var count := 0
@@ -72,6 +80,8 @@ func expire_grass(now: int) -> void:
 			regrowing.erase(p)
 
 func can_walk(p: Vector2i) -> bool:
+	if trees.has(p):
+		return false
 	if targets.has(p) and not (walk_plots and plots.has(p)):
 		return false
 	if land:
@@ -83,6 +93,33 @@ func can_walk(p: Vector2i) -> bool:
 		if fence.has_point(p):
 			return false
 	return Rect2i(5, 3, 27, 15).has_point(p) or PIER.has_point(p)
+
+const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+
+## Chỉ xét lối đi khi đổi bố cục, không dò đường trong từng khung hình.
+func keeps_access(player: Vector2i, blocked := Vector2i(-1,-1)) -> bool:
+	if not can_walk(player) or player == blocked:
+		return false
+	var reached := {player: true}
+	var pending: Array[Vector2i] = [player]
+	while not pending.is_empty():
+		var p := pending.pop_back() as Vector2i
+		for step: Vector2i in STEPS:
+			var next := p + step
+			if next != blocked and not reached.has(next) and can_walk(next):
+				reached[next] = true
+				pending.append(next)
+	if not reached.has(HOME + Vector2i.DOWN) or not reached.has(BANK):
+		return false
+	for p: Vector2i in targets.keys() + trees.keys():
+		var accessible := false
+		for step: Vector2i in STEPS:
+			if reached.has(p + step):
+				accessible = true
+				break
+		if not accessible:
+			return false
+	return true
 
 ## Cầu, bến và cống nằm trên lớp nước. Bỏ cả phần mép cỏ của tile bờ.
 static func open_water(point: Vector2) -> bool:
@@ -115,6 +152,31 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 	if moisture.is_empty():
 		moisture = "Đủ ẩm" if plot.watered else "Chưa tưới"
 	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, STAGES[plot.crop]]
+
+class ForestTree:
+	const DAY := 4 * 3600
+	const MATURE := 3 * DAY
+	const STUMP := 3
+	var age: int
+	var hits: int
+
+	func _init(seconds := 0, cuts := 0) -> void:
+		age = seconds
+		hits = cuts
+
+	func mature() -> bool:
+		return age == MATURE
+
+	func grow(seconds: int) -> void:
+		age = mini(MATURE, age + seconds)
+
+	func detail() -> String:
+		if not mature():
+			var minutes := ceili((MATURE - age) / 60.0)
+			return "Cây non   ·   Còn %d giờ %02d phút nghỉ   ·   0 + E nhổ" % [floori(minutes / 60.0), minutes % 60]
+		if hits == STUMP:
+			return "Gốc cây   ·   Dọn để mở đất"
+		return "Cây rừng   ·   %d/3 nhát   ·   3 gỗ và 1 hạt" % hits
 
 class Plot:
 	var calendar: Calendar

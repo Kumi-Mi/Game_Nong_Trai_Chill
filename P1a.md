@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-06.** Dùng 4 và Space để mở hoặc lấp luống. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
+**Đã hoàn thành P1a-07.** Chọn 5 và Space để chặt cây đai vàng. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -50,7 +50,7 @@ Quyết định mới thay phương án chuyển dữ liệu của P1a-00. Bản
 | Cả 24 ô gốc đều ngoài vùng đệm và đường | Có thể lấp rồi mở lại trên bố cục hiện tại. Kiểm lại nếu sửa bản đồ. |
 | (17,10), (22,10), (17,12), (22,12) | Nếu luống vẫn chặn đường, chỉ thêm một trong bốn ô này đã bịt mặt thao tác cuối của luống cạnh nó. Kiểm thử đi xuyên luống, đứng trên ô mới và thu ô kế bên. |
 
-**Quy trình cho người chỉnh bản đồ.** Giữ Terrain, Water và Paths. P1a-05 đọc ba lớp dưới `Rules` trong `world.tscn`. Tô cao độ trên Elevation, vật cản trên Obstacles và lối cần bảo vệ trên Protected. Toàn bộ đất hiện thuộc lưu vực cống nhà. Các lớp này ẩn khi chơi. Phần rừng sẽ làm ở P1a-07. Dùng một ô ở chân mỗi thân cây khai thác làm điểm đặt. Cây trang trí ngoài vùng chơi vẫn có thể kéo tự do. Không tự chuyển 105 sprite cây trang trí thành 105 nguồn gỗ. Kiểm tra riêng khu phía tây trên bản vẽ và WOODS ở (25,3) trên lưới thực tế trước khi chọn khoảnh rừng đầu tiên.
+**Quy trình cho người chỉnh bản đồ.** Giữ Terrain, Water và Paths. P1a-05 đọc ba lớp dưới `Rules` trong `world.tscn`. Tô cao độ trên Elevation, vật cản trên Obstacles và lối cần bảo vệ trên Protected. Toàn bộ đất hiện thuộc lưu vực cống nhà. Các lớp này ẩn khi chơi. Từ P1a-07, sửa các cây khai thác trong Forest. Cây trang trí trong Trees vẫn có thể kéo độc lập.
 
 - Khi nạp, đọc các ô đánh dấu thành dữ liệu dùng chung cho di chuyển, xem trước, thao tác và kiểm tra save. Cấu hình tĩnh do bản đồ quản lý. Bản lưu ghi mã bố cục, tọa độ và trạng thái thay đổi. Khi bố cục mới xung đột với bản cũ, nêu ô lỗi và giữ nguyên tệp.
 - Dữ liệu động phân biệt đất thường, luống, đang hồi cỏ và cây rừng. Ghi tập luống thực tế kể cả luống chưa xới, mốc hoàn thành hồi cỏ, cây đã chặt và cây mới trồng. Không nạp lại 24 ô mặc định mỗi lần mở. Kiểm tra tọa độ trùng, ngoài vùng, lấn công trình, vị trí người chơi và trạng thái xung đột. Giữ giới hạn đọc 1 MiB, đo kích thước khi vườn đầy.
@@ -89,7 +89,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 04 | Lịch mùa, dự báo hai ngày, trời êm, hạn, mưa lớn, rét | Kiểm tra bốn ranh giới mùa, dự báo qua tháng, hai ngày đầu êm rồi mưa, tải lại không bốc lại thời tiết. Mưa ngoài ngày 2 vẫn mở cống. Hạn và rét phải có cách chăm rõ ràng. |
 | [x] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
 | [x] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
-| [ ] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
+| [x] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
 | [ ] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
 | [ ] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
 | [ ] 10 | Đồng hồ trên cây, một giống ngắn ngày, sau đó lúa, dưa hấu, nho theo đợt | Thử cả hai nhóm ở mục 5 cùng một vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
@@ -106,7 +106,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | Trước mốc | Điểm chưa quyết định | Đề xuất để thử |
 | --- | --- | --- |
 | 06 · đã chốt | Lấp luống, bờ câu và bãi trống | Xác nhận mặc định Hủy, chặn lấp khi ngập. Không chốt cống khi chưa có luống thấp. Luống mới theo cống đã chốt. |
-| 07–09 | Khoảnh rừng, số nhát chặt, gỗ và hạt, tuổi cây, ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Bắt đầu một loại cây rừng. Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
+| 08–09 | Ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
 | 10–11 | Cây nào đếm phút, có chạy trong menu, xét nước khi nào, cá nào thuận giờ nào | Thử một giống riêng. Báo trước nếu cây sắp chín khiến cống tự xả khi chơi hoặc mở lại. Chốt trước khi áp dụng cho cây bán ở chợ. |
 
 ## 7. P1a-04 · Thời tiết và chăm cây
@@ -143,4 +143,13 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 - Save P1a v8 lưu tập luống và danh sách `regrowing` có tọa độ cùng hạn UTC. Đọc v5–v7. Sao lưu trước khi mở nếu cần quay lại P1a-05. Khi ghi lỗi, thử lại đúng thay đổi đã tính hoặc hủy. Tọa độ xung đột với bản đồ sẽ được báo trên menu.
 - [Kiểm thử cào và lấp](game/tests/rake.gd) dùng hồ sơ tạm. Gói Windows nằm ở `build/P1a-06/NongTraiChill-P1a-06-Windows-x64.zip`.
 
-Mốc kế tiếp là P1a-07, rìu và trồng lại rừng.
+## 10. P1a-07 · Rừng đông bắc
+
+- Năm cây có đai vàng tại (25,4), (27,4), (29,4), (26,6) và (28,6) thay cho khối cản 5 × 4. Trên bản đồ mặc định có 332 ô đi được khi còn đủ năm cây. Rừng trang trí phía tây chưa khai thác.
+- Chọn 5 rồi nhấn Space riêng từng nhát. Khung chạm nhát thứ ba cho 3 gỗ và 1 hạt rừng. Gốc vẫn chặn, nhát thứ tư chỉ dọn gốc. Cào ô này được ngay. Cây không tự mọc lại. Vật phẩm rừng hiện trong túi, không giao dịch ở sạp.
+- Chọn 0 rồi E trên ô cỏ trống để trồng, hoặc trên cây non để nhổ và hoàn hạt. Mặc định Hủy, S và Enter để xác nhận. Cây chặn từ lúc trồng. Không trồng trên luống, ô hồi cỏ, đường, bờ câu, vật cản và vành đệm. Kiểm tra lối đi trước khi xác nhận và tại khung chạm.
+- Cộng 4 giờ tuổi mỗi lần qua ngày và thời gian thực khi đóng game. Đủ 12 giờ thì trưởng thành. Ví dụ một đêm và 8 giờ nghỉ là đủ. Rau giữ nguyên hạn mức 8 giờ nghỉ mỗi ngày. Nhổ rồi trồng lại sẽ bắt đầu từ tuổi 0.
+- Save v9 ghi vị trí, số giây tuổi và số nhát. Vườn v5–v8 nhận cây mặc định một lần. Từ v9 luôn dùng đúng danh sách đã ghi kể cả khi trống. Giữ riêng dữ liệu P0. [Test rừng](game/tests/forest.gd) kiểm tra cả lỗi ghi, thao tác lặp, cây chắn đường và tải lại sau khi dọn hết.
+- Bản Windows nằm tại `build/P1a-07/NongTraiChill-P1a-07-Windows-x64.zip`.
+
+Mốc kế tiếp là P1a-08, phù sa cho vụ sau và bình tưới theo hàng.
