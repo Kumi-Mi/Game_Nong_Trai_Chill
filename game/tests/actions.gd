@@ -202,6 +202,13 @@ func _nature() -> void:
 	var tree: Sprite2D = scene.get_node("Ground/Forest/Oak_25_4/Crown")
 	var start := fish.position
 	var lean := tree.skew
+	var neighbor: Sprite2D = scene.get_node("Ground/Forest/Oak_27_4/Crown")
+	var lake := scene.get_node("Ground")
+	var wave_a := lake.find_child("Glint", true, false) as Sprite2D
+	var wave_b := lake.find_child("Glint2", true, false) as Sprite2D
+	var spacing := wave_a.global_position - wave_b.global_position
+	var waves_drift_apart := false
+	var crowns_out_of_phase := false
 	var turn := false
 	var moved := false
 	var swayed := false
@@ -215,6 +222,10 @@ func _nature() -> void:
 		turn = turn or fish.flip_h
 		moved = moved or fish.position.distance_to(start) > 25
 		swayed = swayed or tree.skew != lean
+		crowns_out_of_phase = crowns_out_of_phase or absf(tree.skew - neighbor.skew) > 0.005
+		waves_drift_apart = waves_drift_apart or spacing.distance_to(wave_a.global_position - wave_b.global_position) > 1.0
+	check(crowns_out_of_phase, "Hai tán cây cùng hàng bắt gió lệch nhịp")
+	check(waves_drift_apart, "Gợn mặt hồ trôi lệch nhịp")
 	check(swayed and turn and moved, "Gió lay tán, cá bơi xa và đổi hướng")
 	check(plume and faded, "Khói bay lên rồi tan")
 	warp(Vector2i(17,10), Vector2i.UP)

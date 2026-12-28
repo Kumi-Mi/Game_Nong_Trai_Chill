@@ -64,9 +64,30 @@ func _run() -> void:
 		_growth()
 		_routes()
 		_saves()
+		_fall()
 	scene.free()
 	print("FOREST failed=",failed)
 	quit(1 if failed else 0)
+
+func _fall() -> void:
+	tmp = DirAccess.create_temp("chill-fall")
+	open()
+	aim(P)
+	key(KEY_5)
+	for hit in 2:
+		key(KEY_SPACE)
+		finish()
+	key(KEY_SPACE)
+	var crown := scene.get_node("Ground/Forest/Oak_26_6/Crown") as Sprite2D
+	for frame in 12:
+		scene._physics_process(0.04)
+		if scene.board.trees[P].hits == 3:
+			break
+	scene.get_node("Ground").refresh()
+	scene._physics_process(0.2)
+	check(crown.visible and crown.rotation > 0.1, "Cây nghiêng sau nhát ba dù cập nhật sân")
+	finish()
+	check(not crown.visible, "Chỉ còn gốc sau khi cây đổ")
 
 func _chop() -> void:
 	check(not scene.board.can_walk(P) and not scene.session.reshape(P,false,now), "Chặn bước và cào")

@@ -117,13 +117,13 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Crown:skew")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2.3, 3.2, 4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.85, 1.4, 1.85, 2.95, 3.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.033, -0.027, 0.017, 0.0]
+"values": [0.0, 0.036, 0.013, 0.021, -0.026, -0.008]
 }
 tracks/1/type = "value"
 tracks/1/imported = false

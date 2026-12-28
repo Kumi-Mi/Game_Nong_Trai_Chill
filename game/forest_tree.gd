@@ -8,15 +8,22 @@ func refresh(tree: TreeState) -> void:
 	var stump := tree.hits == TreeState.STUMP
 	$Stump.visible = stump
 	$Sprout.visible = tree.age < TreeState.DAY
+	if stump and motion.current_animation == &"fall":
+		return
 	$Crown.visible = not stump and not $Sprout.visible
 	if not $Crown.visible:
 		motion.stop()
 		return
 	var size := 1.0 if tree.mature() else (0.75 if tree.age >= TreeState.DAY * 2 else 0.5)
 	$Crown.scale = Vector2.ONE * size
-	if motion.current_animation != &"sway":
-		motion.play(&"sway")
-		motion.advance(fmod(position.x + position.y * 0.3, 4.0))
+	if not motion.is_playing():
+		_start_sway()
+
+func _start_sway() -> void:
+	# Gió lan dọc hàng cây. Tính theo ô để bước 16 px không trùng chu kỳ.
+	var delay := (position / 16.0).dot(Vector2(0.31, 0.17))
+	motion.play(&"sway", 0.18)
+	motion.seek(fposmod(-delay, motion.current_animation_length), true)
 
 func strike() -> void:
 	motion.play(&"fall" if $Stump.visible else &"hit")
@@ -31,4 +38,4 @@ func advance(delta: float) -> void:
 		if $Stump.visible:
 			$Crown.hide()
 		else:
-			motion.play(&"sway")
+			_start_sway()

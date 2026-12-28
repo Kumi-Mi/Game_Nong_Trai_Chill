@@ -171,6 +171,31 @@ tracks/12/keys = {
 "values": [0.0]
 }
 
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Wavelets:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Wavelets:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_udxuc"]
 length = 6.0
 loop_mode = 1
@@ -329,6 +354,31 @@ tracks/12/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.2700000000000001, 0.2025, 0.13499999999999998, 0.0, 0.0, 0.7425, 0.675, 0.6075, 0.5400000000000001, 0.4725, 0.405, 0.33749999999999997, 0.2700000000000001]
+}
+
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Wavelets:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, 1), Vector2(1, 0), Vector2(3, -1), Vector2(0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Wavelets:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.88), Color(1, 1, 1, 0.35), Color(1, 1, 1, 0.8), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ikiii"]
@@ -1181,6 +1231,9 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 100, 3, 2)
 
+[node name="Wavelets" type="Node2D" parent="."]
+z_index = -6
+
 [node name="Ripples" type="Node2D" parent="." unique_id=1501960748]
 z_index = -6
 
@@ -1191,7 +1244,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(193, 46, 10, 2)
 
-[node name="Glint2" type="Sprite2D" parent="Ripples" unique_id=1232955305]
+[node name="Glint2" type="Sprite2D" parent="Wavelets" unique_id=1232955305]
 position = Vector2(530, 84)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1205,7 +1258,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint4" type="Sprite2D" parent="Ripples" unique_id=985613088]
+[node name="Glint4" type="Sprite2D" parent="Wavelets" unique_id=985613088]
 position = Vector2(624, 279)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1219,7 +1272,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(161, 46, 10, 2)
 
-[node name="Glint6" type="Sprite2D" parent="Ripples" unique_id=127460732]
+[node name="Glint6" type="Sprite2D" parent="Wavelets" unique_id=127460732]
 position = Vector2(619, 212)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1233,7 +1286,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint8" type="Sprite2D" parent="Ripples" unique_id=176017722]
+[node name="Glint8" type="Sprite2D" parent="Wavelets" unique_id=176017722]
 position = Vector2(550, 138)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1247,7 +1300,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(193, 46, 10, 2)
 
-[node name="Glint10" type="Sprite2D" parent="Ripples" unique_id=1982335946]
+[node name="Glint10" type="Sprite2D" parent="Wavelets" unique_id=1982335946]
 position = Vector2(619, 191)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1261,7 +1314,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(161, 46, 10, 2)
 
-[node name="Glint12" type="Sprite2D" parent="Ripples" unique_id=164576477]
+[node name="Glint12" type="Sprite2D" parent="Wavelets" unique_id=164576477]
 position = Vector2(601, 320)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1275,7 +1328,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint14" type="Sprite2D" parent="Ripples" unique_id=945640809]
+[node name="Glint14" type="Sprite2D" parent="Wavelets" unique_id=945640809]
 position = Vector2(553, 263)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1289,7 +1342,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint16" type="Sprite2D" parent="Ripples" unique_id=403793670]
+[node name="Glint16" type="Sprite2D" parent="Wavelets" unique_id=403793670]
 position = Vector2(531, 141)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1303,7 +1356,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint18" type="Sprite2D" parent="Ripples" unique_id=1113581920]
+[node name="Glint18" type="Sprite2D" parent="Wavelets" unique_id=1113581920]
 position = Vector2(531, 24)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1317,7 +1370,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint20" type="Sprite2D" parent="Ripples" unique_id=1004510757]
+[node name="Glint20" type="Sprite2D" parent="Wavelets" unique_id=1004510757]
 position = Vector2(589, 315)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1331,7 +1384,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint22" type="Sprite2D" parent="Ripples" unique_id=413801241]
+[node name="Glint22" type="Sprite2D" parent="Wavelets" unique_id=413801241]
 position = Vector2(179, 299)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1345,7 +1398,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint24" type="Sprite2D" parent="Ripples" unique_id=161102508]
+[node name="Glint24" type="Sprite2D" parent="Wavelets" unique_id=161102508]
 position = Vector2(602, 131)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1359,7 +1412,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(193, 46, 10, 2)
 
-[node name="Glint26" type="Sprite2D" parent="Ripples" unique_id=50329395]
+[node name="Glint26" type="Sprite2D" parent="Wavelets" unique_id=50329395]
 position = Vector2(556, 95)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1373,7 +1426,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint28" type="Sprite2D" parent="Ripples" unique_id=1431874736]
+[node name="Glint28" type="Sprite2D" parent="Wavelets" unique_id=1431874736]
 position = Vector2(584, 182)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1387,7 +1440,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint30" type="Sprite2D" parent="Ripples" unique_id=2004105373]
+[node name="Glint30" type="Sprite2D" parent="Wavelets" unique_id=2004105373]
 position = Vector2(558, 319)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1401,7 +1454,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint32" type="Sprite2D" parent="Ripples" unique_id=653559905]
+[node name="Glint32" type="Sprite2D" parent="Wavelets" unique_id=653559905]
 position = Vector2(463, 317)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1415,7 +1468,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(161, 46, 10, 2)
 
-[node name="Glint34" type="Sprite2D" parent="Ripples" unique_id=884118700]
+[node name="Glint34" type="Sprite2D" parent="Wavelets" unique_id=884118700]
 position = Vector2(5, 299)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1429,7 +1482,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint36" type="Sprite2D" parent="Ripples" unique_id=1269208227]
+[node name="Glint36" type="Sprite2D" parent="Wavelets" unique_id=1269208227]
 position = Vector2(562, 222)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1443,7 +1496,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(193, 46, 10, 2)
 
-[node name="Glint38" type="Sprite2D" parent="Ripples" unique_id=1310845657]
+[node name="Glint38" type="Sprite2D" parent="Wavelets" unique_id=1310845657]
 position = Vector2(238, 316)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1457,7 +1510,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint40" type="Sprite2D" parent="Ripples" unique_id=1223786237]
+[node name="Glint40" type="Sprite2D" parent="Wavelets" unique_id=1223786237]
 position = Vector2(585, 155)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1471,7 +1524,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint42" type="Sprite2D" parent="Ripples" unique_id=1924437831]
+[node name="Glint42" type="Sprite2D" parent="Wavelets" unique_id=1924437831]
 position = Vector2(613, 291)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1485,7 +1538,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint44" type="Sprite2D" parent="Ripples" unique_id=1888459262]
+[node name="Glint44" type="Sprite2D" parent="Wavelets" unique_id=1888459262]
 position = Vector2(274, 303)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1499,7 +1552,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(145, 46, 10, 2)
 
-[node name="Glint46" type="Sprite2D" parent="Ripples" unique_id=856943011]
+[node name="Glint46" type="Sprite2D" parent="Wavelets" unique_id=856943011]
 position = Vector2(575, 48)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1513,7 +1566,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(177, 46, 10, 2)
 
-[node name="Glint48" type="Sprite2D" parent="Ripples" unique_id=170973712]
+[node name="Glint48" type="Sprite2D" parent="Wavelets" unique_id=170973712]
 position = Vector2(603, 190)
 texture = ExtResource("3_wse8f")
 centered = false
@@ -1527,7 +1580,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(161, 46, 10, 2)
 
-[node name="Glint50" type="Sprite2D" parent="Ripples" unique_id=1890178648]
+[node name="Glint50" type="Sprite2D" parent="Wavelets" unique_id=1890178648]
 position = Vector2(30, 326)
 texture = ExtResource("3_wse8f")
 centered = false
