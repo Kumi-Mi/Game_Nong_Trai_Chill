@@ -913,6 +913,24 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 	$Farmer.position = cell * 16
 	_refresh()
 
+func show_soil() -> void:
+	if seed_row < 0 or not session.continuous or save_message != "":
+		return
+	seed_row = -1
+	panel = board.targets[cell + facing]
+	_refresh()
+
+func improve_soil() -> void:
+	var p := cell + facing
+	if panel == "" or panel != board.targets.get(p) or _suspended or not _focused or save_message != "":
+		return
+	var before := _snapshot()
+	if session.improve_soil(p) and _save(before):
+		panel = ""
+		notice = "Đã cải tạo đất lên cấp 1"
+		$Ground.refresh()
+	_refresh()
+
 func _interact(p: Vector2i) -> void:
 	if p == Garden.MARKET:
 		market_row = 0

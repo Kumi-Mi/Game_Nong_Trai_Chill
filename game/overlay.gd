@@ -26,6 +26,8 @@ func bind(controller: Node) -> void:
 			page.get_node("Close").pressed.connect(farm.command.bind(&"back"))
 	$Dialogs/Results/Submit.pressed.connect(farm.command.bind(&"confirm"))
 	$Dialogs/Save/Submit.pressed.connect(farm.command.bind(&"confirm"))
+	$Dialogs/Message/Improve.pressed.connect(farm.improve_soil)
+	$Dialogs/Seeds/Soil.pressed.connect(farm.show_soil)
 	$Dialogs/Message/Return.pressed.connect(farm.command.bind(&"interact"))
 	for page: Panel in [$Dialogs/Home, $Dialogs/Gate, $Dialogs/Seeds, $Dialogs/Fill, $Dialogs/PlantTree, $Dialogs/Uproot, $Dialogs/Upgrade, $Dialogs/Trials]:
 		for i in (farm.SEED_CHOICES.size() if page == $Dialogs/Seeds else 2):
@@ -622,6 +624,8 @@ func _results(page: Panel) -> void:
 
 func _message(page: Panel, p: Vector2i) -> void:
 	page.get_node("Title").text = farm.panel
+	var improve: Button = page.get_node("Improve")
+	improve.hide()
 	page.get_node("Return").visible = farm.in_trial and farm.panel == "Tạm dừng"
 	var line: String
 	var session: FarmSession = farm.session
@@ -660,12 +664,22 @@ func _message(page: Panel, p: Vector2i) -> void:
 					status = "Đất đã sẵn sàng để gieo"
 				elif plot.crop == &"":
 					status = "Cần xả nước trước khi gieo ở bãi thấp"
+				if plot.improved:
+					page.get_node("Title").text += "  ·  Đất cấp 1"
+				elif session.can_improve(p):
+					var price := FarmSession.SOIL_PRICE
+					improve.show()
+					improve.disabled = session.coins < price
+					improve.text = "Cải tạo  ·  %d xu" % price
+					status = "Có %d xu  ·  +1 mỗi vụ chăm đủ, không ngập" % session.coins
 	page.get_node("Info").text = line
 	page.get_node("Status").text = status
 
 func _seeds(page: Panel) -> void:
 	var enriched: bool = farm.session.silt and farm.board.plots[farm.cell + farm.facing].lowland
-	page.get_node("Right").text = farm.board.targets[farm.cell + farm.facing]
+	var improved: bool = farm.board.plots[farm.cell + farm.facing].improved
+	page.get_node("Soil").visible = farm.session.continuous
+	page.get_node("Right").text = farm.board.targets[farm.cell + farm.facing] + (" · Cấp 1" if improved else "")
 	var s: FarmSession = farm.session
 	for i: int in farm.SEED_CHOICES.size():
 		var seed: StringName = farm.SEED_CHOICES[i]
@@ -680,7 +694,7 @@ func _seeds(page: Panel) -> void:
 		var season: String = Garden.Catalog.SEASON[crop]
 		row.get_node("Stages").text = "02:00" if crop == &"tomato" else "%d/%d" % [Calendar.day_of_month(date), Calendar.month(date)]
 		row.get_node("Season").text = season + (" +1" if season == s.season else "")
-		row.get_node("Yield").text = "%d %s" % [Garden.Catalog.base_yield(crop,s.season) + int(enriched), Garden.Catalog.UNITS[crop]]
+		row.get_node("Yield").text = "%d %s" % [Garden.Catalog.base_yield(crop,s.season) + int(enriched) + int(improved), Garden.Catalog.UNITS[crop]]
 	var chosen: StringName = farm.SEED_CHOICES[farm.seed_row]
 	var available: bool = s.items.get(chosen, 0) > 0
 	var tip := "Dùng bình tưới sau khi gieo."

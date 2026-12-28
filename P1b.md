@@ -1,6 +1,6 @@
 # Nông Trại Chill · Kế hoạch P1b
 
-**Đã duyệt A1, B1, C1 · [Bốn vườn đối chứng](P1b-01.md) · Đã kiểm tra kỹ thuật đến P1b-07 · Chưa có quan sát người mới**
+**Đã duyệt A1, B1, C1 · [Bốn vườn đối chứng](P1b-01.md) · Đã kiểm tra kỹ thuật đến P1b-08 · Chưa có quan sát người mới**
 
 Mốc đối chiếu là [P1a-12](P1a-12.md), commit `769956b`. [GDD §6](GDD.md#6-hướng-phát-triển-sau-p0) giữ hướng dài hạn. Đã duyệt phạm vi 01–06, cách chọn luống và hai đường góp quầy. Giá trị cân bằng và các nhánh sau 06 vẫn cần thử riêng.
 
@@ -64,7 +64,7 @@ Với 8 giờ mỗi tuần, 19–29 giờ tương đương khoảng 3–4 tuần
 | Mốc | Cần có trước | Phần nhỏ nhất để chơi thử | Điều kiện hoàn thành hoặc dừng |
 |---|---|---|---|
 | [x] 07 · Hạt rừng và gỗ | 06, R01–R03 | Dì Mận bán hạt rừng 5 xu. Chọn ô 6 để dựng rào với 2 gỗ hoặc tháo hoàn đủ. Ghi v18, đọc v17. | Có thể trồng vượt 60 cây ban đầu. Chừa một ô cả tám hướng quanh cây và luống. Kiểm tra lối đi, lỗi ghi và thử lại trong [forest.gd](game/tests/forest.gd). |
-| [ ] 08 · Cải tạo một ô | 06, có số liệu vốn và công chăm | Mua cấp đầu bằng xu trên ô trống, xem trước hiệu quả, chỉ hưởng từ vụ mới chăm đủ và không ngập. Lưu cấp theo vị trí kể cả lúc lấp, mọc cỏ, trồng rồi chặt rừng. | So bí và cà rốt với và không phù sa. Đo số vụ hoàn vốn, chốt cộng dồn và luật cà chua trước khi mở bán. Nếu mọi người chỉ nâng bí, thử một lần bảo vệ thiếu chăm. Không xóa hậu quả Giữ. |
+| [x] 08 · Cải tạo một ô | 06, có số liệu vốn và công chăm | Mua cấp đầu bằng xu trên ô trống, xem trước hiệu quả, chỉ hưởng từ vụ mới chăm đủ và không ngập. Lưu cấp theo vị trí kể cả lúc lấp, mọc cỏ, trồng rồi chặt rừng. | [Kiểm thử](game/tests/soil_upgrade.gd) cả khi có và không có phù sa. Cấp 1 giá 30 xu, cộng dồn phù sa. Cà chua xét ngập lúc chín. Với giá chuẩn và bán hết phần tăng thêm, cà rốt cần 5 vụ (6 xu), bí 2 vụ (22 xu), cà chua 15 vụ (2 xu) để hoàn vốn. Giá rau theo ngày có thể đổi kết quả. Ghi v19, đọc v18. Nếu mọi người chỉ nâng bí, thử một lần bảo vệ thiếu chăm. Không xóa hậu quả Giữ. |
 | [ ] 09 · Vườn táo | 07 hoặc quy tắc vật cản hiện có | Một cây non, trưởng thành, có quả và hái nhiều lứa. Thử tối đa 2 quả mỗi ngày, giữ 6 quả, bán ở sạp. Trước khi làm chốt vị trí, vốn, cách dời cây, tuổi, mùa ra quả và giờ nghỉ. | Khi đã trưởng thành trong mùa cho quả, sau 3 ngày không hái đạt 6, ngày thứ tư vẫn 6. Không ra lại ngay sau hái. Không cộng ngày thực, không rụng khi đổi mùa. Chỉ thêm cam, dừa, chuối, xoài nếu táo có ích lâu dài. |
 | [ ] 10 · Bếp và chủ quán | 06, sạp và lưu ổn định | Bếp trong nhà, chủ quán mua hằng ngày. Thử canh cà rốt + bắp cải, rồi cá kho cà rốt. Thanh nhiệt có hỗ trợ từng bước. Xem giá thô, hạng, tác dụng và giá dự kiến. | Hủy trước khi nấu giữ đồ. Kết thúc trừ và tạo một phần cùng lần lưu. Bán hoặc ăn đúng một lần. Thử ba hạng 90%, 110%, 130% làm tròn xuống một lần. Đề xuất báo giá theo ngày **bán** để cùng công thức và hạng xếp chung được. Thử qua đêm rồi mới chốt. |
 | [ ] 11 · Ăn và hiệu lực | 10 | Canh thử tăng nhẹ tốc độ đi trong 5 phút hoạt động. Một hiệu lực tại một thời điểm, báo trước khi thay. Chưa tăng đồng thời giá, sức mạnh và thời lượng theo hạng. | Chơi 2 phút, đóng 4 giờ, vào lại còn 3 phút. Dừng khi mở bảng, mất tiêu điểm hoặc đóng game. Ngủ không xóa. Hết giữa bước không lệch ô. Khi chưa có 13, cá kho chỉ bán được, không hiện nút ăn giả. |

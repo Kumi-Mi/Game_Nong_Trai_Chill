@@ -22,6 +22,7 @@ const GRASS_SECONDS := 120
 var calendar := Calendar.new()
 var land: Land
 var trees: Dictionary[Vector2i, ForestTree] = {}
+var improved: Dictionary[Vector2i, bool] = {}
 var fences: Dictionary[Vector2i, bool] = {}
 var walk_plots := false
 var plots: Dictionary[Vector2i, Plot] = {}
@@ -70,6 +71,7 @@ func lowland_count() -> int:
 func add_plot(p: Vector2i) -> void:
 	var low := land.is_low(p) if land else p.y >= 12
 	plots[p] = Plot.new(low, calendar)
+	plots[p].improved = improved.has(p)
 	targets[p] = "Bãi thấp" if low else "Bờ cao"
 
 func remove_plot(p: Vector2i) -> void:
@@ -205,6 +207,7 @@ class Plot:
 	var calendar: Calendar
 	const REST_STEP := 4 * 3600
 	var lowland: bool
+	var improved := false
 	var tilled := false
 	var crop := &""
 	var sown_season := "Xuân"
@@ -253,7 +256,9 @@ class Plot:
 			return locked_yield
 		if surface(day, gate) == &"pending":
 			return 0
-		return maxi(1, Catalog.base_yield(crop, sown_season) + int(silt) - _misses(day, gate))
+		var misses := _misses(day, gate)
+		var bonus := int(improved and misses == 0 and surface(day, gate) != &"flooded")
+		return maxi(1, Catalog.base_yield(crop, sown_season) + int(silt) + bonus - misses)
 
 	func _misses(day: int, gate: StringName) -> int:
 		var neglected := surface(day, gate) in [&"dry", &"cold", &"flooded"]

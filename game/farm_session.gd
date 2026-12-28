@@ -15,6 +15,7 @@ const SEEDS := Catalog.SEEDS
 const SELL := Catalog.SELL
 const FIELD_BONUS := 5
 const FIELD_BONUS_LIMIT := 2
+const SOIL_PRICE := 30
 const CAN_PRICE := 80
 const CAN_CROPS := 2
 const CAST_RANGE := 6
@@ -287,6 +288,17 @@ func uproot(p: Vector2i) -> bool:
 		return false
 	garden.trees.erase(p)
 	items[&"forest_seed"] = items.get(&"forest_seed",0) + 1
+	return true
+
+func can_improve(p: Vector2i) -> bool:
+	return garden.plots.has(p) and not garden.improved.has(p) and rake_reason(p, last_utc) == "" and garden.plots[p].surface(day, gate) != &"pending"
+
+func improve_soil(p: Vector2i) -> bool:
+	if coins < SOIL_PRICE or not can_improve(p):
+		return false
+	coins -= SOIL_PRICE
+	garden.improved[p] = true
+	garden.plots[p].improved = true
 	return true
 
 func rake_reason(p: Vector2i, now: int) -> String:

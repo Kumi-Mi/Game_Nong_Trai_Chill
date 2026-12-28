@@ -1,6 +1,8 @@
 # Nông Trại Chill
 
-**[P1b-07 · Hạt rừng và gỗ](P1b.md)** · Mở `build/Timber/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v17 và ghi v18. Nếu cần quay lại P1b-06, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+**[P1b-08 · Cải tạo đất](P1b.md)** · Mở `build/Soil/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v18 và ghi v19. Nếu cần quay lại P1b-07, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+
+**Cải tạo đất** · Bấm phải vào luống trống. Nếu bảng hạt giống mở ra, chọn **Xem đất**. Bấm **Cải tạo** để trả 30 xu một lần cho ô này. Dấu vàng đánh dấu đất cấp 1. Mỗi vụ chăm đủ và không ngập được thêm 1 sản phẩm, cộng dồn với phù sa. Cà chua cần chăm một lần và xét ngập lúc chín. Lấp luống vẫn giữ cấp đất.
 
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 
@@ -78,7 +80,7 @@ Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ c�
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v18.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v19.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 

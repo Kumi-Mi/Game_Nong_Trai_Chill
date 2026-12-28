@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 18
+const P1A_VERSION := 19
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -57,6 +57,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.harvested = s.harvested.duplicate()
 		snapshot.wide_can = s.wide_can
 		snapshot.trees = []
+		snapshot.improved = []
+		for p in s.garden.improved:
+			snapshot.improved.append({"cell": [p.x, p.y]})
 		snapshot.fences = []
 		for p in s.garden.fences:
 			snapshot.fences.append({"cell": [p.x, p.y]})
@@ -113,6 +116,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
 	if data.world == P1A:
+		s.garden.improved.clear()
+		for row: Dictionary in data.get("improved", []):
+			s.garden.improved[point(row.cell)] = true
 		s.garden.fences.clear()
 		for row: Dictionary in data.get("fences", []):
 			s.garden.fences[point(row.cell)] = true
@@ -275,6 +281,15 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array:
 		return false
 	var seen: Dictionary[Vector2i, bool] = {}
+	# Cấp đất tồn tại độc lập với luống, cây hoặc cỏ đang mọc lại.
+	if d.version >= 19:
+		if not d.get("improved") is Array:
+			return false
+		for row: Variant in d.improved:
+			if not _claim(row, layout, layout.improved):
+				return false
+	elif d.get("improved", []) != []:
+		return false
 	if d.version >= 18:
 		if not d.get("fences") is Array:
 			return false
@@ -323,7 +338,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 				return false
 			if not (land.is_low(cell) if land else cell.y >= 12):
 				return false
-		if not _valid_crop(row, int(d.version), int(d.day), int(d.utc)):
+		if not _valid_crop(row, int(d.version), int(d.day), int(d.utc), layout.improved.has(point(row.cell))):
 			return false
 		if d.version >= 6:
 			if not row.get("covered") is bool or (weather == Calendar.COLD and row.watered):
@@ -387,7 +402,7 @@ static func _known_in(item: Variant, version: int) -> bool:
 		return version >= 12
 	return version >= 11 or item not in Session.Catalog.NEW_GOODS
 
-static func _valid_crop(row: Dictionary, version: int, day: int, utc: int) -> bool:
+static func _valid_crop(row: Dictionary, version: int, day: int, utc: int, improved: bool) -> bool:
 	if not row.get("tilled") is bool or not row.get("watered") is bool or not row.get("crop") is String:
 		return false
 	var stages: int = Garden.STAGES.get(row.crop, 0)
@@ -399,6 +414,8 @@ static func _valid_crop(row: Dictionary, version: int, day: int, utc: int) -> bo
 	elif row.has("sown_season"):
 		return false
 	var maximum := Garden.Catalog.base_yield(row.crop, row.get("sown_season","Xuân")) if stages else 0
+	if improved and stages > 0 and row.get("missed_days") == 0:
+		maximum += 1
 	if row.has("silt"):
 		if row.crop == "":
 			return false

@@ -21,6 +21,7 @@ func fit_border(cell: Vector2i, plots: Dictionary) -> void:
 	flip_h = (cell.x + 3 * cell.y) % 2 == 0
 
 func refresh(plot: Garden.Plot, day: int, gate: StringName, continuous := true) -> void:
+	$Improved.visible = plot.improved
 	var surface := plot.surface(day, gate)
 	var index: int = SOILS[surface] + (4 if plot.tilled else 0)
 	region_rect.position = Vector2(index * 16,0)
