@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://chuynk48w0b2h" path="res://tool_strip.tscn" id="9_1fv7p"]
 [ext_resource type="Texture2D" uid="uid://74uk5q5uyrqm" path="res://art/river_fish.svg" id="11_4u2vk"]
 [ext_resource type="Script" uid="uid://6br8ptvprg8d" path="res://bag.gd" id="12_4u2vk"]
+[ext_resource type="PackedScene" path="res://contributions.tscn" id="14_4q17s"]
 
 [sub_resource type="Theme" id="Theme_4q17s"]
 default_font = ExtResource("1_rftc2")
@@ -623,6 +624,42 @@ border_color = Color(0.8509804, 0.7764706, 0.5921569, 1)
 shadow_color = Color(0.09411765, 0.15686275, 0.19215687, 0.26666668)
 shadow_size = 1
 shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_axost"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieqwt"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rp0xh"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2phg1"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5hpo"]
 bg_color = Color(1, 0.9647059, 0.8509804, 1)
@@ -4742,11 +4779,11 @@ color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 layout_mode = 0
 offset_left = 14.0
 offset_top = 314.0
-offset_right = 302.0
+offset_right = 180.0
 offset_bottom = 346.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn hàng     A/D   Số lượng"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "W/S  Món    A/D  Số lượng"
 vertical_alignment = 1
 
 [node name="UpgradeHint" type="Label" parent="Dialogs/Shop" unique_id=778472463]
@@ -5516,6 +5553,25 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_np8ax")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
+
+[node name="OldPier" type="Button" parent="Dialogs/Shop" unique_id=541515101]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 318.0
+offset_right = 293.0
+offset_bottom = 342.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_axost")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ieqwt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rp0xh")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2phg1")
+theme_override_colors/font_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "Bến Cũ   B"
 
 [node name="Results" type="Panel" parent="Dialogs" unique_id=585931151]
 visible = false
@@ -7587,6 +7643,14 @@ offset_right = 168.0
 offset_bottom = 109.0
 mouse_filter = 2
 color = Color(0.784, 0.377, 0.164, 1)
+
+[node name="Contributions" parent="Dialogs" unique_id=1268883758 instance=ExtResource("14_4q17s")]
+visible = false
+layout_mode = 0
+offset_left = 76.0
+offset_top = 22.0
+offset_right = 564.0
+offset_bottom = 338.0
 
 [node name="Bite" type="ColorRect" parent="." unique_id=481034044]
 visible = false

@@ -61,7 +61,7 @@ func tap(path: String) -> void:
 func _run() -> void:
 	open_farm()
 	check(scene.session.has_method("place_weed"),"Thiếu luật thả bèo")
-	check(scene._snapshot().version == 14,"Thiếu lưu lượt đầu và bèo")
+	check(scene._snapshot().version == Data.P1A_VERSION,"Lưu lượt đầu và bèo với phiên bản hiện tại")
 	if not failed:
 		_rules()
 		_storage()

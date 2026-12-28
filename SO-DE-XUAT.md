@@ -43,7 +43,7 @@ Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi
 | Mã | Đề xuất | Điều cần quan sát | Xem lại |
 |---|---|---|---|
 | Y10 | Thử Y03 trên một luống thấp trống tùy chọn trong tầm bờ câu, nhắm loài đã bắt. | Người chơi có thực sự dành đất cho cá khi được cào thêm luống và ngủ sớm không? Thử cả vườn đã lấp hết ô gốc. | Đã thử kỹ thuật ở 03, cần người chơi ở 06 |
-| Y11 | Giữ hai đường góp quầy cũ cho lượt đầu. Nếu chỉ nộp đồ khởi đầu, thử 4 cà rốt và 2 ngô thay cho 6 cà rốt và 2 bắp cải. | Đo lượt đổi kế hoạch trước khi góp, công đi bán, cá hụt và số ngày chờ. Không đổi cả đường cá cùng lúc. | P1b-04 và 06 |
+| Y11 | Giữ hai đường góp quầy cũ cho lượt đầu. Nếu chỉ nộp đồ khởi đầu, thử 4 cà rốt và 2 ngô thay cho 6 cà rốt và 2 bắp cải. | Đo lượt đổi kế hoạch trước khi góp, công đi bán, cá hụt và số ngày chờ. Không đổi cả đường cá cùng lúc. | [P1b-04](P1b-04.md) giữ công thức C1. Đợi thử với người chơi ở 06 trước khi đổi. |
 | Y12 | Thử nâng cấp đất trên cây theo mùa riêng trước khi quyết định luật cho cây ngắn ngày và cộng dồn với phù sa. | Thêm 1 quả cà chua ngoài Hạ có thể tăng lãi một vụ từ 1 lên 3 xu. Đo hoàn vốn theo vụ và phút chơi cho cả bí, cà rốt và cà chua. | P1b-08 |
 | Y13 | Nếu người mới đã mở sổ nhưng khó tìm được ô trong tầm, thử làm sáng tạm thời các luống đủ điều kiện khi chọn loài đã bắt. | Đo số lần nhắm sai sau khi đọc hướng dẫn. Chỉ thử nếu cần và tránh tô kín sân khi có nhiều luống. | Đề xuất sau [P1b-03](P1b-03.md), hỏi lại ở 06 |
 

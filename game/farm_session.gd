@@ -3,6 +3,7 @@ extends RefCounted
 const Garden := preload("res://garden.gd")
 const FishBook := preload("res://fish_book.gd")
 const Duckweed := preload("res://duckweed.gd")
+const StallFund := preload("res://stall_fund.gd")
 const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const FOREST_ITEMS := [&"wood", &"forest_seed"]
@@ -17,6 +18,7 @@ const CAN_PRICE := 80
 const CAN_CROPS := 2
 const CAST_RANGE := 6
 const MAX_INT := 9223372036854775807
+const SAVE_LIMIT := 9007199254740991
 const START_MINUTE := 6 * 60
 const DAY_SECONDS := 720
 const REST_LIMIT := 8 * 3600
@@ -67,6 +69,7 @@ var harvested: Array[String] = []
 var wide_can := false
 var fish_book := FishBook.new()
 var weed := Duckweed.new()
+var fund := StallFund.new()
 var pier_taught := false
 var line: FishingCast
 var offline_seconds_used := 0
@@ -502,6 +505,32 @@ func sell_price(item: StringName) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([garden.calendar.weather_seed, day, String(item)])
 	return roundi(base * rng.randi_range(85, 115) / 100.0)
+
+func contribute(item: StringName, amount: int, withdraw := false) -> bool:
+	if not continuous or not playable or line != null or amount <= 0:
+		return false
+	var stock: int = items.get(item,0)
+	if amount > (SAVE_LIMIT - stock if withdraw else stock):
+		return false
+	if not fund.adjust(item,amount,withdraw):
+		return false
+	if not withdraw and stock == amount:
+		items.erase(item)
+	else:
+		items[item] = stock + (amount if withdraw else -amount)
+	return true
+
+func refund_all() -> bool:
+	if not continuous or not playable or line != null or fund.held.is_empty():
+		return false
+	# Kiểm tra cả giỏ trước khi trả bất kỳ món nào.
+	for item in fund.held:
+		if items.get(item,0) > SAVE_LIMIT - fund.held[item]:
+			return false
+	for item in fund.held:
+		items[item] = items.get(item,0) + fund.held[item]
+	fund.held.clear()
+	return true
 
 func sell(item: StringName, amount: int) -> bool:
 	var stock: int = items.get(item, 0)

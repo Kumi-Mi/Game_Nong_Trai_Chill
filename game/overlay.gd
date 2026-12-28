@@ -32,6 +32,8 @@ func bind(controller: Node) -> void:
 		for slot: Button in strip.get_children():
 			slot.pressed.connect(farm.select_tool.bind(slot.get_index()))
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
+	$Dialogs/Contributions.bind(farm)
+	$Dialogs/Shop/OldPier.pressed.connect(farm.toggle_contributions)
 	$Dialogs/Bag/Book.pressed.connect(farm.toggle_book)
 	$Dialogs/FishBook/Pin.pressed.connect(farm.command.bind(&"confirm"))
 	$Dialogs/FishBook/Weed.pressed.connect(farm.request_weed)
@@ -378,6 +380,9 @@ func _dialog() -> Panel:
 		_seeds($Dialogs/Seeds)
 		return $Dialogs/Seeds
 	if farm.market_row >= 0:
+		if farm.panel == farm.CONTRIBUTIONS:
+			$Dialogs/Contributions.refresh()
+			return $Dialogs/Contributions
 		if farm.panel == farm.UPGRADE:
 			_upgrade($Dialogs/Upgrade)
 			return $Dialogs/Upgrade
@@ -651,6 +656,7 @@ func _upgrade(page: Panel) -> void:
 	page.get_node("Row1/Name").text = action
 
 func _market(page: Panel) -> void:
+	page.get_node("OldPier").visible = farm.session.continuous
 	page.get_node("Right").text = "%d xu" % farm.session.coins
 	var hint := page.get_node("UpgradeHint")
 	hint.visible = farm.session.continuous

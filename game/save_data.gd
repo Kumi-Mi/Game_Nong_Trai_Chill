@@ -6,9 +6,9 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 14
+const P1A_VERSION := 15
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
-const SAFE_INT := 9007199254740991
+const SAFE_INT := Session.SAVE_LIMIT
 
 static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, serial: int) -> Dictionary:
 	var plots: Array[Dictionary] = []
@@ -45,6 +45,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.fish_first = s.fish_book.first.duplicate(true)
 		snapshot.pinned_fish = String(s.fish_book.pinned)
 		snapshot.cast_today = s.weed.cast_today
+		if not s.fund.held.is_empty():
+			snapshot.contributions = s.fund.held.duplicate()
 		if s.weed.fish != &"":
 			snapshot.duckweed = {"day":s.day,"cell":[s.weed.cell.x,s.weed.cell.y],"fish":String(s.weed.fish),"used":s.weed.used}
 		snapshot.harvested = s.harvested.duplicate()
@@ -80,6 +82,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.pier_taught = data.get("pier_taught", false)
 	s.line = null
 	s.weed = Session.Duckweed.new()
+	s.fund.held.clear()
+	for item: String in data.get("contributions",{}):
+		s.fund.held[StringName(item)] = int(data.contributions[item])
 	if data.version >= 14:
 		s.weed.cast_today = data.cast_today
 		if data.has("duckweed"):
@@ -202,6 +207,15 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 	elif d.has("fish_first") or d.has("pinned_fish"):
 		return false
+	if d.has("contributions"):
+		if d.version < 15 or not d.contributions is Dictionary:
+			return false
+		var fund := Session.StallFund.new()
+		for item: Variant in d.contributions:
+			if not (item is String or item is StringName) or not _integer(d.contributions[item],1,SAFE_INT):
+				return false
+			if not fund.adjust(StringName(item),int(d.contributions[item]),false):
+				return false
 	if d.version >= 14:
 		if not d.get("cast_today") is bool:
 			return false

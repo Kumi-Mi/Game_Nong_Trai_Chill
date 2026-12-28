@@ -11,6 +11,7 @@ const DIRECTIONS := {
 const STEP := 0.25
 const TOOL_ACTIONS := [&"hoe", &"water", &"rod", &"rake", &"axe"]
 const UPGRADE := "Bình tưới 3 ô"
+const CONTRIBUTIONS := "Bến Cũ"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
@@ -73,6 +74,7 @@ var _turn_after_step := Vector2i.ZERO
 func _ready() -> void:
 	$Ground.bind(session)
 	$Overlay.bind(self)
+	$Overlay/Dialogs/Contributions.transfer_requested.connect(_transfer_fund)
 	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir), SaveData.P1A if session.continuous else SaveData.WORLD, board.land)
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
@@ -456,6 +458,12 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.keycode == KEY_B and panel == "Sổ cá":
 		request_weed()
+		return
+	if event.keycode == KEY_B and market_row >= 0:
+		toggle_contributions()
+		return
+	if event.keycode == KEY_R and panel == CONTRIBUTIONS:
+		$Overlay/Dialogs/Contributions.toggle_mode()
 		return
 	if panel == "Túi đồ":
 		if event.keycode in [KEY_Q, KEY_R]:
@@ -967,8 +975,31 @@ func _seed_input(event: InputEvent) -> void:
 			seed_row = -1
 			_start_work(&"sow", FarmSession.SEEDS[seed])
 
+func toggle_contributions() -> void:
+	if not session.continuous or market_row < 0 or _suspended or not _focused or save_message != "":
+		return
+	if panel == CONTRIBUTIONS:
+		panel = board.targets[Garden.MARKET]
+	elif panel == board.targets[Garden.MARKET]:
+		panel = CONTRIBUTIONS
+		$Overlay/Dialogs/Contributions.open(session)
+	_refresh()
+
+func _transfer_fund(item: StringName, amount: int, withdraw: bool, return_all: bool) -> void:
+	if panel != CONTRIBUTIONS or save_message != "" or _suspended or not _focused:
+		return
+	var before := _snapshot()
+	var ok := session.refund_all() if return_all else session.contribute(item, amount, withdraw)
+	if ok and not _save(before):
+		return
+	$Overlay/Dialogs/Contributions.report(ok, return_all)
+	_refresh()
+
 func _market_input(event: InputEvent) -> void:
-	if panel == UPGRADE:
+	if panel == CONTRIBUTIONS:
+		if $Overlay/Dialogs/Contributions.handle(event):
+			panel = board.targets[Garden.MARKET]
+	elif panel == UPGRADE:
 		if event.is_action_pressed("walk_down"):
 			work_selected = session.harvested.size() >= FarmSession.CAN_CROPS and session.coins >= FarmSession.CAN_PRICE
 		elif event.is_action_pressed("walk_up"):
