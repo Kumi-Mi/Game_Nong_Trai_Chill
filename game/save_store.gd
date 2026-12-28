@@ -3,6 +3,9 @@ extends RefCounted
 const Data := preload("res://save_data.gd")
 const Session := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
+# Với 24 ô khởi đầu, chi phí phân việc có thể cao hơn thời gian tiết kiệm được.
+const SMALL_GARDEN_PLOTS := 24
+
 var map_error := ""
 var _land: Garden.Land
 var mode := &"blocked"
@@ -85,15 +88,20 @@ func commit(next: Dictionary, confirmed := false) -> bool:
 	# Không đè thay đổi do cửa sổ khác hoặc phiên bản khác vừa ghi.
 	if _read(_main) != _original or _read(_backup) != _previous:
 		return false
-	if DirAccess.make_dir_recursive_absolute(_main.get_base_dir()) != OK:
+	if mode == &"empty" and DirAccess.make_dir_recursive_absolute(_main.get_base_dir()) != OK:
 		return false
 	var tmp := _main + ".tmp"
 	var text := JSON.stringify(next)
-	if not _stage(tmp, text) or not Data.valid(_parse(text), _world, _land):
-		return false
+	if mode == &"ready" and next.plots.size() > SMALL_GARDEN_PLOTS:
+		if not _stage_pair(tmp, text):
+			return false
+	else:
+		if not _stage(tmp, text) or not Data.valid(_parse(text), _world, _land):
+			return false
+		if mode == &"ready" and not _stage(_backup + ".tmp", _original):
+			return false
 	if mode == &"ready":
-		# _original đã hợp lệ khi nạp hoặc ghi lần trước. Bản dự phòng phải khớp nguyên văn.
-		if not _stage(_backup + ".tmp", _original) or DirAccess.rename_absolute(_backup + ".tmp", _backup) != OK:
+		if DirAccess.rename_absolute(_backup + ".tmp", _backup) != OK:
 			return false
 		_previous = _original
 	elif mode == &"damaged":
@@ -106,6 +114,18 @@ func commit(next: Dictionary, confirmed := false) -> bool:
 	data = next
 	mode = &"ready"
 	return true
+
+func _stage_pair(tmp: String, text: String) -> bool:
+	# Mỗi tác vụ chỉ ghi tệp tạm và ô kết quả riêng. Luồng chính giữ quyền đổi tên.
+	var paths := [tmp, _backup + ".tmp"]
+	var contents := [text, _original]
+	var prepared: Array[bool] = [false, false]
+	var stage := func(i: int) -> void:
+		prepared[i] = _stage(paths[i], contents[i])
+	var group := WorkerThreadPool.add_group_task(stage, 2, 2)
+	var valid := Data.valid(_parse(text), _world, _land)
+	WorkerThreadPool.wait_for_group_task_completion(group)
+	return valid and prepared[0] and prepared[1]
 
 static func _archive(path: String, original: Variant, suffix: String) -> bool:
 	if original == null:

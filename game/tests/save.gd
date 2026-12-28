@@ -8,12 +8,28 @@ const UTC := 1800000000
 var failed := 0
 var store_script: Script
 
+class StagingProbe extends "res://save_store.gd":
+	var reject := ""
+	var main_offloaded := false
+	var backup_offloaded := false
+
+	func _stage(path: String, text: String) -> bool:
+		var ok := super._stage(path, text)
+		if path == _main + ".tmp":
+			main_offloaded = OS.get_thread_caller_id() != OS.get_main_thread_id()
+		else:
+			backup_offloaded = OS.get_thread_caller_id() != OS.get_main_thread_id()
+		return ok and path != reject
+
 func check(ok: bool, reason: String) -> void:
 	if not ok:
 		failed += 1
 		printerr("FAIL ", reason)
 
 func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
 	if not ResourceLoader.exists(STORE):
 		check(false, "Chưa có kho lưu phiên bản và phục hồi")
 		quit(1)
@@ -23,6 +39,7 @@ func _initialize() -> void:
 	_round_trip()
 	_damage()
 	_interrupted()
+	_staging()
 	print("SAVE failed=", failed)
 	quit(1 if failed else 0)
 
@@ -30,6 +47,38 @@ func _write(path: String, contents: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	check(file != null and file.store_string(contents), "Ghi dữ liệu thử")
 	file.close()
+
+func _staging() -> void:
+	var temp := DirAccess.create_temp("chill-staging")
+	var dir := temp.get_current_dir()
+	var farm := preload("res://farm.tscn").instantiate()
+	farm.save_dir = dir
+	farm.utc_now = func() -> int: return UTC
+	root.add_child(farm)
+	var s := Session.new(UTC, func(lo: int, _hi: int) -> int: return lo, true)
+	s.garden.use_land(farm.board.land)
+	var store := StagingProbe.new(dir,store_script.Data.P1A,farm.board.land)
+	farm.free()
+	for i in 2:
+		check(store.commit(store.snapshot(s,HERE,Vector2i.UP,UTC+i)), "Tạo hai bản lưu")
+	check(not store.main_offloaded and not store.backup_offloaded, "Giữ đường ghi đơn giản cho 24 ô")
+	for y in 22:
+		for x in 40:
+			s.reshape(Vector2i(x,y),false,UTC+2)
+	check(s.garden.plots.size() > 24, "Đã mở rộng vườn")
+	var main := dir.path_join("farm.json")
+	var backup := dir.path_join("previous.json")
+	var before := FileAccess.get_file_as_string(main)
+	var prior := FileAccess.get_file_as_string(backup)
+	var next := store.snapshot(s,HERE,Vector2i.UP,UTC+2)
+	for path in [main, backup]:
+		store.reject = path + ".tmp"
+		check(not store.commit(next) and store.data.serial == 2, "Một tệp lỗi phải dừng cả lần lưu")
+		check(store.main_offloaded and store.backup_offloaded, "Chuẩn bị cả hai tệp ngoài luồng chính")
+		check(FileAccess.get_file_as_string(main) == before and FileAccess.get_file_as_string(backup) == prior, "Không xoay tệp khi chưa đủ hai kết quả")
+	store.reject = ""
+	check(store.commit(next) and store_script.new(dir,store_script.Data.P1A,s.garden.land).data.serial == 3, "Thử lại đúng một lần")
+	check(FileAccess.get_file_as_string(backup) == before, "Dự phòng đúng bản ngay trước")
 
 func _legacy() -> void:
 	var temp := DirAccess.create_temp("chill-legacy")

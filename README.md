@@ -1,6 +1,6 @@
 # Nông Trại Chill
 
-**[P1b-06 · Bản thử Windows x64](P1b-06.md)** · Giải nén `build/P1b-06/NongTraiChill-P1b-06-Windows-x64.zip` tại máy phát triển rồi chạy `NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Đóng game và sao lưu cả thư mục trước khi mở vườn cũ. Bản này ghi v17. Các gói xuất nằm ngoài Git.
+**[P1b-06 · Bản Windows x64 sau tối ưu Y09](P1b-06.md#y09)** · Giải nén `build/Y09/NongTraiChill-Y09-Windows-x64.zip` tại máy phát triển rồi chạy `NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Đóng game và sao lưu cả thư mục trước khi mở vườn cũ. Bản này ghi v17. Các gói xuất nằm ngoài Git.
 
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 

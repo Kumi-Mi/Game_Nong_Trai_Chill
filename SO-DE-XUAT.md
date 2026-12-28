@@ -24,7 +24,7 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Y06 | Đo lãi cà chua theo phút chơi và số lần quay lại vườn trước khi thêm cây đếm phút. | Chăm đủ, chưa tính phù sa, mỗi vụ lãi 1 xu ngoài mùa Hạ hoặc 3 xu mùa Hạ. Mở túi vẫn chạy giờ thực trong khi lịch dừng nên 6 vụ mỗi ngày chỉ là ví dụ khi chơi liên tục. So sánh với ngô trên cùng diện tích. | Trước khi mở rộng cây và tổng kết P1a-12 |
 | Y07 | Người chơi có tự tìm được giờ thuận lợi và phân biệt cầu với bờ hồ khi nhắm cá lóc? | P1b-02 hiện vùng khi cầm cần và trong lượt câu, chỉ gợi ý Space khi thả được. Theo dõi cách tìm khoảng giờ trước khi thêm trê và mè. | Đã thử kỹ thuật, chờ người chơi |
 | Y08 | Người chơi có nhận ra tháng mới khi thời tiết bất lợi? | P1b-02 hiện tháng cạnh ngày để lời nhắc chọn cống hoặc tưới vẫn đủ chỗ. Đã thử tháng 2 có mưa và hạn. | Đã thử kỹ thuật, chờ người chơi |
-| Y09 | Ưu tiên thử giảm khựng khi lưu trước khi tăng số công trình. | [P1b-06](P1b-06.md) đo 266 luống, P95 khung tưới 45,82 ms và tự lưu 46,44 ms. Đo riêng từng bước ghi tệp, giữ kiểm tra toàn vẹn, chống ghi đè và thử lại khi lỗi. | Đã đo, chưa đổi cách ghi. Chờ duyệt thử tối ưu riêng. |
+| Y09 | Giảm khựng khi lưu vườn lớn. | [Đo lại sau P1b-06](P1b-06.md#y09) với 266 luống, P95 khung tưới giảm từ 40,11 xuống 25,87 ms và tự lưu từ 35,70 xuống 21,05 ms. | Đã tối ưu bước chuẩn bị tệp. Theo dõi các khung trên 16,67 ms khi tăng số công trình. |
 
 Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
 
