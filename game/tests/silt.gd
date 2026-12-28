@@ -205,7 +205,7 @@ func _water() -> void:
 func _saves() -> void:
 	var d: Dictionary = scene._snapshot(now)
 	var land: RefCounted = scene.board.land
-	check(d.version == 11 and Data.valid(d,Data.P1A,land), "Save v11")
+	check(d.version == Data.P1A_VERSION and Data.valid(d,Data.P1A,land), "Save hiện tại")
 	for patch in [{"silt":1},{"harvested":["carrot","carrot"]},{"harvested":["perch"]},{"harvested":[]},{"wide_can":1}]:
 		var bad := d.duplicate(true)
 		bad.merge(patch,true)

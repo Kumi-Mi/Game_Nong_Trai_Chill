@@ -141,7 +141,7 @@ func _walk() -> void:
 	scene._physics_process(0.6)
 	check(scene.board.plots[NEXT + Vector2i.DOWN].tilled and not scene.board.plots[NEXT].tilled, "Cuốc ô bên cạnh")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(temp.get_current_dir().path_join("farm.json")))
-	check(saved.version == 11 and Data.valid(saved, Data.P1A, scene.board.land), "Bản lưu trên luống hợp lệ")
+	check(saved.version == Data.P1A_VERSION and Data.valid(saved, Data.P1A, scene.board.land), "Bản lưu trên luống hợp lệ")
 	saved.version = 6
 	for row: Dictionary in saved.plots:
 		row.erase("sown_season")

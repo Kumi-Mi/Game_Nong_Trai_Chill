@@ -152,6 +152,8 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 		return "%s  ·  Đã chín  ·  %d %s" % [label, plot.locked_yield, unit] + suffix
 	if moisture.is_empty():
 		moisture = "Đủ ẩm" if plot.watered else "Chưa tưới"
+	if plot.ripe_at > 0:
+		return "%s  ·  %s" % [label, moisture]
 	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, STAGES[plot.crop]]
 
 class ForestTree:
@@ -186,6 +188,8 @@ class Plot:
 	var tilled := false
 	var crop := &""
 	var sown_season := "Xuân"
+	var ripe_at := 0
+	var tended := false
 	var progress := 0
 	var watered := false
 	var covered := false
@@ -203,13 +207,13 @@ class Plot:
 	func surface(day: int, gate: StringName) -> StringName:
 		var weather := calendar.weather_on(day)
 		if weather == Calendar.COLD:
-			if covered:
+			if covered or tended:
 				return &"covered"
 			return &"hardy" if crop == &"cabbage" and locked_yield == 0 else &"cold"
 		if weather == Calendar.DROUGHT and (lowland or crop == &"corn"):
 			return &"moist"
 		if weather != Calendar.RAIN:
-			return &"moist" if watered else &"dry"
+			return &"moist" if watered or tended else &"dry"
 		if not lowland or gate == &"drain":
 			return &"moist"
 		return &"flooded" if gate == &"hold" else &"pending"
@@ -236,7 +240,7 @@ class Plot:
 		return mini(2, missed_days + int(neglected and care_day < day))
 
 	func seconds_to_ripe() -> int:
-		if crop == &"" or locked_yield > 0:
+		if ripe_at > 0 or crop == &"" or locked_yield > 0:
 			return 0
 		return (STAGES[crop] - progress) * REST_STEP - rest_seconds
 
@@ -246,16 +250,18 @@ class Plot:
 			return
 		if seconds >= remaining:
 			# Chỉ lần lớn cuối xét chăm và khóa sản lượng.
-			_finish_growth(day, gate)
+			finish_growth(day, gate)
 			return
 		rest_seconds += seconds
 		@warning_ignore("integer_division")
 		progress += rest_seconds / REST_STEP
 		rest_seconds %= REST_STEP
 
-	func _finish_growth(day: int, gate: StringName) -> void:
+	func finish_growth(day: int, gate: StringName) -> void:
 		locked_yield = forecast(day, gate)
 		missed_days = _misses(day, gate)
+		ripe_at = 0
+		tended = false
 		care_day = day
 		progress = STAGES[crop]
 		rest_seconds = 0
@@ -267,8 +273,14 @@ class Plot:
 			return false
 		if surface(day, gate) == &"pending":
 			return false
+		if ripe_at > 0:
+			# Qua đêm chỉ nhớ lần chăm. Chỉ xét ngập ở thời điểm quả chín.
+			tended = tended or watered or covered or surface(day,gate) == &"moist"
+			watered = false
+			covered = false
+			return false
 		if progress + 1 == STAGES[crop]:
-			_finish_growth(day, gate)
+			finish_growth(day, gate)
 			return true
 		missed_days = _misses(day, gate)
 		care_day = day
@@ -278,6 +290,8 @@ class Plot:
 		return true
 
 	func clear_crop() -> void:
+		ripe_at = 0
+		tended = false
 		silt = false
 		crop = &""
 		sown_season = "Xuân"

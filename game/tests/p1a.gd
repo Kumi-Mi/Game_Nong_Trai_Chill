@@ -1,6 +1,7 @@
 extends SceneTree
 ## Thử menu và lịch dài trong thư mục riêng, không nhập vườn cũ.
 const FARM := preload("res://farm.tscn")
+const Data := preload("res://save_data.gd")
 const LOW := Vector2i(16, 13)
 const BED := Vector2i(16, 11)
 var failed := 0
@@ -102,7 +103,7 @@ func _reload_and_reset() -> void:
 	var saved := FileAccess.get_file_as_string(file)
 	var backup := FileAccess.get_file_as_string(dir.path_join("previous.json"))
 	var record: Dictionary = JSON.parse_string(saved)
-	check(record.version == 11 and record.day == 29 and not record.finished, "Lưu P1a phiên bản 11")
+	check(record.version == Data.P1A_VERSION and record.day == 29 and not record.finished, "Lưu P1a phiên bản mới")
 	now += 14400
 	_open()
 	_key(KEY_S)
@@ -164,7 +165,7 @@ func _recovery() -> void:
 	_key(KEY_ENTER)
 	check(scene.session.day == 2 and scene.save_message == "", "Khôi phục ngày 2 từ dự phòng")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-	for change in [{"version": 12}, {"world": "home"}]:
+	for change in [{"version": Data.P1A_VERSION + 1}, {"world": "home"}]:
 		var other := JSON.stringify(data.merged(change, true))
 		file = FileAccess.open(path, FileAccess.WRITE)
 		file.store_string(other)

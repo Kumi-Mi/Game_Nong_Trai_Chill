@@ -101,7 +101,7 @@ func _save() -> void:
 	Data.apply(d, t)
 	check(t.weather == "Trời êm", "V5 giữ nguyên ngày đang chơi")
 	var upgraded := _record(t)
-	check(upgraded.version == 11 and Data.valid(upgraded, Data.P1A), "Lưu lại thành v11")
+	check(upgraded.version == Data.P1A_VERSION and Data.valid(upgraded, Data.P1A), "Lưu lại thành bản mới")
 	Data.apply(upgraded, s)
 	check(s.weather == t.weather and s.weather_on(s.day + 1) == t.weather_on(t.day + 1), "Giữ dự báo khi nâng bản")
 	upgraded.weather_seed = -1

@@ -194,7 +194,7 @@ func _save_validation() -> void:
 	var full: Dictionary = scene._snapshot(now)
 	var size := JSON.stringify(full).to_utf8_buffer().size()
 	print("FULL plots=", full.plots.size(), " bytes=", size)
-	check(size < 1048576 and full.version == 11 and scene._save(), "Ghi vườn đầy")
+	check(size < 1048576 and full.version == Data.P1A_VERSION and scene._save(), "Ghi vườn đầy")
 	var land: RefCounted = s.garden.land
 	var legacy := full.duplicate(true)
 	legacy.version = 7

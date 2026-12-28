@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ryulpjnocf0r" path="res://plot.gd" id="2_c2jwi"]
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="3_bhrig"]
 [ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="4_lbukb"]
+[ext_resource type="FontFile" uid="uid://d27st2juboq6y" path="res://art/BeVietnamPro-Bold.ttf" id="5_c2jwi"]
 
 [sub_resource type="Animation" id="Animation_1oo2w"]
 tracks/0/type = "value"
@@ -40,6 +41,24 @@ _data = {
 &"RESET": SubResource("Animation_1oo2w"),
 &"float": SubResource("Animation_osdy5")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhrig"]
+bg_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+border_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbukb"]
+bg_color = Color(0.39215687, 0.24705882, 0.17254902, 1)
+border_color = Color(0.39215687, 0.24705882, 0.17254902, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
 
 [node name="Plot" type="Sprite2D" unique_id=21268657]
 texture = ExtResource("1_w1p4b")
@@ -88,3 +107,31 @@ patch_margin_bottom = 6
 [node name="Pulse" type="AnimationPlayer" parent="." unique_id=1437493098]
 callback_mode_process = 2
 libraries/ = SubResource("AnimationLibrary_xqdsx")
+
+[node name="Countdown" type="Label" parent="." unique_id=1217919233]
+visible = false
+offset_left = 1.0
+offset_top = 7.5
+offset_right = 33.0
+offset_bottom = 22.5
+scale = Vector2(0.43, 0.5)
+theme_override_colors/font_color = Color(1, 0.9607843, 0.80784315, 1)
+theme_override_fonts/font = ExtResource("5_c2jwi")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bhrig")
+text = "02:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Steps" type="Label" parent="." unique_id=1095389791]
+visible = false
+offset_right = 12.0
+offset_bottom = 15.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 0.8745098, 0.5647059, 1)
+theme_override_fonts/font = ExtResource("5_c2jwi")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbukb")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1

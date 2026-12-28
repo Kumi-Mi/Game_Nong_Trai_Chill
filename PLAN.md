@@ -4,7 +4,7 @@
 
 **Kế hoạch sau P0** nằm ở [mục 6 của GDD](GDD.md#6-hướng-phát-triển-sau-p0). Khi lập việc cho P1a, P1b và P2, dùng lịch 28 ngày mỗi tháng, quy trình rìu → cào → cuốc, đồng hồ trên cây, danh mục cây và cá mở rộng, vườn quả, chuồng và ao trong mục này. Bản lưu trữ dưới đây dùng từ “năm” cho chu kỳ 28 ngày và giữ các phép tính cũ để đối chiếu.
 
-**Đã xong [P1a-08 và đợt giao diện](P1a.md).** Tiếp theo là P1a-09 với bốn cây mùa và giá rau theo ngày. Rà [sổ đề xuất](SO-DE-XUAT.md) ở đầu và cuối mỗi mốc. Khi kết thúc giai đoạn, tổng hợp những ý còn chờ người chơi duyệt.
+**Đã thử [P1a-10](P1a.md) với cà chua 120 giây và bốn cây mùa.** Tiếp theo trong danh sách là P1a-11, sổ cá, cá chép và cá lóc. Rà [sổ đề xuất](SO-DE-XUAT.md) ở đầu và cuối mỗi mốc. Khi kết thúc giai đoạn, tổng hợp những ý còn chờ người chơi duyệt.
 
 ## Lưu trữ · Thiết kế 0.3
 
@@ -125,7 +125,7 @@ Mỗi loài có trọng số nền 1, cộng 2 đúng mùa, 2 đúng giờ, 2 đ
 
 **Giá thử 0.3.** Dì Mận mua cá thường 8 xu/con ở mọi thời điểm. Mức 2 xu cũ chỉ mang lại 6 xu mỗi phút ở tốc độ một con trong 20 giây, thấp hơn nhiều so với việc trồng cây rồi ngủ sớm. Không còn lý do tích 24 cá rồi ngủ 5 lần để bán giá cao. Thưởng 5 xu khi câu ruộng được trả tại lúc bắt, không lưu vào giá của con cá. Cá có thể bán, góp cho bến hoặc sau này thả vào ao nuôi. Giới hạn của cách định giá này là hai con cá khác nhau có cùng giá bán. Kiểm tra xem sổ cá và nhu cầu cụ thể của bến đã đủ khiến người chơi muốn nhắm loài trước khi thêm giá cá theo ngày.
 
-**Nông sản.** P0 dùng giá chuẩn. P1a-09 giữ giá chuẩn trong hai ngày đầu tiên của vườn. Từ ngày 3, giá từng loại rau dao động độc lập trong khoảng ±15% theo ngày tuyệt đối và mã vườn. Làm tròn đơn giá tới xu gần nhất trước khi nhân số lượng. Tải lại vẫn giữ giá. Giá hạt cố định, không mua lại hạt để tránh bán vòng. Cho xem tổng tiền và phần còn thiếu của công trình đang ghim trước khi bán. Không mặc định giữ hàng hay tự tiêu đồ.
+**Nông sản.** P0 dùng giá chuẩn. P1a-09 giữ giá chuẩn trong hai ngày đầu tiên của vườn. Từ ngày 3, giá từng loại trong bốn cây mùa dao động độc lập trong khoảng ±15% theo ngày tuyệt đối và mã vườn. Làm tròn đơn giá tới xu gần nhất trước khi nhân số lượng. Tải lại vẫn giữ giá. Cà chua thử ở P1a-10 bán cố định 2 xu/quả. Giá hạt cố định, không mua lại hạt để tránh bán vòng. Cho xem tổng tiền và phần còn thiếu của công trình đang ghim trước khi bán. Không mặc định giữ hàng hay tự tiêu đồ.
 
 | Cây | Đơn vị lớn | Giá hạt | Xu mỗi sản phẩm | Lãi mỗi ô mỗi đơn vị lớn đúng mùa, đất thường, giá chuẩn | Lãi trái mùa khi giá thấp nhất và chăm đủ, cả vụ |
 |---|---:|---:|---:|---:|---:|

@@ -80,8 +80,12 @@ func refresh() -> void:
 			for slot: Button in strip.get_children():
 				slot.set_pressed_no_signal(slot.get_index() == farm.tool + 1)
 				slot.disabled = s.line != null or farm._working() or (not s.continuous and slot.get_index() > 3)
-		$HUD/Notice.visible = farm.notice != "" and s.line == null
-		$HUD/Notice/Text.text = farm.notice
+		var message: String = farm.notice
+		var warning := _drain_warning()
+		if warning != "" and farm.panel == "":
+			message = warning
+		$HUD/Notice.visible = message != "" and s.line == null
+		$HUD/Notice/Text.text = message
 		$HUD/Hints.visible = farm.panel == ""
 		$HUD/Pause.visible = $HUD/Hints.visible and s.line == null
 		if s.line != null:
@@ -204,7 +208,15 @@ func _hints() -> void:
 				heading = "2 + Space   Tưới"
 		var detail := _detail(p)
 		if farm.session.continuous and farm.board.plots.has(p):
-			detail += "   ·   Shift + hướng để quay"
+			var plant: Garden.Plot = farm.board.plots[p]
+			if plant.ripe_at:
+				detail += "   ·   Còn %s" % _remaining_time(plant.ripe_at)
+			elif plant.crop != &"" and not plant.locked_yield:
+				var left: int = Garden.STAGES[plant.crop] - plant.progress
+				var seconds := ceili(FarmSession.DAY_SECONDS - farm.session.active_seconds)
+				detail += "   ·   Còn %d bước   ·   Bước tới %02d:%02d" % [left,floori(seconds/60.0),seconds%60]
+			else:
+				detail += "   ·   Shift + hướng để quay"
 		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
 			heading = "Space   Thả cần"
 			if p == Garden.FISHING:
@@ -269,6 +281,16 @@ func _detail(p: Vector2i) -> String:
 		return "Chọn cần bằng 3   ·   Space thả câu"
 	return s.garden.detail(p)
 
+func _drain_warning() -> String:
+	var deadline: int = farm.get_node("Ground").drain_at
+	if deadline == 0:
+		return ""
+	return "Cà chua bãi thấp   ·   Tự xả sau %s" % _remaining_time(deadline)
+
+func _remaining_time(deadline: int) -> String:
+	var seconds := maxi(0,deadline - maxi(farm.crop_time,farm.session.last_utc))
+	return "%02d:%02d" % [floori(seconds / 60.0),seconds % 60]
+
 func _time_text() -> String:
 	var minute: int = farm.session.minute_of_day
 	return "%02d:%02d" % [floori(minute / 60.0), minute % 60]
@@ -328,7 +350,7 @@ func _home(page: Panel) -> void:
 	page.get_node("Right").text = "Ngày %d/%d  ·  %s" % [s.day_of_month, s.month, _time_text()]
 	page.get_node("Summary").text = _forecast(s) if s.continuous else ("Đêm cuối   ·   Ngủ sẽ kết thúc lượt chơi" if last else "Dự báo ngày mai   ·   Mưa lớn")
 	page.get_node("Summary").add_theme_color_override("font_color", RUST if last else LEAF)
-	var tip := "Ngủ đến 06:00. Cây chưa chín sẽ lớn thêm một bước."
+	var tip := "Ngủ thêm 1 bước cho cây mùa. Cà chua đếm giờ thực."
 	if last:
 		tip = "Chưa chọn nước. Ngủ sẽ tự xả và lưu kết quả." if farm.session.gate == &"" else "Mở lại chỉ xem kết quả. Rau trên đất sẽ không tự bán."
 	elif s.raining and s.gate == &"" and s.garden.lowland_count() > 0:
@@ -355,6 +377,8 @@ func _gate(page: Panel) -> void:
 		var tip := "Chỉ chốt một lần. Nếu chưa chọn, cuối ngày sẽ tự xả."
 		if s.continuous:
 			tip = ("Đã có phù sa, không cộng dồn." if s.silt else "Giữ nước để sáng mai có 1 phần phù sa.") + " Chưa chọn sẽ tự xả."
+		if _drain_warning() != "":
+			tip = _drain_warning()
 		page.get_node("Tip").text = tip
 		_select(page, int(farm.hold_selected))
 		page.get_node("Row0/Count").text = str(preview.drain)
@@ -449,6 +473,8 @@ func _message(page: Panel, p: Vector2i) -> void:
 					var unit: String = Garden.Catalog.UNITS[plot.crop]
 					if amount == 0:
 						status = "Chờ chọn hướng nước tại cống"
+					elif plot.ripe_at:
+						status = "Dự kiến %d quả nếu giữ mức chăm hiện tại" % amount
 					elif plot.progress + 1 == Garden.STAGES[plot.crop]:
 						status = "Nếu hết ngày lúc này, cây sẽ cho %d %s" % [amount, unit]
 					else:
@@ -479,7 +505,7 @@ func _seeds(page: Panel) -> void:
 		row.get_node("Count").add_theme_color_override("font_color", LEAF if stock else RUST)
 		var date: int = s.day + Garden.STAGES[crop]
 		var season: String = Garden.Catalog.SEASON[crop]
-		row.get_node("Stages").text = "%d/%d" % [Calendar.day_of_month(date), Calendar.month(date)]
+		row.get_node("Stages").text = "02:00" if crop == &"tomato" else "%d/%d" % [Calendar.day_of_month(date), Calendar.month(date)]
 		row.get_node("Season").text = season + (" +1" if season == s.season else "")
 		row.get_node("Yield").text = "%d %s" % [Garden.Catalog.base_yield(crop,s.season) + int(enriched), Garden.Catalog.UNITS[crop]]
 	var chosen: StringName = farm.SEED_CHOICES[farm.seed_row]
@@ -493,6 +519,8 @@ func _seeds(page: Panel) -> void:
 		tip = "Bãi thấp đã đủ ẩm." if farm.board.plots[farm.cell + farm.facing].lowland else "Ngô chịu hạn. Cây khác cần tưới."
 	page.get_node("Tip").text = ("Dùng phù sa +1   ·   " if enriched else "") + tip
 	page.get_node("Forecast").text = "Bí đỏ cần 3 lần lớn, vượt dự báo 2 ngày." if chosen == &"pumpkin_seed" else "Ngày thu dự kiến nếu ngủ mỗi đêm. Nghỉ có thể giúp chín sớm."
+	if chosen == &"tomato_seed":
+		page.get_node("Forecast").text = "2 phút thực kể cả khi nghỉ. Chăm 1 lần. Ngập lúc chín giảm 1 quả."
 	page.get_node("Keys").text = "W/S   Chọn hạt" if available else "Hết hạt · Mua ở sạp"
 	page.get_node("Confirm").text = "Gieo   Enter"
 	page.get_node("Confirm").disabled = not available
@@ -526,7 +554,9 @@ func _market(page: Panel) -> void:
 		page.get_node("Order/Icon%d" % i).visible = i == farm.market_row
 		if i == farm.market_row:
 			var note := "Giá cố định"
-			if Garden.STAGES.has(key):
+			if key == &"tomato_seed":
+				note = "Vụ chính   Hạ\nChín sau 2 phút thực"
+			elif Garden.STAGES.has(key) and key != &"tomato":
 				note = "Giá chuẩn   %d xu\nHôm nay   %d xu" % [FarmSession.SELL[key], price]
 			elif buy:
 				var crop: StringName = FarmSession.SEEDS[key]

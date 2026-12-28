@@ -3,7 +3,7 @@ extends Panel
 const FarmSession := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
 # Chỉ số ô trong BAG_ITEMS, tương ứng Row và Art trong hud.tscn.
-const GROUPS := [[0,1,8,9], [4,5,10,11,7], [2,3], [6]]
+const GROUPS := [[0,1,8,9,12], [4,5,10,11,13,7], [2,3], [6]]
 const P0_GROUPS := [[0,1], [4,5], [2,3]]
 var _group := 1
 var _cursor := [0,0,0,0]
@@ -65,13 +65,17 @@ func refresh(s: FarmSession) -> void:
 	var trade := "Chưa giao dịch ở sạp"
 	if FarmSession.SELL.has(key):
 		trade = "Bán tại sạp   ·   %d xu" % s.sell_price(key)
-		if key in Garden.STAGES:
+		if key == &"tomato":
+			about = "Cà chua bán cùng giá quanh năm. Gieo vào mùa Hạ được thêm 1 quả."
+		elif key in Garden.STAGES:
 			about = "Vụ chính mùa %s. Giá rau có thể đổi khi sang ngày mới." % FarmSession.Catalog.SEASON[key]
 	elif FarmSession.BUY.has(key):
 		trade = "Mua tại sạp   ·   %d xu" % FarmSession.BUY[key]
 		var crop: StringName = FarmSession.SEEDS[key]
 		about = "Gieo mùa %s được thêm 1. Chín sau %d lần lớn." % [FarmSession.Catalog.SEASON[crop], Garden.STAGES[crop]]
-		if crop == &"corn":
+		if crop == &"tomato":
+			about = "Chín sau 2 phút thực kể cả khi nghỉ. Chăm một lần. Gieo mùa Hạ thêm 1 quả."
+		elif crop == &"corn":
 			about += " Ngô chịu hạn."
 		elif crop == &"cabbage":
 			about += " Bắp cải chịu rét."

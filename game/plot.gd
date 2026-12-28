@@ -24,7 +24,7 @@ func fit_border(cell: Vector2i, plots: Dictionary) -> void:
 	border.position = Vector2(-left, -top)
 	border.size = Vector2(16 + left + right, 16 + top + bottom)
 
-func refresh(plot: Garden.Plot, day: int, gate: StringName) -> void:
+func refresh(plot: Garden.Plot, day: int, gate: StringName, continuous := true) -> void:
 	var surface := plot.surface(day, gate)
 	var index: int = SOILS[surface] + (4 if plot.tilled else 0)
 	region_rect.position.x = index * 16
@@ -45,3 +45,11 @@ func refresh(plot: Garden.Plot, day: int, gate: StringName) -> void:
 		status.texture = DETAILS
 		status.region_rect.position = Vector2(112 + SOILS[surface] * 16, 136)
 	$Basket.visible = plot.locked_yield > 0
+	$Countdown.visible = plot.ripe_at > 0
+	$Steps.visible = continuous and crop.visible and not $Basket.visible and not $Countdown.visible
+	if $Steps.visible:
+		$Steps.text = str(Garden.STAGES[plot.crop] - plot.progress)
+
+func show_time(seconds: int) -> void:
+	$Countdown.text = "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]
+	$Crop.region_rect.position.x = 32 if seconds <= Garden.Catalog.TOMATO_SECONDS / 2 else 16

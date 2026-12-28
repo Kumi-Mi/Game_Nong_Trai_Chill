@@ -1597,9 +1597,9 @@ text = "Chọn  Enter"
 visible = false
 layout_mode = 0
 offset_left = 95.0
-offset_top = 37.0
+offset_top = 20.0
 offset_right = 545.0
-offset_bottom = 323.0
+offset_bottom = 340.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bp16l")
 
@@ -1672,7 +1672,7 @@ offset_right = 354.0
 offset_bottom = 62.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
-text = "Thu ngày"
+text = "Dự kiến thu"
 vertical_alignment = 1
 
 [node name="Column3" type="Label" parent="Dialogs/Seeds" unique_id=1626261740]
@@ -1896,9 +1896,9 @@ vertical_alignment = 1
 [node name="Tip" type="Label" parent="Dialogs/Seeds" unique_id=643623233]
 layout_mode = 0
 offset_left = 18.0
-offset_top = 199.0
+offset_top = 233.0
 offset_right = 434.0
-offset_bottom = 222.0
+offset_bottom = 256.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Sau khi gieo, chọn bình tưới bằng phím 2 rồi nhấn Space."
@@ -1907,18 +1907,18 @@ vertical_alignment = 1
 [node name="Footer" type="ColorRect" parent="Dialogs/Seeds" unique_id=1214911940]
 layout_mode = 0
 offset_left = 2.0
-offset_top = 252.0
+offset_top = 286.0
 offset_right = 448.0
-offset_bottom = 284.0
+offset_bottom = 318.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 
 [node name="Keys" type="Label" parent="Dialogs/Seeds" unique_id=461901245]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 252.0
+offset_top = 286.0
 offset_right = 149.0
-offset_bottom = 284.0
+offset_bottom = 318.0
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_font_sizes/font_size = 10
 text = "W/S   Chọn dòng"
@@ -1927,9 +1927,9 @@ vertical_alignment = 1
 [node name="Close" type="Button" parent="Dialogs/Seeds" unique_id=1987981541]
 layout_mode = 0
 offset_left = 359.0
-offset_top = 256.0
+offset_top = 290.0
 offset_right = 440.0
-offset_bottom = 280.0
+offset_bottom = 314.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
@@ -1944,9 +1944,9 @@ text = "Đóng  Esc"
 [node name="Confirm" type="Button" parent="Dialogs/Seeds" unique_id=1178905325]
 layout_mode = 0
 offset_left = 248.0
-offset_top = 256.0
+offset_top = 290.0
 offset_right = 353.0
-offset_bottom = 280.0
+offset_bottom = 314.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
@@ -2180,20 +2180,124 @@ vertical_alignment = 1
 [node name="Forecast" type="Label" parent="Dialogs/Seeds" unique_id=1804431373]
 layout_mode = 0
 offset_left = 18.0
-offset_top = 221.0
+offset_top = 255.0
 offset_right = 434.0
-offset_bottom = 244.0
+offset_bottom = 278.0
 theme_override_colors/font_color = Color(0.5019608, 0.33333334, 0.20784314, 1)
 theme_override_font_sizes/font_size = 9
 text = "Ngày thu dự kiến nếu ngủ mỗi đêm."
 vertical_alignment = 1
 
+[node name="Row4" type="ColorRect" parent="Dialogs/Seeds" unique_id=1281681515]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 198.0
+offset_right = 438.0
+offset_bottom = 231.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Seeds/Row4" unique_id=2096381159]
+visible = false
+layout_mode = 0
+offset_right = 426.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Seeds/Row4/Selected" unique_id=1115219827]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Seeds/Row4" unique_id=2060342455]
+position = Vector2(8, 8)
+texture = ExtResource("3_g10ll")
+centered = false
+region_enabled = true
+region_rect = Rect2(216, 16, 16, 16)
+
+[node name="Seed" type="Sprite2D" parent="Dialogs/Seeds/Row4/Icon" unique_id=1693598755]
+position = Vector2(3, 3)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Name" type="Label" parent="Dialogs/Seeds/Row4" unique_id=724794984]
+layout_mode = 0
+offset_left = 32.0
+offset_right = 112.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "Cà chua"
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Dialogs/Seeds/Row4" unique_id=661781811]
+layout_mode = 0
+offset_left = 116.0
+offset_right = 166.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+theme_override_font_sizes/font_size = 11
+text = "0"
+vertical_alignment = 1
+
+[node name="Stages" type="Label" parent="Dialogs/Seeds/Row4" unique_id=1991916658]
+layout_mode = 0
+offset_left = 250.0
+offset_right = 298.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 11
+text = "02:00"
+vertical_alignment = 1
+
+[node name="Yield" type="Label" parent="Dialogs/Seeds/Row4" unique_id=1222435976]
+layout_mode = 0
+offset_left = 330.0
+offset_right = 391.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "2 quả"
+vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="Dialogs/Seeds/Row4" unique_id=534906042]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_np8ax")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
+
+[node name="Season" type="Label" parent="Dialogs/Seeds/Row4" unique_id=1791124621]
+layout_mode = 0
+offset_left = 174.0
+offset_right = 249.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.19607843, 0.27450982, 0.20784314, 1)
+theme_override_font_sizes/font_size = 10
+text = "Hạ"
+vertical_alignment = 1
+
 [node name="Bag" type="Panel" parent="Dialogs" unique_id=737563102]
 visible = false
 layout_mode = 0
-offset_left = 32.0
+offset_left = 8.0
 offset_top = 46.0
-offset_right = 608.0
+offset_right = 632.0
 offset_bottom = 314.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5iihh")
@@ -2203,7 +2307,7 @@ script = ExtResource("12_4u2vk")
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
-offset_right = 574.0
+offset_right = 622.0
 offset_bottom = 38.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
@@ -2228,9 +2332,9 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Bag" unique_id=1720350272]
 layout_mode = 0
-offset_left = 440.0
+offset_left = 488.0
 offset_top = 2.0
-offset_right = 566.0
+offset_right = 614.0
 offset_bottom = 38.0
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
@@ -2239,7 +2343,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Coin" type="Sprite2D" parent="Dialogs/Bag" unique_id=464802376]
-position = Vector2(491, 12)
+position = Vector2(539, 12)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -2248,9 +2352,9 @@ region_rect = Rect2(216, 32, 16, 16)
 [node name="Row0" type="Panel" parent="Dialogs/Bag" unique_id=15781478]
 visible = false
 layout_mode = 0
-offset_left = 20.0
+offset_left = 16.0
 offset_top = 103.0
-offset_right = 68.0
+offset_right = 64.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2hcl")
@@ -2295,9 +2399,9 @@ toggle_mode = true
 [node name="Row1" type="Panel" parent="Dialogs/Bag" unique_id=770364369]
 visible = false
 layout_mode = 0
-offset_left = 74.0
+offset_left = 70.0
 offset_top = 103.0
-offset_right = 122.0
+offset_right = 118.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tqq6i")
@@ -2342,9 +2446,9 @@ toggle_mode = true
 [node name="Row2" type="Panel" parent="Dialogs/Bag" unique_id=643529474]
 visible = false
 layout_mode = 0
-offset_left = 20.0
+offset_left = 16.0
 offset_top = 103.0
-offset_right = 68.0
+offset_right = 64.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mp6wi")
@@ -2389,9 +2493,9 @@ toggle_mode = true
 [node name="Row3" type="Panel" parent="Dialogs/Bag" unique_id=1243942827]
 visible = false
 layout_mode = 0
-offset_left = 74.0
+offset_left = 70.0
 offset_top = 103.0
-offset_right = 122.0
+offset_right = 118.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7m7ug")
@@ -2435,9 +2539,9 @@ toggle_mode = true
 
 [node name="Row4" type="Panel" parent="Dialogs/Bag" unique_id=1040471775]
 layout_mode = 0
-offset_left = 20.0
+offset_left = 16.0
 offset_top = 103.0
-offset_right = 68.0
+offset_right = 64.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfn8a")
@@ -2490,9 +2594,9 @@ button_pressed = true
 
 [node name="Row5" type="Panel" parent="Dialogs/Bag" unique_id=1259782272]
 layout_mode = 0
-offset_left = 74.0
+offset_left = 70.0
 offset_top = 103.0
-offset_right = 122.0
+offset_right = 118.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xdjk3")
@@ -2546,7 +2650,7 @@ toggle_mode = true
 layout_mode = 0
 offset_left = 2.0
 offset_top = 234.0
-offset_right = 574.0
+offset_right = 622.0
 offset_bottom = 266.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
@@ -2565,9 +2669,9 @@ vertical_alignment = 1
 [node name="Row6" type="Panel" parent="Dialogs/Bag" unique_id=1932458428]
 visible = false
 layout_mode = 0
-offset_left = 20.0
+offset_left = 16.0
 offset_top = 103.0
-offset_right = 68.0
+offset_right = 64.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gt8eh")
@@ -2611,9 +2715,9 @@ toggle_mode = true
 
 [node name="Row7" type="Panel" parent="Dialogs/Bag" unique_id=651213953]
 layout_mode = 0
-offset_left = 236.0
+offset_left = 286.0
 offset_top = 103.0
-offset_right = 284.0
+offset_right = 334.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_e1iyw")
@@ -2686,9 +2790,9 @@ vertical_alignment = 1
 
 [node name="Detail" type="Panel" parent="Dialogs/Bag" unique_id=1892575497]
 layout_mode = 0
-offset_left = 306.0
+offset_left = 354.0
 offset_top = 53.0
-offset_right = 556.0
+offset_right = 604.0
 offset_bottom = 221.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_mnjhu")
 
@@ -2876,11 +2980,37 @@ centered = false
 region_enabled = true
 region_rect = Rect2(48, 64, 16, 16)
 
+[node name="Art12" type="Sprite2D" parent="Dialogs/Bag/Detail" unique_id=329914728]
+visible = false
+position = Vector2(18, 13)
+scale = Vector2(3, 3)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Art13" type="Sprite2D" parent="Dialogs/Bag/Detail" unique_id=407137007]
+visible = false
+position = Vector2(18, 13)
+scale = Vector2(3, 3)
+texture = ExtResource("3_g10ll")
+centered = false
+region_enabled = true
+region_rect = Rect2(216, 16, 16, 16)
+
+[node name="Seed" type="Sprite2D" parent="Dialogs/Bag/Detail/Art13" unique_id=1765373766]
+position = Vector2(3, 3)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
 [node name="Close" type="Button" parent="Dialogs/Bag" unique_id=773275653]
 layout_mode = 0
-offset_left = 485.0
+offset_left = 533.0
 offset_top = 238.0
-offset_right = 566.0
+offset_right = 614.0
 offset_bottom = 262.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
@@ -2896,9 +3026,9 @@ text = "Đóng  Esc"
 [node name="Row8" type="Panel" parent="Dialogs/Bag" unique_id=1450453035]
 visible = false
 layout_mode = 0
-offset_left = 128.0
+offset_left = 124.0
 offset_top = 103.0
-offset_right = 176.0
+offset_right = 172.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2hcl")
@@ -2942,9 +3072,9 @@ toggle_mode = true
 
 [node name="Row10" type="Panel" parent="Dialogs/Bag" unique_id=1608283358]
 layout_mode = 0
-offset_left = 128.0
+offset_left = 124.0
 offset_top = 103.0
-offset_right = 176.0
+offset_right = 172.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfn8a")
@@ -2997,9 +3127,9 @@ toggle_mode = true
 [node name="Row9" type="Panel" parent="Dialogs/Bag" unique_id=603740686]
 visible = false
 layout_mode = 0
-offset_left = 182.0
+offset_left = 178.0
 offset_top = 103.0
-offset_right = 230.0
+offset_right = 226.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2hcl")
@@ -3043,9 +3173,9 @@ toggle_mode = true
 
 [node name="Row11" type="Panel" parent="Dialogs/Bag" unique_id=1012252000]
 layout_mode = 0
-offset_left = 182.0
+offset_left = 178.0
 offset_top = 103.0
-offset_right = 230.0
+offset_right = 226.0
 offset_bottom = 152.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfn8a")
@@ -3097,9 +3227,9 @@ toggle_mode = true
 
 [node name="Group0" type="Button" parent="Dialogs/Bag" unique_id=1118093665]
 layout_mode = 0
-offset_left = 20.0
+offset_left = 16.0
 offset_top = 50.0
-offset_right = 84.0
+offset_right = 92.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3116,9 +3246,9 @@ text = "Nông sản"
 
 [node name="Group1" type="Button" parent="Dialogs/Bag" unique_id=767647944]
 layout_mode = 0
-offset_left = 87.0
+offset_left = 96.0
 offset_top = 50.0
-offset_right = 151.0
+offset_right = 172.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3136,9 +3266,9 @@ text = "Hạt giống"
 
 [node name="Group2" type="Button" parent="Dialogs/Bag" unique_id=1452971514]
 layout_mode = 0
-offset_left = 154.0
+offset_left = 176.0
 offset_top = 50.0
-offset_right = 218.0
+offset_right = 252.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3155,9 +3285,9 @@ text = "Cá"
 
 [node name="Group3" type="Button" parent="Dialogs/Bag" unique_id=1568817756]
 layout_mode = 0
-offset_left = 221.0
+offset_left = 256.0
 offset_top = 50.0
-offset_right = 285.0
+offset_right = 332.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3171,6 +3301,107 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_np8ax")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4u2vk")
 toggle_mode = true
 text = "Vật liệu"
+
+[node name="Row12" type="Panel" parent="Dialogs/Bag" unique_id=1140789805]
+visible = false
+layout_mode = 0
+offset_left = 232.0
+offset_top = 103.0
+offset_right = 280.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o2hcl")
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Bag/Row12" unique_id=677470760]
+position = Vector2(8, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Count" type="Label" parent="Dialogs/Bag/Row12" unique_id=266509397]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 30.0
+offset_right = 47.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+theme_override_font_sizes/font_size = 9
+text = "× 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="Dialogs/Bag/Row12" unique_id=1416408163]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+tooltip_text = "Cà chua"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_np8ax")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gh5fi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_kasu4")
+toggle_mode = true
+
+[node name="Row13" type="Panel" parent="Dialogs/Bag" unique_id=1905316218]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 103.0
+offset_right = 280.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfn8a")
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Bag/Row13" unique_id=1256362635]
+position = Vector2(8, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("3_g10ll")
+centered = false
+region_enabled = true
+region_rect = Rect2(216, 16, 16, 16)
+
+[node name="Seed" type="Sprite2D" parent="Dialogs/Bag/Row13/Icon" unique_id=1563577019]
+position = Vector2(3, 3)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Count" type="Label" parent="Dialogs/Bag/Row13" unique_id=1257901439]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 30.0
+offset_right = 47.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+theme_override_font_sizes/font_size = 9
+text = "× 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="Dialogs/Bag/Row13" unique_id=82482410]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+tooltip_text = "Hạt cà chua"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_np8ax")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ov28w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_rm01p")
+toggle_mode = true
 
 [node name="Shop" type="Panel" parent="Dialogs" unique_id=917385661]
 visible = false
@@ -3264,23 +3495,23 @@ vertical_alignment = 1
 [node name="Row0" type="ColorRect" parent="Dialogs/Shop" unique_id=315904349]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 61.0
+offset_top = 60.0
 offset_right = 238.0
-offset_bottom = 85.0
+offset_bottom = 80.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
 [node name="Selected" type="ColorRect" parent="Dialogs/Shop/Row0" unique_id=2034577100]
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row0/Selected" unique_id=432133328]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -3288,14 +3519,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Bán"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row0" unique_id=907575863]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("7_4u2vk")
 centered = false
 region_enabled = true
@@ -3305,7 +3536,7 @@ region_rect = Rect2(48, 0, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Cà rốt"
@@ -3315,7 +3546,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "6 xu"
@@ -3325,7 +3556,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -3349,9 +3580,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row1" type="ColorRect" parent="Dialogs/Shop" unique_id=1961039190]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 86.0
+offset_top = 81.0
 offset_right = 238.0
-offset_bottom = 110.0
+offset_bottom = 101.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -3359,14 +3590,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row1/Selected" unique_id=695042428]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -3374,14 +3605,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Bán"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row1" unique_id=168613790]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("7_4u2vk")
 centered = false
 region_enabled = true
@@ -3391,7 +3622,7 @@ region_rect = Rect2(48, 96, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Bắp cải"
@@ -3401,7 +3632,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "11 xu"
@@ -3411,7 +3642,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -3435,7 +3666,7 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row2" type="ColorRect" parent="Dialogs/Shop" unique_id=1399163310]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 161.0
+offset_top = 165.0
 offset_right = 238.0
 offset_bottom = 185.0
 mouse_filter = 2
@@ -3445,14 +3676,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row2/Selected" unique_id=1842947364]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -3460,14 +3691,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Bán"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row2" unique_id=582616983]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -3477,7 +3708,7 @@ region_rect = Rect2(216, 0, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Cá rô"
@@ -3487,7 +3718,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "8 xu"
@@ -3497,7 +3728,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -3523,7 +3754,7 @@ layout_mode = 0
 offset_left = 12.0
 offset_top = 186.0
 offset_right = 238.0
-offset_bottom = 210.0
+offset_bottom = 206.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -3531,14 +3762,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row3/Selected" unique_id=50871021]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -3546,14 +3777,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Bán"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row3" unique_id=146188437]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -3563,7 +3794,7 @@ region_rect = Rect2(232, 0, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Cá diếc"
@@ -3573,7 +3804,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "8 xu"
@@ -3583,7 +3814,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -3607,9 +3838,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row4" type="ColorRect" parent="Dialogs/Shop" unique_id=911159837]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 211.0
+offset_top = 207.0
 offset_right = 238.0
-offset_bottom = 235.0
+offset_bottom = 227.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -3617,14 +3848,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row4/Selected" unique_id=1529000435]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -3632,14 +3863,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 theme_override_font_sizes/font_size = 9
 text = "Mua"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row4" unique_id=1443165117]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -3657,7 +3888,7 @@ region_rect = Rect2(48, 0, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Hạt cà rốt"
@@ -3667,7 +3898,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "8 xu"
@@ -3677,7 +3908,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -3701,9 +3932,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row5" type="ColorRect" parent="Dialogs/Shop" unique_id=2080610299]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 236.0
+offset_top = 228.0
 offset_right = 238.0
-offset_bottom = 260.0
+offset_bottom = 248.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -3711,14 +3942,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row5/Selected" unique_id=77243494]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -3726,14 +3957,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 theme_override_font_sizes/font_size = 9
 text = "Mua"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row5" unique_id=1436857580]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -3751,7 +3982,7 @@ region_rect = Rect2(48, 96, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Hạt bắp cải"
@@ -3761,7 +3992,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "14 xu"
@@ -3771,7 +4002,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -4115,6 +4346,46 @@ centered = false
 region_enabled = true
 region_rect = Rect2(48, 64, 16, 16)
 
+[node name="Icon10" type="Control" parent="Dialogs/Shop/Order" unique_id=1611045777]
+visible = false
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 6.0
+offset_right = 83.0
+offset_bottom = 38.0
+mouse_filter = 2
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Order/Icon10" unique_id=1252606615]
+scale = Vector2(2, 2)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Icon11" type="Control" parent="Dialogs/Shop/Order" unique_id=375662269]
+visible = false
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 6.0
+offset_right = 83.0
+offset_bottom = 38.0
+mouse_filter = 2
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Order/Icon11" unique_id=821478021]
+scale = Vector2(2, 2)
+texture = ExtResource("3_g10ll")
+centered = false
+region_enabled = true
+region_rect = Rect2(216, 16, 16, 16)
+
+[node name="Seed" type="Sprite2D" parent="Dialogs/Shop/Order/Icon11/Icon" unique_id=738477664]
+position = Vector2(3, 3)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
 [node name="Footer" type="ColorRect" parent="Dialogs/Shop" unique_id=1315968787]
 layout_mode = 0
 offset_left = 2.0
@@ -4182,9 +4453,9 @@ text = "Đóng  Esc"
 [node name="Row6" type="ColorRect" parent="Dialogs/Shop" unique_id=346752122]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 111.0
+offset_top = 102.0
 offset_right = 238.0
-offset_bottom = 135.0
+offset_bottom = 122.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -4192,14 +4463,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row6/Selected" unique_id=1895344637]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -4207,14 +4478,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Bán"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row6" unique_id=2146461132]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("7_4u2vk")
 centered = false
 region_enabled = true
@@ -4224,7 +4495,7 @@ region_rect = Rect2(48, 32, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Ngô"
@@ -4234,7 +4505,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "12 xu"
@@ -4244,7 +4515,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -4268,9 +4539,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row8" type="ColorRect" parent="Dialogs/Shop" unique_id=2054304165]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 261.0
+offset_top = 249.0
 offset_right = 238.0
-offset_bottom = 285.0
+offset_bottom = 269.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -4278,14 +4549,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row8/Selected" unique_id=250401347]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -4293,14 +4564,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 theme_override_font_sizes/font_size = 9
 text = "Mua"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row8" unique_id=1516506955]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -4318,7 +4589,7 @@ region_rect = Rect2(48, 32, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Hạt ngô"
@@ -4328,7 +4599,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "16 xu"
@@ -4338,7 +4609,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -4362,9 +4633,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row7" type="ColorRect" parent="Dialogs/Shop" unique_id=2040851753]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 136.0
+offset_top = 123.0
 offset_right = 238.0
-offset_bottom = 160.0
+offset_bottom = 143.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -4372,14 +4643,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row7/Selected" unique_id=2093544934]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -4387,14 +4658,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
 text = "Bán"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row7" unique_id=2101485882]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("7_4u2vk")
 centered = false
 region_enabled = true
@@ -4404,7 +4675,7 @@ region_rect = Rect2(48, 64, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Bí đỏ"
@@ -4414,7 +4685,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "22 xu"
@@ -4424,7 +4695,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -4448,9 +4719,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 [node name="Row9" type="ColorRect" parent="Dialogs/Shop" unique_id=2090897840]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 286.0
+offset_top = 270.0
 offset_right = 238.0
-offset_bottom = 310.0
+offset_bottom = 290.0
 mouse_filter = 2
 color = Color(1, 0.99215686, 0.9411765, 1)
 
@@ -4458,14 +4729,14 @@ color = Color(1, 0.99215686, 0.9411765, 1)
 visible = false
 layout_mode = 0
 offset_right = 226.0
-offset_bottom = 24.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(1, 0.88235295, 0.59607846, 1)
 
 [node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row9/Selected" unique_id=1338513407]
 layout_mode = 0
 offset_right = 3.0
-offset_bottom = 26.0
+offset_bottom = 20.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
@@ -4473,14 +4744,14 @@ color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 layout_mode = 0
 offset_left = 8.0
 offset_right = 38.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 theme_override_font_sizes/font_size = 9
 text = "Mua"
 vertical_alignment = 1
 
 [node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row9" unique_id=1979797838]
-position = Vector2(34, 4)
+position = Vector2(34, 2)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -4498,7 +4769,7 @@ region_rect = Rect2(48, 64, 16, 16)
 layout_mode = 0
 offset_left = 55.0
 offset_right = 131.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "Hạt bí đỏ"
@@ -4508,7 +4779,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 128.0
 offset_right = 182.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "24 xu"
@@ -4518,7 +4789,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 189.0
 offset_right = 225.0
-offset_bottom = 24.0
+offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 theme_override_font_sizes/font_size = 10
 text = "0"
@@ -4550,6 +4821,186 @@ theme_override_font_sizes/font_size = 10
 text = "Giá rau hôm nay"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Row10" type="ColorRect" parent="Dialogs/Shop" unique_id=966713925]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 144.0
+offset_right = 238.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Shop/Row10" unique_id=342791703]
+visible = false
+layout_mode = 0
+offset_right = 226.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row10/Selected" unique_id=82639986]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Mode" type="Label" parent="Dialogs/Shop/Row10" unique_id=453962886]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 38.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+theme_override_font_sizes/font_size = 9
+text = "Bán"
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row10" unique_id=858445768]
+position = Vector2(34, 2)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Name" type="Label" parent="Dialogs/Shop/Row10" unique_id=1735810259]
+layout_mode = 0
+offset_left = 55.0
+offset_right = 131.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "Cà chua"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Dialogs/Shop/Row10" unique_id=1944070049]
+layout_mode = 0
+offset_left = 128.0
+offset_right = 182.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "2 xu"
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Dialogs/Shop/Row10" unique_id=1552424973]
+layout_mode = 0
+offset_left = 189.0
+offset_right = 225.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "0"
+vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="Dialogs/Shop/Row10" unique_id=1380707994]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_np8ax")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
+
+[node name="Row11" type="ColorRect" parent="Dialogs/Shop" unique_id=2097696382]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 291.0
+offset_right = 238.0
+offset_bottom = 311.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Shop/Row11" unique_id=109994298]
+visible = false
+layout_mode = 0
+offset_right = 226.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Shop/Row11/Selected" unique_id=1541173925]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Mode" type="Label" parent="Dialogs/Shop/Row11" unique_id=1952322692]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 38.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+theme_override_font_sizes/font_size = 9
+text = "Mua"
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="Dialogs/Shop/Row11" unique_id=1058907156]
+position = Vector2(34, 2)
+texture = ExtResource("3_g10ll")
+centered = false
+region_enabled = true
+region_rect = Rect2(216, 16, 16, 16)
+
+[node name="Seed" type="Sprite2D" parent="Dialogs/Shop/Row11/Icon" unique_id=758090178]
+position = Vector2(3, 3)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("7_4u2vk")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 16, 16, 16)
+
+[node name="Name" type="Label" parent="Dialogs/Shop/Row11" unique_id=1376542533]
+layout_mode = 0
+offset_left = 55.0
+offset_right = 131.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "Hạt cà chua"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Dialogs/Shop/Row11" unique_id=47514908]
+layout_mode = 0
+offset_left = 128.0
+offset_right = 182.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "3 xu"
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Dialogs/Shop/Row11" unique_id=380929759]
+layout_mode = 0
+offset_left = 189.0
+offset_right = 225.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "0"
+vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="Dialogs/Shop/Row11" unique_id=1320765470]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_np8ax")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
 [node name="Results" type="Panel" parent="Dialogs" unique_id=585931151]
 visible = false

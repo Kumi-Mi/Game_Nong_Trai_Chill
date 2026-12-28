@@ -21,6 +21,7 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Y03 | Thử cho một ô mương đổi công dụng ngoài ngày mưa. | [Thử gameplay](THU-GAMEPLAY.md). Xem người chơi có quay lại cống khi trời êm hay chỉ thấy thêm việc. | Tổng kết P1a |
 | Y04 | Cân nhắc thuê chăm ba ô cùng vụ, bảng kỷ niệm tại bến. | [Kinh tế §2.1](TIEN-TRINH-VA-KINH-TE.md). Đo công tưới sau khi đã có bình 3 ô trước khi thêm dịch vụ. Thử bảng khi đã mở bến. | Sau quầy P1b và bến P2 |
 | Y05 | Ưu tiên thử nguồn hạt mua được với giá cố định. | Rơi ngẫu nhiên có thể khiến người muốn trồng rừng phải chặt cây liên tục. So thời gian để có cây thứ sáu bằng hai cách trước khi chốt. | Cùng R01 |
+| Y06 | Đo lãi cà chua theo phút chơi và số lần quay lại vườn trước khi thêm cây đếm phút. | Chăm đủ, chưa tính phù sa, mỗi vụ lãi 1 xu ngoài mùa Hạ hoặc 3 xu mùa Hạ. Mở túi vẫn chạy giờ thực trong khi lịch dừng nên 6 vụ mỗi ngày chỉ là ví dụ khi chơi liên tục. So sánh với ngô trên cùng diện tích. | Trước khi mở rộng cây và tổng kết P1a-12 |
 
 Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
 

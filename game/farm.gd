@@ -13,12 +13,12 @@ const TOOL_ACTIONS := [&"hoe", &"water", &"rod", &"rake", &"axe"]
 const UPGRADE := "Bình tưới 3 ô"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
-const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed"]
+const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
 const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
 const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
 const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS
 const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS
-const SHOP_ORDER := [0, 1, 6, 7, 2, 3, 4, 5, 8, 9]
+const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 4, 5, 8, 9, 11]
 const NAMES := FarmSession.Catalog.NAMES
 
 var _rng := RandomNumberGenerator.new()
@@ -43,6 +43,7 @@ var sleep_selected := false
 var hold_selected := false
 var work_selected := false
 var _grass_time := -1
+var crop_time := -1
 var _exit_warning := false
 var _to_menu := false
 var _rest_pending := false
@@ -247,9 +248,9 @@ func _snapshot(utc: int = 0) -> Dictionary:
 		return _store.snapshot(session, Garden.HOME + Vector2i.DOWN, Vector2i.UP, utc)
 	return _store.snapshot(session, cell, facing, utc)
 
-func _save(before: Dictionary = {}) -> bool:
+func _save(before: Dictionary = {}, now := -1) -> bool:
 	# Mốc nghỉ đã được dùng để tính tiến độ. Không đọc giờ lần hai khi ghi.
-	_pending = _snapshot(session.last_utc if _rest_pending else int(utc_now.call()))
+	_pending = _snapshot(session.last_utc if _rest_pending else (now if now >= 0 else int(utc_now.call())))
 	if _store.commit(_pending):
 		session.last_utc = int(_pending.utc)
 		_pending = {}
@@ -335,7 +336,7 @@ func _close_requested() -> void:
 
 func _request_leave(to_menu: bool) -> void:
 	_to_menu = to_menu
-	var threshold := session.drain_after()
+	var threshold := session.drain_after(int(utc_now.call()))
 	if threshold > 0:
 		_exit_warning = true
 		var duration := "%d giờ %02d phút %02d giây" % [floori(threshold / 3600.0), floori(threshold / 60.0) % 60, threshold % 60]
@@ -522,6 +523,10 @@ func _pointer(event: InputEventMouseButton) -> void:
 	command(&"interact" if interact else &"use_tool")
 
 func _dispatch(event: InputEvent) -> void:
+	if save_message == "" and $Ground.next_ripe:
+		_tick_crops()
+		if save_message != "":
+			return
 	if session.finished and save_message == "":
 		_results_input(event)
 		_refresh()
@@ -766,7 +771,7 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 				FarmSession.Calendar.RAIN:
 					notice = "Mưa lớn   ·   Chọn nước ở cống phía đông" if board.lowland_count() else "Mưa lớn   ·   Cào bãi thấp để mở cống"
 				FarmSession.Calendar.DROUGHT: notice = "Hạn   ·   Tưới bờ cao, bãi thấp đã đủ ẩm"
-				FarmSession.Calendar.COLD: notice = "Rét   ·   0 rồi Space phủ rơm cho cà rốt"
+				FarmSession.Calendar.COLD: notice = "Rét   ·   0 rồi Space phủ rơm khi cần"
 				_: notice = "Tháng %d   ·   %s   ·   Ngày %d" % [session.month, session.season, session.day_of_month]
 		$Ground.refresh()
 	else:
@@ -830,7 +835,7 @@ func _contact(name: StringName) -> void:
 			if amount > 0 and _save(before):
 				notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
 				$Ground.refresh()
-		elif name == &"sow" and session.sow(p, _seed) and _save(before):
+		elif name == &"sow" and session.sow(p, _seed, int(utc_now.call())) and _save(before):
 			notice = "Đã gieo   ·   %s" % NAMES[FarmSession.SEEDS[_seed]]
 			if board.plots[p].silt:
 				notice += "   ·   Phù sa +1"
@@ -845,7 +850,7 @@ func _work_soil(p: Vector2i) -> void:
 	if tool < 0:
 		if not session.cover(p):
 			return
-		notice = "Đã phủ rơm   ·   Giữ ấm đến sáng mai"
+		notice = "Đã phủ rơm   ·   Đủ chăm vụ cà chua" if board.plots[p].ripe_at else "Đã phủ rơm   ·   Giữ ấm đến sáng mai"
 	elif tool == 0:
 		var plot := board.plots[p]
 		if not session.till(p):
@@ -918,11 +923,39 @@ func _market_input(event: InputEvent) -> void:
 			panel = ""
 			market_row = -1
 
+## Một nhịp chung cho cả vườn, kể cả khi menu dừng lịch ngày.
+func _tick_crops() -> void:
+	if not $Ground.next_ripe or (save_message != "" and not _exit_warning) or not session.playable:
+		return
+	var now := maxi(session.last_utc,int(utc_now.call()))
+	if now == crop_time and now < $Ground.next_ripe:
+		return
+	crop_time = now
+	if now >= $Ground.next_ripe:
+		var before := _snapshot()
+		var warning := _exit_warning
+		_exit_warning = false
+		if warning:
+			panel = ""
+			save_message = ""
+		if session.ripen_due(now) and _save(before,now):
+			$Ground.refresh()
+			if before.gate == "" and session.gate == &"drain":
+				notice = "Tự xả   ·   Cà chua bãi thấp đã chín"
+			_refresh()
+			if warning:
+				_exit_warning = true
+				_prompt("Cà chua đã chín", "Vườn đã được lưu. Bạn vẫn muốn rời vườn?", "Enter   Rời vườn      Esc   Chơi tiếp")
+	elif $Ground.drain_at or (panel == "" and board.plots.has(cell + facing) and board.plots[cell + facing].ripe_at):
+		$Overlay.refresh()
+	$Ground.update_clocks(now)
+
 func _physics_process(delta: float) -> void:
 	if $StartMenu.visible:
 		if _focused and not _suspended:
 			$Ground.advance(delta)
 		return
+	_tick_crops()
 	if not board.regrowing.is_empty():
 		var now := int(utc_now.call())
 		if now != _grass_time:

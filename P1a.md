@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-09.** Bốn cây theo mùa, giá rau theo ngày và túi chia nhóm. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
+**Đã hoàn thành phần thử P1a-10.** Cà chua đếm 120 giây thực, bốn cây mùa hiển thị số bước còn lại. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -92,7 +92,8 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
 | [x] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
 | [x] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
-| [ ] 10 | Đồng hồ trên cây, một giống ngắn ngày, sau đó lúa, dưa hấu, nho theo đợt | Thử cả hai nhóm ở mục 5 cùng một vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
+| [x] 10 | Đồng hồ trên cây và thử một giống ngắn ngày | Cà chua và cây mùa cùng vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. |
+| [ ] Sau thử nghiệm 10 | Lúa, dưa hấu và nho theo đợt | Đo lãi mỗi ô và công chăm. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
 | [ ] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
 | [ ] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử tiếp tục sau cả Xả lẫn Giữ, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
 
@@ -107,7 +108,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | --- | --- | --- |
 | 06 · đã chốt | Lấp luống, bờ câu và bãi trống | Xác nhận mặc định Hủy, chặn lấp khi ngập. Không chốt cống khi chưa có luống thấp. Luống mới theo cống đã chốt. |
 | 08–09 | Ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
-| 10–11 | Cây nào đếm phút, có chạy trong menu, xét nước khi nào, cá nào thuận giờ nào | Thử một giống riêng. Báo trước nếu cây sắp chín khiến cống tự xả khi chơi hoặc mở lại. Chốt trước khi áp dụng cho cây bán ở chợ. |
+| 11 | Loài cá nào thuận giờ nào | Thử theo mùa, giờ, thời tiết và vùng nước. Luật cây ngắn ngày đã chốt ở mục 14. |
 
 ## 7. P1a-04 · Thời tiết và chăm cây
 
@@ -186,4 +187,13 @@ Dì Mận bán đủ bốn loại hạt quanh năm. Chọn hạt trên luống �
 - Save v11 ghi mùa gieo của từng cây. Với v5–v10, giữ nguyên sản lượng đã khóa. Cây chưa chín dùng mức cũ (tương đương bảng Xuân) hết vụ. Lần gieo tiếp theo dùng mùa thật. P0 giữ định dạng riêng.
 - [Kiểm thử](game/tests/seasons.gd) bao gồm ranh giới bốn mùa, phù sa, ngủ và nghỉ, bán theo lô, khôi phục v10, từ chối dữ liệu sai, đổi nhóm, mua và gieo bằng giao diện.
 
-Mốc tiếp theo là P1a-10, thử đồng hồ trên cây và một giống ngắn ngày.
+## 14. P1a-10 · Cà chua và đồng hồ trên luống
+
+- Mua một hạt cà chua với 3 xu. Từ lúc hạt chạm đất, đếm 120 giây theo đồng hồ máy, kể cả trong nhà, lúc mở bảng, mất tiêu điểm hoặc đóng game. Ngủ và nghỉ 4 giờ không cộng thêm bước cho cà chua. Khi chín, giỏ thay đồng hồ. Mỗi cây thu một lần, bán 2 xu mỗi quả.
+- Chăm một lần cho cả vụ. Tưới khi khô, phủ rơm khi rét. Mưa và mương cấp ẩm theo luật địa hình. Đã đủ chăm thì ngủ qua ngày không phải làm lại. Tại lúc chín, lấy 2 quả cơ bản, cộng 1 nếu gieo mùa Hạ, cộng 1 nếu có phù sa. Thiếu chăm hoặc ngập do Giữ trừ tổng cộng 1, còn ít nhất 1 quả. Tự thu cà chua được tính khi xét mở bình 3 ô.
+- Nếu chưa chọn cống khi mưa, đồng hồ cảnh báo tự xả theo quả chín sớm nhất ở bãi thấp. Khi tới hạn, tự xả trước khi khóa sản lượng. Cống đã chốt được giữ nguyên. Hạn chín trùng khung chạm hoặc 22 giờ được xử lý trước động tác hoặc đổi ngày.
+- Bốn cây mùa giữ cách tính cũ. Số nhỏ màu vàng là số bước còn lại. Quay về phía luống xem “Bước tới” nếu tiếp tục chơi. Ngủ sớm hoặc nghỉ có thể đổi thời điểm thu. Cà chua hiện phút và giây tới khi chín.
+- Save v12 đọc v5–v11. Chỉ cà chua đang lớn có thời hạn UTC và cờ ghi nhớ chăm qua đêm. Dùng chung một nhịp cập nhật nhãn. Khi có quả chín, khóa sản lượng rồi ghi một lần cho nhóm tới hạn. Giữ nguyên hồ sơ P0. Sao lưu trước nếu cần quay về bản cũ.
+- [Test đồng hồ](game/tests/crop_clock.gd) kiểm tra hai loại cây, giới hạn 8 giờ, menu, ngủ, phù sa, chọn nước, ngưỡng 22 giờ, động tác, ghi lỗi và tải lại. Thử giao diện với hai hàng liền nhau ở 720p và 1080p.
+
+Mốc kế tiếp trong danh sách đánh số là P1a-11, sổ cá, cá chép và cá lóc. Các cây mở rộng còn ở hàng chờ riêng.

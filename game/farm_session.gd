@@ -99,11 +99,32 @@ func advance_time(seconds: float) -> bool:
 	active_seconds = minf(DAY_SECONDS, active_seconds + seconds)
 	return not playable
 
-## 0 nếu không có cây bãi thấp nào có thể làm cống tự xả trong hạn mức.
-func drain_after() -> int:
+## Đồng hồ thực dùng chung. Chỉ xét các vụ đang đếm, không tiêu hạn mức nghỉ.
+func next_deadline(low_only := false) -> int:
+	var first := 0
+	for plot in garden.plots.values():
+		if plot.ripe_at > 0 and (not low_only or plot.lowland):
+			if first == 0 or plot.ripe_at < first:
+				first = plot.ripe_at
+	return first
+
+func ripen_due(now: int, resting := false) -> bool:
+	var changed := false
+	for plot in garden.plots.values():
+		if plot.ripe_at == 0 or plot.ripe_at > now:
+			continue
+		if plot.lowland and raining and gate == &"":
+			choose_gate(&"drain")
+			drain_reason = &"rest" if resting else &"timer"
+		plot.finish_growth(day,gate)
+		changed = true
+	return changed
+
+func drain_after(now := -1) -> int:
 	if not playable or not raining or gate != &"":
 		return 0
-	var earliest := 0
+	var deadline := next_deadline(true)
+	var earliest := maxi(1,deadline - (last_utc if now < 0 else now)) if deadline else 0
 	for plot: Garden.Plot in garden.plots.values():
 		if plot.lowland:
 			var remaining := plot.seconds_to_ripe()
@@ -118,6 +139,7 @@ func apply_rest(now: int) -> int:
 	var seconds := mini(now - last_utc, REST_LIMIT - offline_seconds_used)
 	for tree in garden.trees.values():
 		tree.grow(now - last_utc)
+	ripen_due(now, true)
 	var threshold := drain_after()
 	if threshold > 0 and seconds >= threshold:
 		choose_gate(&"drain")
@@ -179,6 +201,8 @@ func choose_gate(choice: StringName) -> bool:
 		drain_reason = &"manual"
 	for plot: Garden.Plot in garden.plots.values():
 		if plot.lowland and plot.crop != &"" and plot.locked_yield == 0:
+			if plot.ripe_at > 0 and plot.watered:
+				plot.tended = true
 			plot.watered = gate == &"drain"
 	return true
 
@@ -337,7 +361,7 @@ func till(cell: Vector2i) -> bool:
 	plot.tilled = true
 	return true
 
-func sow(cell: Vector2i, seed: StringName) -> bool:
+func sow(cell: Vector2i, seed: StringName, now := -1) -> bool:
 	if not playable or not garden.plots.has(cell) or not SEEDS.has(seed) or (not continuous and seed in Catalog.NEW_GOODS) or items.get(seed, 0) <= 0:
 		return false
 	var plot := garden.plots[cell]
@@ -346,6 +370,8 @@ func sow(cell: Vector2i, seed: StringName) -> bool:
 	plot.clear_crop()
 	plot.crop = SEEDS[seed]
 	plot.sown_season = season
+	if plot.crop == &"tomato":
+		plot.ripe_at = maxi(now,last_utc) + Catalog.TOMATO_SECONDS
 	if silt and plot.lowland:
 		plot.silt = true
 		silt = false
@@ -428,7 +454,7 @@ func sell_price(item: StringName) -> int:
 	if not continuous and item in Catalog.NEW_GOODS:
 		return 0
 	var base: int = SELL.get(item, 0)
-	if not continuous or day <= 2 or not Catalog.STAGES.has(item):
+	if not continuous or day <= 2 or item == &"tomato" or not Catalog.STAGES.has(item):
 		return base
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([garden.calendar.weather_seed, day, String(item)])

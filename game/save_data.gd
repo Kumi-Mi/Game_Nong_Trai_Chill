@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 11
+const P1A_VERSION := 12
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -23,6 +23,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			plots[-1].covered = plot.covered
 			if plot.crop != &"":
 				plots[-1].sown_season = plot.sown_season
+			if plot.ripe_at > 0:
+				plots[-1].ripe_at = plot.ripe_at
+				plots[-1].tended = plot.tended
 			if plot.silt:
 				plots[-1].silt = true
 	var snapshot := {
@@ -100,6 +103,8 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.crop = StringName(row.crop)
 		# Vụ cũ luôn dùng bảng Xuân, bất kể đang ở ngày nào khi tải.
 		plot.sown_season = row.get("sown_season", "Xuân")
+		plot.ripe_at = int(row.get("ripe_at",0))
+		plot.tended = row.get("tended",false)
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
 		plot.covered = row.get("covered", false)
@@ -154,7 +159,9 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		return false
 	if d.has("drain_reason"):
 		if d.gate == "drain":
-			if d.drain_reason not in ["manual", "night", "rest", "unknown"]:
+			if d.drain_reason == "timer" and d.version < 12:
+				return false
+			if d.drain_reason not in ["manual", "night", "rest", "unknown", "timer"]:
 				return false
 			if d.drain_reason == "night" and d.get("finished") != true:
 				return false
@@ -181,7 +188,9 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		var types: Array[String] = []
 		for crop: Variant in d.harvested:
-			if not crop is String or not Garden.STAGES.has(crop) or crop in types or (d.version < 11 and crop in Session.Catalog.NEW_GOODS):
+			if not crop is String or not Garden.STAGES.has(crop) or crop in types:
+				return false
+			if not _known_in(crop, int(d.version)):
 				return false
 			types.append(crop)
 		if d.wide_can and types.size() < Session.CAN_CROPS:
@@ -189,7 +198,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	elif d.has("silt") or d.has("wide_can") or d.has("harvested"):
 		return false
 	for key: Variant in d.items:
-		if d.version < 11 and key in Session.Catalog.NEW_GOODS:
+		if not _known_in(key, int(d.version)):
 			return false
 		if not Session.BUY.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
 			return false
@@ -236,7 +245,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 				return false
 			if not (land.is_low(cell) if land else cell.y >= 12):
 				return false
-		if not _valid_crop(row, int(d.version), int(d.day)):
+		if not _valid_crop(row, int(d.version), int(d.day), int(d.utc)):
 			return false
 		if d.version >= 6:
 			if not row.get("covered") is bool or (weather == Calendar.COLD and row.watered):
@@ -258,11 +267,16 @@ static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool
 		return layout.land.restriction(p) == ""
 	return layout.plots.has(p)
 
-static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
+static func _known_in(item: Variant, version: int) -> bool:
+	if item in [&"tomato",&"tomato_seed"]:
+		return version >= 12
+	return version >= 11 or item not in Session.Catalog.NEW_GOODS
+
+static func _valid_crop(row: Dictionary, version: int, day: int, utc: int) -> bool:
 	if not row.get("tilled") is bool or not row.get("watered") is bool or not row.get("crop") is String:
 		return false
 	var stages: int = Garden.STAGES.get(row.crop, 0)
-	if row.crop != "" and (stages == 0 or (version < 11 and not Garden.SPRING_YIELD.has(row.crop))):
+	if row.crop != "" and (stages == 0 or not _known_in(row.crop,version)):
 		return false
 	if version >= 11 and stages > 0:
 		if row.get("sown_season") not in Calendar.SEASONS:
@@ -275,6 +289,13 @@ static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
 			return false
 		maximum += 1
 	if not _integer(row.get("progress"), 0, stages) or not _integer(row.get("locked_yield"), 0, maximum):
+		return false
+	if row.crop == "tomato" and row.locked_yield == 0:
+		if not _integer(row.get("ripe_at"), 1, utc + Session.Catalog.TOMATO_SECONDS) or not row.get("tended") is bool:
+			return false
+		if row.get("rest_seconds") != 0:
+			return false
+	elif row.has("ripe_at") or row.has("tended"):
 		return false
 	if version == 1:
 		if row.has("care_day") or row.has("rest_seconds") or row.has("missed_days"):

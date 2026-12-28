@@ -175,14 +175,14 @@ Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, di
 
 | Nhóm | Cách tính khi chơi và khi tắt game | Nội dung hiện trên cây |
 |---|---|---|
-| Cây ngắn ngày | Thử thời lượng riêng từng giống, tiếp tục đếm khi đóng game. Ví dụ 2 phút chỉ dành cho giống thử. Không cộng thêm một bước khi ngủ hoặc áp dụng lần nữa công thức 4 giờ nghỉ. | Hiện phút và giây ngay sau gieo, ví dụ 02:00 → 01:59 → 00:00. Khi chín, ẩn số và hiện giỏ thu hoạch có hoạt ảnh. |
-| Cây theo mùa | Giữ G03 và G06. Qua ngày được một bước, mỗi 4 giờ nghỉ hợp lệ thêm một bước, dùng hạn mức nghỉ chung 8 giờ trong ngày game. | Đề xuất hiện số bước còn lại kèm bộ đếm phút và giây tới lần lớn tiếp theo. Ghi rõ “bước tới” vì ngủ sớm và giờ nghỉ có thể đổi thời điểm thu. Khi chín chỉ hiện giỏ. |
+| Cây ngắn ngày | P1a-10 thử cà chua trong 120 giây thực kể cả khi mở bảng hoặc đóng game. Không cộng thêm một bước khi ngủ hoặc áp dụng lần nữa công thức 4 giờ nghỉ. | Hiện phút và giây ngay sau gieo, ví dụ 02:00 → 01:59 → 00:00. Khi chín, ẩn số và hiện giỏ thu hoạch có hoạt ảnh. |
+| Cây theo mùa | Giữ G03 và G06. Qua ngày được một bước, mỗi 4 giờ nghỉ hợp lệ thêm một bước, dùng hạn mức nghỉ chung 8 giờ trong ngày game. | Hiện số bước còn lại trên luống. Khi nhắm cây, hiện phút và giây tới lần lớn tiếp theo nếu chơi liên tục. Ghi rõ “bước tới” vì ngủ sớm và giờ nghỉ có thể đổi thời điểm thu. Khi chín chỉ hiện giỏ. |
 
 Đồng hồ chỉ hiển thị tiến độ của ô. Mở lại sau khi cây đã chín phải cho đúng một lượt thu với sản lượng đã khóa. Khi có nhiều luống sát nhau, thử hiển thị số trên từng cây ở mức phóng hiện tại và kiểm tra số không che cây, viền chọn, giọt nước hay giỏ ở hàng kế bên.
 
 Giữ bốn cây mùa vụ ban đầu rồi thêm **lúa, dưa hấu, nho**. Trước khi đưa từng giống vào chợ, chốt nhóm thời gian, mùa thuận, nhu cầu nước, phản ứng khi ngập, giá hạt, sản lượng và công thức nấu. Riêng nho cần thử phương án thu nhiều lứa. Chưa gán mặc định cả ba giống vào nhóm 2 phút.
 
-**Cần thử trước khi cân giá** một cây chín sau 2 phút có thể cho tới 6 lượt trong một ngày chơi liên tục 12 phút nếu gieo lại ngay. So sánh lãi sau tiền hạt và công chăm, tính cả lúc nghỉ. Kiểm tra cây ngắn ngày ở bãi thấp chín khi chưa chốt cống để giữ nguyên nguyên tắc tự xả an toàn, kể cả khi mở lại. Chốt lúc áp dụng thời tiết và cách xử lý thiếu tưới trước khi triển khai.
+**Cần thử trước khi cân giá** một cây chín sau 2 phút có thể cho tới 6 lượt trong một ngày chơi liên tục 12 phút nếu gieo lại ngay. So sánh lãi sau tiền hạt và công chăm, tính cả lúc nghỉ. Kiểm tra cây ngắn ngày ở bãi thấp chín khi chưa chốt cống để giữ nguyên nguyên tắc tự xả an toàn, kể cả khi mở lại. [P1a-10](P1a.md) đã chốt cà chua giá hạt 3 xu, bán cố định 2 xu/quả. Chăm một lần cho cả vụ. Khi chín, lấy 2 quả, cộng 1 nếu gieo mùa Hạ, cộng 1 nếu có phù sa. Thiếu chăm hoặc ngập lúc chín trừ tổng cộng 1 quả, tối thiểu còn 1.
 
 ### P1b · Vườn cây ăn quả
 

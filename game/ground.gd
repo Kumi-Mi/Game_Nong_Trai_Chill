@@ -11,6 +11,9 @@ const TreeView := preload("res://forest_tree.gd")
 var _trees: Dictionary[Vector2i, TreeView] = {}
 var _grass: Dictionary[Vector2i, Sprite2D] = {}
 var _views: Dictionary[Vector2i, PlotView] = {}
+var _timed: Array[Vector2i] = []
+var next_ripe := 0
+var drain_at := 0
 var _baskets: Array[AnimationPlayer] = []
 @onready var ambience: AnimationPlayer = $Ambience
 @onready var swimming: AnimationPlayer = $Swimming
@@ -130,6 +133,9 @@ func refresh() -> void:
 	$Gate/Drain.visible = session.gate == &"drain"
 	$Plots/Bank.visible = session.gate == &"hold" and session.nearest_field() != Map.BANK
 	_baskets.clear()
+	_timed.clear()
+	next_ripe = session.next_deadline()
+	drain_at = session.next_deadline(true) if session.raining and session.gate == &"" else 0
 	if session.continuous and map_error == "":
 		_sync_trees()
 		_sync_plots()
@@ -137,6 +143,13 @@ func refresh() -> void:
 	for p in _views:
 		var view := _views[p]
 		var plot := board.plots[p]
-		view.refresh(plot, session.day, session.gate)
+		view.refresh(plot, session.day, session.gate, session.continuous)
+		if plot.ripe_at > 0:
+			_timed.append(p)
 		if plot.locked_yield > 0:
 			_baskets.append(view.get_node("Pulse"))
+	update_clocks(session.last_utc)
+
+func update_clocks(now: int) -> void:
+	for p in _timed:
+		_views[p].show_time(maxi(0, board.plots[p].ripe_at - now))
