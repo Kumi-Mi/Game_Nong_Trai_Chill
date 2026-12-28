@@ -18,7 +18,7 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Mã | Đề xuất | Căn cứ và phép thử | Xem lại |
 |---|---|---|---|
 | Y01 | Giữ nguyên thưởng cá trong lúc thử giá mới. Nếu luôn dùng phù sa cho bí, thử bảo vệ một lần thiếu nước thay cho cộng sản lượng. | [Thử gameplay](THU-GAMEPLAY.md) và [P1a-08](P1a.md). Cùng lịch, số cá và tiền hạt, đo chênh lệch giữa Xả và Giữ theo từng mùa. | Sau P1a-09, tổng kết P1a-12 |
-| Y03 | Thử cho một ô mương đổi công dụng ngoài ngày mưa. | [Thử gameplay](THU-GAMEPLAY.md). Xem người chơi có quay lại cống khi trời êm hay chỉ thấy thêm việc. | Tổng kết P1a |
+| Y03 | Thử cho một ô mương đổi công dụng ngoài ngày mưa. | [Thử gameplay](THU-GAMEPLAY.md). Xem người chơi có quay lại cống khi trời êm hay chỉ thấy thêm việc. | Đã thử ở [P1b-03](P1b-03.md), xem lại ở 06 |
 | Y04 | Cân nhắc thuê chăm ba ô cùng vụ, bảng kỷ niệm tại bến. | [Kinh tế §2.1](TIEN-TRINH-VA-KINH-TE.md). Đo công tưới sau khi đã có bình 3 ô trước khi thêm dịch vụ. Thử bảng khi đã mở bến. | Sau quầy P1b và bến P2 |
 | Y05 | Ưu tiên thử nguồn hạt mua được với giá cố định. | Rơi ngẫu nhiên có thể khiến người muốn trồng rừng phải chặt cây liên tục. So thời gian để có cây thứ sáu bằng hai cách trước khi chốt. | Cùng R01 |
 | Y06 | Đo lãi cà chua theo phút chơi và số lần quay lại vườn trước khi thêm cây đếm phút. | Chăm đủ, chưa tính phù sa, mỗi vụ lãi 1 xu ngoài mùa Hạ hoặc 3 xu mùa Hạ. Mở túi vẫn chạy giờ thực trong khi lịch dừng nên 6 vụ mỗi ngày chỉ là ví dụ khi chơi liên tục. So sánh với ngô trên cùng diện tích. | Trước khi mở rộng cây và tổng kết P1a-12 |
@@ -42,9 +42,10 @@ Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi
 
 | Mã | Đề xuất | Điều cần quan sát | Xem lại |
 |---|---|---|---|
-| Y10 | Thử Y03 trên một luống thấp trống tùy chọn trong tầm bờ câu, nhắm loài đã bắt. | Người chơi có thực sự dành đất cho cá khi được cào thêm luống và ngủ sớm không? Thử cả vườn đã lấp hết ô gốc. | P1b-03 và 06 |
+| Y10 | Thử Y03 trên một luống thấp trống tùy chọn trong tầm bờ câu, nhắm loài đã bắt. | Người chơi có thực sự dành đất cho cá khi được cào thêm luống và ngủ sớm không? Thử cả vườn đã lấp hết ô gốc. | Đã thử kỹ thuật ở 03, cần người chơi ở 06 |
 | Y11 | Giữ hai đường góp quầy cũ cho lượt đầu. Nếu chỉ nộp đồ khởi đầu, thử 4 cà rốt và 2 ngô thay cho 6 cà rốt và 2 bắp cải. | Đo lượt đổi kế hoạch trước khi góp, công đi bán, cá hụt và số ngày chờ. Không đổi cả đường cá cùng lúc. | P1b-04 và 06 |
 | Y12 | Thử nâng cấp đất trên cây theo mùa riêng trước khi quyết định luật cho cây ngắn ngày và cộng dồn với phù sa. | Thêm 1 quả cà chua ngoài Hạ có thể tăng lãi một vụ từ 1 lên 3 xu. Đo hoàn vốn theo vụ và phút chơi cho cả bí, cà rốt và cà chua. | P1b-08 |
+| Y13 | Nếu người mới đã mở sổ nhưng khó tìm được ô trong tầm, thử làm sáng tạm thời các luống đủ điều kiện khi chọn loài đã bắt. | Đo số lần nhắm sai sau khi đọc hướng dẫn. Chỉ thử nếu cần và tránh tô kín sân khi có nhiều luống. | Đề xuất sau [P1b-03](P1b-03.md), hỏi lại ở 06 |
 
 **[Đối chứng P1b-01](P1b-01.md)** · Y08 tái hiện được cả khi mưa đầu tháng. Y07 có ảnh ở cầu tre với ghim cá nhưng thiếu tên vùng đang đứng. Ở mốc 02 đã thử từng nhãn riêng, giữ chỉ dẫn chăm cây và ghim. Chưa có ý kiến của người mới để kết luận mức độ khó hiểu.
 

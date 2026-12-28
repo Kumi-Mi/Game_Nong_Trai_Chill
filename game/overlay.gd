@@ -34,6 +34,8 @@ func bind(controller: Node) -> void:
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
 	$Dialogs/Bag/Book.pressed.connect(farm.toggle_book)
 	$Dialogs/FishBook/Pin.pressed.connect(farm.command.bind(&"confirm"))
+	$Dialogs/FishBook/Weed.pressed.connect(farm.request_weed)
+	$Dialogs/Weed/Accept.pressed.connect(farm.accept_weed)
 	for i in FishBook.SPECIES.size():
 		$Dialogs/FishBook.get_node("Row%d" % i).pressed.connect(_choose_row.bind($Dialogs/FishBook,i))
 	for i: int in farm.GOODS.size():
@@ -128,6 +130,10 @@ func _draw() -> void:
 		_fishing(line)
 	if _active:
 		draw_rect(Rect2(0,0,640,360), Color("0e273379"))
+		if _active == $Dialogs/Weed:
+			var plot := Rect2(Vector2((farm.cell + farm.facing) * 16),Vector2(16,16))
+			draw_rect(plot.grow(2),INK,false,2)
+			draw_rect(plot,GOLD,false,2)
 	elif line == null and farm.aiming_outside() and farm.tool == 1 and farm.session.wide_can:
 		for cell: Vector2i in farm.session.water_targets(farm.cell + farm.facing, farm.facing):
 			var tile := Rect2(Vector2(cell * 16), Vector2(16,16))
@@ -163,6 +169,10 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Giường bên trái để ngủ   ·   Cửa phía dưới để ra sân"
 		return
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.session.weed.occupies(p) and not farm.at_field_bank():
+		$HUD/Hints/Action.text = "Bèo   ·   " + farm.NAMES[farm.session.weed.fish]
+		$HUD/Hints/Detail.text = "Đã nhận cá   ·   Bèo tan sáng mai" if farm.session.weed.used else "Tự giật ở cầu tre hôm nay   ·   Bèo tan sáng mai"
+		return
 	if farm.tool == 2 and farm.session.continuous and (farm.at_field_bank() or Garden.lakeside(farm.cell)):
 		_rod_hints()
 		return
@@ -221,6 +231,8 @@ func _hints() -> void:
 				var left: int = Garden.STAGES[plant.crop] - plant.progress
 				var seconds := ceili(FarmSession.DAY_SECONDS - farm.session.active_seconds)
 				detail += "   ·   Còn %d bước   ·   Bước tới %02d:%02d" % [left,floori(seconds/60.0),seconds%60]
+			elif plant.crop == &"" and farm.session.weed_reason(p) == "":
+				detail += "   ·   F  Thả bèo"
 			else:
 				detail += "   ·   Shift + hướng để quay"
 		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
@@ -271,6 +283,9 @@ func _rod_hints() -> void:
 	if s.can_fish(farm.cell, farm.facing):
 		action.text += " hoặc Space"
 	detail.text = "Chọn mặt nước trống   ·   Tầm ném tối đa %d ô" % FarmSession.CAST_RANGE
+	if s.weed.active():
+		var species: String = farm.NAMES[s.weed.fish]
+		detail.text = "Bèo   ·   Tự giật để nhận %s một lần" % species if Garden.PIER.has_point(farm.cell) else "Bèo nhắm %s chỉ có tác dụng ở cầu tre" % species
 
 func _ripple(at: Vector2, phase: float) -> void:
 	var w := roundi(5 + 11 * phase)
@@ -294,6 +309,8 @@ func _fishing_hints(line: FishingCast) -> void:
 	var info: String = FishBook.ZONES[line.zone]
 	if not farm.session.playable:
 		info += "   ·   Lượt cuối ngày"
+	elif line.zone == "pier" and farm.session.weed.active():
+		info += "   ·   Bèo nhắm " + farm.NAMES[farm.session.weed.fish]
 	elif line.field:
 		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
 		info += "   ·   Còn %d lượt thưởng" % remaining
@@ -369,6 +386,14 @@ func _dialog() -> Panel:
 	if farm.panel == "Sổ cá":
 		_fish_book($Dialogs/FishBook, farm.session)
 		return $Dialogs/FishBook
+	if farm.panel == "Thả bèo?":
+		var page := $Dialogs/Weed
+		var fish: StringName = FishBook.SPECIES[farm.book_row]
+		page.get_node("Title").text = "%s   ·   Thả bèo ở ô %s?" % [farm.NAMES[fish], farm.cell + farm.facing]
+		page.get_node("Cursor").position.x = page.get_node("Accept" if farm.work_selected else "Close").position.x
+		page.get_node("Close").text = "Hủy   Esc" if farm.work_selected else "Hủy   Enter"
+		page.get_node("Accept").text = "Thả bèo   Enter" if farm.work_selected else "Thả bèo   →"
+		return page
 	if farm.panel == "Túi đồ":
 		$Dialogs/Bag.refresh(farm.session)
 		return $Dialogs/Bag
@@ -405,6 +430,13 @@ func _fish_book(page: Panel, s: FarmSession) -> void:
 	detail.get_node("When").text = "Ngày %d   ·   Tháng %d   ·   %s" % [Calendar.day_of_month(entry.day),Calendar.month(entry.day),FishBook.clock(entry.minute)] if known else "Chưa ghi nhận"
 	detail.get_node("Where").text = "%s   ·   %s" % [FishBook.ZONES[entry.zone],entry.weather] if known else "Thử câu theo gợi ý ở trên."
 	var pin: Button = page.get_node("Pin")
+	var reason: String = farm.weed_hint()
+	page.get_node("Weed").disabled = reason != ""
+	if s.weed.active():
+		reason = "Bèo ở ô %s   ·   %s   ·   Tự giật ở cầu tre hôm nay." % [s.weed.cell,farm.NAMES[s.weed.fish]]
+	elif reason == "":
+		reason = "Giữ ô %s đến sáng mai để nhắm %s ở cầu tre hôm nay." % [farm.cell + farm.facing,String(farm.NAMES[fish]).to_lower()]
+	page.get_node("WeedTip").text = reason
 	pin.disabled = true
 	if book.first.size() < FishBook.UNLOCK:
 		pin.text = "Câu 2 loài để mở ghim"

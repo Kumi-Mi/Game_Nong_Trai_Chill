@@ -7170,9 +7170,9 @@ text = "Chọn  Enter"
 visible = false
 layout_mode = 0
 offset_left = 86.0
-offset_top = 45.0
+offset_top = 34.0
 offset_right = 554.0
-offset_bottom = 315.0
+offset_bottom = 326.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_eotx5")
 
 [node name="Header" type="Panel" parent="Dialogs/FishBook" unique_id=894806587]
@@ -7425,7 +7425,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 15.0
 offset_top = 232.0
-offset_right = 200.0
+offset_right = 97.0
 offset_bottom = 255.0
 theme_override_colors/font_color = Color(0.19607843, 0.27450982, 0.20784314, 1)
 theme_override_font_sizes/font_size = 10
@@ -7467,6 +7467,126 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
 text = "Đóng   Esc"
+
+[node name="Weed" type="Button" parent="Dialogs/FishBook"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 229.0
+offset_right = 203.0
+offset_bottom = 256.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.33333334, 0.25490198, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_0dr30")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qog5c")
+text = "Thả bèo   B"
+
+[node name="WeedTip" type="Label" parent="Dialogs/FishBook"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 258.0
+offset_right = 454.0
+offset_bottom = 284.0
+theme_override_colors/font_color = Color(0.19607843, 0.27450982, 0.20784314, 1)
+theme_override_font_sizes/font_size = 10
+text = "Nhắm luống thấp trống trước khi thả cần."
+vertical_alignment = 1
+
+[node name="Weed" type="Panel" parent="Dialogs"]
+visible = false
+layout_mode = 0
+offset_left = 145.0
+offset_top = 49.0
+offset_right = 495.0
+offset_bottom = 174.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_eotx5")
+
+[node name="Title" type="Label" parent="Dialogs/Weed"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 7.0
+offset_right = 338.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.125, 0.282, 0.208, 1)
+theme_override_font_sizes/font_size = 13
+text = "Thả bèo nhắm Cá diếc ở ô (16, 13)?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Info" type="Label" parent="Dialogs/Weed"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 30.0
+offset_right = 338.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.196, 0.275, 0.208, 1)
+theme_override_font_sizes/font_size = 10
+text = "Tự giật ở cầu tre hôm nay để nhận đúng loài một lần."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Limit" type="Label" parent="Dialogs/Weed"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 49.0
+offset_right = 338.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.592, 0.314, 0.196, 1)
+theme_override_font_sizes/font_size = 10
+text = "Luống sẽ bị giữ đến sáng mai, kể cả khi đã nhận cá."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Dialogs/Weed"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 77.0
+offset_right = 168.0
+offset_bottom = 103.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_5fukr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
+text = "Hủy   Esc"
+
+[node name="Accept" type="Button" parent="Dialogs/Weed"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 77.0
+offset_right = 301.0
+offset_bottom = 103.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.33333334, 0.25490198, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_0dr30")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qog5c")
+text = "Thả bèo"
+
+[node name="Cursor" type="ColorRect" parent="Dialogs/Weed"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 106.0
+offset_right = 168.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.784, 0.377, 0.164, 1)
 
 [node name="Bite" type="ColorRect" parent="." unique_id=481034044]
 visible = false

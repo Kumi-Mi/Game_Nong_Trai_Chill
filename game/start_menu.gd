@@ -53,7 +53,7 @@ func _choose(button: Button) -> void:
 func _confirm_reset() -> void:
 	_confirming = true
 	$Card/Title.text = "Chơi lại từ đầu?"
-	$Card/Detail.text = "Vườn P1a hiện tại sẽ được thay thế."
+	$Card/Detail.text = "Vườn thử P1b hiện tại sẽ được thay thế."
 	$Card/Keys.text = "W/S   Chọn      Enter   Đồng ý      Esc   Hủy"
 	resume.text = "Xác nhận chơi mới"
 	fresh.text = "Hủy"

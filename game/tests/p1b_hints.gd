@@ -80,8 +80,10 @@ func _cast(zone: String, label: String, point := Vector2.ZERO) -> void:
 	farm.command(&"back")
 
 func _fishing() -> void:
+	# Lần thả đầu được lưu ngay. Tạo ngày 2 thật để không mang lịch chăm tháng trước.
+	farm._start_game(true)
+	farm._end_day()
 	var s = farm.session
-	s.day = 2
 	s.fish_book.record(&"perch",1,360,Calendar.CLEAR,"pier")
 	s.fish_book.record(&"crucian",1,370,Calendar.CLEAR,"pier")
 	check(s.fish_book.toggle(&"crucian"),"Ghim diếc")

@@ -22,7 +22,7 @@ func _open() -> void:
 	if scene:
 		scene.free()
 	scene = FARM.instantiate()
-	check(scene.save_dir == "user://farm-p1a", "Thư mục riêng P1a")
+	check(scene.save_dir == "user://farm-p1b", "Thư mục thử P1b tách khỏi P1a")
 	scene.save_dir = dir
 	scene.utc_now = func() -> int: return now
 	root.add_child(scene)

@@ -192,10 +192,11 @@ func _view() -> void:
 func _storage() -> void:
 	var d: Dictionary = scene._snapshot(1000)
 	var land: RefCounted = scene.board.land
-	check(d.version == 13 and Data.valid(d,Data.P1A,land),"Ghi v13")
+	check(d.version == Data.P1A_VERSION and Data.valid(d,Data.P1A,land),"Ghi sổ với phiên bản hiện tại")
 	for change in [{"pinned_fish":"carp"},{"fish_first":[]},{"fish_first":{"perch":{}}},{"fish_first":{"snakehead":{"day":1,"minute":600,"zone":"field","weather":"Mưa lớn"}}}]:
 		check(not Data.valid(d.merged(change,true),Data.P1A,land),"Chặn dữ liệu sai")
 	d.version = 12
+	d.erase("cast_today")
 	d.erase("fish_first")
 	d.erase("pinned_fish")
 	check(not Data.valid(d,Data.P1A,land),"Cá mới không có trong v12")

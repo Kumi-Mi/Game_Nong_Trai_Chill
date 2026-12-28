@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 13
+const P1A_VERSION := 14
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -44,6 +44,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.silt = s.silt
 		snapshot.fish_first = s.fish_book.first.duplicate(true)
 		snapshot.pinned_fish = String(s.fish_book.pinned)
+		snapshot.cast_today = s.weed.cast_today
+		if s.weed.fish != &"":
+			snapshot.duckweed = {"day":s.day,"cell":[s.weed.cell.x,s.weed.cell.y],"fish":String(s.weed.fish),"used":s.weed.used}
 		snapshot.harvested = s.harvested.duplicate()
 		snapshot.wide_can = s.wide_can
 		snapshot.trees = []
@@ -76,6 +79,13 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.bonus_fish = int(data.bonus_fish)
 	s.pier_taught = data.get("pier_taught", false)
 	s.line = null
+	s.weed = Session.Duckweed.new()
+	if data.version >= 14:
+		s.weed.cast_today = data.cast_today
+		if data.has("duckweed"):
+			s.weed.cell = point(data.duckweed.cell)
+			s.weed.fish = StringName(data.duckweed.fish)
+			s.weed.used = data.duckweed.used
 	s.offline_seconds_used = int(data.offline_seconds_used)
 	s.coins = int(data.coins)
 	s.silt = data.get("silt", false)
@@ -192,6 +202,11 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 	elif d.has("fish_first") or d.has("pinned_fish"):
 		return false
+	if d.version >= 14:
+		if not d.get("cast_today") is bool:
+			return false
+	elif d.has("duckweed") or not is_same(d.get("cast_today",false),false):
+		return false
 	if d.version >= 10:
 		if not d.get("silt") is bool or not d.get("wide_can") is bool or not d.get("harvested") is Array:
 			return false
@@ -263,7 +278,25 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 				return false
 		elif row.has("covered"):
 			return false
+	if d.has("duckweed"):
+		return _valid_weed(d,land,weather)
 	return true
+
+static func _valid_weed(d: Dictionary, land: Garden.Land, weather: String) -> bool:
+	var weed: Variant = d.duckweed
+	if not weed is Dictionary or weather == Calendar.RAIN or not is_pair(weed.get("cell")):
+		return false
+	if not _integer(weed.get("day"),int(d.day),int(d.day)) or not weed.get("used") is bool:
+		return false
+	if (weed.used and not d.cast_today) or not weed.get("fish") is String or not d.fish_first.has(weed.fish):
+		return false
+	var p := point(weed.cell)
+	if not (land.is_low(p) if land else p.y >= 12) or p.distance_squared_to(Garden.BANK) > Session.CAST_RANGE ** 2:
+		return false
+	for row: Dictionary in d.plots:
+		if point(row.cell) == p:
+			return row.crop == ""
+	return false
 
 static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool]) -> bool:
 	if not row is Dictionary or not is_pair(row.get("cell")):

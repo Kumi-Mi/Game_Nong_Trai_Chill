@@ -39,7 +39,7 @@ var market_row := -1
 var seed_row := -1
 var quantity := 1
 var notice := ""
-var save_dir := "user://farm-p1a"
+var save_dir := "user://farm-p1b"
 var save_message := ""
 var save_actions := ""
 var sleep_selected := false
@@ -454,6 +454,9 @@ func _input(event: InputEvent) -> void:
 	if event.keycode == KEY_F:
 		toggle_book()
 		return
+	if event.keycode == KEY_B and panel == "Sổ cá":
+		request_weed()
+		return
 	if panel == "Túi đồ":
 		if event.keycode in [KEY_Q, KEY_R]:
 			$Overlay/Dialogs/Bag.change_group(-1 if event.keycode == KEY_Q else 1)
@@ -542,6 +545,29 @@ func toggle_book() -> void:
 		return
 	_refresh()
 
+func weed_hint() -> String:
+	if not aiming_outside() or $Farmer.action == &"reel":
+		return "Đứng yên ngoài sân và hướng về một luống thấp trống."
+	return session.weed_reason(cell + facing,FishBook.SPECIES[book_row])
+
+func request_weed() -> void:
+	if panel != "Sổ cá" or weed_hint() != "" or _suspended or not _focused:
+		return
+	work_selected = false
+	panel = "Thả bèo?"
+	_refresh()
+
+func accept_weed() -> void:
+	if panel != "Thả bèo?" or weed_hint() != "" or _suspended or not _focused:
+		return
+	var before := _snapshot()
+	var fish: StringName = FishBook.SPECIES[book_row]
+	if session.place_weed(cell + facing,fish) and _save(before):
+		panel = ""
+		notice = "Bèo   ·   %s   ·   Tự giật ở cầu tre hôm nay" % NAMES[fish]
+		$Ground.refresh()
+	_refresh()
+
 func _book_input(event: InputEvent) -> void:
 	if event.is_action_pressed("back") or event.is_action_pressed("bag") or event.is_action_pressed("interact"):
 		toggle_book()
@@ -573,6 +599,17 @@ func _dispatch(event: InputEvent) -> void:
 			_refresh()
 		elif panel == "Sổ cá":
 			_book_input(event)
+		elif panel == "Thả bèo?":
+			if event.is_action_pressed("walk_right") or event.is_action_pressed("walk_down"):
+				work_selected = true
+			elif event.is_action_pressed("walk_left") or event.is_action_pressed("walk_up"):
+				work_selected = false
+			elif event.is_action_pressed("confirm") and work_selected:
+				accept_weed()
+				return
+			elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
+				panel = "Sổ cá"
+			_refresh()
 		elif panel == "Giường":
 			_home_input(event)
 			_refresh()
@@ -667,6 +704,8 @@ func _dispatch(event: InputEvent) -> void:
 					_begin_cast()
 				else:
 					notice = "Hãy tới cầu tre hoặc bờ câu ruộng ngập"
+			elif session.weed.occupies(p):
+				notice = "Bèo giữ luống đến sáng mai"
 			elif event.is_action_pressed("use_tool") and board.plots.has(p) and tool in [0,1] and board.plots[p].locked_yield == 0:
 				var plot := board.plots[p]
 				if tool == 0 and plot.tilled:
@@ -707,6 +746,15 @@ func _mouse_cast(point: Vector2) -> void:
 func _begin_cast(point := Vector2.ZERO) -> void:
 	_held.clear()
 	notice = ""
+	# Chốt lần thả hợp lệ đầu tiên trước hoạt ảnh, kể cả nếu người chơi hủy ngay.
+	if session.continuous and not _store.data.get("cast_today",false):
+		if not _save():
+			# Chưa có cá hay giao dịch. Không tính lượt bị lỗi kể cả khi người chơi thử ghi lại.
+			session.line = null
+			session.weed.cast_today = false
+			_pending.cast_today = false
+			save_message = "Chưa thả cần. Thử lưu lại rồi thả lần nữa."
+			return
 	if session.line.field and session.continuous:
 		point = session.line.water
 	if point != Vector2.ZERO:

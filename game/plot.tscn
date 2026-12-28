@@ -67,6 +67,20 @@ region_enabled = true
 region_rect = Rect2(0, 136, 16, 16)
 script = ExtResource("2_c2jwi")
 
+[node name="Duckweed" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_w1p4b")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 136, 16, 16)
+
+[node name="Leaves" type="Sprite2D" parent="Duckweed"]
+position = Vector2(2, 4)
+texture = ExtResource("1_w1p4b")
+centered = false
+region_enabled = true
+region_rect = Rect2(172, 1, 11, 8)
+
 [node name="Crop" type="Sprite2D" parent="." unique_id=1065351352]
 visible = false
 texture = ExtResource("3_bhrig")

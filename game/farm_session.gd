@@ -2,6 +2,7 @@ extends RefCounted
 ## Dữ liệu của một lượt chơi. Bên gọi cấp mốc UTC và nguồn số ngẫu nhiên.
 const Garden := preload("res://garden.gd")
 const FishBook := preload("res://fish_book.gd")
+const Duckweed := preload("res://duckweed.gd")
 const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const FOREST_ITEMS := [&"wood", &"forest_seed"]
@@ -65,6 +66,7 @@ var silt := false
 var harvested: Array[String] = []
 var wide_can := false
 var fish_book := FishBook.new()
+var weed := Duckweed.new()
 var pier_taught := false
 var line: FishingCast
 var offline_seconds_used := 0
@@ -171,6 +173,7 @@ func end_day(expected_day: int) -> bool:
 		active_seconds = DAY_SECONDS
 	else:
 		day += 1
+		weed = Duckweed.new()
 		active_seconds = 0.0
 		gate = &""
 		drain_reason = &""
@@ -251,6 +254,8 @@ func uproot(p: Vector2i) -> bool:
 	return true
 
 func rake_reason(p: Vector2i, now: int) -> String:
+	if weed.occupies(p):
+		return "Bèo giữ luống đến sáng mai"
 	if not continuous or not garden.land or not playable or line != null:
 		return "Chưa thể cào đất"
 	if garden.trees.has(p):
@@ -280,6 +285,26 @@ func reshape(p: Vector2i, fill: bool, now: int) -> bool:
 func field_in_range(p: Vector2i) -> bool:
 	return garden.plots.has(p) and garden.plots[p].lowland and Garden.BANK.distance_squared_to(p) <= CAST_RANGE * CAST_RANGE
 
+func weed_reason(p: Vector2i, species: StringName = &"") -> String:
+	if not continuous or not playable or line != null:
+		return "Chưa thể thả bèo lúc này."
+	var known := not fish_book.first.is_empty() if species == &"" else fish_book.first.has(species)
+	var reason := weed.reason(raining,known)
+	if reason != "":
+		return reason
+	if not field_in_range(p):
+		return "Nhắm luống thấp trong %d ô từ bờ câu ruộng. Có thể cào thêm luống." % CAST_RANGE
+	if garden.plots[p].crop != &"":
+		return "Luống có cây. Hãy nhắm luống thấp trống."
+	return ""
+
+func place_weed(p: Vector2i, species: StringName) -> bool:
+	if species not in FishBook.SPECIES or weed_reason(p,species) != "":
+		return false
+	weed.cell = p
+	weed.fish = species
+	return true
+
 func nearest_field() -> Vector2i:
 	var best := Garden.BANK
 	var distance := CAST_RANGE * CAST_RANGE + 1
@@ -297,11 +322,16 @@ func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
 		return true
 	return raining and gate == &"hold" and cell == Garden.BANK and (continuous or facing == Vector2i.LEFT) and nearest_field() != Garden.BANK
 
+func _start_line(field: bool, pier: bool) -> void:
+	var guided := pier and not pier_taught and not weed.active()
+	line = FishingCast.new(field,guided,random_int.call(2,5),minute_of_day,pier)
+	weed.cast_today = true
+
 func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
 	if not can_fish(cell, facing):
 		return false
 	var field := cell == Garden.BANK
-	line = FishingCast.new(field, not field and not pier_taught, random_int.call(2, 5), minute_of_day)
+	_start_line(field,not field)
 	if field:
 		line.water = Vector2(nearest_field() * 16) + Vector2(8,8) if continuous else Vector2(282,222)
 	else:
@@ -325,8 +355,7 @@ func cast_at(cell: Vector2i, point: Vector2) -> bool:
 		if not Garden.open_water(landing):
 			return false
 		point = landing
-		var pier := Garden.PIER.has_point(cell)
-		line = FishingCast.new(false, pier and not pier_taught, random_int.call(2,5), minute_of_day, pier)
+		_start_line(false,Garden.PIER.has_point(cell))
 	else:
 		return false
 	line.water = point
@@ -340,7 +369,10 @@ func finish_cast() -> StringName:
 	if completed.result != &"caught":
 		return completed.result
 	var fish: StringName
-	if continuous:
+	var targeted := completed.zone == "pier" and weed.active()
+	if targeted:
+		fish = weed.fish
+	elif continuous:
 		fish = fish_book.draw(day,completed.minute,weather,completed.zone,random_int)
 	else:
 		fish = &"perch" if random_int.call(0, 1) == 0 else &"crucian"
@@ -352,6 +384,8 @@ func finish_cast() -> StringName:
 	if rewarded and coins > MAX_INT - FIELD_BONUS:
 		return &"wallet_full"
 	items[fish] = stock + 1
+	if targeted:
+		weed.used = true
 	if continuous:
 		fish_book.record(fish,day,completed.minute,weather,completed.zone)
 	if rewarded:
@@ -362,7 +396,7 @@ func finish_cast() -> StringName:
 	return fish
 
 func till(cell: Vector2i) -> bool:
-	if not playable or not garden.plots.has(cell):
+	if not playable or not garden.plots.has(cell) or weed.occupies(cell):
 		return false
 	var plot := garden.plots[cell]
 	if plot.tilled or plot.crop != &"":
@@ -374,7 +408,7 @@ func sow(cell: Vector2i, seed: StringName, now := -1) -> bool:
 	if not playable or not garden.plots.has(cell) or not SEEDS.has(seed) or (not continuous and seed in Catalog.NEW_GOODS) or items.get(seed, 0) <= 0:
 		return false
 	var plot := garden.plots[cell]
-	if not plot.can_sow(day, gate):
+	if weed.occupies(cell) or not plot.can_sow(day, gate):
 		return false
 	plot.clear_crop()
 	plot.crop = SEEDS[seed]

@@ -144,6 +144,7 @@ func refresh() -> void:
 		var view := _views[p]
 		var plot := board.plots[p]
 		view.refresh(plot, session.day, session.gate, session.continuous)
+		view.get_node("Duckweed").visible = session.weed.occupies(p)
 		if plot.ripe_at > 0:
 			_timed.append(p)
 		if plot.locked_yield > 0:

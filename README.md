@@ -6,9 +6,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-12 chơi
 
 **Chơi bản Windows P1a-12** · Giải nén gói cục bộ `build/P1a-12/NongTraiChill-P1a-12-Windows-x64.zip` rồi mở `NongTraiChill.exe`. Chọn bằng chuột hoặc W/S và Enter. **Chơi mới** bắt đầu ngày 1 với 40 xu. Nếu đã có vườn, chọn **Xác nhận chơi mới** để thay vườn hoặc Esc để hủy. **Tiếp tục** mở vườn đã lưu.
 
-**Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn nằm ở `user://farm-p1a`. P1a-12 tiếp tục dùng v13 như P1a-11, đọc v5–v12 và ghi v13 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-10, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v13. Khi nâng từ v12 trở về trước, cá cũ vẫn còn trong túi và sổ tính từ lần câu mới. Vụ đã gieo giữ cách tính cũ tới khi thu. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
+**Bản EXE cũ P1a-12** dùng vườn tại `user://farm-p1a`. P1a-12 tiếp tục dùng v13 như P1a-11, đọc v5–v12 và ghi v13 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-10, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v13. Khi nâng từ v12 trở về trước, cá cũ vẫn còn trong túi và sổ tính từ lần câu mới. Vụ đã gieo giữ cách tính cũ tới khi thu. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
 
-**Bản phát triển P1b-02** · Chạy bằng F5 trong Godot. Đồng hồ hiện mùa, ngày và tháng cùng lúc. Chọn cần bằng **3** để xem vùng câu và thao tác khả dụng ở góc dưới bên trái. Tên vùng khớp với sổ cá. Gói P1a-12 ở trên vẫn giữ giao diện cũ.
+**Bản thử [P1b-03](P1b-03.md)** · Chạy bằng F5 hoặc mở `build/P1b-03/Windows/NongTraiChill.exe` trên máy phát triển. Dùng thư mục mới `user://farm-p1b` v14, không chuyển vườn P1a. Chọn **Chơi mới** ở lần đầu. Đồng hồ hiện mùa, ngày và tháng. Chọn 3 để xem vùng câu.
+
+**Thả bèo** · Trước lần thả cần đầu ngày không mưa, hướng vào luống thấp trống trong 6 ô từ bờ câu ruộng. Nhấn F, chọn loài đã bắt rồi bấm B. Nhấn mũi tên phải rồi Enter hoặc bấm nút Thả bèo để xác nhận. Tự giật ở cầu tre để nhận đúng loài một lần. Bèo giữ luống đến sáng mai.
 
 ## Thanh công cụ và chuột
 
@@ -64,7 +66,7 @@ Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ c�
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Chưa thay đổi gameplay hoặc định dạng save.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v14.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -97,9 +99,10 @@ godot --headless --path game --script res://tests/fish_book.gd
 godot --headless --path game --script res://tests/month.gd
 godot --headless --path game --script res://tests/p1b_baseline.gd
 godot --headless --path game --script res://tests/p1b_hints.gd
+godot --headless --path game --script res://tests/duckweed.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 27 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 28 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 
