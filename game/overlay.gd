@@ -69,7 +69,7 @@ func refresh() -> void:
 		clock.get_node("Sun").self_modulate = Color("ff9056") if s.weather == Calendar.DROUGHT else Color.WHITE
 		clock.get_node("Frost").visible = s.weather == Calendar.COLD
 		clock.get_node("Cloud").visible = rain
-		clock.get_node("Day").text = "%s  ·  Ngày %d" % [s.season, s.day_of_month]
+		clock.get_node("Day").text = _date_text(s)
 		clock.get_node("Time").text = _time_text()
 		clock.get_node("Weather").text = s.weather
 		clock.get_node("Elapsed").size.x = floorf(clock.get_node("Track").size.x * (s.minute_of_day - 360) / 960.0)
@@ -163,6 +163,9 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Giường bên trái để ngủ   ·   Cửa phía dưới để ra sân"
 		return
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.tool == 2 and farm.session.continuous and (farm.at_field_bank() or Garden.lakeside(farm.cell)):
+		_rod_hints()
+		return
 	if farm.aiming_outside() and farm.tool == 1 and farm.session.wide_can:
 		var count: int = farm.session.water_targets(p, farm.facing).size()
 		if count:
@@ -194,11 +197,6 @@ func _hints() -> void:
 		else:
 			var elevation := "Bãi thấp" if farm.board.land.is_low(p) else "Bờ cao"
 			$HUD/Hints/Detail.text = elevation + "   ·   Shift + hướng để quay"
-		return
-	if farm.at_field_bank():
-		var ready: bool = farm.session.can_fish(farm.cell, farm.facing)
-		$HUD/Hints/Action.text = "Space   Thả cần" if ready else "Bờ câu ruộng"
-		$HUD/Hints/Detail.text = "Ô vàng gần nhất   ·   Nhấp ô ngập trong 6 ô" if ready else "Không có ô ngập trong tầm   ·   Ra hồ để câu"
 		return
 	if name_here != "":
 		var heading := "E   Vào nhà" if p == Garden.HOME else "E   " + name_here
@@ -239,6 +237,10 @@ func _hints() -> void:
 			$HUD/Hints/Action.text = "Chuột trái   Câu"
 			$HUD/Hints/Detail.text = "Chọn mặt hồ   ·   Tầm ném tối đa 6 ô"
 			return
+		if farm.tool == 2 and farm.session.continuous:
+			$HUD/Hints/Action.text = "Ngoài tầm câu"
+			$HUD/Hints/Detail.text = "Đến cầu tre, bờ hồ hoặc bờ ruộng ngập"
+			return
 		var place := ""
 		if farm.cell.y >= 16 and farm.cell.x in range(26,29):
 			place = "Bến thuyền · Chưa mở"
@@ -247,6 +249,28 @@ func _hints() -> void:
 		elif farm.cell.y == 7 and farm.cell.x in range(25,30):
 			place = "5   Rìu chặt cây"
 		$HUD/Hints/Detail.text = place if place != "" else "Chuột trái / Space   Dụng cụ      Chuột phải / E   Tương tác"
+
+func _rod_hints() -> void:
+	var s: FarmSession = farm.session
+	var action: Label = $HUD/Hints/Action
+	var detail: Label = $HUD/Hints/Detail
+	if farm.at_field_bank():
+		action.text = "Bờ câu ruộng"
+		if s.can_fish(farm.cell, farm.facing):
+			action.text = FishBook.ZONES.field + "   ·   Space thả vào ô vàng"
+			detail.text = "Chuột trái chọn ô ngập trong %d ô" % FarmSession.CAST_RANGE
+		elif s.gate == &"hold":
+			detail.text = "Ngoài tầm   ·   Cần luống ngập trong %d ô hoặc ra hồ" % FarmSession.CAST_RANGE
+		elif s.raining and s.gate == &"" and s.garden.lowland_count() > 0:
+			detail.text = "Ruộng chỉ ngập khi chọn Giữ nước ở cống"
+		else:
+			detail.text = "Chưa có ruộng ngập   ·   Ra hồ hoặc cầu tre để câu"
+		return
+	var zone: String = FishBook.ZONES.pier if Garden.PIER.has_point(farm.cell) else FishBook.ZONES.lake
+	action.text = zone + "   ·   Chuột trái thả câu"
+	if s.can_fish(farm.cell, farm.facing):
+		action.text += " hoặc Space"
+	detail.text = "Chọn mặt nước trống   ·   Tầm ném tối đa %d ô" % FarmSession.CAST_RANGE
 
 func _ripple(at: Vector2, phase: float) -> void:
 	var w := roundi(5 + 11 * phase)
@@ -267,14 +291,14 @@ func _fishing(line: FishingCast) -> void:
 
 func _fishing_hints(line: FishingCast) -> void:
 	var hint := "Chuột trái / Space   Giật ngay!" if line.biting else "Chờ cá cắn hẳn…"
-	var info := "Hồ"
-	if line.field:
-		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
-		info = "Ruộng   ·   Còn %d lượt thưởng" % remaining
-	elif line.guided:
-		info = "Lượt đầu có hỗ trợ"
+	var info: String = FishBook.ZONES[line.zone]
 	if not farm.session.playable:
-		info = "Lượt cuối ngày"
+		info += "   ·   Lượt cuối ngày"
+	elif line.field:
+		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
+		info += "   ·   Còn %d lượt thưởng" % remaining
+	elif line.guided:
+		info += "   ·   Lượt đầu có hỗ trợ"
 	$HUD/Hints/Action.text = hint
 	$HUD/Hints/Detail.text = info + "   ·   Chuột phải / Esc   Hủy câu"
 
@@ -298,6 +322,12 @@ func _drain_warning() -> String:
 func _remaining_time(deadline: int) -> String:
 	var seconds := maxi(0,deadline - maxi(farm.crop_time,farm.session.last_utc))
 	return "%02d:%02d" % [floori(seconds / 60.0),seconds % 60]
+
+func _date_text(s: FarmSession) -> String:
+	if not s.continuous:
+		return "%s  ·  Ngày %d" % [s.season, s.day_of_month]
+	var format := "%s · Ngày %d · Tháng %d" if s.month < 100 else "%s · %d/%d"
+	return format % [s.season, s.day_of_month, s.month]
 
 func _time_text() -> String:
 	var minute: int = farm.session.minute_of_day

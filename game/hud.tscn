@@ -809,9 +809,9 @@ vertical_alignment = 1
 
 [node name="Clock" type="Panel" parent="HUD" unique_id=1055017774]
 layout_mode = 0
-offset_left = 195.0
+offset_left = 181.0
 offset_top = 6.0
-offset_right = 445.0
+offset_right = 459.0
 offset_bottom = 31.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w71nf")
@@ -833,18 +833,19 @@ region_rect = Rect2(19, 109, 16, 16)
 
 [node name="Day" type="Label" parent="HUD/Clock" unique_id=1618748292]
 layout_mode = 0
-offset_left = 31.0
-offset_right = 119.0
+offset_left = 28.0
+offset_right = 165.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Xuân   ·   Ngày 1"
+text = "Xuân · Ngày 1 · Tháng 1"
 vertical_alignment = 1
+clip_text = true
 
 [node name="Time" type="Label" parent="HUD/Clock" unique_id=158546548]
 layout_mode = 0
-offset_left = 121.0
-offset_right = 171.0
+offset_left = 169.0
+offset_right = 211.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
@@ -853,8 +854,8 @@ vertical_alignment = 1
 
 [node name="Weather" type="Label" parent="HUD/Clock" unique_id=1735155932]
 layout_mode = 0
-offset_left = 174.0
-offset_right = 244.0
+offset_left = 215.0
+offset_right = 274.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
@@ -865,7 +866,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 3.0
 offset_top = 21.0
-offset_right = 247.0
+offset_right = 275.0
 offset_bottom = 23.0
 mouse_filter = 2
 color = Color(0.28235295, 0.4, 0.34901962, 1)

@@ -22,8 +22,8 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Y04 | Cân nhắc thuê chăm ba ô cùng vụ, bảng kỷ niệm tại bến. | [Kinh tế §2.1](TIEN-TRINH-VA-KINH-TE.md). Đo công tưới sau khi đã có bình 3 ô trước khi thêm dịch vụ. Thử bảng khi đã mở bến. | Sau quầy P1b và bến P2 |
 | Y05 | Ưu tiên thử nguồn hạt mua được với giá cố định. | Rơi ngẫu nhiên có thể khiến người muốn trồng rừng phải chặt cây liên tục. So thời gian để có cây thứ sáu bằng hai cách trước khi chốt. | Cùng R01 |
 | Y06 | Đo lãi cà chua theo phút chơi và số lần quay lại vườn trước khi thêm cây đếm phút. | Chăm đủ, chưa tính phù sa, mỗi vụ lãi 1 xu ngoài mùa Hạ hoặc 3 xu mùa Hạ. Mở túi vẫn chạy giờ thực trong khi lịch dừng nên 6 vụ mỗi ngày chỉ là ví dụ khi chơi liên tục. So sánh với ngô trên cùng diện tích. | Trước khi mở rộng cây và tổng kết P1a-12 |
-| Y07 | Thử xem người chơi có tự tìm được giờ thuận lợi và phân biệt cầu với bờ hồ khi nhắm cá lóc. | Nếu dễ nhầm, cân nhắc hiện tên điểm câu khi cầm cần. Đo trước khi thêm trê và mè để tránh làm loãng cơ hội bắt đủ loài. | P1a-12, chờ duyệt |
-| Y08 | Thử thêm tháng vào thông báo đầu ngày 1 khi có thời tiết bất lợi. | Trên bản Windows, sáng tháng 2 gặp hạn, đồng hồ hiện Xuân ngày 1 và thông báo chỉ hướng dẫn tưới. Kiểm tra người chơi có nhận ra đã qua tháng. | Trước P1b, chờ duyệt |
+| Y07 | Người chơi có tự tìm được giờ thuận lợi và phân biệt cầu với bờ hồ khi nhắm cá lóc? | P1b-02 hiện vùng khi cầm cần và trong lượt câu, chỉ gợi ý Space khi thả được. Theo dõi cách tìm khoảng giờ trước khi thêm trê và mè. | Đã thử kỹ thuật, chờ người chơi |
+| Y08 | Người chơi có nhận ra tháng mới khi thời tiết bất lợi? | P1b-02 hiện tháng cạnh ngày để lời nhắc chọn cống hoặc tưới vẫn đủ chỗ. Đã thử tháng 2 có mưa và hạn. | Đã thử kỹ thuật, chờ người chơi |
 | Y09 | Đo lại thời gian ghi khi tăng diện tích. | P95 ghi đồng bộ 29,12 ms trên vườn 178 luống. Kiểm tra lúc chạm dụng cụ và khi tự lưu trước khi cân nhắc đổi cơ chế ghi. | Khi mở rộng bản đồ, chờ duyệt |
 
 Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
@@ -46,7 +46,7 @@ Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi
 | Y11 | Giữ hai đường góp quầy cũ cho lượt đầu. Nếu chỉ nộp đồ khởi đầu, thử 4 cà rốt và 2 ngô thay cho 6 cà rốt và 2 bắp cải. | Đo lượt đổi kế hoạch trước khi góp, công đi bán, cá hụt và số ngày chờ. Không đổi cả đường cá cùng lúc. | P1b-04 và 06 |
 | Y12 | Thử nâng cấp đất trên cây theo mùa riêng trước khi quyết định luật cho cây ngắn ngày và cộng dồn với phù sa. | Thêm 1 quả cà chua ngoài Hạ có thể tăng lãi một vụ từ 1 lên 3 xu. Đo hoàn vốn theo vụ và phút chơi cho cả bí, cà rốt và cà chua. | P1b-08 |
 
-**[Đối chứng P1b-01](P1b-01.md)** · Y08 tái hiện được cả khi mưa đầu tháng. Y07 có ảnh ở cầu tre với ghim cá nhưng thiếu tên vùng đang đứng. Ở mốc 02 thử từng nhãn riêng, giữ chỉ dẫn chăm cây và ghim. Chưa có ý kiến của người mới để kết luận mức độ khó hiểu.
+**[Đối chứng P1b-01](P1b-01.md)** · Y08 tái hiện được cả khi mưa đầu tháng. Y07 có ảnh ở cầu tre với ghim cá nhưng thiếu tên vùng đang đứng. Ở mốc 02 đã thử từng nhãn riêng, giữ chỉ dẫn chăm cây và ghim. Chưa có ý kiến của người mới để kết luận mức độ khó hiểu.
 
 ## Đã thực hiện
 

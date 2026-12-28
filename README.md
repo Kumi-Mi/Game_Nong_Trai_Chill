@@ -8,6 +8,8 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-12 chơi
 
 **Bản EXE và Godot dùng chung vườn P1a trên cùng tài khoản Windows.** Chỉ mở một cửa sổ. Vườn nằm ở `user://farm-p1a`. P1a-12 tiếp tục dùng v13 như P1a-11, đọc v5–v12 và ghi v13 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-10, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v13. Khi nâng từ v12 trở về trước, cá cũ vẫn còn trong túi và sổ tính từ lần câu mới. Vụ đã gieo giữ cách tính cũ tới khi thu. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
 
+**Bản phát triển P1b-02** · Chạy bằng F5 trong Godot. Đồng hồ hiện mùa, ngày và tháng cùng lúc. Chọn cần bằng **3** để xem vùng câu và thao tác khả dụng ở góc dưới bên trái. Tên vùng khớp với sổ cá. Gói P1a-12 ở trên vẫn giữ giao diện cũ.
+
 ## Thanh công cụ và chuột
 
 - Đi bằng WASD hoặc phím hướng. Bấm ô công cụ phía dưới hoặc nhấn 0–5. Mở **Túi** hoặc Tab để xem số lượng, chọn ô bằng chuột hoặc phím hướng, chọn công cụ để cầm.
@@ -60,7 +62,7 @@ Xem [kết quả nghiệm thu tháng đầu](P1a-12.md) về hai nhánh cống, 
 
 Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ cây rừng, cào, lấp, cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
 
-## Kiểm tra P1a-12, đối chứng P1b-01 và hồi quy P0
+## Kiểm tra P1b, P1a-12 và hồi quy P0
 
 [P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Chưa thay đổi gameplay hoặc định dạng save.
 
@@ -94,9 +96,10 @@ godot --headless --path game --script res://tests/crop_clock.gd
 godot --headless --path game --script res://tests/fish_book.gd
 godot --headless --path game --script res://tests/month.gd
 godot --headless --path game --script res://tests/p1b_baseline.gd
+godot --headless --path game --script res://tests/p1b_hints.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 26 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 27 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 
