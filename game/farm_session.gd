@@ -520,6 +520,24 @@ func contribute(item: StringName, amount: int, withdraw := false) -> bool:
 		items[item] = stock + (amount if withdraw else -amount)
 	return true
 
+func repair_stall(color: String) -> bool:
+	if not continuous or not playable or line != null or fund.repaired() or not fund.complete() or color not in StallFund.COLORS:
+		return false
+	fund.held.clear()
+	fund.color = color
+	return true
+
+func decorate_stall(color: String, icon: String) -> bool:
+	if not continuous or not playable or line != null or not fund.repaired() or color not in StallFund.COLORS:
+		return false
+	if icon != "" and icon not in harvested and not fish_book.first.has(icon):
+		return false
+	if fund.color == color and fund.icon == icon:
+		return false
+	fund.color = color
+	fund.icon = icon
+	return true
+
 func refund_all() -> bool:
 	if not continuous or not playable or line != null or fund.held.is_empty():
 		return false

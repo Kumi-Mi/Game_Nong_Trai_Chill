@@ -8,9 +8,11 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-12 chơi
 
 **Bản EXE cũ P1a-12** dùng vườn tại `user://farm-p1a`. P1a-12 tiếp tục dùng v13 như P1a-11, đọc v5–v12 và ghi v13 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-10, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v13. Khi nâng từ v12 trở về trước, cá cũ vẫn còn trong túi và sổ tính từ lần câu mới. Vụ đã gieo giữ cách tính cũ tới khi thu. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
 
-**Bản thử [P1b-04](P1b-04.md)** · Chạy bằng F5 hoặc mở `build/P1b-04/Windows/NongTraiChill.exe` trên máy phát triển. Chọn **Tiếp tục** để chơi vườn P1b-03 hoặc **Chơi mới** ở lần đầu. Vườn P1b dùng riêng `user://farm-p1b`. Sao lưu thư mục này trước khi mở nếu cần quay lại P1b-03. Bản mới ghi v15 kể cả khi tính giờ nghỉ, bản cũ chỉ đọc đến v14.
+**Bản thử [P1b-05](P1b-05.md)** · Chạy bằng F5 hoặc mở `build/P1b-05/Windows/NongTraiChill.exe` trên máy phát triển. Chọn **Tiếp tục** để chơi vườn P1b-04 hoặc **Chơi mới** ở lần đầu. Vườn P1b dùng riêng `user://farm-p1b`. Sao lưu thư mục này trước khi mở nếu cần quay lại P1b-04. Bản mới ghi v16 kể cả khi tính giờ nghỉ, bản cũ chỉ đọc đến v15.
 
-**Bến Cũ** · Gặp Dì Mận và nhấn B. Chọn 6 cà rốt + 2 bắp cải hoặc 4 cá rô + 2 cá diếc. W/S chọn món, A/D đổi số lượng, R chuyển giữa góp và rút, Enter xác nhận. Có thể bấm trực tiếp vào các nút. Esc hoặc chuột phải để quay lại. Đủ hàng vẫn rút được. Bước sửa quầy và trưng bày thuộc P1b-05.
+**Bến Cũ** · Gặp Dì Mận và nhấn B. Chọn 6 cà rốt + 2 bắp cải hoặc 4 cá rô + 2 cá diếc. W/S chọn món, A/D đổi số lượng, R chuyển giữa góp và rút, Enter xác nhận. Có thể bấm trực tiếp vào các nút. Esc hoặc chuột phải để quay lại. Đủ hàng vẫn có thể rút tới khi xác nhận sửa quầy.
+
+**Sửa và trang trí quầy** · Khi đủ hàng, bấm **Xem trước quầy** hoặc E. Dùng A/D chọn bạt, Enter mở xác nhận. Mặc định là **Hủy**. Nhấn D rồi Enter hoặc bấm **Xác nhận sửa** để dùng hết đồ đã góp. Sau khi sửa, vào lại Bến Cũ để đổi màu bạt và dùng W/S chọn hình rau đã thu hoặc cá đã bắt. Chọn **Bỏ hình** để gỡ. Bấm **Lưu thay đổi** hoặc Enter. Trang trí miễn phí và vẫn dùng được hình khi đã bán hết hàng.
 
 **Lịch và câu cá** · Đồng hồ hiện mùa, ngày và tháng. Chọn 3 để xem vùng câu.
 
@@ -70,7 +72,7 @@ Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ c�
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v15.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v16.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 
@@ -105,9 +107,10 @@ godot --headless --path game --script res://tests/p1b_baseline.gd
 godot --headless --path game --script res://tests/p1b_hints.gd
 godot --headless --path game --script res://tests/duckweed.gd
 godot --headless --path game --script res://tests/contributions.gd
+godot --headless --path game --script res://tests/repair.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 29 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 30 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 

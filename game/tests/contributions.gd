@@ -57,7 +57,7 @@ func tap(path: String) -> void:
 func _run() -> void:
 	open_farm()
 	check(scene.session.has_method("contribute"),"Thiếu giao dịch góp")
-	check(scene._snapshot().version == 15,"Thiếu lưu v15")
+	check(scene._snapshot().version == Data.P1A_VERSION,"Lưu giỏ theo định dạng hiện tại")
 	if not failed:
 		_rules()
 		_storage()

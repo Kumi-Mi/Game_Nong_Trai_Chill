@@ -95,7 +95,7 @@ func refresh() -> void:
 		var message: String = farm.notice
 		var warning := _drain_warning()
 		if warning != "" and farm.panel == "":
-			message = warning
+			message = "Dì Mận cảm ơn!   ·   Tự xả sau %s" % _remaining_time(farm.get_node("Ground").drain_at) if message == farm.THANKS else warning
 		$HUD/Notice.visible = message != "" and s.line == null
 		$HUD/Notice/Text.text = message
 		$HUD/Hints.visible = farm.panel == ""

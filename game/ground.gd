@@ -125,6 +125,7 @@ func _sync_plots() -> void:
 			_views[p].fit_border(p, board.plots)
 
 func refresh() -> void:
+	$Shop/Trim.present(session.fund.color, session.fund.icon)
 	match session.weather:
 		Session.Calendar.COLD: modulate = Color("d2e6ff")
 		Session.Calendar.DROUGHT: modulate = Color("ffe3be")

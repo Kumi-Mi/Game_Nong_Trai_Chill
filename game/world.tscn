@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://g0mipbq00l1s" path="res://art/tiles.png" id="5_k3n1d"]
 [ext_resource type="Texture2D" uid="uid://ds0myf2twy6c0" path="res://art/farmer.png" id="6_2o6r5"]
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="7_70uel"]
+[ext_resource type="PackedScene" path="res://stall_trim.tscn" id="8_ic0uy"]
 [ext_resource type="PackedScene" path="res://plot.tscn" id="8_ioo17"]
 [ext_resource type="Texture2D" uid="uid://d102wg3fus3vp" path="res://art/land_marks.svg" id="9_wse8f"]
 [ext_resource type="PackedScene" uid="uid://doyrgrcjwwxtq" path="res://forest_tree.tscn" id="10_wse8f"]
@@ -6614,6 +6615,10 @@ texture = ExtResource("7_70uel")
 centered = false
 region_enabled = true
 region_rect = Rect2(48, 96, 16, 16)
+
+[node name="Trim" parent="Shop" unique_id=1389257956 instance=ExtResource("8_ic0uy")]
+visible = false
+position = Vector2(80, 154)
 
 [node name="Fences" type="Node2D" parent="." unique_id=1667573577]
 metadata/_edit_lock_ = true

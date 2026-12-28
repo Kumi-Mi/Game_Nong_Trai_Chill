@@ -12,6 +12,7 @@ const STEP := 0.25
 const TOOL_ACTIONS := [&"hoe", &"water", &"rod", &"rake", &"axe"]
 const UPGRADE := "Bình tưới 3 ô"
 const CONTRIBUTIONS := "Bến Cũ"
+const THANKS := "Dì Mận cảm ơn bạn đã sửa quầy!"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
@@ -75,6 +76,7 @@ func _ready() -> void:
 	$Ground.bind(session)
 	$Overlay.bind(self)
 	$Overlay/Dialogs/Contributions.transfer_requested.connect(_transfer_fund)
+	$Overlay/Dialogs/Contributions/Design.requested.connect(_save_stall)
 	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir), SaveData.P1A if session.continuous else SaveData.WORLD, board.land)
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
@@ -300,10 +302,13 @@ func _save_input(event: InputEvent) -> void:
 		if not _store.commit(next, true):
 			save_message = "Vẫn chưa lưu được. Kiểm tra quyền ghi và dung lượng rồi thử lại."
 			return
+		var repaired := not recovering and not session.fund.repaired() and next.has("stall")
 		_pending = {}
 		_restore()
 		_save_elapsed = 0.0
 		notice = _rest_notice if _rest_pending else "Đã lưu vườn"
+		if repaired:
+			notice = THANKS
 		_rest_pending = false
 		if recovering:
 			save_message = ""
@@ -994,6 +999,18 @@ func _transfer_fund(item: StringName, amount: int, withdraw: bool, return_all: b
 		return
 	$Overlay/Dialogs/Contributions.report(ok, return_all)
 	_refresh()
+
+func _save_stall(repair: bool, color: String, icon: String) -> void:
+	if panel != CONTRIBUTIONS or save_message != "" or _suspended or not _focused:
+		return
+	var before := _snapshot()
+	var ok := session.repair_stall(color) if repair else session.decorate_stall(color, icon)
+	if not ok or not _save(before):
+		return
+	$Ground.refresh()
+	panel = ""
+	market_row = -1
+	notice = THANKS if repair else "Đã cập nhật quầy Bến Cũ"
 
 func _market_input(event: InputEvent) -> void:
 	if panel == CONTRIBUTIONS:

@@ -13,6 +13,8 @@ var _accept := false
 var _receipt := ""
 
 func bind(farm: Node) -> void:
+	$Design.bind(farm)
+	$Preview.pressed.connect(farm.command.bind(&"interact"))
 	for i in Fund.GOODS.size():
 		get_node("Row%d" % i).pressed.connect(_select.bind(i))
 	$Mode.pressed.connect(toggle_mode)
@@ -26,6 +28,10 @@ func open(s: Session) -> void:
 	_session = s
 	_swapping = false
 	_withdraw = false
+	if s.fund.repaired():
+		$Design.open(s)
+		return
+	$Design.hide()
 	_select(0 if s.fund.accepts(&"carrot") else 2)
 
 func _select(index: int) -> void:
@@ -37,7 +43,7 @@ func _select(index: int) -> void:
 	refresh()
 
 func toggle_mode() -> void:
-	if _swapping or $Mode.disabled:
+	if _swapping or $Design.visible or $Mode.disabled:
 		return
 	_withdraw = not _withdraw
 	_select(_row)
@@ -50,6 +56,8 @@ func _limit() -> int:
 
 ## Trả true khi quay về sạp.
 func handle(event: InputEvent) -> bool:
+	if $Design.visible:
+		return $Design.handle(event)
 	var back := event.is_action_pressed("back")
 	var confirm := event.is_action_pressed("confirm")
 	var up := event.is_action_pressed("walk_up")
@@ -65,6 +73,8 @@ func handle(event: InputEvent) -> bool:
 			_accept = down or right
 	elif back:
 		return true
+	elif event.is_action_pressed("interact") and _session.fund.complete():
+		$Design.open(_session)
 	elif up or down:
 		_select(posmod(_row + (-1 if up else 1),Fund.GOODS.size()))
 	elif (left or right) and _session.fund.accepts(Fund.GOODS[_row]):
@@ -96,7 +106,12 @@ func report(ok: bool, returned: bool) -> void:
 	_quantity = 1
 
 func refresh() -> void:
+	if $Design.visible:
+		return
 	var fund := _session.fund
+	$Preview.visible = fund.complete() and not _swapping
+	$Keys.text = "W/S   Món     A/D   Số lượng     R   Góp / Rút" if $Preview.visible else "W/S   Chọn món      A/D   Số lượng      R   Góp / Rút      B   Mua bán"
+	$Keys.size.x = 286 if $Preview.visible else 464
 	var item: StringName = Fund.GOODS[_row]
 	var other := not fund.accepts(item)
 	$Progress.text = "Góp sửa quầy   ·   Rau hoặc cá"

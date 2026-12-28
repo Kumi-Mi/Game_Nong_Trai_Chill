@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 15
+const P1A_VERSION := 16
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -45,7 +45,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.fish_first = s.fish_book.first.duplicate(true)
 		snapshot.pinned_fish = String(s.fish_book.pinned)
 		snapshot.cast_today = s.weed.cast_today
-		if not s.fund.held.is_empty():
+		if s.fund.repaired():
+			snapshot.stall = {"color":s.fund.color, "icon":s.fund.icon}
+		elif not s.fund.held.is_empty():
 			snapshot.contributions = s.fund.held.duplicate()
 		if s.weed.fish != &"":
 			snapshot.duckweed = {"day":s.day,"cell":[s.weed.cell.x,s.weed.cell.y],"fish":String(s.weed.fish),"used":s.weed.used}
@@ -82,7 +84,10 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.pier_taught = data.get("pier_taught", false)
 	s.line = null
 	s.weed = Session.Duckweed.new()
-	s.fund.held.clear()
+	s.fund = Session.StallFund.new()
+	if data.has("stall"):
+		s.fund.color = data.stall.color
+		s.fund.icon = data.stall.icon
 	for item: String in data.get("contributions",{}):
 		s.fund.held[StringName(item)] = int(data.contributions[item])
 	if data.version >= 14:
@@ -235,6 +240,13 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 	elif d.has("silt") or d.has("wide_can") or d.has("harvested"):
 		return false
+	if d.has("stall"):
+		if d.version < 16 or d.has("contributions") or not d.stall is Dictionary:
+			return false
+		if d.stall.get("color") not in Session.StallFund.COLORS or not d.stall.get("icon") is String:
+			return false
+		if d.stall.icon != "" and d.stall.icon not in d.harvested and not d.fish_first.has(d.stall.icon):
+			return false
 	for key: Variant in d.items:
 		if not _known_in(key, int(d.version)):
 			return false

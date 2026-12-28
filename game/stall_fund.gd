@@ -2,13 +2,19 @@ extends RefCounted
 ## Giỏ góp tại Bến Cũ. Hướng góp do chính các món đang giữ xác định.
 const GOODS := [&"carrot",&"cabbage",&"perch",&"crucian"]
 const NEED := {&"carrot":6, &"cabbage":2, &"perch":4, &"crucian":2}
+const COLORS := ["leaf", "water"]
 var held: Dictionary[StringName,int] = {}
+var color := ""
+var icon := ""
+
+func repaired() -> bool:
+	return color != ""
 
 static func group(item: StringName) -> String:
 	return "Rau" if item in [&"carrot",&"cabbage"] else "Cá"
 
 func accepts(item: StringName) -> bool:
-	return NEED.has(item) and (held.is_empty() or group(held.keys()[0]) == group(item))
+	return not repaired() and NEED.has(item) and (held.is_empty() or group(held.keys()[0]) == group(item))
 
 func missing(item: StringName) -> int:
 	return NEED[item] - held.get(item,0)

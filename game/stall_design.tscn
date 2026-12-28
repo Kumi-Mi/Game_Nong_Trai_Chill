@@ -1,0 +1,843 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://art/BeVietnamPro-Bold.ttf" id="1_7vy7f"]
+[ext_resource type="Script" path="res://stall_design.gd" id="2_3wco5"]
+[ext_resource type="Texture2D" path="res://art/details.png" id="2_cahx2"]
+[ext_resource type="Texture2D" path="res://art/farmer.png" id="3_3wco5"]
+[ext_resource type="Texture2D" path="res://art/props.png" id="4_qqust"]
+[ext_resource type="Texture2D" path="res://art/plants.png" id="5_rq82n"]
+[ext_resource type="PackedScene" path="res://stall_trim.tscn" id="6_t88y7"]
+
+[sub_resource type="Theme" id="Theme_ibpg1"]
+default_font = ExtResource("1_7vy7f")
+default_font_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7pdh"]
+bg_color = Color(0.97647, 0.9098, 0.74902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ke8iv"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m8m4c"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g1o5"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dewie"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4fmr"]
+bg_color = Color(0.49804, 0.6549, 0.4, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.40784, 0.32549, 0.21176, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0l2pj"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_va55i"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51ylu"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v42dt"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mw74h"]
+bg_color = Color(0.1451, 0.3451, 0.4902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni8bl"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo1do"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dstg"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rulnh"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xioj"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yhxs5"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iy1mp"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vof5"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1lp"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3m82j"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1evip"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ny0re"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwkwo"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvclv"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1pvk"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7y03u"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34bav"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xnux"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbkts"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbjrg"]
+bg_color = Color(0.12549, 0.23922, 0.20392, 1)
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cahx2"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wco5"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wbxe"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0eb1"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqust"]
+bg_color = Color(0.20392, 0.36471, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rq82n"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igpkc"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bs3mw"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[node name="Design" type="Panel" unique_id=3962356]
+offset_right = 488.0
+offset_bottom = 316.0
+theme = SubResource("Theme_ibpg1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_v7pdh")
+script = ExtResource("2_3wco5")
+
+[node name="Header" type="ColorRect" parent="." unique_id=1034719483]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 486.0
+offset_bottom = 37.0
+mouse_filter = 2
+color = Color(0.12549, 0.23922, 0.20392, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1471442637]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 312.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+text = "Bến Cũ   ·   Sửa quầy"
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="." unique_id=1816905677]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 7.0
+offset_right = 475.0
+offset_bottom = 31.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ke8iv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m8m4c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1g1o5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dewie")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "Trở lại   Esc"
+
+[node name="Backdrop" type="Panel" parent="." unique_id=1423269216]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 48.0
+offset_right = 276.0
+offset_bottom = 234.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x4fmr")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=489426904]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 208.0
+offset_right = 262.0
+offset_bottom = 220.0
+mouse_filter = 2
+color = Color(0.36863, 0.51765, 0.3098, 1)
+
+[node name="Lane" type="ColorRect" parent="." unique_id=1988633882]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 220.0
+offset_right = 236.0
+offset_bottom = 233.0
+mouse_filter = 2
+color = Color(0.83922, 0.69412, 0.47059, 1)
+
+[node name="FlowerStem0" type="ColorRect" parent="." unique_id=1231813565]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 69.0
+offset_right = 28.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.20392, 0.36471, 0.27451, 1)
+
+[node name="Flower0" type="ColorRect" parent="." unique_id=1649316972]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 66.0
+offset_right = 31.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(1, 0.96078, 0.84706, 1)
+
+[node name="Pollen0" type="ColorRect" parent="." unique_id=845837003]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 64.0
+offset_right = 29.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(1, 0.81176, 0.39608, 1)
+
+[node name="FlowerStem1" type="ColorRect" parent="." unique_id=1804841370]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 69.0
+offset_right = 254.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.20392, 0.36471, 0.27451, 1)
+
+[node name="Flower1" type="ColorRect" parent="." unique_id=603404346]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 66.0
+offset_right = 257.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(1, 0.96078, 0.84706, 1)
+
+[node name="Pollen1" type="ColorRect" parent="." unique_id=256198276]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 64.0
+offset_right = 255.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(1, 0.81176, 0.39608, 1)
+
+[node name="Sample" type="Node2D" parent="." unique_id=439635805]
+position = Vector2(23, 58)
+scale = Vector2(3, 3)
+
+[node name="Stall" type="Sprite2D" parent="Sample" unique_id=239344967]
+texture = ExtResource("2_cahx2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 81, 46)
+
+[node name="DiMan" type="Sprite2D" parent="Sample" unique_id=741709123]
+position = Vector2(32, 17)
+texture = ExtResource("3_3wco5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 24)
+
+[node name="Dress" type="Sprite2D" parent="Sample" unique_id=1893369086]
+position = Vector2(32, 17)
+texture = ExtResource("2_cahx2")
+centered = false
+region_enabled = true
+region_rect = Rect2(84, 0, 16, 24)
+
+[node name="Crate0" type="Sprite2D" parent="Sample" unique_id=1596477310]
+position = Vector2(0, 38)
+texture = ExtResource("4_qqust")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Crate1" type="Sprite2D" parent="Sample" unique_id=454799078]
+position = Vector2(16, 38)
+texture = ExtResource("4_qqust")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Crate2" type="Sprite2D" parent="Sample" unique_id=1832652930]
+position = Vector2(32, 38)
+texture = ExtResource("4_qqust")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Crate3" type="Sprite2D" parent="Sample" unique_id=1142450859]
+position = Vector2(48, 38)
+texture = ExtResource("4_qqust")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Crate4" type="Sprite2D" parent="Sample" unique_id=1732500395]
+position = Vector2(64, 38)
+texture = ExtResource("4_qqust")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="Counter" type="Sprite2D" parent="Sample" unique_id=350092332]
+position = Vector2(0, 37)
+texture = ExtResource("2_cahx2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 46, 80, 4)
+
+[node name="Carrot" type="Sprite2D" parent="Sample" unique_id=1317987300]
+position = Vector2(12, 24)
+texture = ExtResource("5_rq82n")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Cabbage" type="Sprite2D" parent="Sample" unique_id=449653844]
+position = Vector2(54, 24)
+texture = ExtResource("5_rq82n")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 96, 16, 16)
+
+[node name="Trim" parent="Sample" unique_id=1389257956 instance=ExtResource("6_t88y7")]
+
+[node name="Color" type="Label" parent="." unique_id=2092150328]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 45.0
+offset_right = 476.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.20392, 0.36471, 0.27451, 1)
+text = "MÀU BẠT     A / D"
+vertical_alignment = 1
+
+[node name="Leaf" type="Button" parent="." unique_id=476486232]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 71.0
+offset_right = 379.0
+offset_bottom = 100.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_0l2pj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_va55i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_51ylu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_v42dt")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "Xanh lá"
+
+[node name="Water" type="Button" parent="." unique_id=633310489]
+layout_mode = 0
+offset_left = 385.0
+offset_top = 71.0
+offset_right = 476.0
+offset_bottom = 100.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mw74h")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ni8bl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bo1do")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6dstg")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "Xanh nước"
+
+[node name="Label" type="Label" parent="." unique_id=1273583794]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 109.0
+offset_right = 476.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.20392, 0.36471, 0.27451, 1)
+text = "TRƯNG BÀY     W / S"
+vertical_alignment = 1
+
+[node name="Prev" type="Button" parent="." unique_id=903541515]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 136.0
+offset_right = 319.0
+offset_bottom = 163.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_rulnh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8xioj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yhxs5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_iy1mp")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "<"
+
+[node name="Item" type="Label" parent="." unique_id=94107613]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 136.0
+offset_right = 447.0
+offset_bottom = 163.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.12549, 0.23922, 0.20392, 1)
+text = "Chưa treo hình"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="." unique_id=102804697]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 136.0
+offset_right = 476.0
+offset_bottom = 163.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4vof5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rb1lp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3m82j")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_1evip")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = ">"
+
+[node name="Clear" type="Button" parent="." unique_id=661649892]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 171.0
+offset_right = 476.0
+offset_bottom = 196.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ny0re")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xwkwo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yvclv")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_p1pvk")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "Bỏ hình"
+
+[node name="Tip" type="Label" parent="." unique_id=321870321]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 199.0
+offset_right = 480.0
+offset_bottom = 235.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.46275, 0.37647, 0.26667, 1)
+text = "Hình đã mở vẫn dùng được
+sau khi bán hết hàng."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Summary" type="ColorRect" parent="." unique_id=301381129]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 240.0
+offset_right = 476.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(1, 0.96078, 0.84706, 1)
+
+[node name="Info" type="Label" parent="." unique_id=298526513]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 240.0
+offset_right = 474.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.58824, 0.28627, 0.18039, 1)
+text = "Dùng toàn bộ nguyên liệu đã góp để sửa quầy."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="." unique_id=282930389]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 277.0
+offset_right = 486.0
+offset_bottom = 314.0
+mouse_filter = 2
+color = Color(0.12549, 0.23922, 0.20392, 1)
+
+[node name="Caption" type="Label" parent="." unique_id=268936397]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 277.0
+offset_right = 268.0
+offset_bottom = 314.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+text = "Xem trước   ·   Xanh lá"
+vertical_alignment = 1
+
+[node name="Apply" type="Button" parent="." unique_id=1637290192]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 282.0
+offset_right = 476.0
+offset_bottom = 308.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_7y03u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_34bav")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1xnux")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cbkts")
+theme_override_colors/font_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 11
+text = "Sửa quầy   Enter"
+
+[node name="Confirm" type="Panel" parent="." unique_id=1955110337]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_top = 236.0
+offset_right = 486.0
+offset_bottom = 314.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbjrg")
+
+[node name="Ask" type="Label" parent="Confirm" unique_id=2021262033]
+layout_mode = 0
+offset_left = 6.0
+offset_right = 478.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+text = "Dùng hết nguyên liệu đã góp? Không thể rút lại."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cancel" type="Button" parent="Confirm" unique_id=865912962]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 193.0
+offset_bottom = 45.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_cahx2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3wco5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3wbxe")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k0eb1")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+toggle_mode = true
+text = "Hủy"
+
+[node name="Accept" type="Button" parent="Confirm" unique_id=898045861]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 22.0
+offset_right = 458.0
+offset_bottom = 45.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_qqust")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rq82n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_igpkc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bs3mw")
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 11
+toggle_mode = true
+text = "Xác nhận sửa"
+
+[node name="Help" type="Label" parent="Confirm" unique_id=541704775]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 46.0
+offset_right = 476.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
+text = "A / D   Chọn      Enter   Xác nhận      Esc   Quay lại"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cob4w6pdcyi6k"]
+
+[ext_resource type="Script" path="res://stall_trim.gd" id="1_22hk2"]
+[ext_resource type="Texture2D" path="res://art/plants.png" id="2_tb72m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ua85"]
+bg_color = Color(1, 0.94902, 0.77647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.41176, 0.24314, 0.16863, 1)
+anti_aliasing = false
+
+[node name="Trim" type="Node2D" unique_id=1389257956]
+script = ExtResource("1_22hk2")
+
+[node name="Cloth" type="Node2D" parent="." unique_id=350578043]
+modulate = Color(0.31373, 0.65098, 0.46275, 1)
+
+[node name="Stripe0" type="ColorRect" parent="Cloth" unique_id=1390228846]
+offset_top = 2.0
+offset_right = 9.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Hem0" type="ColorRect" parent="Cloth" unique_id=2103873842]
+offset_top = 11.0
+offset_right = 9.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.69804, 0.75686, 0.80784, 1)
+
+[node name="Edge0" type="ColorRect" parent="Cloth" unique_id=2021989262]
+offset_top = 14.0
+offset_right = 9.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.46667, 0.54118, 0.62745, 1)
+
+[node name="Stripe1" type="ColorRect" parent="Cloth" unique_id=1544427398]
+offset_left = 18.0
+offset_top = 2.0
+offset_right = 27.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Hem1" type="ColorRect" parent="Cloth" unique_id=2112874556]
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 27.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.69804, 0.75686, 0.80784, 1)
+
+[node name="Edge1" type="ColorRect" parent="Cloth" unique_id=1624054368]
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 27.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.46667, 0.54118, 0.62745, 1)
+
+[node name="Stripe2" type="ColorRect" parent="Cloth" unique_id=1379590897]
+offset_left = 36.0
+offset_top = 2.0
+offset_right = 45.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Hem2" type="ColorRect" parent="Cloth" unique_id=858574217]
+offset_left = 36.0
+offset_top = 11.0
+offset_right = 45.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.69804, 0.75686, 0.80784, 1)
+
+[node name="Edge2" type="ColorRect" parent="Cloth" unique_id=524111539]
+offset_left = 36.0
+offset_top = 14.0
+offset_right = 45.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.46667, 0.54118, 0.62745, 1)
+
+[node name="Stripe3" type="ColorRect" parent="Cloth" unique_id=1051573858]
+offset_left = 54.0
+offset_top = 2.0
+offset_right = 63.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Hem3" type="ColorRect" parent="Cloth" unique_id=917671508]
+offset_left = 54.0
+offset_top = 11.0
+offset_right = 63.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.69804, 0.75686, 0.80784, 1)
+
+[node name="Edge3" type="ColorRect" parent="Cloth" unique_id=1402414503]
+offset_left = 54.0
+offset_top = 14.0
+offset_right = 63.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.46667, 0.54118, 0.62745, 1)
+
+[node name="Stripe4" type="ColorRect" parent="Cloth" unique_id=949994365]
+offset_left = 72.0
+offset_top = 2.0
+offset_right = 81.0
+offset_bottom = 12.0
+mouse_filter = 2
+
+[node name="Hem4" type="ColorRect" parent="Cloth" unique_id=1647356053]
+offset_left = 72.0
+offset_top = 11.0
+offset_right = 81.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.69804, 0.75686, 0.80784, 1)
+
+[node name="Edge4" type="ColorRect" parent="Cloth" unique_id=1446034208]
+offset_left = 72.0
+offset_top = 14.0
+offset_right = 81.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.46667, 0.54118, 0.62745, 1)
+
+[node name="Badge" type="Panel" parent="." unique_id=579452470]
+offset_left = 30.0
+offset_top = -4.0
+offset_right = 51.0
+offset_bottom = 17.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ua85")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=322565277]
+position = Vector2(40, 6)
+texture = ExtResource("2_tb72m")
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)

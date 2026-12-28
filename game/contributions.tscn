@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://art/basket.png" id="2_q0tnj"]
 [ext_resource type="Texture2D" path="res://art/plants.png" id="3_fqeb3"]
 [ext_resource type="Texture2D" path="res://art/details.png" id="4_6yhp4"]
+[ext_resource type="PackedScene" path="res://stall_design.tscn" id="6_fqeb3"]
 
 [sub_resource type="Theme" id="Theme_betl0"]
 default_font = ExtResource("1_yvtul")
@@ -400,6 +401,42 @@ border_color = Color(0.58824, 0.28627, 0.18039, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kr7i"]
+bg_color = Color(0.88627, 0.8, 0.62353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76471, 0.64706, 0.46275, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yhp4"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12549, 0.23922, 0.20392, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_betl0"]
+bg_color = Color(1, 0.81176, 0.39608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upev4"]
+bg_color = Color(1, 0.87451, 0.57647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58824, 0.28627, 0.18039, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d7ea0"]
 bg_color = Color(0.88627, 0.8, 0.62353, 1)
 border_width_left = 1
 border_width_top = 1
@@ -1053,3 +1090,27 @@ theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
 text = "Rút hết và đổi   →"
+
+[node name="Preview" type="Button" parent="." unique_id=1174416386]
+visible = false
+layout_mode = 0
+offset_left = 305.0
+offset_top = 285.0
+offset_right = 478.0
+offset_bottom = 311.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6yhp4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_betl0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_upev4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_d7ea0")
+theme_override_colors/font_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
+theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
+theme_override_font_sizes/font_size = 10
+text = "Xem trước quầy   E"
+
+[node name="Design" parent="." unique_id=3962356 instance=ExtResource("6_fqeb3")]
+visible = false
+layout_mode = 0
