@@ -46,6 +46,14 @@ func _equip() -> void:
 			$Grip.position.x = 10
 	$Impact.position = Vector2(8,8) + Vector2(_direction) * 16.0
 
+func aim_drops(center: Vector2i, cells: Array[Vector2i]) -> void:
+	var side := Vector2i(-_direction.y, _direction.x)
+	$Impact/Drops/Center.visible = center in cells
+	$Impact/Drops/Minus.visible = center - side in cells
+	$Impact/Drops/Plus.visible = center + side in cells
+	$Impact/Drops/Minus.position = -side * 16
+	$Impact/Drops/Plus.position = side * 16
+
 func perform(name: StringName, crop: StringName = &"") -> void:
 	stop_action()
 	action = name

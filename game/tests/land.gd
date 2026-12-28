@@ -141,9 +141,11 @@ func _walk() -> void:
 	scene._physics_process(0.6)
 	check(scene.board.plots[NEXT + Vector2i.DOWN].tilled and not scene.board.plots[NEXT].tilled, "Cuốc ô bên cạnh")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(temp.get_current_dir().path_join("farm.json")))
-	check(saved.version == 9 and Data.valid(saved, Data.P1A, scene.board.land), "Bản lưu trên luống hợp lệ")
+	check(saved.version == 10 and Data.valid(saved, Data.P1A, scene.board.land), "Bản lưu trên luống hợp lệ")
 	saved.version = 6
 	saved.erase("trees")
+	for field in ["silt","wide_can","harvested"]:
+		saved.erase(field)
 	saved.erase("layout_id")
 	saved.erase("regrowing")
 	check(not Data.valid(saved, Data.P1A), "V6 vẫn kiểm tra theo luật cũ")

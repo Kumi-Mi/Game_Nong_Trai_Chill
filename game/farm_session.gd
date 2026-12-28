@@ -10,6 +10,8 @@ const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
 const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
 const FIELD_BONUS := 5
 const FIELD_BONUS_LIMIT := 2
+const CAN_PRICE := 80
+const CAN_CROPS := 2
 const CAST_RANGE := 6
 const MAX_INT := 9223372036854775807
 const START_MINUTE := 6 * 60
@@ -57,6 +59,9 @@ var weather: String:
 var gate := &""
 var drain_reason := &""
 var bonus_fish := 0
+var silt := false
+var harvested: Array[String] = []
+var wide_can := false
 var pier_taught := false
 var line: FishingCast
 var offline_seconds_used := 0
@@ -130,6 +135,8 @@ func end_day(expected_day: int) -> bool:
 	if raining and gate == &"":
 		gate = &"drain"
 		drain_reason = &"night"
+	if continuous and gate == &"hold":
+		silt = true
 	for plot: Garden.Plot in garden.plots.values():
 		plot.grow_for_day(day, gate)
 		if plot.crop != &"" and plot.locked_yield == 0:
@@ -337,12 +344,28 @@ func sow(cell: Vector2i, seed: StringName) -> bool:
 		return false
 	plot.clear_crop()
 	plot.crop = SEEDS[seed]
+	if silt and plot.lowland:
+		plot.silt = true
+		silt = false
 	plot.watered = raining
 	if items[seed] == 1:
 		items.erase(seed)
 	else:
 		items[seed] -= 1
 	return true
+
+## Dùng chung một danh sách cho viền nhắm, hiệu ứng và thao tác ở khung chạm.
+func water_targets(center: Vector2i, facing: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	if not playable or facing.length_squared() != 1:
+		return cells
+	var side := Vector2i(-facing.y, facing.x)
+	var width := int(wide_can)
+	for offset in range(-width, width + 1):
+		var p := center + side * offset
+		if garden.plots.has(p) and garden.plots[p].needs_water(day, gate):
+			cells.append(p)
+	return cells
 
 func water(cell: Vector2i) -> bool:
 	if not playable or not garden.plots.has(cell):
@@ -373,8 +396,17 @@ func harvest(cell: Vector2i) -> int:
 	if stock > MAX_INT - amount:
 		return 0
 	items[plot.crop] = stock + amount
+	if continuous and String(plot.crop) not in harvested:
+		harvested.append(String(plot.crop))
 	plot.clear_crop()
 	return amount
+
+func buy_can() -> bool:
+	if not continuous or not playable or wide_can or harvested.size() < CAN_CROPS or coins < CAN_PRICE:
+		return false
+	coins -= CAN_PRICE
+	wide_can = true
+	return true
 
 func buy(seed: StringName, amount: int) -> bool:
 	if not playable or amount <= 0 or not BUY.has(seed):

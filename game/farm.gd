@@ -9,6 +9,7 @@ const DIRECTIONS := {
 	&"walk_down": Vector2i.DOWN, &"walk_left": Vector2i.LEFT
 }
 const STEP := 0.25
+const UPGRADE := "Bình tưới 3 ô"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed"]
@@ -533,6 +534,11 @@ func _input(event: InputEvent) -> void:
 				notice = "Cây non chưa cho gỗ" if tree else "Nhắm vào thân cây có đai vàng hoặc gốc"
 		elif _remaining <= 0 and tool < 0 and event.is_action_pressed("interact") and target() == "" and (board.trees.has(cell + facing) or session.items.has(&"forest_seed")):
 			_tree_input(cell + facing)
+		elif event.is_action_pressed("use_tool") and tool == 1 and session.wide_can and _remaining <= 0:
+			if not session.water_targets(cell + facing, facing).is_empty():
+				_start_work(&"water")
+			else:
+				notice = "Trời rét   ·   0 rồi Space để phủ rơm" if session.weather == FarmSession.Calendar.COLD else "Hàng này không có cây cần tưới"
 		elif event.is_action_pressed("use_tool") and tool == 3 and _remaining <= 0:
 			_use_rake(cell + facing)
 		elif event.is_action_pressed("use_tool") and at_field_bank() and _remaining <= 0:
@@ -692,6 +698,8 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 		_show_room(false)
 		facing = Vector2i.UP
 		notice = message
+		if notice == "" and session.silt and before.gate == "hold" and not before.silt:
+			notice = "Có phù sa   ·   Gieo ở bãi thấp để thêm 1 sản phẩm"
 		if notice == "":
 			match session.weather:
 				FarmSession.Calendar.RAIN:
@@ -728,6 +736,8 @@ func _start_work(name: StringName, crop: StringName = &"") -> void:
 	_held.clear()
 	notice = ""
 	panel = ""
+	if name == &"water":
+		$Farmer.aim_drops(cell + facing, session.water_targets(cell + facing, facing))
 	$Farmer.perform(name, crop)
 
 func _contact(name: StringName) -> void:
@@ -761,6 +771,8 @@ func _contact(name: StringName) -> void:
 				$Ground.refresh()
 		elif name == &"sow" and session.sow(p, _seed) and _save(before):
 			notice = "Đã gieo   ·   %s" % NAMES[FarmSession.SEEDS[_seed]]
+			if board.plots[p].silt:
+				notice += "   ·   Phù sa +1"
 			$Ground.refresh()
 		_seed = &""
 	if save_message != "":
@@ -769,21 +781,23 @@ func _contact(name: StringName) -> void:
 
 func _work_soil(p: Vector2i) -> void:
 	var before := _snapshot()
-	var plot := board.plots[p]
 	if tool < 0:
 		if not session.cover(p):
 			return
 		notice = "Đã phủ rơm   ·   Giữ ấm đến sáng mai"
 	elif tool == 0:
+		var plot := board.plots[p]
 		if not session.till(p):
 			notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
 			return
 		notice = "Đã xới đất   ·   E để chọn hạt" if plot.can_sow(session.day, session.gate) else "Đã xới   ·   Chỉ gieo được khi xả nước"
 	else:
-		if not session.water(p):
-			notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
+		var cells := session.water_targets(p, facing)
+		if cells.is_empty():
 			return
-		notice = "Đã tưới   ·   %s" % NAMES[plot.crop]
+		for target_cell in cells:
+			session.water(target_cell)
+		notice = "Đã tưới   ·   %d ô" % cells.size() if session.wide_can else "Đã tưới   ·   %s" % NAMES[board.plots[p].crop]
 	if _save(before):
 		$Ground.refresh()
 
@@ -802,7 +816,23 @@ func _seed_input(event: InputEventKey) -> void:
 			_start_work(&"sow", FarmSession.SEEDS[seed])
 
 func _market_input(event: InputEventKey) -> void:
-	if event.is_action_pressed("back"):
+	if panel == UPGRADE:
+		if event.is_action_pressed("walk_down"):
+			work_selected = session.harvested.size() >= FarmSession.CAN_CROPS and session.coins >= FarmSession.CAN_PRICE
+		elif event.is_action_pressed("walk_up"):
+			work_selected = false
+		elif event.is_action_pressed("confirm") and work_selected:
+			var before := _snapshot()
+			if session.buy_can() and _save(before):
+				notice = "Đã nâng bình 3 ô   ·   Còn %d xu" % session.coins
+				panel = ""
+				market_row = -1
+		elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
+			panel = board.targets[Garden.MARKET]
+	elif event.is_action_pressed("water") and session.continuous and not session.wide_can:
+		work_selected = false
+		panel = UPGRADE
+	elif event.is_action_pressed("back"):
 		panel = ""
 		market_row = -1
 	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):

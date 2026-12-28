@@ -187,6 +187,7 @@ class Plot:
 	var progress := 0
 	var watered := false
 	var covered := false
+	var silt := false
 	var locked_yield := 0
 	var rest_seconds := 0
 	var missed_days := 0
@@ -226,7 +227,7 @@ class Plot:
 			return locked_yield
 		if surface(day, gate) == &"pending":
 			return 0
-		return maxi(1, SPRING_YIELD[crop] - _misses(day, gate))
+		return maxi(1, SPRING_YIELD[crop] + int(silt) - _misses(day, gate))
 
 	func _misses(day: int, gate: StringName) -> int:
 		var neglected := surface(day, gate) in [&"dry", &"cold", &"flooded"]
@@ -275,6 +276,7 @@ class Plot:
 		return true
 
 	func clear_crop() -> void:
+		silt = false
 		crop = &""
 		progress = 0
 		watered = false

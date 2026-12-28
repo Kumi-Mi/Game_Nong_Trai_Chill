@@ -192,7 +192,7 @@ func _saves() -> void:
 	open()
 	var land: RefCounted = scene.board.land
 	var d: Dictionary = scene._snapshot(now)
-	check(d.version == 9 and Data.valid(d,Data.P1A,land), "Save v9")
+	check(d.version == 10 and Data.valid(d,Data.P1A,land), "Save v10")
 	for patch in [{"age":43201},{"hits":4},{"age":100,"hits":1},{"cell":d.cell},{"cell":[16,8]},{"cell":[19,13]}]:
 		var bad := d.duplicate(true)
 		bad.trees[0].merge(patch,true)
@@ -201,6 +201,8 @@ func _saves() -> void:
 	dup.trees.append(dup.trees[0])
 	check(not Data.valid(dup,Data.P1A,land), "Không trùng cây")
 	d.erase("trees")
+	for field in ["silt","wide_can","harvested"]:
+		d.erase(field)
 	d.items.erase("wood")
 	d.version = 8
 	check(Data.valid(d,Data.P1A,land), "Đọc v8")

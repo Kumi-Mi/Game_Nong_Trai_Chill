@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-07.** Chọn 5 và Space để chặt cây đai vàng. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
+**Đã hoàn thành P1a-08.** Giữ nước để bồi vụ sau. Tự thu hai loại rau để mở quyền mua bình tưới 3 ô. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -90,7 +90,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 05 | Lớp địa hình, luống mẫu và đi xuyên luống | Thử cả bốn ô ở mục 4, đứng trên luống rồi tải, hướng tới ô kế bên. Chặn nước cố định, nhà, sạp, cây. Chỉnh thử lớp trong bản sao Godot, chạy lại đúng vị trí. |
 | [x] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
 | [x] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
-| [ ] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
+| [x] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
 | [ ] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
 | [ ] 10 | Đồng hồ trên cây, một giống ngắn ngày, sau đó lúa, dưa hấu, nho theo đợt | Thử cả hai nhóm ở mục 5 cùng một vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
 | [ ] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
@@ -152,4 +152,14 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 - Save v9 ghi vị trí, số giây tuổi và số nhát. Vườn v5–v8 nhận cây mặc định một lần. Từ v9 luôn dùng đúng danh sách đã ghi kể cả khi trống. Giữ riêng dữ liệu P0. [Test rừng](game/tests/forest.gd) kiểm tra cả lỗi ghi, thao tác lặp, cây chắn đường và tải lại sau khi dọn hết.
 - Bản Windows nằm tại `build/P1a-07/NongTraiChill-P1a-07-Windows-x64.zip`.
 
-Mốc kế tiếp là P1a-08, phù sa cho vụ sau và bình tưới theo hàng.
+## 11. P1a-08 · Phù sa và bình tưới theo hàng
+
+- Chỉ qua đêm đã Giữ mới có phù sa. Không cần câu cá. Xả, tắt game, tải lại hoặc lấp luống không tiêu phần bồi. Giữ thêm khi đang có phần chờ không cộng dồn.
+- Lần gieo thành công đầu tiên trên bãi thấp thuộc cống nhà nhận +1 cho vụ đó, kể cả đất mới cào. Bảng hạt tính cả phần bồi. Cộng trước khi trừ lỗi chăm, tối thiểu 1. Khi chín, khóa sản lượng cả khi cây lớn trong lúc nghỉ. Thu xong xóa dấu bồi của cây.
+- Với hai bắp cải ban đầu và cùng số cá câu được, Giữ hụt 22 xu tiền bắp. Nếu câu đủ hai cá ruộng lấy 10 xu thưởng, còn chênh 12 xu. Khi chăm đủ, phần bồi giúp thu thêm 6 xu với cà rốt hoặc 11 xu với bắp cải. Cùng tiền hạt, Xả vẫn hơn tương ứng 6 hoặc 1 xu. Đây là phép so theo giá hiện hành, chưa đo thời gian thao tác.
+- Mốc **Biết việc vườn** tính hai loại rau tự thu, kể cả cây có sẵn. Bán rau vẫn giữ tiến độ. E mở sạp, 2 xem bình, mặc định Hủy. S rồi Enter mua một lần với 80 xu. Sau khi mua, 2 và Space tưới tối đa 3 ô theo hàng vuông góc hướng nhìn. Viền xanh và giọt nước chỉ hiện trên cây cần tưới. Không có luống ở giữa vẫn tưới được hai bên.
+- Trong Godot, chỉnh bảng mua tại `hud.tscn → Dialogs/Upgrade`, gợi ý tại `Dialogs/Shop/UpgradeHint`. Chỉnh giọt nước ở `farmer.tscn → Impact/Drops`. Cả ba cụm dùng chung hoạt ảnh water. Ghi cả hàng một lần tại mốc contact.
+- Save v10 lưu phần chờ, dấu bồi từng cây, danh sách loại rau đã thu và quyền dùng bình. Đọc v5–v9 với các giá trị mới để trống. Sao lưu trước khi mở nếu muốn quay lại v9. Không đổi hồ sơ P0 và vườn mẫu.
+- [Test P1a-08](game/tests/silt.gd) so sánh Xả và Giữ, tưới bốn hướng, mô phỏng lỗi ghi, thử lại giao dịch và đọc v9. Bản Windows cục bộ nằm tại `build/P1a-08/NongTraiChill-P1a-08-Windows-x64.zip`.
+
+Mốc kế tiếp là P1a-09, danh mục bốn cây mùa và giá rau theo ngày.

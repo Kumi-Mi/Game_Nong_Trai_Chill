@@ -2498,6 +2498,18 @@ text = "W/S   Chọn hàng     A/D   Số lượng     Enter   Xác nhận     E
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="UpgradeHint" type="Label" parent="Dialogs/Shop" unique_id=778472463]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 2.0
+offset_right = 307.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
+theme_override_font_sizes/font_size = 10
+text = "2   Bình 3 ô   ·   80 xu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Results" type="Panel" parent="Dialogs" unique_id=585931151]
 visible = false
 layout_mode = 0
@@ -3709,6 +3721,165 @@ mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 
 [node name="Keys" type="Label" parent="Dialogs/Uproot" unique_id=1797980708]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 170.0
+offset_right = 334.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_font_sizes/font_size = 10
+text = "W/S   Chọn         Enter   Xác nhận         Esc   Quay lại"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade" type="Panel" parent="Dialogs" unique_id=1876871762]
+visible = false
+layout_mode = 0
+offset_left = 148.0
+offset_top = 78.0
+offset_right = 492.0
+offset_bottom = 282.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
+
+[node name="Header" type="ColorRect" parent="Dialogs/Upgrade" unique_id=932498946]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 342.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Basket" type="Sprite2D" parent="Dialogs/Upgrade" unique_id=842308857]
+position = Vector2(14, 12)
+texture = ExtResource("5_amv7k")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Title" type="Label" parent="Dialogs/Upgrade" unique_id=7124516]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 2.0
+offset_right = 238.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_font_sizes/font_size = 14
+text = "Bình tưới 3 ô"
+vertical_alignment = 1
+
+[node name="Right" type="Label" parent="Dialogs/Upgrade" unique_id=667981076]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 2.0
+offset_right = 334.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
+theme_override_font_sizes/font_size = 10
+text = "80 xu"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Summary" type="Label" parent="Dialogs/Upgrade" unique_id=122721677]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 47.0
+offset_right = 333.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+theme_override_font_sizes/font_size = 11
+text = "Tưới một hàng ngang trước mặt, tối đa 3 ô."
+vertical_alignment = 1
+
+[node name="Info" type="Label" parent="Dialogs/Upgrade" unique_id=854399666]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 66.0
+offset_right = 333.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 10
+text = "Chỉ tưới cây cần nước. Bình không xử lý ngập hay rét."
+vertical_alignment = 1
+
+[node name="Row0" type="ColorRect" parent="Dialogs/Upgrade" unique_id=1047927065]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 91.0
+offset_right = 331.0
+offset_bottom = 121.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Upgrade/Row0" unique_id=1255577766]
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Upgrade/Row0/Selected" unique_id=335057298]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Name" type="Label" parent="Dialogs/Upgrade/Row0" unique_id=882208708]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 242.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 11
+text = "Hủy, quay lại sạp"
+vertical_alignment = 1
+
+[node name="Row1" type="ColorRect" parent="Dialogs/Upgrade" unique_id=270194272]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 125.0
+offset_right = 331.0
+offset_bottom = 155.0
+mouse_filter = 2
+color = Color(1, 0.99215686, 0.9411765, 1)
+
+[node name="Selected" type="ColorRect" parent="Dialogs/Upgrade/Row1" unique_id=1727661955]
+visible = false
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(1, 0.88235295, 0.59607846, 1)
+
+[node name="Mark" type="ColorRect" parent="Dialogs/Upgrade/Row1/Selected" unique_id=282283880]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.59607846, 0.26666668, 0.15686275, 1)
+
+[node name="Name" type="Label" parent="Dialogs/Upgrade/Row1" unique_id=1862134167]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 242.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_font_sizes/font_size = 11
+text = "Nâng cấp   ·   80 xu"
+vertical_alignment = 1
+
+[node name="Footer" type="ColorRect" parent="Dialogs/Upgrade" unique_id=473282357]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 170.0
+offset_right = 342.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Keys" type="Label" parent="Dialogs/Upgrade" unique_id=226788616]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 170.0

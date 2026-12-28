@@ -2877,7 +2877,9 @@ color = Color(0.96862745, 0.7921569, 0.45490196, 1)
 [node name="Drops" type="Node2D" parent="Impact" unique_id=357111422]
 visible = false
 
-[node name="Drop" type="ColorRect" parent="Impact/Drops" unique_id=142837836]
+[node name="Center" type="Node2D" parent="Impact/Drops" unique_id=637275285]
+
+[node name="Drop" type="ColorRect" parent="Impact/Drops/Center" unique_id=142837836]
 offset_left = -7.0
 offset_top = -4.0
 offset_right = -5.0
@@ -2885,7 +2887,7 @@ offset_bottom = -1.0
 mouse_filter = 2
 color = Color(0.8784314, 1, 1, 1)
 
-[node name="Drop2" type="ColorRect" parent="Impact/Drops" unique_id=1527512437]
+[node name="Drop2" type="ColorRect" parent="Impact/Drops/Center" unique_id=1527512437]
 offset_left = -4.0
 offset_top = -1.0
 offset_right = -2.0
@@ -2893,21 +2895,105 @@ offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.5411765, 0.8980392, 1, 1)
 
-[node name="Drop3" type="ColorRect" parent="Impact/Drops" unique_id=881843780]
+[node name="Drop3" type="ColorRect" parent="Impact/Drops/Center" unique_id=881843780]
 offset_left = -1.0
 offset_top = -3.0
 offset_right = 1.0
 mouse_filter = 2
 color = Color(0.8784314, 1, 1, 1)
 
-[node name="Drop4" type="ColorRect" parent="Impact/Drops" unique_id=211941617]
+[node name="Drop4" type="ColorRect" parent="Impact/Drops/Center" unique_id=211941617]
 offset_left = 2.0
 offset_right = 4.0
 offset_bottom = 3.0
 mouse_filter = 2
 color = Color(0.5411765, 0.8980392, 1, 1)
 
-[node name="Drop5" type="ColorRect" parent="Impact/Drops" unique_id=9900324]
+[node name="Drop5" type="ColorRect" parent="Impact/Drops/Center" unique_id=9900324]
+offset_left = 5.0
+offset_top = -2.0
+offset_right = 7.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Minus" type="Node2D" parent="Impact/Drops" unique_id=733798868]
+visible = false
+position = Vector2(-16, 0)
+
+[node name="Drop" type="ColorRect" parent="Impact/Drops/Minus" unique_id=230410015]
+offset_left = -7.0
+offset_top = -4.0
+offset_right = -5.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Drop2" type="ColorRect" parent="Impact/Drops/Minus" unique_id=1143721660]
+offset_left = -4.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.5411765, 0.8980392, 1, 1)
+
+[node name="Drop3" type="ColorRect" parent="Impact/Drops/Minus" unique_id=2111414382]
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Drop4" type="ColorRect" parent="Impact/Drops/Minus" unique_id=849206925]
+offset_left = 2.0
+offset_right = 4.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.5411765, 0.8980392, 1, 1)
+
+[node name="Drop5" type="ColorRect" parent="Impact/Drops/Minus" unique_id=544775050]
+offset_left = 5.0
+offset_top = -2.0
+offset_right = 7.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Plus" type="Node2D" parent="Impact/Drops" unique_id=812613263]
+visible = false
+position = Vector2(16, 0)
+
+[node name="Drop" type="ColorRect" parent="Impact/Drops/Plus" unique_id=1214281904]
+offset_left = -7.0
+offset_top = -4.0
+offset_right = -5.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Drop2" type="ColorRect" parent="Impact/Drops/Plus" unique_id=658569812]
+offset_left = -4.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.5411765, 0.8980392, 1, 1)
+
+[node name="Drop3" type="ColorRect" parent="Impact/Drops/Plus" unique_id=1588217219]
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(0.8784314, 1, 1, 1)
+
+[node name="Drop4" type="ColorRect" parent="Impact/Drops/Plus" unique_id=1914031587]
+offset_left = 2.0
+offset_right = 4.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.5411765, 0.8980392, 1, 1)
+
+[node name="Drop5" type="ColorRect" parent="Impact/Drops/Plus" unique_id=433834617]
 offset_left = 5.0
 offset_top = -2.0
 offset_right = 7.0

@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 9
+const P1A_VERSION := 10
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -21,6 +21,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		})
 		if s.continuous:
 			plots[-1].covered = plot.covered
+			if plot.silt:
+				plots[-1].silt = true
 	var snapshot := {
 		"version": P1A_VERSION if s.continuous else VERSION, "world": P1A if s.continuous else WORLD,
 		"serial": serial, "utc": maxi(utc, s.last_utc),
@@ -34,6 +36,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 	}
 	if s.continuous:
 		snapshot.layout_id = Garden.Land.ID
+		snapshot.silt = s.silt
+		snapshot.harvested = s.harvested.duplicate()
+		snapshot.wide_can = s.wide_can
 		snapshot.trees = []
 		for p in s.garden.trees:
 			var tree := s.garden.trees[p]
@@ -66,6 +71,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.line = null
 	s.offline_seconds_used = int(data.offline_seconds_used)
 	s.coins = int(data.coins)
+	s.silt = data.get("silt", false)
+	s.wide_can = data.get("wide_can", false)
+	s.harvested.assign(data.get("harvested", []))
 	s.items.clear()
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
@@ -91,6 +99,7 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
 		plot.covered = row.get("covered", false)
+		plot.silt = row.get("silt", false)
 		plot.locked_yield = int(row.locked_yield)
 		# Bản 1 chưa có giờ lẻ và lịch chăm theo vụ.
 		plot.rest_seconds = int(row.get("rest_seconds", 0))
@@ -163,6 +172,18 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		return false
 	if not _integer(d.get("coins"), 0, SAFE_INT) or not d.get("items") is Dictionary:
 		return false
+	if d.version >= 10:
+		if not d.get("silt") is bool or not d.get("wide_can") is bool or not d.get("harvested") is Array:
+			return false
+		var types: Array[String] = []
+		for crop: Variant in d.harvested:
+			if not crop is String or not Garden.STAGES.has(crop) or crop in types:
+				return false
+			types.append(crop)
+		if d.wide_can and types.size() < Session.CAN_CROPS:
+			return false
+	elif d.has("silt") or d.has("wide_can") or d.has("harvested"):
+		return false
 	for key: Variant in d.items:
 		if not Session.BUY.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
 			return false
@@ -203,6 +224,12 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		if d.version < 8 and not layout.plots.has(point(row.cell)):
 			return false
+		if row.has("silt"):
+			var cell := point(row.cell)
+			if d.version < 10 or not row.silt is bool or not row.silt:
+				return false
+			if not (land.is_low(cell) if land else cell.y >= 12):
+				return false
 		if not _valid_crop(row, int(d.version), int(d.day)):
 			return false
 		if d.version >= 6:
@@ -230,6 +257,10 @@ static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
 		return false
 	var stages: int = Garden.STAGES.get(row.crop, 0)
 	var maximum: int = Garden.SPRING_YIELD.get(row.crop, 0)
+	if row.has("silt"):
+		if row.crop == "":
+			return false
+		maximum += 1
 	if not _integer(row.get("progress"), 0, stages) or not _integer(row.get("locked_yield"), 0, maximum):
 		return false
 	if version == 1:

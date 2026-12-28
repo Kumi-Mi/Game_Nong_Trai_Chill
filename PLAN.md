@@ -4,7 +4,7 @@
 
 **Kế hoạch sau P0** nằm ở [mục 6 của GDD](GDD.md#6-hướng-phát-triển-sau-p0). Khi lập việc cho P1a, P1b và P2, dùng lịch 28 ngày mỗi tháng, quy trình rìu → cào → cuốc, đồng hồ trên cây, danh mục cây và cá mở rộng, vườn quả, chuồng và ao trong mục này. Bản lưu trữ dưới đây dùng từ “năm” cho chu kỳ 28 ngày và giữ các phép tính cũ để đối chiếu.
 
-**Đã xong [P1a-07](P1a.md).** Rìu, khai thác và trồng lại rừng đông bắc. Tiếp theo là P1a-08 với phù sa cho vụ sau và bình tưới theo hàng.
+**Đã xong [P1a-08](P1a.md).** Phù sa sau đêm Giữ và bình tưới theo hàng. Tiếp theo là P1a-09 với bốn cây mùa và giá rau theo ngày.
 
 ## Lưu trữ · Thiết kế 0.3
 
@@ -97,7 +97,7 @@ Xáo lịch có điều kiện theo từng mùa, lưu cùng thế giới. Không
 
 **Trong mưa, quyết định giữ hay xả khi chưa mở cầu.** Cống chỉ chốt một lần trong ngày. Nếu chưa quyết định, có thể thu cây chín trước. Muốn gieo ở bãi thấp phải chọn xả. Mặc định xả an toàn khi ngủ hoặc khi một cây bãi thấp sẽ chín trong lúc tắt game mà cống chưa chốt. Báo trước trên màn hình thoát. Nếu chưa cây nào ở bãi thấp chín thêm thì vẫn được chọn khi trở lại. Giữ nước mở điểm câu ruộng đến hết ngày. Hai con đầu tiên bắt thành công tại đó thưởng thêm 5 xu mỗi con ngay lúc bắt. Không thưởng khi chỉ gạt cống. Giữ xong không thể xả lại. Đất ngập không gieo mới cho tới sáng, vẫn thu được cây đã chín.
 
-**Sau mưa, mang lợi ích sang vụ khác (P1).** Giữ nước để lại 1 phần phù sa vào sáng hôm sau, dù có đi câu hay không. Bùn tự bồi cho ô đầu tiên được gieo tiếp theo trên bãi thấp ban đầu, cộng 1 sản phẩm. Trước khi gieo, hiện “Ô này sẽ dùng phù sa”. Bãi chỉ giữ được một phần, không cộng dồn. Nếu vẫn còn phù sa, bảng cống báo rõ. Người chơi có thể dành phần bồi cho bí nhưng phải hoãn gieo các cây khác trên bãi này. Không sinh vật phẩm mới mỗi lần tải. P0 chưa có phần thưởng này.
+**Sau mưa, mang lợi ích sang vụ khác (P1).** Giữ nước để lại 1 phần phù sa vào sáng hôm sau, dù có đi câu hay không. Bùn tự bồi cho ô đầu tiên được gieo tiếp theo trên bãi thấp thuộc cống nhà, kể cả luống mới cào, cộng 1 sản phẩm. Trước khi gieo, hiện “Ô này sẽ dùng phù sa”. Bãi chỉ giữ được một phần, không cộng dồn. Nếu vẫn còn phù sa, bảng cống báo rõ. Người chơi có thể dành phần bồi cho bí nhưng phải hoãn gieo các cây khác trên bãi này. Không sinh vật phẩm mới mỗi lần tải. P0 chưa có phần thưởng này.
 
 **Khi đã sửa Cầu Lau (P2).** Giữ nguyên cách xả an toàn cho cả hai bãi. Nếu muốn đón cá, có thể giữ ở bãi cũ hoặc dẫn nước sang Bãi Phù Sa để bảo vệ rau ở bãi cũ. Chỉ một bãi nhận nước. Dẫn sang đông không mang phù sa về nhà. Thưởng tối đa vẫn là 10 xu tổng cộng. Nếu cây ở bất kỳ bãi nào sẽ chín khi tắt game và chưa chốt thì xả tự động. [Xem các trường hợp và vị trí](THE-GIOI-VA-MY-THUAT.md).
 
