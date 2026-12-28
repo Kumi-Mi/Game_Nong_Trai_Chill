@@ -48,7 +48,7 @@ func warp(p: Vector2i, face: Vector2i) -> void:
 	scene._refresh()
 
 func tap(path: String) -> void:
-	var part := scene.get_node("Overlay/" + path) as Control
+	var part := scene.get_node("Screen/Overlay/" + path) as Control
 	check(part.is_visible_in_tree(), "Nút ẩn " + path)
 	click(part.get_global_rect().get_center())
 
@@ -58,8 +58,8 @@ func _run() -> void:
 	open_farm()
 	await process_frame
 	check(scene.session.has_method("sell_price"), "Thiếu giá theo ngày")
-	check(scene.has_node("Overlay/Dialogs/Seeds/Row3"), "Thiếu hàng bí đỏ")
-	check(scene.has_node("Overlay/Dialogs/Bag/Group3"), "Thiếu nhóm vật liệu")
+	check(scene.has_node("Screen/Overlay/Dialogs/Seeds/Row3"), "Thiếu hàng bí đỏ")
+	check(scene.has_node("Screen/Overlay/Dialogs/Bag/Group3"), "Thiếu nhóm vật liệu")
 	if failed == 0:
 		_growth()
 		_prices()
@@ -191,7 +191,7 @@ func _controls() -> void:
 	var s: RefCounted = scene.session
 	s.items[&"pumpkin"] = 2
 	var price: int = s.sell_price(&"pumpkin")
-	var bag := scene.get_node("Overlay/Dialogs/Bag")
+	var bag := scene.get_node("Screen/Overlay/Dialogs/Bag")
 	key(KEY_TAB)
 	tap("Dialogs/Bag/Group0")
 	tap("Dialogs/Bag/Row9")
@@ -209,9 +209,9 @@ func _controls() -> void:
 	warp(Vector2i(7,13),Vector2i.UP)
 	key(KEY_E)
 	tap("Dialogs/Shop/Row7")
-	check(scene.get_node("Overlay/Dialogs/Shop/Pricing").text.contains("22 xu"), "Giá chuẩn của bí để so sánh")
+	check(scene.get_node("Screen/Overlay/Dialogs/Shop/Pricing").text.contains("22 xu"), "Giá chuẩn của bí để so sánh")
 	tap("Dialogs/Shop/Order/Plus")
-	check(scene.get_node("Overlay/Dialogs/Shop/Order/Total").text.ends_with("%d xu" % (price*2)), "Tổng đơn")
+	check(scene.get_node("Screen/Overlay/Dialogs/Shop/Order/Total").text.ends_with("%d xu" % (price*2)), "Tổng đơn")
 	var coins: int = s.coins
 	tap("Dialogs/Shop/Order/Action")
 	check(s.coins == coins + price*2, "Giao dịch thật")
@@ -226,7 +226,7 @@ func _controls() -> void:
 	warp(next + Vector2i.DOWN,Vector2i.UP)
 	key(KEY_E)
 	tap("Dialogs/Seeds/Row3")
-	check(scene.get_node("Overlay/Dialogs/Seeds/Row3/Stages").text == "25/1", "Ngày dự kiến thu bí")
+	check(scene.get_node("Screen/Overlay/Dialogs/Seeds/Row3/Stages").text == "25/1", "Ngày dự kiến thu bí")
 	tap("Dialogs/Seeds/Confirm")
 	scene._physics_process(0.7)
 	check(s.garden.plots[next].crop == &"pumpkin" and s.garden.plots[next].sown_season == "Đông", "Gieo bí từ giao diện")

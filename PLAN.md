@@ -4,7 +4,7 @@
 
 **Kế hoạch sau P0** nằm ở [mục 6 của GDD](GDD.md#6-hướng-phát-triển-sau-p0). Khi lập việc cho P1a, P1b và P2, dùng lịch 28 ngày mỗi tháng, quy trình rìu → cào → cuốc, đồng hồ trên cây, danh mục cây và cá mở rộng, vườn quả, chuồng và ao trong mục này. Bản lưu trữ dưới đây dùng từ “năm” cho chu kỳ 28 ngày và giữ các phép tính cũ để đối chiếu.
 
-**Đã nghiệm thu kỹ thuật [P1a-12](P1a-12.md) trên Windows.** [P1b](P1b.md) đã chốt A1, B1, C1 cho mốc 01–06. [P1b-01](P1b-01.md) giữ bốn mẫu đối chứng. P1b-02 đã kiểm tra chỉ dẫn vùng câu và tháng trên Windows. [P1b-03](P1b-03.md) đã có mẫu bèo và vườn thử riêng. [P1b-04](P1b-04.md) đã cho góp, rút và đổi nhóm tại sạp. [P1b-05](P1b-05.md) đã có xem trước, sửa quầy và trưng bày. Mốc 06 sẽ thử đối chứng, đo hiệu năng và chốt bản thử. Cần quan sát người mới trước khi chốt cân bằng. Rà [sổ đề xuất](SO-DE-XUAT.md) ở đầu và cuối mỗi mốc. Khi kết thúc giai đoạn, tổng hợp những ý còn chờ người chơi duyệt.
+**Đã nghiệm thu kỹ thuật [P1a-12](P1a-12.md) trên Windows.** [P1b](P1b.md) đã chốt A1, B1, C1 cho mốc 01–06. [P1b-01](P1b-01.md) giữ bốn mẫu đối chứng. P1b-02 đã kiểm tra chỉ dẫn vùng câu và tháng trên Windows. [P1b-03](P1b-03.md) đã có mẫu bèo và vườn thử riêng. [P1b-04](P1b-04.md) đã cho góp, rút và đổi nhóm tại sạp. [P1b-05](P1b-05.md) đã có xem trước, sửa quầy và trưng bày. Đã tạm dừng trước P1b-06 để [cải thiện vườn 2D](CAI-TIEN-2D.md). Khi tiếp tục, mốc 06 sẽ thử đối chứng, đo hiệu năng và chốt bản thử. Cần quan sát người mới trước khi chốt cân bằng. Rà [sổ đề xuất](SO-DE-XUAT.md) ở đầu và cuối mỗi mốc. Khi kết thúc giai đoạn, tổng hợp những ý còn chờ người chơi duyệt.
 
 ## Lưu trữ · Thiết kế 0.3
 

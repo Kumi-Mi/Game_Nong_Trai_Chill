@@ -68,25 +68,27 @@ var _focused := true
 var _suspended := false
 var _resuming := false
 var _held: Array[Vector2i] = []
+var _turn_keys: Array[Vector2i] = []
+var _overview := false
 var _remaining := 0.0
 var _turn_after_step := Vector2i.ZERO
-@onready var _rain: Node2D = $Rain
+@onready var _rain: Node2D = $Screen/Rain
 
 func _ready() -> void:
 	$Ground.bind(session)
-	$Overlay.bind(self)
-	$Overlay/Dialogs/Contributions.transfer_requested.connect(_transfer_fund)
-	$Overlay/Dialogs/Contributions/Design.requested.connect(_save_stall)
+	$Screen/Overlay.bind(self)
+	$Screen/Overlay/Dialogs/Contributions.transfer_requested.connect(_transfer_fund)
+	$Screen/Overlay/Dialogs/Contributions/Design.requested.connect(_save_stall)
 	_store = SaveStore.new(ProjectSettings.globalize_path(save_dir), SaveData.P1A if session.continuous else SaveData.WORLD, board.land)
 	get_tree().auto_accept_quit = false
 	get_window().close_requested.connect(_close_requested)
 	if session.continuous:
-		$Overlay.hide()
+		$Screen/Overlay.hide()
 		if $Ground.map_error != "":
-			$StartMenu.open(&"blocked", $Ground.map_error)
+			$Screen/StartMenu.open(&"blocked", $Ground.map_error)
 			return
-		$StartMenu.start_requested.connect(_start_game)
-		$StartMenu.open(_store.mode, _save_summary())
+		$Screen/StartMenu.start_requested.connect(_start_game)
+		$Screen/StartMenu.open(_store.mode, _save_summary())
 		return
 	_load_store()
 
@@ -114,10 +116,10 @@ func _start_game(fresh: bool) -> void:
 		var first := FarmSession.new(now, _rng.randi_range, true)
 		first.garden.use_land(board.land)
 		if not _store.commit(_store.snapshot(first, cell, facing, now)):
-			$StartMenu.show_error()
+			$Screen/StartMenu.show_error()
 			return
-	$StartMenu.hide()
-	$Overlay.show()
+	$Screen/StartMenu.hide()
+	$Screen/Overlay.show()
 	if fresh:
 		_restore()
 		_refresh()
@@ -325,7 +327,7 @@ func _save_input(event: InputEvent) -> void:
 	panel = ""
 
 func _close_requested() -> void:
-	if $StartMenu.visible:
+	if $Screen/StartMenu.visible:
 		get_tree().quit()
 		return
 	if _exit_warning:
@@ -429,21 +431,23 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_focused = false
 			_held.clear()
+			_turn_keys.clear()
 		NOTIFICATION_APPLICATION_FOCUS_IN:
 			_resuming = _resuming or not _focused
 			_focused = true
 		NOTIFICATION_APPLICATION_PAUSED:
 			_suspended = true
 			_held.clear()
+			_turn_keys.clear()
 		NOTIFICATION_APPLICATION_RESUMED:
 			_suspended = false
 			_resuming = true
 
 func _input(event: InputEvent) -> void:
-	if $StartMenu.visible:
+	if $Screen/StartMenu.visible:
 		if event is InputEventKey:
 			get_viewport().set_input_as_handled()
-			$StartMenu.handle_key(event)
+			$Screen/StartMenu.handle_key(event)
 		return
 	if _suspended or not _focused or _working():
 		return
@@ -456,8 +460,12 @@ func _input(event: InputEvent) -> void:
 		for action: StringName in DIRECTIONS:
 			if event.is_action_released(action):
 				_held.erase(DIRECTIONS[action])
+				_turn_keys.erase(DIRECTIONS[action])
 		return
 	get_viewport().set_input_as_handled()
+	if event.keycode == KEY_M:
+		toggle_map()
+		return
 	if event.keycode == KEY_F:
 		toggle_book()
 		return
@@ -468,15 +476,15 @@ func _input(event: InputEvent) -> void:
 		toggle_contributions()
 		return
 	if event.keycode == KEY_R and panel == CONTRIBUTIONS:
-		$Overlay/Dialogs/Contributions.toggle_mode()
+		$Screen/Overlay/Dialogs/Contributions.toggle_mode()
 		return
 	if panel == "Túi đồ":
 		if event.keycode in [KEY_Q, KEY_R]:
-			$Overlay/Dialogs/Bag.change_group(-1 if event.keycode == KEY_Q else 1)
+			$Screen/Overlay/Dialogs/Bag.change_group(-1 if event.keycode == KEY_Q else 1)
 			return
 		for action: StringName in DIRECTIONS:
 			if event.is_action_pressed(action):
-				$Overlay/Dialogs/Bag.move_cursor(DIRECTIONS[action])
+				$Screen/Overlay/Dialogs/Bag.move_cursor(DIRECTIONS[action])
 				return
 	if (panel == "" or (session.continuous and panel == "Túi đồ")) and session.line == null and not session.finished:
 		if event.keycode in [KEY_0, KEY_KP_0]:
@@ -490,7 +498,7 @@ func _input(event: InputEvent) -> void:
 
 ## Nút giao diện dùng cùng hành động với bàn phím, kể cả xác nhận và hoàn tác.
 func command(action: StringName) -> void:
-	if _suspended or not _focused or _working() or $StartMenu.visible:
+	if _suspended or not _focused or _working() or $Screen/StartMenu.visible:
 		return
 	var event := InputEventAction.new()
 	event.action = action
@@ -521,17 +529,18 @@ func _pointer(event: InputEventMouseButton) -> void:
 			command(&"back")
 		return
 	var point := event.position
-	if $Overlay.covers(point) or _remaining > 0:
+	if $Screen/Overlay.covers(point) or _remaining > 0:
 		return
 	get_viewport().set_input_as_handled()
 	if session.line != null:
 		command(&"back" if right else &"use_tool")
 		return
+	point = get_viewport().canvas_transform.affine_inverse() * point
 	if tool == 2 and not right and not $Interior.visible:
 		_mouse_cast(point)
 		return
 	var dir := Vector2i((point / 16.0).floor()) - cell
-	if dir.length_squared() != 1:
+	if not Garden.adjacent(dir):
 		notice = "Đứng cạnh ô cần dùng   ·   Đi bằng WASD hoặc phím mũi tên"
 		_refresh()
 		return
@@ -545,7 +554,7 @@ func _pointer(event: InputEventMouseButton) -> void:
 	command(&"interact" if interact else &"use_tool")
 
 func toggle_book() -> void:
-	if not session.continuous or session.finished or save_message != "" or _suspended or not _focused or _working() or $StartMenu.visible:
+	if not session.continuous or session.finished or save_message != "" or _suspended or not _focused or _working() or $Screen/StartMenu.visible:
 		return
 	if panel == "Sổ cá":
 		panel = "Túi đồ" if _book_from_bag else ""
@@ -653,6 +662,9 @@ func _dispatch(event: InputEvent) -> void:
 			var dir: Vector2i = DIRECTIONS[action]
 			if session.continuous and not $Interior.visible and event is InputEventKey and (event.shift_pressed or Input.is_key_pressed(KEY_SHIFT)):
 				_held.clear()
+				_turn_keys.erase(dir)
+				_turn_keys.append(dir)
+				dir = _direction(_turn_keys)
 				if _remaining > 0:
 					_turn_after_step = dir
 				else:
@@ -660,9 +672,15 @@ func _dispatch(event: InputEvent) -> void:
 					facing = dir
 					_refresh()
 				return
+			_turn_keys.clear()
 			_held.erase(dir)
 			_held.push_back(dir)
+			dir = _direction(_held)
 			if _remaining <= 0:
+				_step(dir)
+			elif _remaining >= STEP - 0.06 and facing.length_squared() == 1 and dir.length_squared() == 2 and _can_step(cell - facing, dir):
+				# Hai phím xuống lệch nhau vài khung hình vẫn tạo một bước chéo.
+				cell -= facing
 				_step(dir)
 			return
 	if event.is_action_pressed("back"):
@@ -682,7 +700,7 @@ func _dispatch(event: InputEvent) -> void:
 			if tree and tree.mature():
 				_start_work(&"chop")
 			else:
-				notice = "Cây non chưa cho gỗ" if tree else "Nhắm vào thân cây có đai vàng hoặc gốc"
+				notice = "Cây non chưa cho gỗ" if tree else "Nhắm vào thân hoặc gốc cây"
 		elif _remaining <= 0 and tool < 0 and event.is_action_pressed("interact") and target() == "" and (board.trees.has(cell + facing) or session.items.has(&"forest_seed")):
 			_tree_input(cell + facing)
 		elif event.is_action_pressed("use_tool") and tool == 1 and session.wide_can and _remaining <= 0:
@@ -741,7 +759,7 @@ func _dispatch(event: InputEvent) -> void:
 	_refresh()
 
 func _mouse_cast(point: Vector2) -> void:
-	if $Interior.visible or panel != "" or tool != 2 or _remaining > 0 or session.finished or $Overlay.covers(point):
+	if $Interior.visible or panel != "" or tool != 2 or _remaining > 0 or session.finished:
 		return
 	if session.line != null:
 		session.line.hook()
@@ -987,7 +1005,7 @@ func toggle_contributions() -> void:
 		panel = board.targets[Garden.MARKET]
 	elif panel == board.targets[Garden.MARKET]:
 		panel = CONTRIBUTIONS
-		$Overlay/Dialogs/Contributions.open(session)
+		$Screen/Overlay/Dialogs/Contributions.open(session)
 	_refresh()
 
 func _transfer_fund(item: StringName, amount: int, withdraw: bool, return_all: bool) -> void:
@@ -997,7 +1015,7 @@ func _transfer_fund(item: StringName, amount: int, withdraw: bool, return_all: b
 	var ok := session.refund_all() if return_all else session.contribute(item, amount, withdraw)
 	if ok and not _save(before):
 		return
-	$Overlay/Dialogs/Contributions.report(ok, return_all)
+	$Screen/Overlay/Dialogs/Contributions.report(ok, return_all)
 	_refresh()
 
 func _save_stall(repair: bool, color: String, icon: String) -> void:
@@ -1014,7 +1032,7 @@ func _save_stall(repair: bool, color: String, icon: String) -> void:
 
 func _market_input(event: InputEvent) -> void:
 	if panel == CONTRIBUTIONS:
-		if $Overlay/Dialogs/Contributions.handle(event):
+		if $Screen/Overlay/Dialogs/Contributions.handle(event):
 			panel = board.targets[Garden.MARKET]
 	elif panel == UPGRADE:
 		if event.is_action_pressed("walk_down"):
@@ -1081,11 +1099,11 @@ func _tick_crops() -> void:
 				_exit_warning = true
 				_prompt("Cà chua đã chín", "Vườn đã được lưu. Bạn vẫn muốn rời vườn?", "Enter   Rời vườn      Esc   Chơi tiếp")
 	elif $Ground.drain_at or (panel == "" and board.plots.has(cell + facing) and board.plots[cell + facing].ripe_at):
-		$Overlay.refresh()
+		$Screen/Overlay.refresh()
 	$Ground.update_clocks(now)
 
 func _physics_process(delta: float) -> void:
-	if $StartMenu.visible:
+	if $Screen/StartMenu.visible:
 		if _focused and not _suspended:
 			$Ground.advance(delta)
 		return
@@ -1097,7 +1115,7 @@ func _physics_process(delta: float) -> void:
 			board.expire_grass(now)
 			$Ground.sync_grass(now)
 			if tool == 3:
-				$Overlay.refresh()
+				$Screen/Overlay.refresh()
 	if _suspended or not _focused or panel != "" or session.finished:
 		return
 	if _resuming:
@@ -1129,7 +1147,7 @@ func _physics_process(delta: float) -> void:
 	if _rain.visible:
 		_rain.advance(session.active_seconds)
 	if minute != session.minute_of_day:
-		$Overlay.refresh()
+		$Screen/Overlay.refresh()
 	_save_elapsed += delta
 	if session.line != null:
 		var frame := floori(session.line.elapsed * 30.0)
@@ -1139,38 +1157,69 @@ func _physics_process(delta: float) -> void:
 			_resolve_cast()
 			_refresh()
 		elif frame != floori(session.line.elapsed * 30.0):
-			$Overlay.refresh()
+			$Screen/Overlay.refresh()
 		return
 	if _save_elapsed >= 60.0 and not _working() and not _save():
 		return
 	if _remaining <= 0:
 		return
 	_remaining = maxf(0, _remaining - delta)
-	var progress := 1.0 - _remaining / STEP
+	var progress := 1.0 - _remaining / (STEP * Vector2(facing).length())
 	$Farmer.position = (Vector2(cell) * 16.0 - Vector2(facing) * (1.0 - progress) * 16.0).round()
+	$Ground.reveal_player($Farmer.position)
 	if _remaining < 0.00001:
 		_remaining = 0.0
 		if not _held.is_empty():
-			_step(_held.back())
+			_step(_direction(_held))
 		else:
 			if _turn_after_step != Vector2i.ZERO:
 				facing = _turn_after_step
 				_turn_after_step = Vector2i.ZERO
 			_refresh()
 
+func _direction(keys: Array[Vector2i]) -> Vector2i:
+	var dir := Vector2i.ZERO
+	for key in keys:
+		if key.x:
+			dir.x = key.x
+		else:
+			dir.y = key.y
+	return dir
+
+func _walkable(p: Vector2i) -> bool:
+	return $Interior.can_walk(p) if $Interior.visible else board.can_walk(p)
+
+func _can_step(origin: Vector2i, dir: Vector2i) -> bool:
+	if not Garden.adjacent(dir) or not _walkable(origin + dir):
+		return false
+	return not (dir.x and dir.y) or (_walkable(origin + Vector2i(dir.x,0)) and _walkable(origin + Vector2i(0,dir.y)))
+
 func _step(dir: Vector2i) -> void:
 	_turn_after_step = Vector2i.ZERO
 	notice = ""
 	facing = dir
-	if ($Interior.can_walk(cell + dir) if $Interior.visible else board.can_walk(cell + dir)):
+	if _can_step(cell, dir):
 		cell += dir
-		_remaining = STEP
+		_remaining = STEP * Vector2(dir).length()
+	_refresh()
+
+func toggle_map() -> void:
+	if not session.continuous or $Interior.visible or panel != "" or _working() or session.line != null:
+		return
+	_overview = not _overview
 	_refresh()
 
 func _refresh() -> void:
+	$Ground.reveal_player($Farmer.position)
+	var camera: Camera2D = $Farmer/Camera
+	camera.enabled = session.continuous and not _overview and not $Interior.visible and not $Screen/StartMenu.visible
+	if camera.enabled:
+		camera.force_update_scroll()
+	else:
+		get_viewport().canvas_transform = Transform2D.IDENTITY
 	_rain.visible = session.raining and not session.finished and not $Interior.visible
 	if session.finished and save_message == "":
 		panel = "Sáng ngày 3"
 		notice = ""
 	$Farmer.pose(facing, _remaining > 0, tool)
-	$Overlay.refresh()
+	$Screen/Overlay.refresh()

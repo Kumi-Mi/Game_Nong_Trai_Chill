@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mrbsp24dqmg6" path="res://forest_tree.gd" id="1_ikyyc"]
 [ext_resource type="Texture2D" uid="uid://dmsq2q8ng2q3l" path="res://art/props.png" id="2_6akpy"]
-[ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_x5ci0"]
+[ext_resource type="Texture2D" path="res://art/contact.svg" id="3_ikyyc"]
 [ext_resource type="Texture2D" uid="uid://kbq3c77caqnh" path="res://art/forest.svg" id="4_p0dob"]
 
 [sub_resource type="Animation" id="Animation_bg7e5"]
@@ -172,10 +172,10 @@ region_rect = Rect2(0, 0, 32, 48)
 [node name="Shadow" type="Sprite2D" parent="Crown" unique_id=1825016308]
 show_behind_parent = true
 position = Vector2(-11, -5)
-texture = ExtResource("3_x5ci0")
+texture = ExtResource("3_ikyyc")
 centered = false
 region_enabled = true
-region_rect = Rect2(21, 100, 26, 5)
+region_rect = Rect2(0, 3, 26, 5)
 
 [node name="Stump" type="Sprite2D" parent="." unique_id=1401673931]
 visible = false
@@ -190,12 +190,6 @@ texture = ExtResource("4_p0dob")
 centered = false
 region_enabled = true
 region_rect = Rect2(64, 0, 16, 16)
-
-[node name="Band" type="Sprite2D" parent="." unique_id=967401617]
-texture = ExtResource("4_p0dob")
-centered = false
-region_enabled = true
-region_rect = Rect2(80, 0, 16, 16)
 
 [node name="Motion" type="AnimationPlayer" parent="." unique_id=436798760]
 callback_mode_process = 2

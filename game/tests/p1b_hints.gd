@@ -22,7 +22,7 @@ func _run() -> void:
 	root.add_child(farm)
 	farm.set_physics_process(false)
 	farm._start_game(true)
-	hud = farm.get_node("Overlay/HUD")
+	hud = farm.get_node("Screen/Overlay/HUD")
 	_calendar()
 	_fishing()
 	farm.free()
@@ -76,7 +76,7 @@ func _cast(zone: String, label: String, point := Vector2.ZERO) -> void:
 	s.line.advance(s.line.wait_seconds)
 	farm._refresh()
 	check(hud.get_node("Hints/Action").text.contains("Giật") and info.text.contains(label),"Cá cắn ở " + label)
-	check(hud.get_node("FishPin").visible and not farm.get_node("Overlay").covers(s.line.water),"Ghim và phao đều rõ")
+	check(hud.get_node("FishPin").visible and not farm.get_node("Screen/Overlay").covers(s.line.water),"Ghim và phao đều rõ")
 	farm.command(&"back")
 
 func _fishing() -> void:

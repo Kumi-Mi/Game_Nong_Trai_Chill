@@ -136,7 +136,7 @@ func _controls() -> void:
 	var temp := DirAccess.create_temp("chill-gate")
 	var dir := temp.get_current_dir()
 	var scene := _open(dir)
-	check(scene.has_node("Rain") and not scene.get_node("Rain").visible, "Ngày 1 không mưa")
+	check(scene.has_node("Screen/Rain") and not scene.get_node("Screen/Rain").visible, "Ngày 1 không mưa")
 	scene._physics_process(720.0)
 	scene.cell = Vector2i(30,13)
 	scene.facing = Vector2i.RIGHT
@@ -158,8 +158,8 @@ func _controls() -> void:
 	_press(KEY_E)
 	_press(KEY_UP)
 	_press(KEY_ENTER)
-	check(scene.has_node("Rain") and scene.get_node("Rain").visible and scene.session.gate == &"hold" and scene.panel == "", "Mở lại mưa và cống đã khóa")
-	check(scene.get_node("Overlay")._detail(EMPTY).contains("Ngập") and scene.get_node("Overlay")._detail(HIGH).contains("Đủ ẩm"), "Chữ trạng thái trên cả đất trống")
+	check(scene.has_node("Screen/Rain") and scene.get_node("Screen/Rain").visible and scene.session.gate == &"hold" and scene.panel == "", "Mở lại mưa và cống đã khóa")
+	check(scene.get_node("Screen/Overlay")._detail(EMPTY).contains("Ngập") and scene.get_node("Screen/Overlay")._detail(HIGH).contains("Đủ ẩm"), "Chữ trạng thái trên cả đất trống")
 	scene.cell = BANK
 	scene.facing = Vector2i.LEFT
 	_press(KEY_3)

@@ -40,7 +40,7 @@ func _run() -> void:
 	await process_frame
 	check(scene.session.has_method("ripen_due"), "Thiếu xử lý chín theo giờ thực")
 	check(scene.has_node("Ground/Plots/Plot_16_9/Countdown"), "Thiếu đồng hồ luống")
-	check(scene.has_node("Overlay/Dialogs/Seeds/Row4"), "Thiếu hạt cà chua")
+	check(scene.has_node("Screen/Overlay/Dialogs/Seeds/Row4"), "Thiếu hạt cà chua")
 	if scene.session.has_method("ripen_due"):
 		_growth()
 		_rain()
@@ -119,7 +119,7 @@ func _ui() -> void:
 	s.till(HIGH)
 	key(KEY_E)
 	key(KEY_W)
-	check(scene.get_node("Overlay/Dialogs/Seeds/Row4/Stages").text == "02:00","Bảng hạt")
+	check(scene.get_node("Screen/Overlay/Dialogs/Seeds/Row4/Stages").text == "02:00","Bảng hạt")
 	key(KEY_ENTER)
 	scene._physics_process(0.07)
 	check(s.garden.plots[HIGH].crop == &"", "Chưa chạm chưa gieo")
@@ -127,13 +127,13 @@ func _ui() -> void:
 	scene._physics_process(0.7)
 	var view := scene.get_node("Ground/Plots/Plot_16_9")
 	var timer: Label = view.get_node("Countdown")
-	check(timer.z_index == 0 and timer.get_global_rect().size.x < 16, "Đồng hồ dưới bảng và có khe giữa ô")
+	check(timer.z_index + timer.get_parent().z_index == 0 and timer.get_global_rect().size.x < 16, "Đồng hồ dưới bảng và có khe giữa ô")
 	check(timer.position.y + timer.size.y * timer.scale.y <= 16, "Không bị hàng dưới cắt số")
 	check(timer.visible and timer.text == "02:00", "Bắt đầu ở khung chạm")
 	key(KEY_2)
 	key(KEY_SPACE)
 	scene._physics_process(0.7)
-	check(scene.get_node("Overlay/HUD/Hints/Detail").text.contains("02:00"), "Vẫn đọc được giờ khi bình che luống")
+	check(scene.get_node("Screen/Overlay/HUD/Hints/Detail").text.contains("02:00"), "Vẫn đọc được giờ khi bình che luống")
 	key(KEY_TAB)
 	var serial: int = scene._store.data.serial
 	var elapsed: float = s.active_seconds
@@ -192,7 +192,7 @@ func _boundaries() -> void:
 	scene.get_node("Ground").refresh()
 	now += 90
 	scene._physics_process(0.1)
-	check(scene.get_node("Overlay/HUD/Notice/Text").text.contains("00:30"),"Cảnh báo tự xả khi chơi")
+	check(scene.get_node("Screen/Overlay/HUD/Notice/Text").text.contains("00:30"),"Cảnh báo tự xả khi chơi")
 	open()
 	now += 30
 	scene._physics_process(0.1)

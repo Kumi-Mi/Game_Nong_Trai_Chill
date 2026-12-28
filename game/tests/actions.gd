@@ -48,7 +48,7 @@ func warp(p: Vector2i, face: Vector2i) -> void:
 func _run() -> void:
 	open_farm()
 	check(scene.tool == -1, "Mặc định tay không")
-	for path in ["Farmer/Actions", "Farmer/Grip", "Interior/Bed", "Ground/House/Smoke", "Angling/Shadow", "Overlay/Bite"]:
+	for path in ["Farmer/Actions", "Farmer/Grip", "Interior/Bed", "Ground/House/Smoke", "Angling/Shadow", "Screen/Overlay/Bite"]:
 		check(scene.has_node(path), "Thiếu node " + path)
 	if failed == 0:
 		_actions()
@@ -145,7 +145,7 @@ func _room() -> void:
 	check(scene.panel != "" and minute == scene.session.minute_of_day, "Bảng giường dừng giờ")
 	key(KEY_S)
 	key(KEY_ENTER)
-	check(scene.session.day == 2 and not scene.get_node("Interior").visible and scene.get_node("Rain").visible, "Ngủ trở ra sáng mưa")
+	check(scene.session.day == 2 and not scene.get_node("Interior").visible and scene.get_node("Screen/Rain").visible, "Ngủ trở ra sáng mưa")
 
 func _lake() -> void:
 	key(KEY_3)
@@ -166,9 +166,9 @@ func _lake() -> void:
 	if scene.session.line == null:
 		click(Vector2(600,168))
 	scene._physics_process(1.4)
-	check(scene.get_node("Angling/Shadow").visible and not scene.get_node("Overlay/Bite").visible, "Nhấp mồi chưa báo giật")
+	check(scene.get_node("Angling/Shadow").visible and not scene.get_node("Screen/Overlay/Bite").visible, "Nhấp mồi chưa báo giật")
 	scene._physics_process(0.65)
-	check(scene.get_node("Overlay/Bite").visible, "Cắn mới hiện bảng")
+	check(scene.get_node("Screen/Overlay/Bite").visible, "Cắn mới hiện bảng")
 	check(scene.has_node("Angling/Alert") and scene.get_node("Angling/Alert").visible, "Báo cắn ngay trên phao")
 	click(Vector2(589,165))
 	check(scene.session.line == null and scene.session.items.get(&"perch") == 1 and scene.get_node("Angling").visible, "Chốt cá trước hoạt ảnh thu")
@@ -199,7 +199,7 @@ func _lake() -> void:
 
 func _nature() -> void:
 	var fish: Sprite2D = scene.get_node("Ground/Fish").get_child(0)
-	var tree: Sprite2D = scene.get_node("Ground/Trees").get_child(0)
+	var tree: Sprite2D = scene.get_node("Ground/Forest/Oak_25_4/Crown")
 	var start := fish.position
 	var lean := tree.skew
 	var turn := false

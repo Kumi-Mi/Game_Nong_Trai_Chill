@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://datxq1l3folvh" path="res://farmer.gd" id="1_bshyv"]
 [ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="2_iae7c"]
+[ext_resource type="Texture2D" path="res://art/contact.svg" id="2_ut7yn"]
 [ext_resource type="Texture2D" uid="uid://ds0myf2twy6c0" path="res://art/farmer.png" id="3_ysk5m"]
 [ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="4_1n1wv"]
+[ext_resource type="Texture2D" path="res://art/straw_hat.svg" id="4_wadt5"]
 [ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="5_0tasj"]
 [ext_resource type="Texture2D" uid="uid://c7sfcmj5qoew0" path="res://art/rake.svg" id="5_rpkfg"]
 [ext_resource type="Texture2D" uid="uid://kbq3c77caqnh" path="res://art/forest.svg" id="6_37tye"]
@@ -2540,10 +2542,10 @@ script = ExtResource("1_bshyv")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1809044850]
 position = Vector2(1, 13)
-texture = ExtResource("2_iae7c")
+texture = ExtResource("2_ut7yn")
 centered = false
 region_enabled = true
-region_rect = Rect2(48, 100, 14, 3)
+region_rect = Rect2(0, 0, 14, 3)
 
 [node name="Body" type="AnimatedSprite2D" parent="." unique_id=2050957844]
 position = Vector2(0, -8)
@@ -2552,11 +2554,9 @@ animation = &"idle_up"
 centered = false
 
 [node name="Hat" type="Sprite2D" parent="." unique_id=226377870]
-position = Vector2(-1, -10)
-texture = ExtResource("2_iae7c")
+position = Vector2(-2, -11)
+texture = ExtResource("4_wadt5")
 centered = false
-region_enabled = true
-region_rect = Rect2(102, 0, 18, 9)
 
 [node name="Scarf" type="Sprite2D" parent="." unique_id=1159491641]
 position = Vector2(4, 5)
@@ -2570,6 +2570,7 @@ visible = false
 position = Vector2(13, 6)
 
 [node name="Swing" type="Node2D" parent="Grip" unique_id=90449491]
+scale = Vector2(0.68, 0.68)
 
 [node name="Hoe" type="Sprite2D" parent="Grip/Swing" unique_id=2096150413]
 visible = false
@@ -3025,3 +3026,13 @@ region_rect = Rect2(16, 0, 16, 16)
 
 [node name="Actions" type="AnimationPlayer" parent="." unique_id=405497124]
 libraries/ = SubResource("AnimationLibrary_dbhgb")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1427950922]
+position = Vector2(8, 8)
+enabled = false
+zoom = Vector2(2, 2)
+process_callback = 0
+limit_left = -12
+limit_top = -40
+limit_right = 640
+limit_bottom = 360

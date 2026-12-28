@@ -34,7 +34,7 @@ func _run() -> void:
 	var session: RefCounted = scene.get("session")
 	check(session != null and session.garden == board, "Cảnh phải dùng đúng vườn của phiên")
 	check(scene.get_node("Ground").get("board") == board, "Hình cây phải dùng chung dữ liệu với đích")
-	check(scene.get_node("Overlay").get("farm") == scene, "Giao diện phải nạp được và đọc cùng cảnh chơi")
+	check(scene.get_node("Screen/Overlay").get("farm") == scene, "Giao diện phải nạp được và đọc cùng cảnh chơi")
 	check(board.detail(Vector2i(17, 8)).contains("Chưa xới"), "Mô tả ô trống chưa xới")
 	check(board.detail(Vector2i(16, 8)).contains("3 củ"), "Cà rốt chín có 3 củ")
 	check(board.detail(Vector2i(16, 13)).contains("0/2"), "Tiến độ bắp cải")

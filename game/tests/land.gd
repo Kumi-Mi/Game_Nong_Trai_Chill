@@ -90,7 +90,7 @@ func _layout() -> void:
 			if not reached.has(next) and scene.board.can_walk(next):
 				reached[next] = true
 				pending.append(next)
-	check(reached.size() == 332, "317 ô cũ và 15 lối trong rừng, thực tế %d" % reached.size())
+	check(reached.size() == 332 + 171 - land.edge_trees.size(), "Các ô mới còn lối đi, thực tế %d" % reached.size())
 	var low := 0
 	for p: Vector2i in scene.board.plots:
 		var view: Sprite2D = scene.get_node("Ground/Plots/Plot_%d_%d" % [p.x,p.y])
@@ -113,8 +113,8 @@ func _borders() -> void:
 	await RenderingServer.frame_post_draw
 	var frame := root.get_texture().get_image()
 	var scale := frame.get_width() / 640.0
-	for p in [Vector2i(271,126),Vector2i(272,126),Vector2i(288,126),Vector2i(254,144),Vector2i(304,143),Vector2i(272,161)]:
-		var pixel := frame.get_pixelv(Vector2i(Vector2(p) * scale))
+	for p in [Vector2i(271,128),Vector2i(272,128),Vector2i(288,128),Vector2i(256,144),Vector2i(303,143),Vector2i(272,159)]:
+		var pixel := frame.get_pixelv(Vector2i((root.canvas_transform * Vector2(p)) * scale))
 		check(pixel.r > pixel.g, "Đứt viền luống ở %s" % p)
 
 func _walk() -> void:
@@ -180,14 +180,14 @@ func _edits() -> void:
 	_load_scene()
 	scene.get_node("Ground/Rules/Obstacles").set_cell(Vector2i(14,10),0,Vector2i(2,0))
 	_start()
-	check(scene.get_node("StartMenu").visible and scene.get_node("StartMenu/Card/Detail").text.contains("14, 10"), "Báo ô lưu bị chặn, không tự lùi bản dự phòng")
+	check(scene.get_node("Screen/StartMenu").visible and scene.get_node("Screen/StartMenu/Card/Detail").text.contains("14, 10"), "Báo ô lưu bị chặn, không tự lùi bản dự phòng")
 	check(FileAccess.get_file_as_string(path) == original, "Giữ nguyên bản lưu khi sửa bản đồ")
 	_load_scene()
 	scene.get_node("Ground/Plots/Plot_16_8").position.x += 2
 	_start()
-	check(scene.get_node("StartMenu").visible and scene.get_node("StartMenu/Card/Detail").text.contains("16, 8"), "Báo luống bị kéo lệch lưới")
+	check(scene.get_node("Screen/StartMenu").visible and scene.get_node("Screen/StartMenu/Card/Detail").text.contains("16, 8"), "Báo luống bị kéo lệch lưới")
 	_load_scene()
 	scene.get_node("Ground/Rules/Obstacles").set_cell(RIPE,0,Vector2i(2,0))
 	_start()
-	check(scene.get_node("StartMenu").visible and scene.get_node("StartMenu/Card/Detail").text.contains("16, 8"), "Vật cản đè luống không được vào vườn")
+	check(scene.get_node("Screen/StartMenu").visible and scene.get_node("Screen/StartMenu/Card/Detail").text.contains("16, 8"), "Vật cản đè luống không được vào vườn")
 	check(FileAccess.get_file_as_string(path) == original, "Xung đột luống không thay tệp")

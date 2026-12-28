@@ -97,6 +97,16 @@ func can_walk(p: Vector2i) -> bool:
 
 const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
+static func adjacent(dir: Vector2i) -> bool:
+	return dir.length_squared() in [1, 2]
+
+## Bình lớn ôm hai ô kề bên khi nhắm vào góc.
+static func water_span(center: Vector2i, dir: Vector2i) -> Array[Vector2i]:
+	var side := Vector2i(-dir.y, dir.x)
+	if dir.length_squared() == 2:
+		return [center - Vector2i(dir.x, 0), center - Vector2i(0, dir.y)]
+	return [center - side, center + side]
+
 ## Chỉ xét lối đi khi đổi bố cục, không dò đường trong từng khung hình.
 func keeps_access(player: Vector2i, blocked := Vector2i(-1,-1)) -> bool:
 	if not can_walk(player) or player == blocked:

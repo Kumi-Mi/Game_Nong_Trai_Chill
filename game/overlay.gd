@@ -44,6 +44,7 @@ func bind(controller: Node) -> void:
 		$Dialogs/Shop.get_node("Row%d/Pick" % i).pressed.connect(_choose_row.bind($Dialogs/Shop, i))
 	$HUD/Hints/Bag.pressed.connect(farm.command.bind(&"bag"))
 	$HUD/Pause.pressed.connect(farm.command.bind(&"back"))
+	$HUD/Map.pressed.connect(farm.toggle_map)
 	$Dialogs/Shop/UpgradeHint/Pick.pressed.connect(farm.command.bind(&"water"))
 	$Dialogs/Shop/Order/Minus.pressed.connect(farm.command.bind(&"walk_left"))
 	$Dialogs/Shop/Order/Plus.pressed.connect(farm.command.bind(&"walk_right"))
@@ -78,6 +79,11 @@ func refresh() -> void:
 		clock.get_node("Weather").text = s.weather
 		clock.get_node("Elapsed").size.x = floorf(clock.get_node("Track").size.x * (s.minute_of_day - 360) / 960.0)
 		$HUD/Title/Name.text = "Thử · " + farm.TRIAL_NAMES[farm.trial_row] if farm.in_trial else _title
+		$HUD/Title.visible = not s.continuous
+		$HUD/Map.visible = s.continuous and not farm.get_node("Interior").visible
+		$HUD/Map.text = "M   Theo chân" if farm._overview else "M   Toàn vườn"
+		$HUD/Map.disabled = farm.panel != "" or s.line != null
+		$HUD/Levels.visible = $HUD/Map.visible and farm._overview and not $HUD/Map.disabled
 		$HUD/Tool/Name.text = ["Tay không","Cuốc","Bình tưới","Cần tre","Cào đất","Rìu"][farm.tool + 1]
 		if farm.tool == 1 and s.wide_can:
 			$HUD/Tool/Name.text = "Bình 3 ô"
@@ -117,6 +123,11 @@ func refresh() -> void:
 
 func covers(point: Vector2) -> bool:
 	for control: Control in $HUD.get_children():
+		if control == $HUD/Levels:
+			for label: Label in control.get_children():
+				if label.is_visible_in_tree() and label.get_global_rect().has_point(point):
+					return true
+			continue
 		if control.visible and control.get_global_rect().has_point(point):
 			return true
 	return false
@@ -127,12 +138,15 @@ func _draw() -> void:
 	if not $HUD.visible:
 		draw_rect(Rect2(0,0,640,360), Color("0e273399"))
 		return
+	draw_set_transform_matrix(get_viewport().canvas_transform)
 	var line: FishingCast = farm.session.line
 	if line != null:
 		_fishing(line)
 	if _active:
+		draw_set_transform_matrix(Transform2D.IDENTITY)
 		draw_rect(Rect2(0,0,640,360), Color("0e273379"))
 		if _active == $Dialogs/Weed:
+			draw_set_transform_matrix(get_viewport().canvas_transform)
 			var plot := Rect2(Vector2((farm.cell + farm.facing) * 16),Vector2(16,16))
 			draw_rect(plot.grow(2),INK,false,2)
 			draw_rect(plot,GOLD,false,2)
@@ -168,7 +182,7 @@ func _hints() -> void:
 	var name_here: String = farm.target()
 	if farm.get_node("Interior").visible:
 		$HUD/Hints/Action.text = "E   " + name_here if name_here != "" else "WASD   Đi lại"
-		$HUD/Hints/Detail.text = "Giường bên trái để ngủ   ·   Cửa phía dưới để ra sân"
+		$HUD/Hints/Detail.text = "Giường bên trái   ·   Cửa phía dưới"
 		return
 	var p: Vector2i = farm.cell + farm.facing
 	if farm.session.weed.occupies(p) and not farm.at_field_bank():
@@ -182,16 +196,16 @@ func _hints() -> void:
 		var count: int = farm.session.water_targets(p, farm.facing).size()
 		if count:
 			$HUD/Hints/Action.text = "Space   Tưới %d ô" % count
-			$HUD/Hints/Detail.text = "Ô viền xanh cần nước   ·   Shift + hướng để xoay hàng"
+			$HUD/Hints/Detail.text = "Nhắm các ô viền xanh"
 			return
 	if farm.board.trees.has(p) and farm.tool != 3:
 		var tree: Garden.ForestTree = farm.board.trees[p]
-		$HUD/Hints/Action.text = "5 + Space   Chặt" if tree.mature() else "Cây non"
+		$HUD/Hints/Action.text = ("Space   Chặt" if farm.tool == 4 else "5   Chọn rìu") if tree.mature() else "Cây non"
 		$HUD/Hints/Detail.text = tree.detail()
 		return
 	if farm.tool == 4 and name_here == "":
 		$HUD/Hints/Action.text = "5   Rìu"
-		$HUD/Hints/Detail.text = "Tìm cây đai vàng phía đông bắc   ·   Space chặt"
+		$HUD/Hints/Detail.text = "Bấm vào thân cây bên cạnh"
 		return
 	if farm.tool < 0 and _tree_aim():
 		var why: String = farm.session.tree_site(p)
@@ -208,7 +222,7 @@ func _hints() -> void:
 			$HUD/Hints/Detail.text = "Lấp luống trống   ·   Cỏ hồi sau 2 phút"
 		else:
 			var elevation := "Bãi thấp" if farm.board.land.is_low(p) else "Bờ cao"
-			$HUD/Hints/Detail.text = elevation + "   ·   Shift + hướng để quay"
+			$HUD/Hints/Detail.text = elevation + ("   ·   Dễ ngập" if farm.board.land.is_low(p) else "")
 		return
 	if name_here != "":
 		var heading := "E   Vào nhà" if p == Garden.HOME else "E   " + name_here
@@ -235,8 +249,6 @@ func _hints() -> void:
 				detail += "   ·   Còn %d bước   ·   Bước tới %02d:%02d" % [left,floori(seconds/60.0),seconds%60]
 			elif plant.crop == &"" and farm.session.weed_reason(p) == "":
 				detail += "   ·   F  Thả bèo"
-			else:
-				detail += "   ·   Shift + hướng để quay"
 		if farm.tool == 2 and farm.session.can_fish(farm.cell, farm.facing):
 			heading = "Space   Thả cần"
 			if p == Garden.FISHING:
@@ -246,7 +258,6 @@ func _hints() -> void:
 		$HUD/Hints/Action.text = heading
 		$HUD/Hints/Detail.text = detail
 	else:
-		$HUD/Hints/Action.text = "WASD   Di chuyển"
 		if farm.tool == 2 and Garden.lakeside(farm.cell):
 			$HUD/Hints/Action.text = "Chuột trái   Câu"
 			$HUD/Hints/Detail.text = "Chọn mặt hồ   ·   Tầm ném tối đa 6 ô"
@@ -258,11 +269,10 @@ func _hints() -> void:
 		var place := ""
 		if farm.cell.y >= 16 and farm.cell.x in range(26,29):
 			place = "Bến thuyền · Chưa mở"
-		elif farm.cell.x == 5:
-			place = "Rừng · Chưa khai thác"
-		elif farm.cell.y == 7 and farm.cell.x in range(25,30):
-			place = "5   Rìu chặt cây"
-		$HUD/Hints/Detail.text = place if place != "" else "Chuột trái / Space   Dụng cụ      Chuột phải / E   Tương tác"
+		if farm.session.continuous and place == "":
+			place = "Bãi thấp" if farm.board.land.is_low(farm.cell) else "Bờ cao"
+		$HUD/Hints/Action.text = place if place != "" else "WASD   Đi lại"
+		$HUD/Hints/Detail.text = "Shift   Xoay tại chỗ"
 
 func _rod_hints() -> void:
 	var s: FarmSession = farm.session

@@ -48,7 +48,7 @@ func _run() -> void:
 	open()
 	check(scene.session.get("silt") == false, "Vườn mới chưa có phù sa")
 	check(scene.session.get("wide_can") == false, "Bình thường một ô")
-	check(scene.has_node("Overlay/Dialogs/Upgrade"), "Bảng mua chỉnh được trong Godot")
+	check(scene.has_node("Screen/Overlay/Dialogs/Upgrade"), "Bảng mua chỉnh được trong Godot")
 	if failed == 0:
 		_compare_gates()
 		_silt()
@@ -103,7 +103,7 @@ func _silt() -> void:
 	open()
 	s = scene.session
 	key(KEY_E)
-	check(scene.get_node("Overlay/Dialogs/Seeds/Tip").text.contains("phù sa"), "Báo trước khi gieo")
+	check(scene.get_node("Screen/Overlay/Dialogs/Seeds/Tip").text.contains("phù sa"), "Báo trước khi gieo")
 	_block(true)
 	key(KEY_ENTER)
 	finish()
@@ -139,7 +139,7 @@ func _purchase() -> void:
 	aim(Garden.MARKET)
 	key(KEY_E)
 	key(KEY_2)
-	check(scene.get_node("Overlay/Dialogs/Upgrade").visible, "Hiện xác nhận")
+	check(scene.get_node("Screen/Overlay/Dialogs/Upgrade").visible, "Hiện xác nhận")
 	key(KEY_ENTER)
 	check(not s.wide_can and s.coins == 80 and scene.market_row == 0, "Mặc định hủy")
 	key(KEY_2)

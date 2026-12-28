@@ -103,17 +103,17 @@ func _crop_and_fill() -> void:
 	check(DirAccess.remove_absolute(blocker) == OK, "Mở ghi")
 	key(KEY_ENTER)
 	check(not scene.board.targets.has(EXTRA) and scene.board.regrowing.get(EXTRA) == now + 120, "Thử lại đúng hạn")
-	check(scene.get_node("Ground/Plots/Plot_16_8/Border").patch_margin_left == 3, "Trả viền")
+	check(scene.get_node("Ground/Plots/Plot_16_8/Border").patch_margin_left == 2, "Trả viền")
 	now += 90
 	open_farm()
 	key(KEY_4)
 	key(KEY_SPACE)
 	check(not scene.board.plots.has(EXTRA) and scene.board.regrowing.get(EXTRA) == now + 30, "Không cào khi cỏ chưa hồi")
 	check(scene.get_node("Ground")._grass[EXTRA].frame == 4, "Cỏ đúng giai đoạn khi tải lại")
-	check(scene.get_node("Overlay/HUD/Hints/Detail").text.contains("00:30"), "Hiện đếm ngược")
+	check(scene.get_node("Screen/Overlay/HUD/Hints/Detail").text.contains("00:30"), "Hiện đếm ngược")
 	now += 1
 	scene._physics_process(0.1)
-	check(not scene.notice.contains("00:30") and scene.get_node("Overlay/HUD/Hints/Detail").text.contains("00:29"), "Không để đồng hồ cũ trên thông báo")
+	check(not scene.notice.contains("00:30") and scene.get_node("Screen/Overlay/HUD/Hints/Detail").text.contains("00:29"), "Không để đồng hồ cũ trên thông báo")
 	key(KEY_TAB)
 	now += 28
 	scene._physics_process(0.1)
@@ -160,7 +160,7 @@ func _water() -> void:
 	scene.cell = Vector2i(30,13)
 	scene.facing = Vector2i.RIGHT
 	key(KEY_E)
-	check(scene.get_node("Overlay/Dialogs/Gate/Info/Line0").text.contains("Chưa có"), "Bảng cống không giả báo đã xả")
+	check(scene.get_node("Screen/Overlay/Dialogs/Gate/Info/Line0").text.contains("Chưa có"), "Bảng cống không giả báo đã xả")
 	key(KEY_ENTER)
 	s.offline_seconds_used = 28800
 	check(scene._save(), "Ghi khi không còn bãi")
@@ -246,5 +246,5 @@ func _save_validation() -> void:
 	scene.save_dir = temp.get_current_dir()
 	scene.get_node("Ground/Rules/Protected").set_cell(EXTRA,0,Vector2i(3,0))
 	root.add_child(scene)
-	check(scene.get_node("StartMenu/Card/Detail").text.contains("15, 8"), "Xung đột luống mở thêm")
+	check(scene.get_node("Screen/StartMenu/Card/Detail").text.contains("15, 8"), "Xung đột luống mở thêm")
 	check(original == FileAccess.get_file_as_string(file), "Không ghi khi bản đồ xung đột")

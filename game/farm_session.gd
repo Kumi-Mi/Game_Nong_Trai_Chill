@@ -241,7 +241,7 @@ func tree_site(p: Vector2i) -> String:
 	return ""
 
 func plant_tree(p: Vector2i, player: Vector2i) -> bool:
-	if p.distance_squared_to(player) != 1 or tree_site(p) != "" or not garden.keeps_access(player,p):
+	if not Garden.adjacent(p - player) or tree_site(p) != "" or not garden.keeps_access(player,p):
 		return false
 	garden.trees[p] = Garden.ForestTree.new()
 	items[&"forest_seed"] -= 1
@@ -319,7 +319,7 @@ func nearest_field() -> Vector2i:
 	return best
 
 func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
-	if not playable or line != null or not garden.can_walk(cell) or facing.length_squared() != 1:
+	if not playable or line != null or not garden.can_walk(cell) or not Garden.adjacent(facing):
 		return false
 	if cell + facing == Garden.FISHING:
 		return true
@@ -431,12 +431,13 @@ func sow(cell: Vector2i, seed: StringName, now := -1) -> bool:
 ## Dùng chung một danh sách cho viền nhắm, hiệu ứng và thao tác ở khung chạm.
 func water_targets(center: Vector2i, facing: Vector2i) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
-	if not playable or facing.length_squared() != 1:
+	if not playable or not Garden.adjacent(facing):
 		return cells
-	var side := Vector2i(-facing.y, facing.x)
-	var width := int(wide_can)
-	for offset in range(-width, width + 1):
-		var p := center + side * offset
+	var targets: Array[Vector2i] = [center]
+	if wide_can:
+		var sides := Garden.water_span(center, facing)
+		targets = [sides[0], center, sides[1]]
+	for p in targets:
 		if garden.plots.has(p) and garden.plots[p].needs_water(day, gate):
 			cells.append(p)
 	return cells

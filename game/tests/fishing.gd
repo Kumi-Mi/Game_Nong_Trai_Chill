@@ -409,7 +409,7 @@ func _visual() -> void:
 	scene._physics_process(720.0)
 	scene.session.choose_gate(&"hold")
 	_bank(scene)
-	var detail: Label = scene.get_node("Overlay/HUD/Hints/Detail")
+	var detail: Label = scene.get_node("Screen/Overlay/HUD/Hints/Detail")
 	var counter := Rect2i(Vector2i(detail.global_position) * scale_px, Vector2i(detail.size) * scale_px)
 	_press(KEY_SPACE)
 	await RenderingServer.frame_post_draw

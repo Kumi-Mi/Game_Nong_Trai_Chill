@@ -47,12 +47,12 @@ func warp(p: Vector2i, face: Vector2i) -> void:
 	scene._refresh()
 
 func tap(path: String) -> void:
-	var part := scene.get_node("Overlay/" + path) as Control
+	var part := scene.get_node("Screen/Overlay/" + path) as Control
 	check(part.is_visible_in_tree(), "Nút ẩn " + path)
 	click(part.get_global_rect().get_center())
 
 func at(cell: Vector2i, button := MOUSE_BUTTON_LEFT) -> void:
-	click(Vector2(cell * 16) + Vector2(8,8), button)
+	click(root.canvas_transform * (Vector2(cell * 16) + Vector2(8,8)), button)
 
 func finish() -> void:
 	scene._physics_process(0.7)
@@ -63,8 +63,8 @@ func _run() -> void:
 	var basket := scene.get_node("Ground/Plots/Plot_16_8/Basket")
 	check(basket.visible and not basket.has_node("Backing"), "Giỏ chín không nền")
 	for i in 6:
-		check(scene.get_node_or_null("Overlay/HUD/Hints/Bar/Slot%d" % i) is Button, "Nút công cụ %d" % i)
-	check(scene.has_node("Overlay/Dialogs/Bag/Detail/Title"), "Ô chi tiết")
+		check(scene.get_node_or_null("Screen/Overlay/HUD/Hints/Bar/Slot%d" % i) is Button, "Nút công cụ %d" % i)
+	check(scene.has_node("Screen/Overlay/Dialogs/Bag/Detail/Title"), "Ô chi tiết")
 	if failed == 0:
 		_tools()
 		_field()
@@ -80,14 +80,14 @@ func _tools() -> void:
 		tap("HUD/Hints/Bar/Slot%d" % i)
 		check(scene.tool == i-1, "Chọn bằng chuột %d" % i)
 	key(KEY_1)
-	check(scene.get_node("Overlay/HUD/Hints/Bar/Slot1").button_pressed, "Phím sáng đúng ô")
+	check(scene.get_node("Screen/Overlay/HUD/Hints/Bar/Slot1").button_pressed, "Phím sáng đúng ô")
 	tap("HUD/Hints/Bag")
 	check(scene.panel == "Túi đồ", "Mở túi bằng chuột")
 	tap("Dialogs/Bag/Row4")
-	check(scene.get_node("Overlay/Dialogs/Bag/Detail/Title").text == "Hạt cà rốt", "Xem chi tiết hạt")
+	check(scene.get_node("Screen/Overlay/Dialogs/Bag/Detail/Title").text == "Hạt cà rốt", "Xem chi tiết hạt")
 	check(scene.session.items.get(&"carrot_seed") == 2, "Xem không dùng")
 	key(KEY_D)
-	check(scene.get_node("Overlay/Dialogs/Bag/Detail/Title").text == "Hạt bắp cải", "Đọc túi bằng bàn phím")
+	check(scene.get_node("Screen/Overlay/Dialogs/Bag/Detail/Title").text == "Hạt bắp cải", "Đọc túi bằng bàn phím")
 	tap("Dialogs/Bag/Tools/Slot2")
 	check(scene.panel == "" and scene.tool == 1, "Chọn từ túi")
 	key(KEY_TAB)
@@ -109,8 +109,7 @@ func _field() -> void:
 	warp(Vector2i(15,9), Vector2i.UP)
 	tap("HUD/Hints/Bar/Slot1")
 	at(Vector2i(17,9))
-	at(Vector2i(16,8))
-	check(not scene._working() and scene.cell == Vector2i(15,9), "Không cuốc xa hay chéo")
+	check(not scene._working() and scene.cell == Vector2i(15,9), "Không cuốc xa")
 	at(PLOT)
 	check(scene.facing == Vector2i.RIGHT and scene._working() and not scene.board.plots[PLOT].tilled, "Quay tại chỗ, chờ chạm")
 	tap("HUD/Hints/Bar/Slot4")

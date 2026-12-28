@@ -50,7 +50,7 @@ func warp(p: Vector2i, face: Vector2i) -> void:
 	scene._refresh()
 
 func tap(path: String) -> void:
-	var part := scene.get_node("Overlay/" + path) as Control
+	var part := scene.get_node("Screen/Overlay/" + path) as Control
 	check(part.is_visible_in_tree(), "Nút ẩn " + path)
 	click(part.get_global_rect().get_center())
 
@@ -61,7 +61,7 @@ func _run() -> void:
 	if not failed:
 		_rules()
 		_storage()
-	check(scene.has_node("Overlay/Dialogs/Shop/OldPier"),"Thiếu thẻ Bến Cũ")
+	check(scene.has_node("Screen/Overlay/Dialogs/Shop/OldPier"),"Thiếu thẻ Bến Cũ")
 	if not failed:
 		_trade()
 		_switch()
@@ -115,14 +115,14 @@ func _storage() -> void:
 func _shop() -> void:
 	warp(SHOP,Vector2i.UP)
 	key(KEY_E)
-	check(scene.get_node("Overlay/Dialogs/Shop").visible,"Mặc định mua bán")
+	check(scene.get_node("Screen/Overlay/Dialogs/Shop").visible,"Mặc định mua bán")
 
 func _trade() -> void:
 	var s = scene.session
 	_shop()
 	var serial: int = scene._store.data.serial
 	key(KEY_B)
-	var page := scene.get_node("Overlay/Dialogs/Contributions")
+	var page := scene.get_node("Screen/Overlay/Dialogs/Contributions")
 	check(page.get_global_rect().get_center() == Vector2(320,180),"Bảng Bến Cũ ở giữa màn hình")
 	check(page.visible and page.get_node("Row0/Price").text.contains(str(s.sell_price(&"carrot"))),"Giá bán thật")
 	key(KEY_D)
@@ -143,7 +143,7 @@ func _trade() -> void:
 	tap(PAGE+"Submit")
 	check(s.items.get(&"carrot") == 2 and s.coins == 46 and s.fund.held.is_empty(),"Rút đúng 2 củ")
 	click(Vector2(12,12),MOUSE_BUTTON_RIGHT)
-	check(scene.get_node("Overlay/Dialogs/Shop").visible,"Chuột phải trở về sạp")
+	check(scene.get_node("Screen/Overlay/Dialogs/Shop").visible,"Chuột phải trở về sạp")
 	key(KEY_ESCAPE)
 
 func _switch() -> void:
@@ -209,7 +209,7 @@ func _ready_to_repair() -> void:
 		s = scene.session
 		_shop()
 		key(KEY_B)
-		check(scene.get_node("Overlay/"+PAGE+"Progress").text.contains("Đã đủ"),"Giữ nguyên giỏ đủ khi mở lại")
+		check(scene.get_node("Screen/Overlay/"+PAGE+"Progress").text.contains("Đã đủ"),"Giữ nguyên giỏ đủ khi mở lại")
 		tap(PAGE+("Row2" if first == 0 else "Row0"))
 		tap(PAGE+"Submit")
 		tap(PAGE+"Swap/Accept")

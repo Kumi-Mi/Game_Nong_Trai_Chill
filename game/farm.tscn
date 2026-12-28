@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://start_menu.tscn" id="8_v46g0"]
 
 [node name="NongTraiChill" type="Node2D" unique_id=1976323822]
+y_sort_enabled = true
 script = ExtResource("1_vkr66")
 
 [node name="Ground" parent="." unique_id=1200843578 instance=ExtResource("2_07l7t")]
@@ -22,12 +23,16 @@ position = Vector2(128, 128)
 
 [node name="Angling" parent="." unique_id=1253864081 instance=ExtResource("5_kmnj1")]
 visible = false
+z_index = 20
 
-[node name="Rain" type="Node2D" parent="." unique_id=1156881556]
+[node name="Screen" type="CanvasLayer" parent="." unique_id=2129575597]
+layer = 2
+
+[node name="Rain" type="Node2D" parent="Screen" unique_id=1156881556]
 visible = false
 script = ExtResource("4_dmuu5")
 
-[node name="Overlay" parent="." unique_id=1136351563 instance=ExtResource("5_v46g0")]
+[node name="Overlay" parent="Screen" unique_id=1136351563 instance=ExtResource("5_v46g0")]
 
-[node name="StartMenu" parent="." unique_id=884676988 instance=ExtResource("8_v46g0")]
+[node name="StartMenu" parent="Screen" unique_id=884676988 instance=ExtResource("8_v46g0")]
 visible = false

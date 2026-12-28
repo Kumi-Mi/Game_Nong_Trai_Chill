@@ -54,7 +54,7 @@ func warp(p: Vector2i, face: Vector2i) -> void:
 	scene._refresh()
 
 func tap(path: String) -> void:
-	var part := scene.get_node("Overlay/" + path) as Control
+	var part := scene.get_node("Screen/Overlay/" + path) as Control
 	check(part.is_visible_in_tree(), "Nút ẩn " + path)
 	click(part.get_global_rect().get_center())
 
@@ -65,7 +65,7 @@ func _run() -> void:
 	if not failed:
 		_rules()
 		_storage()
-	check(scene.has_node("Overlay/Dialogs/FishBook/Weed"),"Thiếu nút thả bèo")
+	check(scene.has_node("Screen/Overlay/Dialogs/FishBook/Weed"),"Thiếu nút thả bèo")
 	if not failed:
 		_ui()
 		_placement_failure()
@@ -180,7 +180,7 @@ func _ui() -> void:
 	tap("Dialogs/Weed/Accept")
 	check(s.weed.active() and scene.panel == "" and s.fish_book.pinned == &"","Chốt bằng chuột không đổi ghim")
 	key(KEY_F)
-	var book := scene.get_node("Overlay/Dialogs/FishBook")
+	var book := scene.get_node("Screen/Overlay/Dialogs/FishBook")
 	check(book.get_node("Weed").disabled and book.get_node("WeedTip").text.contains("Cá diếc"),"Sổ vẫn chỉ đúng loài nhắm khi xem loài khác")
 	key(KEY_F)
 	now += 48*3600
@@ -251,7 +251,7 @@ func _first_cast() -> void:
 		check(scene.session.line != null and scene._store.data.cast_today,"Ghi ngay khi thả")
 		key(KEY_F)
 		key(KEY_B)
-		check(scene.panel == "Sổ cá" and scene.get_node("Overlay/Dialogs/FishBook/Weed").disabled,"Không đặt giữa lượt câu")
+		check(scene.panel == "Sổ cá" and scene.get_node("Screen/Overlay/Dialogs/FishBook/Weed").disabled,"Không đặt giữa lượt câu")
 		key(KEY_F)
 		click(WATER,MOUSE_BUTTON_RIGHT)
 		check(scene.session.line == null,"Chuột phải hủy")

@@ -172,15 +172,15 @@ func _interface() -> void:
 			_key(KEY_ENTER)
 			_open()
 			s = scene.session
-			check(s.day == day and s.gate == &"hold" and scene.get_node("Rain").visible, "Giữ rồi tải lại đúng ngày mưa sau")
+			check(s.day == day and s.gate == &"hold" and scene.get_node("Screen/Rain").visible, "Giữ rồi tải lại đúng ngày mưa sau")
 			held = true
 		if day in [1, 6, 7, 14, 21, 27, 28]:
 			_key(KEY_ESCAPE)
-			var preview: String = scene.get_node("Overlay/Dialogs/Message/Info").text
+			var preview: String = scene.get_node("Screen/Overlay/Dialogs/Message/Info").text
 			_key(KEY_ESCAPE)
 			scene.panel = "Giường"
 			scene._refresh()
-			check(scene.get_node("Overlay/Dialogs/Home/Summary").text == preview, "Hai nơi cùng dự báo")
+			check(scene.get_node("Screen/Overlay/Dialogs/Home/Summary").text == preview, "Hai nơi cùng dự báo")
 			_key(KEY_ESCAPE)
 			for i in [1,2]:
 				var date := "%d/%d" % [(day + i - 1) % 28 + 1, 1 if day + i <= 28 else 2]
@@ -190,7 +190,7 @@ func _interface() -> void:
 			scene.cell = HIGH + Vector2i.DOWN
 			scene.facing = Vector2i.UP
 			scene._refresh()
-			check(scene.get_node("Overlay/HUD/Hints/Action").text.contains("Phủ"), "Gợi ý phủ")
+			check(scene.get_node("Screen/Overlay/HUD/Hints/Action").text.contains("Phủ"), "Gợi ý phủ")
 			_key(KEY_0)
 			_key(KEY_SPACE)
 			check(scene.get_node("Farmer").action == &"cover", "Clip phủ rơm")
@@ -207,7 +207,7 @@ func _interface() -> void:
 			s = scene.session
 			check(s.day == day and s.garden.plots[HIGH].covered, "Mở lại giữ rơm")
 			check(scene.get_node("Ground/Plots/Plot_16_9/Status").visible, "Có dấu phủ rơm")
-			check(scene.get_node("Overlay/HUD/Hints/Detail").text.contains("Đã phủ"), "Đọc được trạng thái phủ")
+			check(scene.get_node("Screen/Overlay/HUD/Hints/Detail").text.contains("Đã phủ"), "Đọc được trạng thái phủ")
 			_key(KEY_E)
 			check(scene.panel == "Bờ cao", "E xem cây")
 			_key(KEY_ESCAPE)

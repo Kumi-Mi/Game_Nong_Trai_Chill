@@ -4,9 +4,9 @@ const TreeState := preload("res://garden.gd").ForestTree
 @onready var motion: AnimationPlayer = $Motion
 
 func refresh(tree: TreeState) -> void:
+	$Crown.region_rect.position.x = 32 if int(position.x / 16 + position.y / 8) % 3 == 0 else 0
 	var stump := tree.hits == TreeState.STUMP
 	$Stump.visible = stump
-	$Band.visible = tree.mature() and not stump
 	$Sprout.visible = tree.age < TreeState.DAY
 	$Crown.visible = not stump and not $Sprout.visible
 	if not $Crown.visible:

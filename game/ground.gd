@@ -9,6 +9,7 @@ const GRASS := preload("res://regrowth.tscn")
 const TREE := preload("res://forest_tree.tscn")
 const TreeView := preload("res://forest_tree.gd")
 var _trees: Dictionary[Vector2i, TreeView] = {}
+var _veiled: Array[Sprite2D] = []
 var _grass: Dictionary[Vector2i, Sprite2D] = {}
 var _views: Dictionary[Vector2i, PlotView] = {}
 var _timed: Array[Vector2i] = []
@@ -52,8 +53,14 @@ func bind(active: Session) -> void:
 				map_error = "Kiểm tra cây rừng %s trong bản đồ." % p
 				continue
 			land.starting_trees.append(p)
+			if p.x < 5 or p.y < 3:
+				land.edge_trees.append(p)
 			_trees[p] = view
 		board.use_land(land)
+	else:
+		for view in $Forest.get_children():
+			_trees[Vector2i(view.position / 16.0)] = view
+			view.refresh(Map.ForestTree.new(Map.ForestTree.MATURE))
 	for view in $Plots.get_children():
 		if view is PlotView:
 			var p := Vector2i(view.position / 16.0)
@@ -85,6 +92,22 @@ func _sync_trees() -> void:
 			$Forest.add_child(view)
 			_trees[p] = view
 		_trees[p].refresh(board.trees[p])
+
+func reveal_player(feet: Vector2) -> void:
+	for crown in _veiled:
+		if is_instance_valid(crown):
+			crown.self_modulate.a = 1.0
+	_veiled.clear()
+	var cell := Vector2i((feet / 16.0).floor())
+	for y in range(1, 4):
+		for x in range(-1, 3):
+			var tree := _trees.get(cell + Vector2i(x,y)) as TreeView
+			if not tree or absf(tree.position.x - feet.x) >= 22:
+				continue
+			var crown := tree.get_node("Crown") as Sprite2D
+			if crown.visible and tree.position.y - feet.y < 46 * crown.scale.y:
+				crown.self_modulate.a = 0.4
+				_veiled.append(crown)
 
 func strike(p: Vector2i) -> void:
 	if _trees.has(p):

@@ -41,16 +41,16 @@ func _sleep() -> void:
 	scene.facing = Vector2i.UP
 	_key(KEY_E)
 	check(scene.panel == "Giường", "Vào nhà và mở giường")
-	check(scene.get_node("Overlay/Dialogs/Home/Row1/Name").text == "Ngủ đến sáng mai", "Không kết thúc vườn sau đêm 2")
+	check(scene.get_node("Screen/Overlay/Dialogs/Home/Row1/Name").text == "Ngủ đến sáng mai", "Không kết thúc vườn sau đêm 2")
 	_key(KEY_S)
 	_key(KEY_ENTER)
 
 func _run() -> void:
 	_open()
-	check(scene.has_node("StartMenu") and scene.get_node("StartMenu").visible, "Khởi động ở menu")
+	check(scene.has_node("Screen/StartMenu") and scene.get_node("Screen/StartMenu").visible, "Khởi động ở menu")
 	scene._physics_process(720.0)
 	check(scene.session.day == 1 and scene.session.minute_of_day == 360, "Menu không chạy lịch")
-	if scene.has_node("StartMenu"):
+	if scene.has_node("Screen/StartMenu"):
 		_play()
 		_reload_and_reset()
 		_hold()
@@ -62,16 +62,16 @@ func _run() -> void:
 var expected_balance := 0
 
 func _play() -> void:
-	check(scene.get_node("StartMenu/Card/Keys").text.contains("Thoát"), "Esc thoát ở menu chính")
-	check(scene.get_node("StartMenu/Card/Continue").disabled, "Không tiếp tục khi chưa có save")
+	check(scene.get_node("Screen/StartMenu/Card/Keys").text.contains("Thoát"), "Esc thoát ở menu chính")
+	check(scene.get_node("Screen/StartMenu/Card/Continue").disabled, "Không tiếp tục khi chưa có save")
 	_key(KEY_ENTER)
-	check(not scene.get_node("StartMenu").visible and scene.session.coins == 40 and scene.board.plots.size() == 24, "Vườn mới")
+	check(not scene.get_node("Screen/StartMenu").visible and scene.session.coins == 40 and scene.board.plots.size() == 24, "Vườn mới")
 	_sleep()
-	check(scene.session.day == 2 and scene.get_node("Rain").visible, "Mưa ngày 2")
+	check(scene.session.day == 2 and scene.get_node("Screen/Rain").visible, "Mưa ngày 2")
 	_sleep()
 	var s: RefCounted = scene.session
 	check(s.day == 3 and s.playable and scene.panel == "" and s.gate == &"" and s.drain_reason == &"", "Sáng 3 chơi được")
-	check(not scene.get_node("Rain").visible and s.weather in ["Trời êm", "Hạn"] and not s.choose_gate(&"hold"), "Ngày 3 không mưa liên tiếp")
+	check(not scene.get_node("Screen/Rain").visible and s.weather in ["Trời êm", "Hạn"] and not s.choose_gate(&"hold"), "Ngày 3 không mưa liên tiếp")
 	expected_balance = 40 + 4 * s.sell_price(&"cabbage")
 	check(s.harvest(LOW) == 2 and s.harvest(LOW + Vector2i.RIGHT) == 2 and s.sell(&"cabbage", 4) and s.coins == expected_balance, "Xả rồi bán 4 bắp")
 	check(s.sow(LOW, &"carrot_seed") and (s.weather == "Hạn" or s.water(LOW)), "Gieo và tưới sau mưa")
@@ -87,7 +87,7 @@ func _play() -> void:
 		else:
 			scene._physics_process(720.0)
 		check(s.day == day and s.playable and s.minute_of_day == 360, "Lịch ngày %d" % day)
-		check(s.raining == scene.get_node("Rain").visible and s.gate == &"", "Hiệu ứng mưa và cống ngày mới")
+		check(s.raining == scene.get_node("Screen/Rain").visible and s.gate == &"", "Hiệu ứng mưa và cống ngày mới")
 		var season := "Xuân"
 		if day >= 8 and day <= 14:
 			season = "Hạ"
@@ -95,7 +95,7 @@ func _play() -> void:
 			season = "Thu"
 		elif day >= 22 and day <= 28:
 			season = "Đông"
-		check(s.season == season and scene.get_node("Overlay/HUD/Clock/Day").text.contains(season), "Mùa ngày %d" % day)
+		check(s.season == season and scene.get_node("Screen/Overlay/HUD/Clock/Day").text.contains(season), "Mùa ngày %d" % day)
 	check(s.get("month") == 2 and s.get("day_of_month") == 1, "Ngày 29 là ngày 1 tháng 2")
 
 func _reload_and_reset() -> void:
@@ -108,9 +108,9 @@ func _reload_and_reset() -> void:
 	_open()
 	_key(KEY_S)
 	_key(KEY_ENTER)
-	check(scene.get_node("StartMenu/Card/Keys").text.contains("Hủy"), "Esc hủy đặt lại")
+	check(scene.get_node("Screen/StartMenu/Card/Keys").text.contains("Hủy"), "Esc hủy đặt lại")
 	_key(KEY_ESCAPE)
-	check(scene.get_node("StartMenu").visible and FileAccess.get_file_as_string(file) == saved, "Hủy chơi mới không ghi")
+	check(scene.get_node("Screen/StartMenu").visible and FileAccess.get_file_as_string(file) == saved, "Hủy chơi mới không ghi")
 	check(FileAccess.get_file_as_string(dir.path_join("previous.json")) == backup, "Không xoay dự phòng khi hủy")
 	_open()
 	_key(KEY_ENTER)
@@ -119,21 +119,21 @@ func _reload_and_reset() -> void:
 	_key(KEY_S)
 	_key(KEY_ENTER)
 	_key(KEY_ENTER)
-	check(scene.get_node("StartMenu").visible and scene.session.day == 1, "Enter mặc định chọn hủy")
+	check(scene.get_node("Screen/StartMenu").visible and scene.session.day == 1, "Enter mặc định chọn hủy")
 	_key(KEY_S)
 	_key(KEY_ENTER)
 	_key(KEY_S)
 	var blocker := dir.path_join("farm.json.tmp")
 	check(DirAccess.make_dir_recursive_absolute(blocker) == OK, "Chặn ghi tạm")
 	_key(KEY_ENTER)
-	check(scene.get_node("StartMenu").visible and JSON.parse_string(FileAccess.get_file_as_string(file)).day == 29, "Lỗi đặt lại giữ save")
+	check(scene.get_node("Screen/StartMenu").visible and JSON.parse_string(FileAccess.get_file_as_string(file)).day == 29, "Lỗi đặt lại giữ save")
 	check(DirAccess.remove_absolute(blocker) == OK, "Gỡ chặn")
 	_open()
 	_key(KEY_S)
 	_key(KEY_ENTER)
 	_key(KEY_S)
 	_key(KEY_ENTER)
-	check(not scene.get_node("StartMenu").visible and scene.session.day == 1 and scene.session.coins == 40, "Xác nhận tạo lại")
+	check(not scene.get_node("Screen/StartMenu").visible and scene.session.day == 1 and scene.session.coins == 40, "Xác nhận tạo lại")
 	_open()
 	_key(KEY_ENTER)
 	check(scene.session.day == 1 and scene.session.items == {&"carrot_seed": 2}, "Mở lại đúng vườn mới")
@@ -159,7 +159,7 @@ func _recovery() -> void:
 	file.store_string("{")
 	file.close()
 	_open()
-	check(scene.get_node("StartMenu/Card/New").disabled, "Không đặt lại trước khi xem dự phòng")
+	check(scene.get_node("Screen/StartMenu/Card/New").disabled, "Không đặt lại trước khi xem dự phòng")
 	_key(KEY_ENTER)
 	check(scene.save_message != "" and FileAccess.get_file_as_string(path) == "{", "Chờ xác nhận khôi phục")
 	_key(KEY_ENTER)
@@ -172,5 +172,5 @@ func _recovery() -> void:
 		file.close()
 		_open()
 		_key(KEY_ENTER)
-		check(scene.get_node("StartMenu/Card/Continue").disabled and scene.get_node("StartMenu/Card/New").disabled, "Khóa bản không tương thích")
+		check(scene.get_node("Screen/StartMenu/Card/Continue").disabled and scene.get_node("Screen/StartMenu/Card/New").disabled, "Khóa bản không tương thích")
 		check(FileAccess.get_file_as_string(path) == other, "Không ghi đè vườn lạ")

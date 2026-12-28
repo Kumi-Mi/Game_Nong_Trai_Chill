@@ -6,8 +6,8 @@ const TRIM := "Ground/Shop/Trim"
 func _run() -> void:
 	open_farm()
 	check(scene.session.has_method("repair_stall"), "Thiếu luật sửa quầy")
-	check(scene._snapshot().version == 16, "Thiếu save v16")
-	check(scene.has_node(TRIM) and scene.has_node("Overlay/" + PAGE + "Design"), "Thiếu bạt hoặc bảng sửa")
+	check(scene._snapshot().version == Data.P1A_VERSION, "Lưu quầy đúng phiên bản")
+	check(scene.has_node(TRIM) and scene.has_node("Screen/Overlay/" + PAGE + "Design"), "Thiếu bạt hoặc bảng sửa")
 	if scene.session.has_method("repair_stall"):
 		_stall_rules()
 		_stall_save()
@@ -69,14 +69,14 @@ func _preview() -> void:
 	_shop()
 	key(KEY_B)
 	tap(PAGE + "Preview")
-	var point: Vector2 = scene.get_node("Overlay/" + DESIGN + "Apply").get_global_rect().get_center()
+	var point: Vector2 = scene.get_node("Screen/Overlay/" + DESIGN + "Apply").get_global_rect().get_center()
 	click(point)
 	click(point)
 	check(scene.session.fund.complete(), "Nhấp đúp Sửa quầy không được tự tiêu hàng")
 	if not scene.session.fund.complete():
 		return
-	check(scene.get_node("Overlay/" + DESIGN + "Confirm/Cancel").button_pressed, "Tô sáng lựa chọn Hủy mặc định")
-	var design := scene.get_node("Overlay/" + PAGE + "Design")
+	check(scene.get_node("Screen/Overlay/" + DESIGN + "Confirm/Cancel").button_pressed, "Tô sáng lựa chọn Hủy mặc định")
+	var design := scene.get_node("Screen/Overlay/" + PAGE + "Design")
 	check(design.get_node("Confirm").position.y >= design.get_node("Backdrop").get_rect().end.y, "Bảng xác nhận không cắt hình xem trước")
 	check(not design.get_node("Confirm/Accept").get_global_rect().intersects(design.get_node("Apply").get_global_rect()), "Hai nút không chồng lên nhau")
 	click(point, MOUSE_BUTTON_RIGHT)
@@ -85,7 +85,7 @@ func _preview() -> void:
 	key(KEY_ENTER)
 	check(scene.session.fund.complete() and not scene.get_node(TRIM).visible, "Mặc định hủy và không đổi quầy thật")
 	key(KEY_ESCAPE)
-	check(scene.get_node("Overlay/" + PAGE + "Preview").is_visible_in_tree(), "Trở lại giỏ")
+	check(scene.get_node("Screen/Overlay/" + PAGE + "Preview").is_visible_in_tree(), "Trở lại giỏ")
 	key(KEY_E)
 	key(KEY_D)
 	key(KEY_ENTER)

@@ -22,7 +22,8 @@ func pose(direction: Vector2i, walking: bool, tool: int) -> void:
 		if tool >= 0:
 			perform(&"equip")
 	_equip()
-	var next := StringName(("walk_" if walking else "idle_") + DIRECTIONS[direction])
+	var sprite_dir := Vector2i(direction.x, 0) if direction.x else direction
+	var next := StringName(("walk_" if walking else "idle_") + DIRECTIONS[sprite_dir])
 	if body.animation != next:
 		body.animation = next
 		body.set_frame_and_progress(0, 0.0)
@@ -36,23 +37,23 @@ func _equip() -> void:
 	$Grip/Swing/Rod.visible = _held_tool == 2 and not picking
 	$Grip/Swing/Rake.visible = _held_tool == 3 and not picking
 	$Grip/Swing/Axe.visible = _held_tool == 4 and not picking
-	var left := _direction == Vector2i.LEFT
+	var left := _direction.x < 0
 	$Grip.position = Vector2(2 if left else 13, 4 if _direction == Vector2i.UP else 7)
 	$Grip.scale.x = -1 if left else 1
 	$Grip.rotation = 0.0
 	if picking or action in [&"hoe", &"water", &"rake", &"fill", &"chop"]:
-		$Grip.rotation = _direction.y * 1.38
-		if _direction.y != 0:
+		$Grip.rotation = _direction.y * (0.78 if _direction.x else 1.38)
+		if _direction.y != 0 and not _direction.x:
 			$Grip.position.x = 10
 	$Impact.position = Vector2(8,8) + Vector2(_direction) * 16.0
 
 func aim_drops(center: Vector2i, cells: Array[Vector2i]) -> void:
-	var side := Vector2i(-_direction.y, _direction.x)
+	var sides := preload("res://garden.gd").water_span(center, _direction)
 	$Impact/Drops/Center.visible = center in cells
-	$Impact/Drops/Minus.visible = center - side in cells
-	$Impact/Drops/Plus.visible = center + side in cells
-	$Impact/Drops/Minus.position = -side * 16
-	$Impact/Drops/Plus.position = side * 16
+	$Impact/Drops/Minus.visible = sides[0] in cells
+	$Impact/Drops/Plus.visible = sides[1] in cells
+	$Impact/Drops/Minus.position = (sides[0] - center) * 16
+	$Impact/Drops/Plus.position = (sides[1] - center) * 16
 
 func perform(name: StringName, crop: StringName = &"") -> void:
 	stop_action()

@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://c537kfopifu5w"]
 
+[ext_resource type="Texture2D" path="res://art/earth.svg" id="1_lbukb"]
 [ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="1_w1p4b"]
 [ext_resource type="Script" uid="uid://ryulpjnocf0r" path="res://plot.gd" id="2_c2jwi"]
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="3_bhrig"]
 [ext_resource type="Texture2D" uid="uid://cjp5onbusbdlv" path="res://art/basket.png" id="4_lbukb"]
 [ext_resource type="FontFile" uid="uid://d27st2juboq6y" path="res://art/BeVietnamPro-Bold.ttf" id="5_c2jwi"]
+[ext_resource type="Texture2D" path="res://art/rim.svg" id="6_1oo2w"]
 
 [sub_resource type="Animation" id="Animation_1oo2w"]
 tracks/0/type = "value"
@@ -61,20 +63,21 @@ corner_radius_bottom_left = 2
 anti_aliasing = false
 
 [node name="Plot" type="Sprite2D" unique_id=21268657]
-texture = ExtResource("1_w1p4b")
+z_index = -2
+texture = ExtResource("1_lbukb")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 136, 16, 16)
+region_rect = Rect2(0, 0, 16, 16)
 script = ExtResource("2_c2jwi")
 
-[node name="Duckweed" type="Sprite2D" parent="."]
+[node name="Duckweed" type="Sprite2D" parent="." unique_id=1233826210]
 visible = false
 texture = ExtResource("1_w1p4b")
 centered = false
 region_enabled = true
 region_rect = Rect2(48, 136, 16, 16)
 
-[node name="Leaves" type="Sprite2D" parent="Duckweed"]
+[node name="Leaves" type="Sprite2D" parent="Duckweed" unique_id=143615302]
 position = Vector2(2, 4)
 texture = ExtResource("1_w1p4b")
 centered = false
@@ -83,6 +86,7 @@ region_rect = Rect2(172, 1, 11, 8)
 
 [node name="Crop" type="Sprite2D" parent="." unique_id=1065351352]
 visible = false
+z_index = 2
 texture = ExtResource("3_bhrig")
 centered = false
 region_enabled = true
@@ -90,6 +94,9 @@ region_rect = Rect2(16, 96, 16, 16)
 
 [node name="Status" type="Sprite2D" parent="." unique_id=1546898836]
 visible = false
+z_index = 2
+position = Vector2(3, 1)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("1_w1p4b")
 centered = false
 region_enabled = true
@@ -97,26 +104,26 @@ region_rect = Rect2(128, 136, 16, 16)
 
 [node name="Basket" type="Sprite2D" parent="." unique_id=487907560]
 visible = false
-self_modulate = Color(0.8352941, 0.68235296, 0.49019608, 1)
+self_modulate = Color(1, 0.93, 0.78, 1)
+z_index = 2
 position = Vector2(7, 1)
+scale = Vector2(0.625, 0.625)
 texture = ExtResource("4_lbukb")
 centered = false
-offset = Vector2(-3, -7)
+offset = Vector2(-6, -9)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
 [node name="Border" type="NinePatchRect" parent="." unique_id=2113071951]
-show_behind_parent = true
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 21.0
-offset_bottom = 22.0
-texture = ExtResource("1_w1p4b")
-region_rect = Rect2(192, 100, 56, 41)
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 5
-patch_margin_bottom = 6
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("6_1oo2w")
+draw_center = false
+region_rect = Rect2(0, 0, 16, 16)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
 
 [node name="Pulse" type="AnimationPlayer" parent="." unique_id=1437493098]
 callback_mode_process = 2
@@ -124,28 +131,30 @@ libraries/ = SubResource("AnimationLibrary_xqdsx")
 
 [node name="Countdown" type="Label" parent="." unique_id=1217919233]
 visible = false
+z_index = 2
 offset_left = 1.0
 offset_top = 7.5
 offset_right = 33.0
 offset_bottom = 22.5
 scale = Vector2(0.43, 0.5)
-theme_override_colors/font_color = Color(1, 0.9607843, 0.80784315, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bhrig")
 theme_override_fonts/font = ExtResource("5_c2jwi")
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_bhrig")
+theme_override_colors/font_color = Color(1, 0.9607843, 0.80784315, 1)
 text = "02:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Steps" type="Label" parent="." unique_id=1095389791]
 visible = false
+z_index = 2
 offset_right = 12.0
 offset_bottom = 15.0
 scale = Vector2(0.5, 0.5)
-theme_override_colors/font_color = Color(1, 0.8745098, 0.5647059, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbukb")
 theme_override_fonts/font = ExtResource("5_c2jwi")
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_lbukb")
+theme_override_colors/font_color = Color(1, 0.8745098, 0.5647059, 1)
 text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1

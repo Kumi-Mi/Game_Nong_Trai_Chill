@@ -10,24 +10,20 @@ func _ready() -> void:
 	$Pulse.play(&"float")
 
 func fit_border(cell: Vector2i, plots: Dictionary) -> void:
-	var left := 0 if plots.has(cell + Vector2i.LEFT) else 3
-	var top := 0 if plots.has(cell + Vector2i.UP) else 3
-	var right := 0 if plots.has(cell + Vector2i.RIGHT) else 5
-	var bottom := 0 if plots.has(cell + Vector2i.DOWN) else 6
-	# Chỉ lấy góc ngoài của ảnh viền, tránh lặp góc ở đường nối giữa hai ô.
+	# Toàn bộ bờ nằm trong ô, kể cả khi hai luống chỉ chạm góc.
 	var border: NinePatchRect = $Border
-	border.region_rect = Rect2(195 - left, 103 - top, 48 + left + right, 32 + top + bottom)
-	border.patch_margin_left = left
-	border.patch_margin_top = top
-	border.patch_margin_right = right
-	border.patch_margin_bottom = bottom
-	border.position = Vector2(-left, -top)
-	border.size = Vector2(16 + left + right, 16 + top + bottom)
+	border.patch_margin_left = 0 if plots.has(cell + Vector2i.LEFT) else 2
+	border.patch_margin_top = 0 if plots.has(cell + Vector2i.UP) else 2
+	border.patch_margin_right = 0 if plots.has(cell + Vector2i.RIGHT) else 2
+	border.patch_margin_bottom = 0 if plots.has(cell + Vector2i.DOWN) else 2
+	border.position = Vector2.ZERO
+	border.size = Vector2(16,16)
+	flip_h = (cell.x + 3 * cell.y) % 2 == 0
 
 func refresh(plot: Garden.Plot, day: int, gate: StringName, continuous := true) -> void:
 	var surface := plot.surface(day, gate)
 	var index: int = SOILS[surface] + (4 if plot.tilled else 0)
-	region_rect.position.x = index * 16
+	region_rect.position = Vector2(index * 16,0)
 	var crop: Sprite2D = get_node("Crop")
 	crop.visible = plot.crop != &""
 	if crop.visible:

@@ -6,11 +6,14 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 16
+const P1A_VERSION := 17
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
 static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, serial: int) -> Dictionary:
+	# Bản P0 chỉ lưu bốn hướng, tương ứng với khung hình đang hiển thị.
+	if not s.continuous and facing.length_squared() == 2:
+		facing.y = 0
 	var plots: Array[Dictionary] = []
 	for p: Vector2i in s.garden.plots:
 		var plot := s.garden.plots[p]
@@ -138,6 +141,11 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.rest_seconds = int(row.get("rest_seconds", 0))
 		plot.missed_days = int(row.get("missed_days", 0))
 		plot.care_day = int(row.get("care_day", 0))
+	if data.world == P1A and data.version >= 9 and data.version < 17 and s.garden.land:
+		# Chỉ những ô trước đây nằm ngoài ranh giới chơi mới nhận cây.
+		for p in s.garden.land.edge_trees:
+			if p != point(data.cell) and not s.garden.trees.has(p) and not s.garden.plots.has(p) and not s.garden.regrowing.has(p):
+				s.garden.trees[p] = Garden.ForestTree.new(Garden.ForestTree.MATURE)
 
 static func point(pair: Array) -> Vector2i:
 	return Vector2i(int(pair[0]), int(pair[1]))
@@ -254,7 +262,9 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
-	if not is_pair(d.get("cell")) or not is_pair(d.get("facing")) or point(d.facing).length_squared() != 1:
+	if not is_pair(d.get("cell")) or not is_pair(d.get("facing")):
+		return false
+	if not Garden.adjacent(point(d.facing)) or (d.version < 17 and point(d.facing).length_squared() != 1):
 		return false
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array:
 		return false

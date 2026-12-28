@@ -13,19 +13,19 @@ func check(ok: bool, message: String) -> void:
 
 func _run() -> void:
 	var scene := FARM.instantiate()
-	for path in ["Ground", "Farmer", "Overlay"]:
+	for path in ["Ground", "Farmer", "Screen/Overlay"]:
 		check(scene.get_node(path).scene_file_path != "", "Cần scene con " + path)
 	for path in ["Ground/Terrain", "Ground/Paths", "Ground/Water"]:
 		var layer := scene.get_node_or_null(path) as TileMapLayer
 		check(layer != null and layer.tile_set != null and not layer.get_used_cells().is_empty(), "Cần lớp đã tô " + path)
-	for path in ["Ground/Trees", "Ground/Flowers", "Ground/Pond"]:
+	for path in ["Ground/Forest", "Ground/Flowers", "Ground/Pond"]:
 		var group := scene.get_node_or_null(path)
 		check(group != null and group.get_child_count() > 1, "Chọn được từng vật trong " + path)
-	check(scene.has_node("Rain"), "Có lớp mưa ngay trong cây scene")
+	check(scene.has_node("Screen/Rain"), "Có lớp mưa ngay trong cây scene")
 	check(scene.get_node_or_null("Ground/Ambience") is AnimationPlayer, "Chỉnh chuyển động cảnh bằng timeline")
-	check(scene.get_node_or_null("Overlay/HUD/Clock/Time") is Label, "Chỉnh giờ bằng Label")
+	check(scene.get_node_or_null("Screen/Overlay/HUD/Clock/Time") is Label, "Chỉnh giờ bằng Label")
 	for page in ["Bag", "Shop", "Home", "Gate", "Seeds", "Results", "Trials", "Message", "Save"]:
-		check(scene.get_node_or_null("Overlay/Dialogs/" + page) is Panel, "Chỉnh panel " + page)
+		check(scene.get_node_or_null("Screen/Overlay/Dialogs/" + page) is Panel, "Chỉnh panel " + page)
 	var terrain: TileMapLayer = scene.get_node_or_null("Ground/Terrain")
 	if terrain:
 		check(terrain.tile_set.resource_path == "res://art/farm_tiles.tres", "Dùng chung TileSet ngoài scene")
@@ -35,7 +35,7 @@ func _run() -> void:
 		var fish: Sprite2D = scene.get_node("Ground/Fish").get_child(0)
 		var pixels := fish.texture.get_image().get_region(Rect2i(fish.region_rect))
 		check(pixels.get_used_rect().has_area(), "Bóng cá phải có điểm ảnh trong vùng sprite")
-		scene.get_node("Overlay/Dialogs/Shop").show()
+		scene.get_node("Screen/Overlay/Dialogs/Shop").show()
 		for dir in ["up", "down", "left", "right"]:
 			for mode in ["idle_", "walk_"]:
 				check(body.sprite_frames.get_frame_count(mode + dir) >= 4, "Đủ khung " + mode + dir)
@@ -44,16 +44,16 @@ func _run() -> void:
 		scene.save_dir = temp.get_current_dir()
 		var paths: TileMapLayer = scene.get_node("Ground/Paths")
 		paths.erase_cell(Vector2i(12,11))
-		var tree: Node2D = scene.get_node("Ground/Trees").get_child(0)
+		var tree: Node2D = scene.get_node("Ground/Forest").get_child(0)
 		check(not tree.has_meta("_edit_group_"), "Không phủ biểu tượng nhóm lên từng cây trong editor")
 		tree.position += Vector2(16,0)
 		var edited := tree.position
 		root.add_child(scene)
-		check(not scene.get_node("Overlay/Dialogs/Shop").visible, "Tắt bảng đang xem thử khi vào game")
+		check(not scene.get_node("Screen/Overlay/Dialogs/Shop").visible, "Tắt bảng đang xem thử khi vào game")
 		scene.set_physics_process(false)
 		scene._physics_process(0.8)
 		check(body.animation == &"idle_up" and body.frame != 0, "Đứng yên vẫn cử động")
-		var clock: Label = scene.get_node("Overlay/HUD/Clock/Time")
+		var clock: Label = scene.get_node("Screen/Overlay/HUD/Clock/Time")
 		await process_frame
 		await process_frame
 		check(clock.text == "06:01", "Đồng hồ nhận phút thực của phiên")
@@ -67,7 +67,7 @@ func _run() -> void:
 		check(t > 0.0, "Chuyển động môi trường đang chạy")
 		scene.panel = "Túi đồ"
 		scene._refresh()
-		check(scene.get_node("Overlay/Dialogs/Bag").is_visible_in_tree(), "Đúng panel túi")
+		check(scene.get_node("Screen/Overlay/Dialogs/Bag").is_visible_in_tree(), "Đúng panel túi")
 		scene._physics_process(0.5)
 		check(body.frame == frame and scene.get_node("Farmer").position == pos and timeline.current_animation_position == t, "Túi dừng mọi hoạt ảnh")
 		scene.panel = ""

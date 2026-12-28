@@ -49,7 +49,7 @@ func warp(p: Vector2i, face: Vector2i) -> void:
 	scene._refresh()
 
 func tap(path: String) -> void:
-	var part := scene.get_node("Overlay/" + path) as Control
+	var part := scene.get_node("Screen/Overlay/" + path) as Control
 	check(part.is_visible_in_tree(), "Nút ẩn " + path)
 	click(part.get_global_rect().get_center())
 
@@ -59,8 +59,8 @@ func _run() -> void:
 	open_farm()
 	await process_frame
 	check(scene.session.get("fish_book") != null,"Thiếu sổ cá")
-	check(scene.has_node("Overlay/Dialogs/FishBook"),"Thiếu bảng sổ")
-	check(scene.has_node("Overlay/HUD/FishPin"),"Thiếu ghim")
+	check(scene.has_node("Screen/Overlay/Dialogs/FishBook"),"Thiếu bảng sổ")
+	check(scene.has_node("Screen/Overlay/HUD/FishPin"),"Thiếu ghim")
 	if scene.session.get("fish_book") != null:
 		_rules()
 		_catches()
@@ -143,7 +143,7 @@ func _catches() -> void:
 
 func _view() -> void:
 	var s: RefCounted = scene.session
-	var page := scene.get_node("Overlay/Dialogs/FishBook")
+	var page := scene.get_node("Screen/Overlay/Dialogs/FishBook")
 	key(KEY_F)
 	check(page.visible and page.get_node("Row0/Name").text == "???" and page.get_node("Pin").disabled,"Sổ mới chỉ gợi ý")
 	var t: float = s.active_seconds
@@ -173,9 +173,9 @@ func _view() -> void:
 	check(scene.panel == "Túi đồ","Quay về túi")
 	key(KEY_TAB)
 	open_farm()
-	check(scene.session.fish_book.pinned == &"snakehead" and scene.get_node("Overlay/HUD/FishPin").visible,"Tải lại còn ghim")
+	check(scene.session.fish_book.pinned == &"snakehead" and scene.get_node("Screen/Overlay/HUD/FishPin").visible,"Tải lại còn ghim")
 	key(KEY_F)
-	check(not scene.get_node("Overlay/HUD/FishPin").visible,"Ẩn ghim sau bảng đang mở")
+	check(not scene.get_node("Screen/Overlay/HUD/FishPin").visible,"Ẩn ghim sau bảng đang mở")
 	key(KEY_W)
 	key(KEY_ENTER)
 	check(scene.session.fish_book.pinned == &"snakehead","Không ghim loài chưa bắt bằng Enter")
