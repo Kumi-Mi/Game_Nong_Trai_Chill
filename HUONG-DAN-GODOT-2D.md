@@ -54,7 +54,8 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 ## Thanh công cụ, túi và giỏ thu hoạch
 
 - Mở [tool_strip.tscn](game/tool_strip.tscn). Mỗi Button từ Slot0 đến Slot5 có Icon và Key. Giữ thứ tự vì chỉ số con khớp phím tắt. Chỉnh StyleBox trong Theme Overrides để đổi màu nền, viền và trạng thái đang chọn. Lưu rồi mở lại [hud.tscn](game/hud.tscn) để xem cả hai lần dùng ở HUD/Hints/Bar và Dialogs/Bag/Tools.
-- Bật mắt Dialogs/Bag. Các ô Row0–Row7 có Icon, Count và nút Pick phủ kín ô. Tên vật phẩm lấy từ Tooltip Text của Pick. Chỉnh phần xem lớn trong Detail. Các hình Art0–Art7 hiện luân phiên theo ô đã chọn. Tắt mắt bảng trước khi xem bảng khác.
+- Bật mắt **Dialogs/Bag**. Bốn nút Group0–Group3 đổi trang khi chạy. Trong trình 2D, tắt mắt các ô của nhóm cũ trước khi bật nhóm mới, vì các nhóm dùng chung vị trí. Nông sản dùng Row0, 1, 8, 9. Hạt giống dùng Row4, 5, 10, 11, 7. Cá dùng Row2, 3. Gỗ dùng Row6. Chỉnh Icon, Count và Tooltip Text của Pick. Hình lớn trong Detail dùng Art cùng số. F5 rồi Tab và Q/R để xem thử.
+- Trong **Dialogs/Seeds**, chỉnh Row0–Row3 và các nhãn Season, Stages (ngày thu), Yield. Trong **Dialogs/Shop**, chỉnh Row0–Row9, Order và Pricing. Giữ nguyên tên node. Các số khi chạy lấy từ [catalog.gd](game/catalog.gd) và phiên chơi. Để kiểm tra, chọn hạt bí ở sạp rồi gieo tại luống đã xới. Tắt mắt các bảng sau khi xem.
 - Chỉnh nút chọn dòng tại Row…/Pick. Nút Confirm và Close nằm ở chân bảng. Ở sạp, Order/Minus và Order/Plus đổi số lượng, Order/Action/Pick chốt đơn. Thử bấm ở mép nút để kiểm tra không xuyên xuống bản đồ.
 - Trong [plot.tscn](game/plot.tscn), bật mắt Basket để xem riêng giỏ. Phần trong suốt để lộ cây phía sau. Giữ đường dẫn Basket cho hoạt ảnh nhấp nhô. Chạy F5, mở túi để kiểm tra giỏ tạm dừng.
 

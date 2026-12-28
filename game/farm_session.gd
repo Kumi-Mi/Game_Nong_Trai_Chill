@@ -5,9 +5,10 @@ const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const FOREST_ITEMS := [&"wood", &"forest_seed"]
 const WOOD_YIELD := 3
-const BUY := {&"carrot_seed": 8, &"cabbage_seed": 14}
-const SEEDS := {&"carrot_seed": &"carrot", &"cabbage_seed": &"cabbage"}
-const SELL := {&"carrot": 6, &"cabbage": 11, &"perch": 8, &"crucian": 8}
+const Catalog := preload("res://catalog.gd")
+const BUY := Catalog.BUY
+const SEEDS := Catalog.SEEDS
+const SELL := Catalog.SELL
 const FIELD_BONUS := 5
 const FIELD_BONUS_LIMIT := 2
 const CAN_PRICE := 80
@@ -165,7 +166,7 @@ func gate_preview() -> Dictionary:
 		var hold := plot.forecast(day, &"hold")
 		preview.drain += drain
 		preview.hold += hold
-		preview.loss += (drain - hold) * SELL[plot.crop]
+		preview.loss += (drain - hold) * sell_price(plot.crop)
 	return preview
 
 func choose_gate(choice: StringName) -> bool:
@@ -337,13 +338,14 @@ func till(cell: Vector2i) -> bool:
 	return true
 
 func sow(cell: Vector2i, seed: StringName) -> bool:
-	if not playable or not garden.plots.has(cell) or not SEEDS.has(seed) or items.get(seed, 0) <= 0:
+	if not playable or not garden.plots.has(cell) or not SEEDS.has(seed) or (not continuous and seed in Catalog.NEW_GOODS) or items.get(seed, 0) <= 0:
 		return false
 	var plot := garden.plots[cell]
 	if not plot.can_sow(day, gate):
 		return false
 	plot.clear_crop()
 	plot.crop = SEEDS[seed]
+	plot.sown_season = season
 	if silt and plot.lowland:
 		plot.silt = true
 		silt = false
@@ -390,7 +392,7 @@ func harvest(cell: Vector2i) -> int:
 		return 0
 	var plot := garden.plots[cell]
 	var amount := plot.locked_yield
-	if amount <= 0 or plot.crop not in [&"carrot", &"cabbage"]:
+	if amount <= 0 or not Catalog.STAGES.has(plot.crop) or (not continuous and plot.crop in Catalog.NEW_GOODS):
 		return 0
 	var stock: int = items.get(plot.crop, 0)
 	if stock > MAX_INT - amount:
@@ -409,7 +411,7 @@ func buy_can() -> bool:
 	return true
 
 func buy(seed: StringName, amount: int) -> bool:
-	if not playable or amount <= 0 or not BUY.has(seed):
+	if not playable or amount <= 0 or not BUY.has(seed) or (not continuous and seed in Catalog.NEW_GOODS):
 		return false
 	var price: int = BUY[seed]
 	var stock: int = items.get(seed, 0)
@@ -421,11 +423,22 @@ func buy(seed: StringName, amount: int) -> bool:
 	items[seed] = stock + amount
 	return true
 
+## Không tiêu lượt ngẫu nhiên câu cá khi xem bảng giá. Dùng ngày tuyệt đối.
+func sell_price(item: StringName) -> int:
+	if not continuous and item in Catalog.NEW_GOODS:
+		return 0
+	var base: int = SELL.get(item, 0)
+	if not continuous or day <= 2 or not Catalog.STAGES.has(item):
+		return base
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([garden.calendar.weather_seed, day, String(item)])
+	return roundi(base * rng.randi_range(85, 115) / 100.0)
+
 func sell(item: StringName, amount: int) -> bool:
 	var stock: int = items.get(item, 0)
-	if not playable or amount <= 0 or amount > stock or not SELL.has(item):
+	var price := sell_price(item)
+	if not playable or amount <= 0 or amount > stock or price <= 0:
 		return false
-	var price: int = SELL[item]
 	@warning_ignore("integer_division")
 	if amount > (MAX_INT - coins) / price:
 		return false

@@ -18,13 +18,16 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Mã | Đề xuất | Căn cứ và phép thử | Xem lại |
 |---|---|---|---|
 | Y01 | Giữ nguyên thưởng cá trong lúc thử giá mới. Nếu luôn dùng phù sa cho bí, thử bảo vệ một lần thiếu nước thay cho cộng sản lượng. | [Thử gameplay](THU-GAMEPLAY.md) và [P1a-08](P1a.md). Cùng lịch, số cá và tiền hạt, đo chênh lệch giữa Xả và Giữ theo từng mùa. | Sau P1a-09, tổng kết P1a-12 |
-| Y02 | Thử phân trang túi theo loại khi có thêm rau, hạt, cá. | Lưới đang có 8 ô hiển thị. Thử ở 720p, giữ số lượng và ô đang chọn khi chuyển trang. Tránh giới hạn sức chứa chỉ vì thiếu chỗ hiển thị. | Trước khi nối danh mục P1a-09 |
 | Y03 | Thử cho một ô mương đổi công dụng ngoài ngày mưa. | [Thử gameplay](THU-GAMEPLAY.md). Xem người chơi có quay lại cống khi trời êm hay chỉ thấy thêm việc. | Tổng kết P1a |
 | Y04 | Cân nhắc thuê chăm ba ô cùng vụ, bảng kỷ niệm tại bến. | [Kinh tế §2.1](TIEN-TRINH-VA-KINH-TE.md). Đo công tưới sau khi đã có bình 3 ô trước khi thêm dịch vụ. Thử bảng khi đã mở bến. | Sau quầy P1b và bến P2 |
 | Y05 | Ưu tiên thử nguồn hạt mua được với giá cố định. | Rơi ngẫu nhiên có thể khiến người muốn trồng rừng phải chặt cây liên tục. So thời gian để có cây thứ sáu bằng hai cách trước khi chốt. | Cùng R01 |
 
 Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
 
+**Theo dõi Y01 sau P1a-09.** Mỗi phần phù sa dùng cho bí có thể đáng 19–25 xu nếu chăm đủ, so với 5–7 xu khi dùng cho cà rốt. Giá còn tùy ngày bán và bí chiếm đất 3 bước. Tới P1a-12, thử cùng lịch, số cá và thời gian sử dụng đất trước khi quyết định đổi thưởng.
+
 ## Đã thực hiện
+
+- **Y02 · P1a-09** · Bốn nhóm túi, giữ lựa chọn từng nhóm khi chuyển bằng chuột hoặc Q/R. Đã thử hiển thị 720p và [kiểm tra số lượng, giá, chuyển nhóm](game/tests/seasons.gd).
 
 - **P1a-08 UI** · Thanh 6 ô dùng chung trong sân và túi, lưới vật phẩm, chuột cho các thao tác thường ngày và giỏ thu hoạch trong suốt. Theo dõi [bài thử chuột](game/tests/pointer.gd).

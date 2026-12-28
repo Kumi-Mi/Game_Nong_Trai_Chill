@@ -95,12 +95,13 @@ func _save() -> void:
 	d.erase("weather_seed")
 	d.erase("calm_until")
 	for row: Dictionary in d.plots:
+		row.erase("sown_season")
 		row.erase("covered")
 	check(Data.valid(d, Data.P1A), "Đọc bản v5")
 	Data.apply(d, t)
 	check(t.weather == "Trời êm", "V5 giữ nguyên ngày đang chơi")
 	var upgraded := _record(t)
-	check(upgraded.version == 10 and Data.valid(upgraded, Data.P1A), "Lưu lại thành v10")
+	check(upgraded.version == 11 and Data.valid(upgraded, Data.P1A), "Lưu lại thành v11")
 	Data.apply(upgraded, s)
 	check(s.weather == t.weather and s.weather_on(s.day + 1) == t.weather_on(t.day + 1), "Giữ dự báo khi nâng bản")
 	upgraded.weather_seed = -1
@@ -121,13 +122,13 @@ func _care() -> void:
 	for p in [HIGH, LOW]:
 		check(s.till(p) and s.sow(p, &"carrot_seed") and not s.water(p), "Bình không thay rơm")
 	check(s.cover(HIGH) and not s.cover(HIGH) and s.coins == 26, "Phủ miễn phí một lần")
-	check(s.garden.plots[HIGH].forecast(s.day, s.gate) == 3 and s.garden.plots[LOW].forecast(s.day, s.gate) == 2, "Dự báo rét")
+	check(s.garden.plots[HIGH].forecast(s.day, s.gate) == 2 and s.garden.plots[LOW].forecast(s.day, s.gate) == 1, "Dự báo rét")
 	var t := _new(27)
 	Data.apply(_record(s), t)
 	t.apply_rest(14500)
-	check(t.harvest(HIGH) == 3 and t.harvest(LOW) == 2, "Rét khi đóng game")
+	check(t.harvest(HIGH) == 2 and t.harvest(LOW) == 1, "Rét khi đóng game")
 	s.end_day(s.day)
-	check(s.harvest(HIGH) == 3 and s.harvest(LOW) == 2, "Rét khi ngủ")
+	check(s.harvest(HIGH) == 2 and s.harvest(LOW) == 1, "Rét khi ngủ")
 	check(s.garden.plots[cabbage].missed_days == 0 and not s.garden.plots[HIGH].covered, "Hết phủ khi sang ngày")
 	var rain := _new(17)
 	while rain.day < 28 and (rain.day < 3 or rain.weather_on(rain.day + 1) != "Mưa lớn"):

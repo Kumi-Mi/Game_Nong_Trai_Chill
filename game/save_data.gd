@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 10
+const P1A_VERSION := 11
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -21,6 +21,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		})
 		if s.continuous:
 			plots[-1].covered = plot.covered
+			if plot.crop != &"":
+				plots[-1].sown_season = plot.sown_season
 			if plot.silt:
 				plots[-1].silt = true
 	var snapshot := {
@@ -96,6 +98,8 @@ static func apply(data: Dictionary, s: Session) -> void:
 		var plot := s.garden.plots[point(row.cell)]
 		plot.tilled = row.tilled
 		plot.crop = StringName(row.crop)
+		# Vụ cũ luôn dùng bảng Xuân, bất kể đang ở ngày nào khi tải.
+		plot.sown_season = row.get("sown_season", "Xuân")
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
 		plot.covered = row.get("covered", false)
@@ -177,7 +181,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		var types: Array[String] = []
 		for crop: Variant in d.harvested:
-			if not crop is String or not Garden.STAGES.has(crop) or crop in types:
+			if not crop is String or not Garden.STAGES.has(crop) or crop in types or (d.version < 11 and crop in Session.Catalog.NEW_GOODS):
 				return false
 			types.append(crop)
 		if d.wide_can and types.size() < Session.CAN_CROPS:
@@ -185,6 +189,8 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	elif d.has("silt") or d.has("wide_can") or d.has("harvested"):
 		return false
 	for key: Variant in d.items:
+		if d.version < 11 and key in Session.Catalog.NEW_GOODS:
+			return false
 		if not Session.BUY.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
@@ -235,7 +241,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		if d.version >= 6:
 			if not row.get("covered") is bool or (weather == Calendar.COLD and row.watered):
 				return false
-			if row.covered and (weather != Calendar.COLD or row.crop != "carrot" or row.locked_yield > 0):
+			if row.covered and (weather != Calendar.COLD or row.crop in ["", "cabbage"] or row.locked_yield > 0):
 				return false
 		elif row.has("covered"):
 			return false
@@ -253,10 +259,17 @@ static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool
 	return layout.plots.has(p)
 
 static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
-	if not row.get("tilled") is bool or not row.get("watered") is bool or row.get("crop") not in ["", "carrot", "cabbage"]:
+	if not row.get("tilled") is bool or not row.get("watered") is bool or not row.get("crop") is String:
 		return false
 	var stages: int = Garden.STAGES.get(row.crop, 0)
-	var maximum: int = Garden.SPRING_YIELD.get(row.crop, 0)
+	if row.crop != "" and (stages == 0 or (version < 11 and not Garden.SPRING_YIELD.has(row.crop))):
+		return false
+	if version >= 11 and stages > 0:
+		if row.get("sown_season") not in Calendar.SEASONS:
+			return false
+	elif row.has("sown_season"):
+		return false
+	var maximum := Garden.Catalog.base_yield(row.crop, row.get("sown_season","Xuân")) if stages else 0
 	if row.has("silt"):
 		if row.crop == "":
 			return false
@@ -272,7 +285,7 @@ static func _valid_crop(row: Dictionary, version: int, day: int) -> bool:
 			return false
 		if not _integer(row.get("care_day"), 0, day if row.progress > 0 else 0):
 			return false
-		if not _integer(row.get("missed_days"), 0, mini(int(row.progress), int(row.care_day))):
+		if not _integer(row.get("missed_days"), 0, mini(2, mini(int(row.progress), int(row.care_day)))):
 			return false
 	if row.crop == "":
 		return row.progress == 0 and row.locked_yield == 0 and not row.watered

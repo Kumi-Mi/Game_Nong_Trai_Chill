@@ -13,14 +13,13 @@ const TOOL_ACTIONS := [&"hoe", &"water", &"rod", &"rake", &"axe"]
 const UPGRADE := "Bình tưới 3 ô"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
-const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed"]
+const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed"]
 const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
-const BAG_ITEMS := GOODS + FarmSession.FOREST_ITEMS
-const GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
-const NAMES := {
-	&"carrot": "Cà rốt", &"cabbage": "Bắp cải", &"perch": "Cá rô", &"crucian": "Cá diếc",
-	&"carrot_seed": "Hạt cà rốt", &"cabbage_seed": "Hạt bắp cải"
-}
+const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
+const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS
+const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS
+const SHOP_ORDER := [0, 1, 6, 7, 2, 3, 4, 5, 8, 9]
+const NAMES := FarmSession.Catalog.NAMES
 
 var _rng := RandomNumberGenerator.new()
 var utc_now: Callable = Time.get_unix_time_from_system
@@ -449,6 +448,9 @@ func _input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if panel == "Túi đồ":
+		if event.keycode in [KEY_Q, KEY_R]:
+			$Overlay/Dialogs/Bag.change_group(-1 if event.keycode == KEY_Q else 1)
+			return
 		for action: StringName in DIRECTIONS:
 			if event.is_action_pressed(action):
 				$Overlay/Dialogs/Bag.move_cursor(DIRECTIONS[action])
@@ -866,7 +868,7 @@ func _seed_input(event: InputEvent) -> void:
 		seed_row = -1
 	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
 		var step := -1 if event.is_action_pressed("walk_up") else 1
-		seed_row = posmod(seed_row + step, SEED_CHOICES.size())
+		seed_row = posmod(seed_row + step, SEED_CHOICES.size() if session.continuous else 2)
 	elif event.is_action_pressed("confirm"):
 		var seed: StringName = SEED_CHOICES[seed_row]
 		if session.items.get(seed, 0) > 0:
@@ -896,7 +898,10 @@ func _market_input(event: InputEvent) -> void:
 		market_row = -1
 	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
 		var step := -1 if event.is_action_pressed("walk_up") else 1
-		market_row = posmod(market_row + step, GOODS.size())
+		if session.continuous:
+			market_row = SHOP_ORDER[posmod(SHOP_ORDER.find(market_row) + step, SHOP_ORDER.size())]
+		else:
+			market_row = posmod(market_row + step, P0_GOODS.size())
 		quantity = 1
 	elif event.is_action_pressed("walk_left"):
 		quantity = maxi(1, quantity - 1)

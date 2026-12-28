@@ -205,7 +205,7 @@ func _water() -> void:
 func _saves() -> void:
 	var d: Dictionary = scene._snapshot(now)
 	var land: RefCounted = scene.board.land
-	check(d.version == 10 and Data.valid(d,Data.P1A,land), "Save v10")
+	check(d.version == 11 and Data.valid(d,Data.P1A,land), "Save v11")
 	for patch in [{"silt":1},{"harvested":["carrot","carrot"]},{"harvested":["perch"]},{"harvested":[]},{"wide_can":1}]:
 		var bad := d.duplicate(true)
 		bad.merge(patch,true)
@@ -215,6 +215,7 @@ func _saves() -> void:
 	d.plots[0].silt = "true"
 	check(not Data.valid(d,Data.P1A,land), "Không nhận cờ bồi sai kiểu")
 	for row: Dictionary in d.plots:
+		row.erase("sown_season")
 		row.erase("silt")
 		row.locked_yield = mini(row.locked_yield,Garden.SPRING_YIELD.get(row.crop,0))
 		row.care_day = 0

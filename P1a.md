@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành P1a-08.** Giữ nước để bồi vụ sau. Tự thu hai loại rau để mở quyền mua bình tưới 3 ô. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
+**Đã hoàn thành P1a-09.** Bốn cây theo mùa, giá rau theo ngày và túi chia nhóm. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -91,7 +91,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 06 | Cào, lấp, hồi cỏ và cống theo diện tích thật | Mở ô thứ 25, cuốc, gieo, tưới, thu, lấp. Lấp cả ô gốc, thử 0, 12 và 13 luống thấp, mở lại đúng tập ô, không còn viền thừa. Thử khoảng chéo, ô đang có cây, chạm đích, lỗi lưu và bờ câu. |
 | [x] 07 | Rìu và trồng lại một khoảnh rừng | Nhận gỗ và hạt đúng một lần, cào được đất sau dọn gốc. Cây non chưa cho gỗ. Thử trồng chắn lối, chặt rồi tải, lấp rồi đợi cỏ. |
 | [x] 08 | Phù sa cho vụ sau và bình tưới theo hàng | Thử mỗi cơ chế riêng. Gieo lỗi không mất phần bồi, tải lại không nhận thêm. Bình thử tưới tối đa 3 ô, không tưới lặp, không xóa ngập hoặc rét. |
-| [ ] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
+| [x] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
 | [ ] 10 | Đồng hồ trên cây, một giống ngắn ngày, sau đó lúa, dưa hấu, nho theo đợt | Thử cả hai nhóm ở mục 5 cùng một vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
 | [ ] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
 | [ ] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử tiếp tục sau cả Xả lẫn Giữ, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
@@ -164,8 +164,26 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 
 ## 12. Đợt giao diện sau P1a-08
 
-Thanh công cụ 0–5 và túi dùng chung [tool_strip.tscn](game/tool_strip.tscn). Túi 4 cột hiển thị 8 loại hiện có. Xem chi tiết bằng chuột hoặc phím hướng. Chuột trái dùng dụng cụ ở ô kề, chuột phải tương tác hoặc đóng bảng. Câu cá vẫn nhắm mặt nước. [Kiểm thử](game/tests/pointer.gd) dùng hồ sơ riêng. Save giữ v10.
+Thanh công cụ 0–5 và túi dùng chung [tool_strip.tscn](game/tool_strip.tscn). Ở P1a-08, túi 4 cột hiển thị 8 loại. Xem thay đổi ở mục 13. Xem chi tiết bằng chuột hoặc phím hướng. Chuột trái dùng dụng cụ ở ô kề, chuột phải tương tác hoặc đóng bảng. Câu cá vẫn nhắm mặt nước. [Kiểm thử](game/tests/pointer.gd) dùng hồ sơ riêng. Save giữ v10.
 
 Trước và sau mỗi mốc, rà [sổ đề xuất](SO-DE-XUAT.md). Cuối P1a, tổng hợp các mục còn chờ để người chơi chọn. Gỗ, hạt rừng bổ sung và khai hoang hai bản đồ đã ghi trong GDD, chưa triển khai trong đợt giao diện.
 
-Mốc kế tiếp là P1a-09, danh mục bốn cây mùa và giá rau theo ngày.
+## 13. P1a-09 · Cây theo mùa, sạp và túi
+
+Dì Mận bán đủ bốn loại hạt quanh năm. Chọn hạt trên luống đã xới để xem ngày thu dự kiến theo lịch ngủ, mùa thưởng và sản lượng khi chăm đủ. Ngày hiển thị theo ngày/tháng trong game. Bí cần 3 lần lớn, dài hơn dự báo 2 ngày.
+
+| Cây | Mùa gieo được +1 | Lần lớn | Mua hạt (xu) | Giá bán chuẩn (xu) | Khoảng giá sau làm tròn (xu) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Cà rốt | Xuân | 1 | 8 | 6 | 5–7 |
+| Ngô | Hạ | 2 | 16 | 12 | 10–14 |
+| Bí đỏ | Thu | 3 | 24 | 22 | 19–25 |
+| Bắp cải | Đông | 2 | 14 | 11 | 9–13 |
+
+- Mỗi vụ có 2 sản phẩm cơ bản, thêm 1 nếu gieo đúng mùa và 1 nếu dùng phù sa. Mỗi ngày thiếu chăm trừ 1, tối đa trừ 2, còn ít nhất 1. Gieo bí ngày 21 và chăm đủ vẫn thu 3 quả ngày 24. Cây qua mùa không chết. Mỗi 4 giờ nghỉ được 1 bước, tối đa 8 giờ nghỉ mỗi ngày game.
+- Ngày hạn, ngô ở bờ cao vẫn đủ ẩm. Ngày rét, bắp cải chịu rét, ba loại khác cần phủ rơm. Tự thu bất kỳ 2 loại rau khác nhau để mở quyền mua bình.
+- Hai ngày đầu tiên của vườn dùng giá chuẩn. Từ ngày 3, mỗi rau có hệ số riêng từ 85% đến 115% theo mã vườn và ngày tuyệt đối. Làm tròn đơn giá trước khi nhân số lượng. Tải lại và nghỉ không đổi giá. Giá có thể trùng giữa hai ngày. Cống ước tính theo giá hôm nay, bán hôm khác tính theo ngày bán. Cá vẫn 8 xu, đủ mua một hạt cà rốt khi hết vốn.
+- Tab mở túi. Bấm tên nhóm hoặc Q/R để chuyển giữa Nông sản, Hạt giống, Cá và Vật liệu. Mỗi nhóm nhớ ô đang xem trong phiên. Hạt rừng nằm cùng hạt rau, gỗ nằm ở Vật liệu. Không thêm giới hạn sức chứa.
+- Save v11 ghi mùa gieo của từng cây. Với v5–v10, giữ nguyên sản lượng đã khóa. Cây chưa chín dùng mức cũ (tương đương bảng Xuân) hết vụ. Lần gieo tiếp theo dùng mùa thật. P0 giữ định dạng riêng.
+- [Kiểm thử](game/tests/seasons.gd) bao gồm ranh giới bốn mùa, phù sa, ngủ và nghỉ, bán theo lô, khôi phục v10, từ chối dữ liệu sai, đổi nhóm, mua và gieo bằng giao diện.
+
+Mốc tiếp theo là P1a-10, thử đồng hồ trên cây và một giống ngắn ngày.

@@ -31,8 +31,8 @@ func refresh(plot: Garden.Plot, day: int, gate: StringName) -> void:
 	var crop: Sprite2D = get_node("Crop")
 	crop.visible = plot.crop != &""
 	if crop.visible:
-		var stage := 3 if plot.locked_yield > 0 else 1 + plot.progress
-		crop.region_rect.position = Vector2(stage * 16, 0 if plot.crop == &"carrot" else 96)
+		var stage := 3 if plot.locked_yield > 0 else mini(1, 3 - Garden.STAGES[plot.crop]) + plot.progress
+		crop.region_rect.position = Vector2(stage * 16, Garden.Catalog.SPRITE_Y[plot.crop])
 	var status: Sprite2D = get_node("Status")
 	if COLD_ICONS.has(surface):
 		self_modulate = Color("b6daff") if surface == &"cold" else Color.WHITE

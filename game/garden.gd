@@ -14,7 +14,8 @@ const PIER := Rect2i(10, 18, 2, 2)
 const DOCK := Rect2i(26, 18, 3, 2)
 const FENCES := [Rect2i(15, 6, 10, 1), Rect2i(15, 16, 10, 1)]
 const BEDS := [Vector2i(16,8), Vector2i(21,8), Vector2i(16,13), Vector2i(21,13)]
-const STAGES := {&"carrot": 1, &"cabbage": 2}
+const Catalog := preload("res://catalog.gd")
+const STAGES := Catalog.STAGES
 const SPRING_YIELD := {&"carrot": 3, &"cabbage": 2}
 const GRASS_SECONDS := 120
 
@@ -145,9 +146,9 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 	var suffix := "" if moisture.is_empty() else "  ·  " + moisture
 	if plot.crop == &"":
 		return ("Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới") + suffix
-	var label := "Cà rốt" if plot.crop == &"carrot" else "Bắp cải"
+	var label: String = Catalog.NAMES[plot.crop]
 	if plot.locked_yield > 0:
-		var unit := "củ" if plot.crop == &"carrot" else "bắp"
+		var unit: String = Catalog.UNITS[plot.crop]
 		return "%s  ·  Đã chín  ·  %d %s" % [label, plot.locked_yield, unit] + suffix
 	if moisture.is_empty():
 		moisture = "Đủ ẩm" if plot.watered else "Chưa tưới"
@@ -184,6 +185,7 @@ class Plot:
 	var lowland: bool
 	var tilled := false
 	var crop := &""
+	var sown_season := "Xuân"
 	var progress := 0
 	var watered := false
 	var covered := false
@@ -204,7 +206,7 @@ class Plot:
 			if covered:
 				return &"covered"
 			return &"hardy" if crop == &"cabbage" and locked_yield == 0 else &"cold"
-		if weather == Calendar.DROUGHT and lowland:
+		if weather == Calendar.DROUGHT and (lowland or crop == &"corn"):
 			return &"moist"
 		if weather != Calendar.RAIN:
 			return &"moist" if watered else &"dry"
@@ -227,7 +229,7 @@ class Plot:
 			return locked_yield
 		if surface(day, gate) == &"pending":
 			return 0
-		return maxi(1, SPRING_YIELD[crop] + int(silt) - _misses(day, gate))
+		return maxi(1, Catalog.base_yield(crop, sown_season) + int(silt) - _misses(day, gate))
 
 	func _misses(day: int, gate: StringName) -> int:
 		var neglected := surface(day, gate) in [&"dry", &"cold", &"flooded"]
@@ -278,6 +280,7 @@ class Plot:
 	func clear_crop() -> void:
 		silt = false
 		crop = &""
+		sown_season = "Xuân"
 		progress = 0
 		watered = false
 		covered = false

@@ -194,10 +194,12 @@ func _save_validation() -> void:
 	var full: Dictionary = scene._snapshot(now)
 	var size := JSON.stringify(full).to_utf8_buffer().size()
 	print("FULL plots=", full.plots.size(), " bytes=", size)
-	check(size < 1048576 and full.version == 10 and scene._save(), "Ghi vườn đầy")
+	check(size < 1048576 and full.version == 11 and scene._save(), "Ghi vườn đầy")
 	var land: RefCounted = s.garden.land
 	var legacy := full.duplicate(true)
 	legacy.version = 7
+	for row: Dictionary in legacy.plots:
+		row.erase("sown_season")
 	legacy.erase("trees")
 	for field in ["silt","wide_can","harvested"]:
 		legacy.erase(field)
@@ -205,6 +207,8 @@ func _save_validation() -> void:
 	check(not Data.valid(legacy,Data.P1A,land), "v7 không cho luống động")
 	var old := Data.capture(scene.FarmSession.new(now, s.random_int, true), Vector2i(8,8), Vector2i.UP, now, 1)
 	old.version = 7
+	for row: Dictionary in old.plots:
+		row.erase("sown_season")
 	old.erase("trees")
 	for field in ["silt","wide_can","harvested"]:
 		old.erase(field)
