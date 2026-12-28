@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dc02vyvw10k7a"]
 
+[ext_resource type="PackedScene" path="res://fence.tscn" id="1_fence"]
 [ext_resource type="Script" uid="uid://datxq1l3folvh" path="res://farmer.gd" id="1_bshyv"]
 [ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="2_iae7c"]
 [ext_resource type="Texture2D" path="res://art/contact.svg" id="2_ut7yn"]
@@ -2318,6 +2319,10 @@ visible = false
 position = Vector2(-1, -14)
 texture = ExtResource("5_rpkfg")
 centered = false
+
+[node name="Fence" parent="Grip/Swing" instance=ExtResource("1_fence")]
+visible = false
+position = Vector2(-2, -11)
 
 [node name="Axe" type="Sprite2D" parent="Grip/Swing" unique_id=1722733321]
 visible = false

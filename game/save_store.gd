@@ -59,7 +59,7 @@ func _conflicts(record: Dictionary) -> bool:
 	if not _land.can_walk(p, Garden.PIER.has_point(p)):
 		map_error = "Ô đã lưu %s bị chặn." % p
 		return true
-	for key in ["plots", "regrowing", "trees"]:
+	for key in ["plots", "regrowing", "trees", "fences"]:
 		if record.get(key) is Array:
 			for row: Variant in record[key]:
 				if row is Dictionary and Data.is_pair(row.get("cell")):

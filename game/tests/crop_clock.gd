@@ -113,6 +113,8 @@ func _ui() -> void:
 	scene.facing = Vector2i.UP
 	key(KEY_E)
 	key(KEY_W)
+	check(scene.market_row == 14, "Hạt rừng ở cuối sạp")
+	key(KEY_W)
 	key(KEY_ENTER)
 	check(s.items.get(SEED,0) == 1,"Mua tại sạp")
 	scene.cell = HIGH + Vector2i.DOWN

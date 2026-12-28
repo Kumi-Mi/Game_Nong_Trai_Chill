@@ -18,9 +18,9 @@ const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
 const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
 const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
-const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS
+const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS + [&"forest_seed"]
 const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS
-const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 12, 13, 4, 5, 8, 9, 11]
+const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 12, 13, 4, 5, 8, 9, 11, 14]
 const FishBook := FarmSession.FishBook
 const NAMES := FarmSession.Catalog.NAMES
 
@@ -494,6 +494,9 @@ func _input(event: InputEvent) -> void:
 		if event.keycode in [KEY_0, KEY_KP_0]:
 			select_tool(0)
 			return
+		if event.keycode in [KEY_6, KEY_KP_6] and session.continuous:
+			select_tool(6)
+			return
 		for i in TOOL_ACTIONS.size():
 			if event.is_action_pressed(TOOL_ACTIONS[i]):
 				select_tool(i + 1)
@@ -512,7 +515,7 @@ func command(action: StringName) -> void:
 func select_tool(slot: int) -> void:
 	if _suspended or not _focused or _working() or session.line != null or session.finished:
 		return
-	if panel not in ["", "Túi đồ"] or slot < 0 or slot > (5 if session.continuous else 3):
+	if panel not in ["", "Túi đồ"] or slot < 0 or slot > (6 if session.continuous else 3):
 		return
 	if $Farmer.action == &"reel":
 		_stop_motion()
@@ -703,6 +706,10 @@ func _dispatch(event: InputEvent) -> void:
 				elif target() == "Giường":
 					panel = "Giường"
 					sleep_selected = false
+		elif _remaining <= 0 and event.is_action_pressed("use_tool") and tool == 5:
+			notice = session.fence_reason(cell + facing)
+			if notice == "":
+				_start_work(&"uproot" if board.fences.has(cell + facing) else &"plant_tree")
 		elif _remaining <= 0 and event.is_action_pressed("use_tool") and tool == 4:
 			var tree := board.trees.get(cell + facing) as Garden.ForestTree
 			if tree and tree.mature():
@@ -938,7 +945,13 @@ func _contact(name: StringName) -> void:
 		_work_soil(p)
 	else:
 		var before := _snapshot()
-		if name == &"chop":
+		if tool == 5 and name in [&"plant_tree", &"uproot"]:
+			if not session.toggle_fence(p, cell):
+				notice = "Cần giữ lối đi quanh vườn"
+			elif _save(before):
+				notice = "Đã dựng rào   ·   −2 gỗ" if board.fences.has(p) else "Đã tháo rào   ·   +2 gỗ"
+				$Ground.refresh()
+		elif name == &"chop":
 			var result := session.chop(p)
 			if result != "" and _save(before):
 				notice = result

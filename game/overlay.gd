@@ -102,7 +102,8 @@ func refresh() -> void:
 		$HUD/Map.text = "Theo chân" if farm._overview else "Toàn vườn"
 		$HUD/Map.disabled = farm.panel != "" or s.line != null
 		$HUD/Levels.visible = $HUD/Map.visible and farm._overview and not $HUD/Map.disabled
-		$HUD/Tool/Name.text = ["Tay không","Cuốc","Bình tưới","Cần tre","Cào đất","Rìu"][farm.tool + 1]
+		$HUD/Tool/Name.text = ["Tay không","Cuốc","Bình tưới","Cần tre","Cào đất","Rìu","Hàng rào"][farm.tool + 1]
+		$HUD/Tool/Fence.visible = farm.tool == 5
 		if farm.tool == 1 and s.wide_can:
 			$HUD/Tool/Name.text = "Bình 3 ô"
 		$HUD/Tool/Axe.visible = farm.tool == 4
@@ -189,12 +190,14 @@ func _draw() -> void:
 	elif line == null and farm.aiming_outside() and farm.at_field_bank():
 		if farm.session.can_fish(farm.cell, farm.facing):
 			draw_rect(Rect2(Vector2(farm.session.nearest_field() * 16), Vector2(16,16)), GOLD, false, 1.5)
-	elif line == null and (farm.target() != "" or (farm.aiming_outside() and (farm.tool in [3,4] or _tree_aim()))):
+	elif line == null and (farm.target() != "" or (farm.aiming_outside() and (farm.tool in [3,4,5] or _tree_aim()))):
 		var p: Vector2i = farm.cell + farm.facing
 		var rect := Rect2(Vector2(p*16), Vector2(16,16))
 		draw_rect(rect.grow(1), INK, false, 1)
 		var blocked: bool = farm.tool == 3 and farm.rake_hint() != ""
-		if farm.tool == 4:
+		if farm.tool == 5:
+			blocked = farm.session.fence_reason(p) != ""
+		elif farm.tool == 4:
 			blocked = not farm.board.trees.has(p) or not farm.board.trees[p].mature()
 		elif farm.tool < 0 and _tree_aim() and not farm.board.trees.has(p):
 			blocked = farm.session.tree_site(p) != ""
@@ -216,6 +219,11 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Giường bên trái   ·   Cửa phía dưới"
 		return
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.tool == 5:
+		var why: String = farm.session.fence_reason(p)
+		$HUD/Hints/Action.text = "Tháo rào   ·   +2 gỗ" if farm.board.fences.has(p) else "Dựng rào   ·   2 gỗ"
+		$HUD/Hints/Detail.text = why if why != "" else "Trong túi   ·   %d gỗ" % farm.session.items.get(&"wood", 0)
+		return
 	if farm.session.weed.occupies(p) and not farm.at_field_bank():
 		$HUD/Hints/Action.text = "Bèo   ·   " + farm.NAMES[farm.session.weed.fish]
 		$HUD/Hints/Detail.text = "Đã nhận cá   ·   Bèo tan sáng mai" if farm.session.weed.used else "Tự giật ở cầu tre hôm nay   ·   Bèo tan sáng mai"
@@ -720,7 +728,9 @@ func _market(page: Panel) -> void:
 		page.get_node("Order/Icon%d" % i).visible = i == farm.market_row
 		if i == farm.market_row:
 			var note := "Giá cố định"
-			if key == &"tomato_seed":
+			if key == &"forest_seed":
+				note = "Trồng trên cỏ trống\n3 đêm hoặc 12 giờ nghỉ"
+			elif key == &"tomato_seed":
 				note = "Vụ chính   Hạ\nChín sau 2 phút thực"
 			elif Garden.STAGES.has(key) and key != &"tomato":
 				note = "Giá chuẩn   %d xu\nHôm nay   %d xu" % [FarmSession.SELL[key], price]

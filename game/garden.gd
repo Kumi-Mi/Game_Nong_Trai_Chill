@@ -22,6 +22,7 @@ const GRASS_SECONDS := 120
 var calendar := Calendar.new()
 var land: Land
 var trees: Dictionary[Vector2i, ForestTree] = {}
+var fences: Dictionary[Vector2i, bool] = {}
 var walk_plots := false
 var plots: Dictionary[Vector2i, Plot] = {}
 var regrowing: Dictionary[Vector2i, int] = {}
@@ -80,8 +81,17 @@ func expire_grass(now: int) -> void:
 		if regrowing[p] <= now:
 			regrowing.erase(p)
 
+static func near_cell(p: Vector2i, cells: Dictionary) -> bool:
+	if cells.is_empty():
+		return false
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			if cells.has(p + Vector2i(x, y)):
+				return true
+	return false
+
 func can_walk(p: Vector2i) -> bool:
-	if trees.has(p):
+	if trees.has(p) or fences.has(p):
 		return false
 	if targets.has(p) and not (walk_plots and plots.has(p)):
 		return false
@@ -122,7 +132,7 @@ func keeps_access(player: Vector2i, blocked := Vector2i(-1,-1)) -> bool:
 				pending.append(next)
 	if not reached.has(HOME + Vector2i.DOWN) or not reached.has(BANK):
 		return false
-	for p: Vector2i in targets.keys() + trees.keys():
+	for p: Vector2i in targets.keys() + trees.keys() + fences.keys():
 		var accessible := false
 		for step: Vector2i in STEPS:
 			if reached.has(p + step):

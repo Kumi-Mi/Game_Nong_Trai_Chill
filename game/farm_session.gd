@@ -7,6 +7,7 @@ const StallFund := preload("res://stall_fund.gd")
 const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const FOREST_ITEMS := [&"wood", &"forest_seed"]
+const FENCE_COST := 2
 const WOOD_YIELD := 3
 const Catalog := preload("res://catalog.gd")
 const BUY := Catalog.BUY
@@ -229,9 +230,41 @@ func chop(p: Vector2i) -> String:
 	tree.hits += 1
 	return "Đã chặt   ·   %d/3 nhát" % tree.hits
 
+func fence_reason(p: Vector2i) -> String:
+	if not continuous or not playable or not garden.land or line != null:
+		return "Chưa thể dựng rào"
+	var wood: int = items.get(&"wood", 0)
+	if garden.fences.has(p):
+		return "Túi gỗ đầy" if wood > SAVE_LIMIT - FENCE_COST else ""
+	if wood < FENCE_COST:
+		return "Cần %d gỗ" % FENCE_COST
+	if garden.land.restriction(p) != "" or garden.land.stairs.has(p) or garden.land.stairs.has(p + Vector2i.DOWN):
+		return "Chừa lối đi và công trình"
+	if garden.regrowing.has(p) or Garden.near_cell(p, garden.trees) or Garden.near_cell(p, garden.plots):
+		return "Cách cây và luống một ô trống"
+	return ""
+
+func toggle_fence(p: Vector2i, player: Vector2i) -> bool:
+	if not Garden.adjacent(p - player) or fence_reason(p) != "":
+		return false
+	if garden.fences.erase(p):
+		items[&"wood"] = items.get(&"wood", 0) + FENCE_COST
+		return true
+	garden.fences[p] = true
+	# Kiểm tra cả lối tháo đoạn mới giống lúc mở lại vườn.
+	if not garden.keeps_access(player):
+		garden.fences.erase(p)
+		return false
+	items[&"wood"] -= FENCE_COST
+	if items[&"wood"] == 0:
+		items.erase(&"wood")
+	return true
+
 func tree_site(p: Vector2i) -> String:
 	if not continuous or not playable or not garden.land or line != null:
 		return "Chưa thể trồng cây"
+	if Garden.near_cell(p, garden.fences):
+		return "Chừa một ô trống quanh rào"
 	if garden.trees.has(p) or garden.plots.has(p) or garden.regrowing.has(p):
 		return "Cần ô cỏ trống đã mọc đủ"
 	if garden.land.restriction(p) != "":
@@ -257,6 +290,8 @@ func uproot(p: Vector2i) -> bool:
 	return true
 
 func rake_reason(p: Vector2i, now: int) -> String:
+	if Garden.near_cell(p, garden.fences):
+		return "Chừa một ô trống quanh rào"
 	if weed.occupies(p):
 		return "Bèo giữ luống đến sáng mai"
 	if not continuous or not garden.land or not playable or line != null:
@@ -484,10 +519,14 @@ func buy_can() -> bool:
 	return true
 
 func buy(seed: StringName, amount: int) -> bool:
-	if not playable or amount <= 0 or not BUY.has(seed) or (not continuous and seed in Catalog.NEW_GOODS):
+	if not playable or amount <= 0 or not BUY.has(seed):
+		return false
+	if not continuous and (seed == &"forest_seed" or seed in Catalog.NEW_GOODS):
 		return false
 	var price: int = BUY[seed]
 	var stock: int = items.get(seed, 0)
+	if seed == &"forest_seed" and stock > SAVE_LIMIT - amount:
+		return false
 	# Kiểm tra trước phép nhân để tổng tiền không tràn số nguyên.
 	@warning_ignore("integer_division")
 	if amount > coins / price or stock > MAX_INT - amount:

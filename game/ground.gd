@@ -8,6 +8,8 @@ const PlotView := preload("res://plot.gd")
 const PLOT := preload("res://plot.tscn")
 const GRASS := preload("res://regrowth.tscn")
 const TREE := preload("res://forest_tree.tscn")
+const FENCE := preload("res://fence.tscn")
+var _fences: Dictionary[Vector2i, Sprite2D] = {}
 const TreeView := preload("res://forest_tree.gd")
 var _trees: Dictionary[Vector2i, TreeView] = {}
 var _veiled: Array[Sprite2D] = []
@@ -121,6 +123,18 @@ func bind(active: Session) -> void:
 			map_error = "Bản đồ chặn lối đi. Kiểm tra cây và vật cản."
 	refresh()
 
+func _sync_fences() -> void:
+	for p: Vector2i in _fences.keys():
+		if not board.fences.has(p):
+			_fences[p].free()
+			_fences.erase(p)
+	for p in board.fences:
+		if not _fences.has(p):
+			var segment := FENCE.instantiate() as Sprite2D
+			segment.position = p * 16
+			$Fences.add_child(segment)
+			_fences[p] = segment
+
 func _sync_trees() -> void:
 	for p: Vector2i in _trees.keys():
 		if not board.trees.has(p):
@@ -203,6 +217,7 @@ func refresh() -> void:
 	drain_at = session.next_deadline(true) if session.raining and session.gate == &"" else 0
 	if session.continuous and map_error == "":
 		_sync_trees()
+		_sync_fences()
 		_sync_plots()
 		sync_grass(session.last_utc)
 	_update_light()

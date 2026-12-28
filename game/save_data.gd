@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 17
+const P1A_VERSION := 18
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -57,6 +57,9 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.harvested = s.harvested.duplicate()
 		snapshot.wide_can = s.wide_can
 		snapshot.trees = []
+		snapshot.fences = []
+		for p in s.garden.fences:
+			snapshot.fences.append({"cell": [p.x, p.y]})
 		for p in s.garden.trees:
 			var tree := s.garden.trees[p]
 			snapshot.trees.append({"cell": [p.x,p.y], "age": tree.age, "hits": tree.hits})
@@ -110,6 +113,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
 	if data.world == P1A:
+		s.garden.fences.clear()
+		for row: Dictionary in data.get("fences", []):
+			s.garden.fences[point(row.cell)] = true
 		if data.version < 9:
 			s.garden.start_forest()
 		else:
@@ -258,7 +264,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	for key: Variant in d.items:
 		if not _known_in(key, int(d.version)):
 			return false
-		if not Session.BUY.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
+		if not Session.SEEDS.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
@@ -269,11 +275,23 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array:
 		return false
 	var seen: Dictionary[Vector2i, bool] = {}
+	if d.version >= 18:
+		if not d.get("fences") is Array:
+			return false
+		for row: Variant in d.fences:
+			if not _claim(row, layout, seen):
+				return false
+			var p := point(row.cell)
+			if p == point(d.cell) or (land and (land.stairs.has(p) or land.stairs.has(p + Vector2i.DOWN))):
+				return false
+			layout.fences[p] = true
+	elif d.get("fences", []) != []:
+		return false
 	if d.version >= 9:
 		if not d.get("trees") is Array:
 			return false
 		for row: Variant in d.trees:
-			if not _claim(row,layout,seen) or point(row.cell) == point(d.cell):
+			if not _claim(row,layout,seen) or point(row.cell) == point(d.cell) or Garden.near_cell(point(row.cell), layout.fences):
 				return false
 			if not _integer(row.get("age"),0,Garden.ForestTree.MATURE):
 				return false
@@ -295,7 +313,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	elif d.plots.size() != layout.plots.size() or d.has("regrowing"):
 		return false
 	for row: Variant in d.plots:
-		if not _claim(row, layout, seen):
+		if not _claim(row, layout, seen) or Garden.near_cell(point(row.cell), layout.fences):
 			return false
 		if d.version < 8 and not layout.plots.has(point(row.cell)):
 			return false

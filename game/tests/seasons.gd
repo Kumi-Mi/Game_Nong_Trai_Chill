@@ -218,6 +218,7 @@ func _controls() -> void:
 	key(KEY_E)
 	key(KEY_W)
 	key(KEY_W)
+	key(KEY_W)
 	check(scene.market_row == 9, "Chọn hạt bí trước cà chua")
 	key(KEY_ENTER)
 	check(s.items.get(&"pumpkin_seed",0) == 1, "Mua hạt bí")

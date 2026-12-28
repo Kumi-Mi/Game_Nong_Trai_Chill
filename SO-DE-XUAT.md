@@ -6,8 +6,8 @@
 
 | Mã | Ý tưởng và lý do | Lúc xem lại | Kiểm tra khi triển khai |
 |---|---|---|---|
-| R01 | Mở rộng rừng vượt số cây ban đầu. Hiện có 5 cây trưởng thành, mỗi cây chỉ hoàn 1 hạt. Cần nguồn hạt bổ sung. | P1b, khi làm chợ hoặc thương nhân. Chốt mua hạt, cơ hội rơi thêm hoặc kết hợp. | Từ 5 cây tạo được ít nhất 6 cây cùng tồn tại, lưu và mở lại. Cho trồng tiếp khi còn đất hợp lệ và lối đi. |
-| R02 | Dùng gỗ xây chuồng, nâng công trình, chế tạo hàng rào và sửa thuyền. | P1b thử hàng rào, P2 thử chuồng và thuyền. Chưa chốt lượng gỗ và xu. | Xem trước vật liệu, hủy không mất đồ. Chặn hàng rào khóa lối. Không tính sửa thuyền thành điều kiện mở bản đồ 2 mới. |
+| R01 | Mở rộng rừng vượt số cây ban đầu. | P1b-07 đã bán hạt ở sạp với giá 5 xu. | Đã thử trồng thêm khi còn nguyên rừng và mở lại vườn. |
+| R02 | Dùng gỗ xây chuồng, nâng công trình, chế tạo hàng rào và sửa thuyền. | P1b-07 dùng 2 gỗ mỗi đoạn rào, tháo hoàn đủ. P2 thử chuồng và thuyền. | Xem trước vật liệu, hủy không mất đồ. Chặn hàng rào khóa lối. Không tính sửa thuyền thành điều kiện mở bản đồ 2 mới. |
 | R03 | Khai hoang ở cả hai bản đồ. Bản đồ 2 chủ yếu là rừng. Chặt, dọn gốc, cào rồi cuốc để mở vườn hoặc trồng rừng trở lại. | P1b thử mở rộng rừng bản đồ 1, cuối P2 dùng lại luật cho bản đồ 2. | Giữ lối cập bến và quay về. Lưu riêng phần rừng đã chặt của từng bản đồ. Đất đã dọn và lấp chỉ mọc cỏ. |
 | R04 | Đào ao, dẫn nước và nuôi cá ở cả hai bản đồ. | P2 thử một ao ở bản đồ 1 trước khi nhân rộng. | Kiểm tra nguồn nước, lối đi và đường về. Thử ao thiếu nước, đào rồi tải lại, chặn lấp ao khi còn cá. Chốt luật kênh trước khi viết code. |
 

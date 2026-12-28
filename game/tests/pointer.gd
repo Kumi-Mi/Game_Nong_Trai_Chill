@@ -62,7 +62,7 @@ func _run() -> void:
 	await process_frame
 	var basket := scene.get_node("Ground/Plots/Plot_16_8/Basket")
 	check(basket.visible and not basket.has_node("Backing"), "Giỏ chín không nền")
-	for i in 6:
+	for i in 7:
 		check(scene.get_node_or_null("Screen/Overlay/HUD/Hints/Bar/Slot%d" % i) is Button, "Nút công cụ %d" % i)
 	check(scene.has_node("Screen/Overlay/Dialogs/Bag/Detail/Title"), "Ô chi tiết")
 	var dialogs := scene.get_node("Screen/Overlay/Dialogs")
@@ -84,7 +84,7 @@ func _run() -> void:
 	quit(1 if failed else 0)
 
 func _tools() -> void:
-	for i in 6:
+	for i in 7:
 		tap("HUD/Hints/Bar/Slot%d" % i)
 		check(scene.tool == i-1, "Chọn bằng chuột %d" % i)
 	key(KEY_1)

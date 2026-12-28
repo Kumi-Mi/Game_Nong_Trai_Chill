@@ -1,6 +1,6 @@
 # Nông Trại Chill · Kế hoạch P1b
 
-**Đã duyệt A1, B1, C1 · [Bốn vườn đối chứng](P1b-01.md) · Đã kiểm tra kỹ thuật đến [P1b-06](P1b-06.md) · Chưa có quan sát người mới**
+**Đã duyệt A1, B1, C1 · [Bốn vườn đối chứng](P1b-01.md) · Đã kiểm tra kỹ thuật đến P1b-07 · Chưa có quan sát người mới**
 
 Mốc đối chiếu là [P1a-12](P1a-12.md), commit `769956b`. [GDD §6](GDD.md#6-hướng-phát-triển-sau-p0) giữ hướng dài hạn. Đã duyệt phạm vi 01–06, cách chọn luống và hai đường góp quầy. Giá trị cân bằng và các nhánh sau 06 vẫn cần thử riêng.
 
@@ -63,7 +63,7 @@ Với 8 giờ mỗi tuần, 19–29 giờ tương đương khoảng 3–4 tuần
 
 | Mốc | Cần có trước | Phần nhỏ nhất để chơi thử | Điều kiện hoàn thành hoặc dừng |
 |---|---|---|---|
-| [ ] 07 · Hạt rừng và gỗ | 06, R01–R03 | Thử bán hạt rừng giá cố định tại sạp, giữ 1 hạt từ cây trưởng thành. Sau đó thử dùng gỗ đặt và tháo một đoạn rào. Chốt giá, định mức và hoàn gỗ trước khi làm rào. | Từ 5 cây có thể có 6 cây cùng tồn tại và tiếp tục trồng khi còn chỗ. Rào không khóa cửa, bờ câu, cống, gốc cây hay luống. Chặn cả ô chéo theo vành đệm nếu rào là vật cản cố định. Tải lại, tháo và đặt không sinh thêm gỗ. |
+| [x] 07 · Hạt rừng và gỗ | 06, R01–R03 | Dì Mận bán hạt rừng 5 xu. Chọn ô 6 để dựng rào với 2 gỗ hoặc tháo hoàn đủ. Ghi v18, đọc v17. | Có thể trồng vượt 60 cây ban đầu. Chừa một ô cả tám hướng quanh cây và luống. Kiểm tra lối đi, lỗi ghi và thử lại trong [forest.gd](game/tests/forest.gd). |
 | [ ] 08 · Cải tạo một ô | 06, có số liệu vốn và công chăm | Mua cấp đầu bằng xu trên ô trống, xem trước hiệu quả, chỉ hưởng từ vụ mới chăm đủ và không ngập. Lưu cấp theo vị trí kể cả lúc lấp, mọc cỏ, trồng rồi chặt rừng. | So bí và cà rốt với và không phù sa. Đo số vụ hoàn vốn, chốt cộng dồn và luật cà chua trước khi mở bán. Nếu mọi người chỉ nâng bí, thử một lần bảo vệ thiếu chăm. Không xóa hậu quả Giữ. |
 | [ ] 09 · Vườn táo | 07 hoặc quy tắc vật cản hiện có | Một cây non, trưởng thành, có quả và hái nhiều lứa. Thử tối đa 2 quả mỗi ngày, giữ 6 quả, bán ở sạp. Trước khi làm chốt vị trí, vốn, cách dời cây, tuổi, mùa ra quả và giờ nghỉ. | Khi đã trưởng thành trong mùa cho quả, sau 3 ngày không hái đạt 6, ngày thứ tư vẫn 6. Không ra lại ngay sau hái. Không cộng ngày thực, không rụng khi đổi mùa. Chỉ thêm cam, dừa, chuối, xoài nếu táo có ích lâu dài. |
 | [ ] 10 · Bếp và chủ quán | 06, sạp và lưu ổn định | Bếp trong nhà, chủ quán mua hằng ngày. Thử canh cà rốt + bắp cải, rồi cá kho cà rốt. Thanh nhiệt có hỗ trợ từng bước. Xem giá thô, hạng, tác dụng và giá dự kiến. | Hủy trước khi nấu giữ đồ. Kết thúc trừ và tạo một phần cùng lần lưu. Bán hoặc ăn đúng một lần. Thử ba hạng 90%, 110%, 130% làm tròn xuống một lần. Đề xuất báo giá theo ngày **bán** để cùng công thức và hạng xếp chung được. Thử qua đêm rồi mới chốt. |
@@ -144,7 +144,7 @@ Với 8 giờ mỗi tuần, 19–29 giờ tương đương khoảng 3–4 tuần
 | Y01, Y06 · Cống và cà chua | Có mô phỏng, thiếu người thử. Đo ở 01 và 06, không chỉnh cùng lúc với quầy. Xem lại trước 08 và 14. |
 | Y02 · Túi | Đã phân nhóm ở P1a-09. Chỉ thử thêm phân trang nội nhóm khi phát sinh loại đồ vượt chỗ. |
 | Y03, Y07, Y08, Y09 | 02 thử vùng câu và tháng. 03 thử bèo. 06 đo ghi lưu. Tiếp tục theo dõi khi thêm rào và cây quả. |
-| R01, R02, R03, Y05 | Đã duyệt hướng trồng rừng vượt 5 cây, khai hoang và công dụng gỗ. 07 thử nguồn hạt và rào. Giá, định mức, hoàn gỗ và cách đặt còn chờ. Gỗ cho chuồng, công trình, thuyền ở P2. |
+| R01, R02, R03, Y05 | Đã duyệt hướng trồng rừng vượt 5 cây, khai hoang và công dụng gỗ. 07 đã có hạt và rào. Gỗ cho chuồng, công trình, thuyền ở P2. |
 | Y04 · Dịch vụ và kỷ niệm | Đo 6 và 9 ô với bình 3 ô. Nếu chăm thường lệ vẫn hơn 90 giây, thử giảm thao tác miễn phí trước. Dịch vụ 12 xu/3 ô/vụ và bảng kỷ niệm 120 xu sau biển tên mới là giá thử. Không thêm cả hai một lượt. |
 | Ý cũ ngoài sổ | So hai hạt cạnh nhau nếu bảng hiện tại khó đọc. Hoãn đổi rau cá lấy quà vì dễ lẫn với góp quầy. Mồi nhắm loài 4 xu/lần bắt thành công, +2 trọng số, không cộng mồi hiếm hay dùng cùng bèo, thử ở 12–13 khi có lý do tìm loài. Không thay đổi lịch Đông để thêm nước tan trước khi thử bèo. |
 | Nội dung sau quầy | Mái chờ, biển tên, nhật ký một dòng mỗi mùa và thử thách tự chọn ở 15. Thử lần lượt thu 3 rau trong mùa, giữ nước không hụt và câu cá ruộng, bắt hai loài ở hai buổi. Ghim thử thách không được ghi đè ghim cá. Không tăng sức mạnh hay khóa tiến triển bằng việc này. |

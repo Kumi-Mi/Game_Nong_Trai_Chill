@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://chuynk48w0b2h"]
 
+[ext_resource type="PackedScene" path="res://fence.tscn" id="1_fence"]
 [ext_resource type="Texture2D" uid="uid://di1kkif637ear" path="res://art/hoe.png" id="1_8qfqb"]
 [ext_resource type="Texture2D" uid="uid://drtpwa5q55wxe" path="res://art/water.png" id="2_i0ydy"]
 [ext_resource type="Texture2D" uid="uid://bufv10xmn8whd" path="res://art/details.png" id="3_1wn5y"]
@@ -48,7 +49,7 @@ anti_aliasing = false
 [node name="ToolStrip" type="Control" unique_id=828047633]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 207.0
+offset_right = 242.0
 offset_bottom = 30.0
 mouse_filter = 2
 
@@ -300,4 +301,35 @@ offset_bottom = 23.0
 theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
 theme_override_font_sizes/font_size = 9
 text = "5"
+vertical_alignment = 1
+
+[node name="Slot6" type="Button" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_right = 242.0
+offset_bottom = 30.0
+tooltip_text = "Hàng rào"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_bfihh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bfihh")
+toggle_mode = true
+
+[node name="Icon" parent="Slot6" instance=ExtResource("1_fence")]
+position = Vector2(10, 6)
+
+[node name="Key" type="Label" parent="Slot6"]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 12.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.3882353, 0.23921569, 0.16862746, 1)
+theme_override_font_sizes/font_size = 9
+text = "6"
 vertical_alignment = 1

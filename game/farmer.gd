@@ -42,6 +42,7 @@ func _equip() -> void:
 	$Grip/Swing/Rod.visible = _held_tool == 2 and not picking
 	$Grip/Swing/Rake.visible = _held_tool == 3 and not picking
 	$Grip/Swing/Axe.visible = _held_tool == 4 and not picking
+	$Grip/Swing/Fence.visible = _held_tool == 5
 	var left := _direction.x < 0
 	$Grip.position = Vector2(2 if left else 13, 4 if _direction.y < 0 else 7)
 	$Grip.scale.x = -1 if left else 1

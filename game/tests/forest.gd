@@ -65,9 +65,81 @@ func _run() -> void:
 		_routes()
 		_saves()
 		_fall()
+		_buy_seeds()
+		_fences()
 	scene.free()
 	print("FOREST failed=",failed)
 	quit(1 if failed else 0)
+
+func _fences() -> void:
+	tmp = DirAccess.create_temp("chill-fences")
+	open()
+	var site := Vector2i(14, 9)
+	aim(site)
+	key(KEY_6)
+	check(scene.tool == 5 and scene.has_node("Screen/Overlay/HUD/Hints/Bar/Slot6"), "Chọn hàng rào")
+	if scene.tool != 5:
+		return
+	var s = scene.session
+	check(not s.toggle_fence(site, scene.cell), "Thiếu gỗ")
+	s.items[&"wood"] = 4
+	var previous: Dictionary = scene._snapshot(now)
+	previous.version = 17
+	previous.erase("fences")
+	check(Data.valid(previous, Data.P1A, scene.board.land), "Đọc vườn v17 chưa có rào")
+	for dir in Garden.STEPS:
+		scene.board.fences[site + dir] = true
+	check(not s.toggle_fence(site, site + Vector2i(-1,1)), "Không dựng đoạn rào bị vây kín")
+	scene.board.fences.clear()
+	Data.apply(previous, s)
+	s.items[&"forest_seed"] = 1
+	check(not s.toggle_fence(Vector2i(15,10), scene.cell), "Chừa ô chéo cạnh luống")
+	key(KEY_SPACE)
+	scene._physics_process(0.08)
+	check(s.items[&"wood"] == 4, "Chỉ tính gỗ lúc chạm")
+	finish()
+	check(s.items.get(&"wood") == 2 and not scene.board.can_walk(site), "Dựng rào chặn bước")
+	check(not s.reshape(site + Vector2i(-1,-1), false, now), "Không cào sát rào")
+	check(not s.plant_tree(site + Vector2i(-1,1), scene.cell), "Không trồng sát rào")
+	check(s.toggle_fence(site + Vector2i.LEFT, scene.cell), "Nối rào")
+	check(not s.items.has(&"wood") and scene._save(), "Trừ hết gỗ")
+	open()
+	check(scene.board.fences.size() == 2 and not scene.board.can_walk(site), "Khôi phục hai đoạn rào")
+	scene.session.items[&"wood"] = Data.SAFE_INT - 1
+	check(not scene.session.toggle_fence(site, scene.cell), "Không tháo nếu hoàn gỗ vượt giới hạn lưu")
+	scene.session.items.erase(&"wood")
+	var data: Dictionary = scene._snapshot()
+	data.fences.append(data.fences[0])
+	check(not Data.valid(data, Data.P1A, scene.board.land), "Chặn rào trùng")
+	aim(site)
+	key(KEY_6)
+	var blocker := tmp.get_current_dir().path_join("farm.json.tmp")
+	check(DirAccess.make_dir_absolute(blocker) == OK, "Chặn ghi lúc tháo rào")
+	key(KEY_SPACE)
+	finish()
+	check(scene.save_message != "" and scene.board.fences.has(site) and not scene.session.items.has(&"wood"), "Lỗi lưu hoàn tác cả gỗ và rào")
+	check(DirAccess.remove_absolute(blocker) == OK, "Mở lại ghi rào")
+	key(KEY_ENTER)
+	open()
+	check(scene.board.can_walk(site) and scene.session.items.get(&"wood") == 2, "Tháo hoàn gỗ đúng một lần")
+
+func _buy_seeds() -> void:
+	tmp = DirAccess.create_temp("chill-seeds")
+	open()
+	var s = scene.session
+	var count: int = scene.board.trees.size()
+	s.items[&"forest_seed"] = Data.SAFE_INT
+	check(not s.buy(&"forest_seed", 1), "Chặn mua vượt giới hạn lưu")
+	s.items.erase(&"forest_seed")
+	check(not s.buy(&"forest_seed", 9) and s.coins == 40, "Không đủ xu mua hạt")
+	check(s.buy(&"forest_seed", 2), "Mua hạt rừng tại sạp")
+	if not s.items.has(&"forest_seed"):
+		return
+	check(s.coins == 30 and s.items[&"forest_seed"] == 2, "5 xu mỗi hạt")
+	check(s.plant_tree(NEW, NEW + Vector2i.DOWN), "Trồng thêm khi chưa chặt cây nào")
+	check(scene.board.trees.size() == count + 1 and scene._save(), "Mở rộng rừng")
+	open()
+	check(scene.board.trees.size() == count + 1 and scene.session.items.get(&"forest_seed") == 1, "Lưu cây và hạt còn lại")
 
 func _fall() -> void:
 	tmp = DirAccess.create_temp("chill-fall")

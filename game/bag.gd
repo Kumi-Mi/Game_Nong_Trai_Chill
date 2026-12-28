@@ -70,6 +70,9 @@ func refresh(s: FarmSession) -> void:
 			about = "Cà chua bán cùng giá quanh năm. Gieo vào mùa Hạ được thêm 1 quả."
 		elif key in Garden.STAGES:
 			about = "Vụ chính mùa %s. Giá rau có thể đổi khi sang ngày mới." % FarmSession.Catalog.SEASON[key]
+	elif key == &"forest_seed":
+		about = "Chọn tay không rồi bấm vào ô cỏ trống bên cạnh để trồng cây rừng."
+		trade = "Mua tại sạp   ·   %d xu" % FarmSession.BUY[key]
 	elif FarmSession.BUY.has(key):
 		trade = "Mua tại sạp   ·   %d xu" % FarmSession.BUY[key]
 		var crop: StringName = FarmSession.SEEDS[key]
@@ -80,9 +83,7 @@ func refresh(s: FarmSession) -> void:
 			about += " Ngô chịu hạn."
 		elif crop == &"cabbage":
 			about += " Bắp cải chịu rét."
-	elif key == &"forest_seed":
-		about = "Chọn tay không rồi bấm vào ô cỏ trống bên cạnh để trồng cây rừng."
 	elif key == &"wood":
-		about = "Nhận khi hạ cây rừng trưởng thành. Hiện có thể cất gỗ trong túi."
+		about = "Chọn hàng rào để dựng hoặc tháo. Mỗi đoạn dùng 2 gỗ, tháo hoàn đủ."
 	detail.get_node("About").text = about
 	detail.get_node("Trade").text = trade

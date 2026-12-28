@@ -14,7 +14,7 @@ func _run() -> void:
 	check(scene.board.trees.size() > 30 and not scene.get_node("Ground/Forest/Oak_25_4").has_node("Band"), "Bỏ đai, có rừng ven biên")
 	check(scene.has_node("Ground/Terrace") and scene.has_node("Farmer/Camera") and scene.has_node("Screen/Overlay"), "Bờ đất, camera và HUD")
 	check(scene.board.land.is_low(Vector2i(0,12)) and scene.board.land.restriction(Vector2i(0,8)) == "", "Đất mới ở biên")
-	check(scene._snapshot().version == 17, "Save mở rừng")
+	check(scene._snapshot().version == Data.P1A_VERSION, "Save phiên bản hiện tại")
 	if not failed:
 		_stairs()
 		_camera()
