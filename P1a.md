@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành phần thử P1a-10.** Cà chua đếm 120 giây thực, bốn cây mùa hiển thị số bước còn lại. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
+**Đã hoàn thành phần thử P1a-11.** Sổ cá ghi bốn loài và mở ghim sau khi tự bắt hai loài. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -94,7 +94,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 09 | Danh mục 4 cây mùa, chợ và giá rau ±15% | Xuân cà rốt, Hạ ngô, Thu bí đỏ, Đông bắp cải. Cây gieo sát cuối mùa vẫn lớn. Giá xem trước bằng giá bán thực, giữ trong ngày. Thử túi và bảng hạt đủ hàng, ví 0 phục hồi được. |
 | [x] 10 | Đồng hồ trên cây và thử một giống ngắn ngày | Cà chua và cây mùa cùng vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. |
 | [ ] Sau thử nghiệm 10 | Lúa, dưa hấu và nho theo đợt | Đo lãi mỗi ô và công chăm. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
-| [ ] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
+| [x] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
 | [ ] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử tiếp tục sau cả Xả lẫn Giữ, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
 
 ### Kiểm tra P1a-01 đến P1a-03
@@ -108,7 +108,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | --- | --- | --- |
 | 06 · đã chốt | Lấp luống, bờ câu và bãi trống | Xác nhận mặc định Hủy, chặn lấp khi ngập. Không chốt cống khi chưa có luống thấp. Luống mới theo cống đã chốt. |
 | 08–09 | Ưu đãi phù sa, mở bình, chốt mùa và làm tròn giá | Thử mùa tính lúc gieo, bình 3 ô và giá theo [bảng kinh tế thử](TIEN-TRINH-VA-KINH-TE.md). |
-| 11 | Loài cá nào thuận giờ nào | Thử theo mùa, giờ, thời tiết và vùng nước. Luật cây ngắn ngày đã chốt ở mục 14. |
+| 11 · đã chốt | Sổ cá và điểm câu | Hồ và cầu đủ bốn loài, ruộng không có lóc. Ghim một loài đã gặp sau khi tự câu hai loài. Xem mục 15. |
 
 ## 7. P1a-04 · Thời tiết và chăm cây
 
@@ -196,4 +196,18 @@ Dì Mận bán đủ bốn loại hạt quanh năm. Chọn hạt trên luống �
 - Save v12 đọc v5–v11. Chỉ cà chua đang lớn có thời hạn UTC và cờ ghi nhớ chăm qua đêm. Dùng chung một nhịp cập nhật nhãn. Khi có quả chín, khóa sản lượng rồi ghi một lần cho nhóm tới hạn. Giữ nguyên hồ sơ P0. Sao lưu trước nếu cần quay về bản cũ.
 - [Test đồng hồ](game/tests/crop_clock.gd) kiểm tra hai loại cây, giới hạn 8 giờ, menu, ngủ, phù sa, chọn nước, ngưỡng 22 giờ, động tác, ghi lỗi và tải lại. Thử giao diện với hai hàng liền nhau ở 720p và 1080p.
 
-Mốc kế tiếp trong danh sách đánh số là P1a-11, sổ cá, cá chép và cá lóc. Các cây mở rộng còn ở hàng chờ riêng.
+## 15. P1a-11 · Sổ cá
+
+| Loài | Mùa | Giờ thuận lợi | Điều kiện cộng điểm |
+| --- | --- | --- | --- |
+| Rô | Xuân | 16:00–20:00 | Ruộng ngập |
+| Diếc | Đông | 10:00–16:00 | Rét |
+| Chép | Thu | 16:00–20:00 | Mưa lớn |
+| Lóc | Hạ | 06:00–10:00 | Đứng trên cầu tre khi hạn |
+
+- Hồ và cầu có cả bốn loài quanh năm. Ruộng chỉ có rô, diếc và chép. Lấy nơi đứng và giờ lúc ném cần. Khoảng giờ tính từ phút đầu đến trước phút cuối. Mỗi loài hợp lệ có 1 điểm, cộng riêng 2 điểm cho mỗi cột khớp. Xác suất bằng điểm loài chia tổng điểm ở đó. Lúc 16:00 mùa Xuân khi Giữ nước, rô có 7/13, diếc 1/13 và chép 5/13.
+- Giật thành công và nhận được cá mới ghi lần đầu, kể cả lượt có trợ giúp. Ghi ngày, giờ thả, khu vực và thời tiết. Bán hết cá vẫn giữ dấu. Dì Mận mua 8 xu/con. Giữ mức thưởng chung 5 xu cho mỗi con trong hai con đầu ở ruộng.
+- F hoặc Túi → Cá → Sổ cá. Loài chưa bắt hiện bóng và một gợi ý. Tự câu hai loài khác nhau để xem giờ thuận lợi tiếp theo và ghim một loài đã gặp. Ghim không đổi xác suất. Khi đang thả câu, mở sổ tạm dừng lượt và chỉ xem được thông tin.
+- Save v13 đọc v5–v12, giữ cá trong túi và khởi tạo sổ trống nếu chưa có lịch sử. Kiểm tra [luật, điều khiển, ghi lỗi và mở lại](game/tests/fish_book.gd).
+
+Tiếp theo là P1a-12, nghiệm thu tháng đầu và bản Windows. Chưa thêm trê, mè hoặc cây mở rộng.

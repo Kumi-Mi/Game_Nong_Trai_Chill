@@ -18,10 +18,13 @@ const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plan
 const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
 const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS
 const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS
-const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 4, 5, 8, 9, 11]
+const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 12, 13, 4, 5, 8, 9, 11]
+const FishBook := FarmSession.FishBook
 const NAMES := FarmSession.Catalog.NAMES
 
 var _rng := RandomNumberGenerator.new()
+var book_row := 0
+var _book_from_bag := false
 var utc_now: Callable = Time.get_unix_time_from_system
 var session := FarmSession.new(int(utc_now.call()), _rng.randi_range, true)
 var board: Garden:
@@ -448,6 +451,9 @@ func _input(event: InputEvent) -> void:
 				_held.erase(DIRECTIONS[action])
 		return
 	get_viewport().set_input_as_handled()
+	if event.keycode == KEY_F:
+		toggle_book()
+		return
 	if panel == "Túi đồ":
 		if event.keycode in [KEY_Q, KEY_R]:
 			$Overlay/Dialogs/Bag.change_group(-1 if event.keycode == KEY_Q else 1)
@@ -522,6 +528,33 @@ func _pointer(event: InputEventMouseButton) -> void:
 	var interact: bool = right or $Interior.visible or (tool < 0 and not cover)
 	command(&"interact" if interact else &"use_tool")
 
+func toggle_book() -> void:
+	if not session.continuous or session.finished or save_message != "" or _suspended or not _focused or _working() or $StartMenu.visible:
+		return
+	if panel == "Sổ cá":
+		panel = "Túi đồ" if _book_from_bag else ""
+	elif panel in ["", "Túi đồ"]:
+		_held.clear()
+		_book_from_bag = panel == "Túi đồ"
+		book_row = maxi(0, FishBook.SPECIES.find(session.fish_book.pinned))
+		panel = "Sổ cá"
+	else:
+		return
+	_refresh()
+
+func _book_input(event: InputEvent) -> void:
+	if event.is_action_pressed("back") or event.is_action_pressed("bag") or event.is_action_pressed("interact"):
+		toggle_book()
+		return
+	if event.is_action_pressed("confirm") and session.line == null:
+		var before := _snapshot()
+		if session.fish_book.toggle(FishBook.SPECIES[book_row]):
+			_save(before)
+	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
+		var step := -1 if event.is_action_pressed("walk_up") else 1
+		book_row = posmod(book_row + step, FishBook.SPECIES.size())
+	_refresh()
+
 func _dispatch(event: InputEvent) -> void:
 	if save_message == "" and $Ground.next_ripe:
 		_tick_crops()
@@ -538,6 +571,8 @@ func _dispatch(event: InputEvent) -> void:
 		elif in_trial and panel == "Tạm dừng" and event.is_action_pressed("interact"):
 			_request_leave(true)
 			_refresh()
+		elif panel == "Sổ cá":
+			_book_input(event)
 		elif panel == "Giường":
 			_home_input(event)
 			_refresh()
@@ -710,6 +745,9 @@ func _resolve_cast() -> void:
 					NAMES[result], FarmSession.FIELD_BONUS, session.coins]
 			else:
 				notice = "Đã câu được   ·   %s  ×  1" % NAMES[result]
+			if session.continuous and not before.fish_first.has(result):
+				var bonus := "  +%d xu" % FarmSession.FIELD_BONUS if session.bonus_fish > before.bonus_fish else ""
+				notice = "Loài mới   ·   %s%s   ·   F  Sổ cá" % [NAMES[result],bonus]
 	if not session.playable:
 		# Bản lưu không có trạng thái 22 giờ dở dang. Ghi cá và đổi ngày cùng lúc.
 		_end_day(before, notice)

@@ -52,8 +52,11 @@ func retrieve(result: StringName) -> void:
 	$Shadow.hide()
 	$Float/Water.hide()
 	$Float.modulate.a = 1.0
-	$Catch.visible = result in [&"perch", &"crucian"]
-	$Catch.region_rect.position.x = 216 if result == &"perch" else 232
+	var index := preload("res://fish_book.gd").SPECIES.find(result)
+	$Catch.visible = index >= 0
+	if index >= 0:
+		$Catch.texture = preload("res://art/details.png") if index < 2 else preload("res://art/river_fish.svg")
+		$Catch.region_rect.position.x = 216 + 16 * index if index < 2 else 16 * (index - 2)
 	$Catch.position = _start
 
 func pull(tip: Vector2, progress: float) -> void:

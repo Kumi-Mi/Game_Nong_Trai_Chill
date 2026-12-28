@@ -162,10 +162,12 @@ func _save() -> void:
 	var d: Dictionary = scene._snapshot(now)
 	var prior: Dictionary = Data.capture(Data.Session.new(now,func(_a: int,_b: int) -> int: return 17,true),Vector2i(8,8),Vector2i.UP,now,1)
 	prior.version = 11
+	prior.erase("fish_first")
+	prior.erase("pinned_fish")
 	check(Data.valid(prior,Data.P1A,land),"Đọc save v11")
 	prior.items[SEED] = 1
 	check(not Data.valid(prior,Data.P1A,land),"Không nhận hạt mới trong v11")
-	check(d.version == 12 and Data.valid(d,Data.P1A,land), "Save v12")
+	check(d.version == Data.P1A_VERSION and Data.valid(d,Data.P1A,land), "Save hiện tại")
 	for row: Dictionary in d.plots:
 		if row.crop == "tomato":
 			row.ripe_at = now + 121

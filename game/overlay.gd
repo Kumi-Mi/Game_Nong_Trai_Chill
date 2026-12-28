@@ -9,6 +9,7 @@ const GOLD := Color("ffcf65")
 const RUST := Color("984428")
 const LEAF := Color("356643")
 const Calendar := FarmSession.Calendar
+const FishBook := FarmSession.FishBook
 const MOISTURE := {
 	&"dry": "Đất khô", &"moist": "Đủ ẩm", &"pending": "Chờ chọn nước", &"flooded": "Ngập nước",
 	&"cold": "Đất lạnh", &"covered": "Đã phủ rơm", &"hardy": "Tự chịu rét"
@@ -31,6 +32,10 @@ func bind(controller: Node) -> void:
 		for slot: Button in strip.get_children():
 			slot.pressed.connect(farm.select_tool.bind(slot.get_index()))
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
+	$Dialogs/Bag/Book.pressed.connect(farm.toggle_book)
+	$Dialogs/FishBook/Pin.pressed.connect(farm.command.bind(&"confirm"))
+	for i in FishBook.SPECIES.size():
+		$Dialogs/FishBook.get_node("Row%d" % i).pressed.connect(_choose_row.bind($Dialogs/FishBook,i))
 	for i: int in farm.GOODS.size():
 		$Dialogs/Shop.get_node("Row%d/Pick" % i).pressed.connect(_choose_row.bind($Dialogs/Shop, i))
 	$HUD/Hints/Bag.pressed.connect(farm.command.bind(&"bag"))
@@ -41,7 +46,9 @@ func bind(controller: Node) -> void:
 	$Dialogs/Shop/Order/Action/Pick.pressed.connect(farm.command.bind(&"confirm"))
 
 func _choose_row(page: Panel, index: int) -> void:
-	if page == $Dialogs/Shop:
+	if page == $Dialogs/FishBook:
+		farm.book_row = index
+	elif page == $Dialogs/Shop:
 		farm.market_row = index
 		farm.quantity = 1
 	elif page == $Dialogs/Seeds:
@@ -55,6 +62,7 @@ func refresh() -> void:
 	var s: FarmSession = farm.session
 	$HUD.visible = not s.finished or farm.save_message != ""
 	if $HUD.visible:
+		_fish_pin(s)
 		var clock := $HUD/Clock
 		var rain := s.raining
 		clock.get_node("Sun").visible = not rain and s.weather != Calendar.COLD
@@ -328,11 +336,55 @@ func _dialog() -> Panel:
 			return $Dialogs/Upgrade
 		_market($Dialogs/Shop)
 		return $Dialogs/Shop
+	if farm.panel == "Sổ cá":
+		_fish_book($Dialogs/FishBook, farm.session)
+		return $Dialogs/FishBook
 	if farm.panel == "Túi đồ":
 		$Dialogs/Bag.refresh(farm.session)
 		return $Dialogs/Bag
 	_message($Dialogs/Message, farm.cell + farm.facing)
 	return $Dialogs/Message
+
+func _fish_pin(s: FarmSession) -> void:
+	var fish := s.fish_book.pinned
+	$HUD/FishPin.visible = s.continuous and fish != &"" and farm.panel == ""
+	if not $HUD/FishPin.visible:
+		return
+	for i in FishBook.SPECIES.size():
+		$HUD/FishPin.get_node("Fish%d" % i).visible = FishBook.SPECIES[i] == fish
+	var hours := s.fish_book.window(fish,s.minute_of_day,true)
+	$HUD/FishPin/Hours.text = "%s   ·   %s" % [farm.NAMES[fish],hours]
+
+func _fish_book(page: Panel, s: FarmSession) -> void:
+	var book := s.fish_book
+	var index: int = farm.book_row
+	var fish: StringName = FishBook.SPECIES[index]
+	page.get_node("Header/Progress").text = "Đã câu    %d / %d loài" % [book.first.size(),FishBook.SPECIES.size()]
+	for i in FishBook.SPECIES.size():
+		var species: StringName = FishBook.SPECIES[i]
+		var row: Button = page.get_node("Row%d" % i)
+		row.set_pressed_no_signal(i == index)
+		row.get_node("Fish").modulate = Color.WHITE if book.first.has(species) else Color("455950")
+		row.get_node("Name").text = farm.NAMES[species] if book.first.has(species) else "???"
+	var detail := page.get_node("Detail")
+	var known := book.first.has(fish)
+	detail.get_node("Title").text = farm.NAMES[fish] if known else "Dấu cá"
+	detail.get_node("Hint").text = "Mùa %s   ·   %s   ·   %s" % [FishBook.SEASONS[index],FishBook.hours(index),FishBook.WATER[index]] if known else "Gợi ý    ·    " + FishBook.WATER[index]
+	detail.get_node("Hour").text = book.window(fish,s.minute_of_day) if known and book.first.size() >= FishBook.UNLOCK else ""
+	var entry: Dictionary = book.first.get(fish,{})
+	detail.get_node("When").text = "Ngày %d   ·   Tháng %d   ·   %s" % [Calendar.day_of_month(entry.day),Calendar.month(entry.day),FishBook.clock(entry.minute)] if known else "Chưa ghi nhận"
+	detail.get_node("Where").text = "%s   ·   %s" % [FishBook.ZONES[entry.zone],entry.weather] if known else "Thử câu theo gợi ý ở trên."
+	var pin: Button = page.get_node("Pin")
+	pin.disabled = true
+	if book.first.size() < FishBook.UNLOCK:
+		pin.text = "Câu 2 loài để mở ghim"
+	elif not known:
+		pin.text = "Chưa câu được"
+	elif s.line != null:
+		pin.text = "Đang thả câu"
+	else:
+		pin.disabled = false
+		pin.text = "Bỏ ghim   Enter" if book.pinned == fish else "Ghim   Enter"
 
 func _select(page: Panel, selected: int) -> void:
 	page.get_node("Row0/Selected").visible = selected == 0

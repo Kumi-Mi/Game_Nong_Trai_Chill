@@ -3,7 +3,7 @@ extends Panel
 const FarmSession := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
 # Chỉ số ô trong BAG_ITEMS, tương ứng Row và Art trong hud.tscn.
-const GROUPS := [[0,1,8,9,12], [4,5,10,11,13,7], [2,3], [6]]
+const GROUPS := [[0,1,8,9,12], [4,5,10,11,13,7], [2,3,14,15], [6]]
 const P0_GROUPS := [[0,1], [4,5], [2,3]]
 var _group := 1
 var _cursor := [0,0,0,0]
@@ -39,6 +39,7 @@ func refresh(s: FarmSession) -> void:
 	_session = s
 	var groups := _groups()
 	_group = mini(_group, groups.size()-1)
+	$Book.visible = s.continuous and _group == 2
 	var rows: Array = groups[_group]
 	_cursor[_group] = mini(_cursor[_group], rows.size()-1)
 	var item: int = rows[_cursor[_group]]

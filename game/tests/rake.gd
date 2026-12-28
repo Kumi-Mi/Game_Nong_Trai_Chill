@@ -198,6 +198,8 @@ func _save_validation() -> void:
 	var land: RefCounted = s.garden.land
 	var legacy := full.duplicate(true)
 	legacy.version = 7
+	legacy.erase("fish_first")
+	legacy.erase("pinned_fish")
 	for row: Dictionary in legacy.plots:
 		row.erase("sown_season")
 	legacy.erase("trees")
@@ -207,6 +209,8 @@ func _save_validation() -> void:
 	check(not Data.valid(legacy,Data.P1A,land), "v7 không cho luống động")
 	var old := Data.capture(scene.FarmSession.new(now, s.random_int, true), Vector2i(8,8), Vector2i.UP, now, 1)
 	old.version = 7
+	old.erase("fish_first")
+	old.erase("pinned_fish")
 	for row: Dictionary in old.plots:
 		row.erase("sown_season")
 	old.erase("trees")

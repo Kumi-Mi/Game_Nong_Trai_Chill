@@ -221,6 +221,8 @@ func _saves() -> void:
 		row.care_day = 0
 		row.missed_days = 0
 	d.version = 9
+	d.erase("fish_first")
+	d.erase("pinned_fish")
 	for field in ["silt","wide_can","harvested"]:
 		d.erase(field)
 	check(Data.valid(d,Data.P1A,land), "Đọc v9")

@@ -205,6 +205,8 @@ func _saves() -> void:
 		d.erase(field)
 	d.items.erase("wood")
 	d.version = 8
+	d.erase("fish_first")
+	d.erase("pinned_fish")
 	for row: Dictionary in d.plots:
 		row.erase("sown_season")
 	check(Data.valid(d,Data.P1A,land), "Đọc v8")

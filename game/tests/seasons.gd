@@ -147,6 +147,8 @@ func _save() -> void:
 	s.day = 21
 	var d: Dictionary = scene._snapshot(1000)
 	d.version = 10
+	d.erase("fish_first")
+	d.erase("pinned_fish")
 	for row: Dictionary in d.plots:
 		row.erase("sown_season")
 	check(Data.valid(d,Data.P1A,land), "Đọc v10")

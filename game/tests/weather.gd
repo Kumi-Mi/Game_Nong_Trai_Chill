@@ -87,6 +87,8 @@ func _save() -> void:
 	check(not Data.valid(d, Data.P1A), "Chặn cống khi trời êm")
 	d = _record(_day("Rét"))
 	d.version = 5
+	d.erase("fish_first")
+	d.erase("pinned_fish")
 	d.erase("trees")
 	for field in ["silt","wide_can","harvested"]:
 		d.erase(field)

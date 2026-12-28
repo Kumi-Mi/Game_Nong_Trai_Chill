@@ -4,7 +4,7 @@
 
 **Kế hoạch sau P0** nằm ở [mục 6 của GDD](GDD.md#6-hướng-phát-triển-sau-p0). Khi lập việc cho P1a, P1b và P2, dùng lịch 28 ngày mỗi tháng, quy trình rìu → cào → cuốc, đồng hồ trên cây, danh mục cây và cá mở rộng, vườn quả, chuồng và ao trong mục này. Bản lưu trữ dưới đây dùng từ “năm” cho chu kỳ 28 ngày và giữ các phép tính cũ để đối chiếu.
 
-**Đã thử [P1a-10](P1a.md) với cà chua 120 giây và bốn cây mùa.** Tiếp theo trong danh sách là P1a-11, sổ cá, cá chép và cá lóc. Rà [sổ đề xuất](SO-DE-XUAT.md) ở đầu và cuối mỗi mốc. Khi kết thúc giai đoạn, tổng hợp những ý còn chờ người chơi duyệt.
+**Đã thử [P1a-11](P1a.md) với sổ cá và ghim giờ câu.** Tiếp theo là P1a-12, nghiệm thu tháng đầu và bản Windows. Rà [sổ đề xuất](SO-DE-XUAT.md) ở đầu và cuối mỗi mốc. Khi kết thúc giai đoạn, tổng hợp những ý còn chờ người chơi duyệt.
 
 ## Lưu trữ · Thiết kế 0.3
 
@@ -121,7 +121,7 @@ Mỗi ô có 2 sản phẩm gốc, cộng 1 nếu gieo đúng mùa, cộng tối
 
 **Câu cá.** Chọn điểm, thả phao, chờ vòng nước lan rồi bấm khi phao chìm. Có chế độ giữ nút, tín hiệu hình đủ rõ khi tắt tiếng. Cầu tre luôn có cá. Mồi cơ bản miễn phí. Trượt không mất suất thưởng, hiệu lực bèo hoặc mồi hiếm. P0 có cá rô và cá diếc. P1 thêm cá chép và cá lóc.
 
-Mỗi loài có trọng số nền 1, cộng 2 đúng mùa, 2 đúng giờ, 2 đúng điều kiện nước hoặc thời tiết trong bảng mùa. Mồi hiếm cộng 2 cho loài nhắm tới. Chọn theo tỉ lệ trong nhóm hợp lệ tại điểm câu. Cả bốn loài có thể xuất hiện ở cầu quanh năm. Bèo bảo đảm một lượt chỉ ở cầu và không tiêu mồi hiếm. Không có nhiệm vụ bắt buộc chờ đúng giờ thật. Sổ cá cho xem bóng loài chưa gặp và một manh mối. Khi bắt được một loài lần đầu, sổ ghi vị trí và điều kiện thuận lợi.
+Mỗi loài có trọng số nền 1, cộng 2 đúng mùa, 2 đúng giờ, 2 đúng điều kiện nước hoặc thời tiết trong bảng mùa. Mồi hiếm cộng 2 cho loài nhắm tới. Chọn theo tỉ lệ trong nhóm hợp lệ tại điểm câu. Cả bốn loài có thể xuất hiện ở hồ và cầu quanh năm. Ruộng ngập có rô, diếc và chép. Bèo bảo đảm một lượt chỉ ở cầu và không tiêu mồi hiếm. Không có nhiệm vụ bắt buộc chờ đúng giờ thật. Sổ cá cho xem bóng loài chưa gặp và một manh mối. Khi bắt được một loài lần đầu, sổ ghi vị trí và điều kiện thuận lợi.
 
 **Giá thử 0.3.** Dì Mận mua cá thường 8 xu/con ở mọi thời điểm. Mức 2 xu cũ chỉ mang lại 6 xu mỗi phút ở tốc độ một con trong 20 giây, thấp hơn nhiều so với việc trồng cây rồi ngủ sớm. Không còn lý do tích 24 cá rồi ngủ 5 lần để bán giá cao. Thưởng 5 xu khi câu ruộng được trả tại lúc bắt, không lưu vào giá của con cá. Cá có thể bán, góp cho bến hoặc sau này thả vào ao nuôi. Giới hạn của cách định giá này là hai con cá khác nhau có cùng giá bán. Kiểm tra xem sổ cá và nhu cầu cụ thể của bến đã đủ khiến người chơi muốn nhắm loài trước khi thêm giá cá theo ngày.
 

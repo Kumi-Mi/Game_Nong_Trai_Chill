@@ -196,7 +196,7 @@ Thêm **táo, cam, dừa, chuối và xoài**. Cây non → trưởng thành →
 
 | Mốc | Nội dung triển khai cùng hệ thống cũ | Cách kiểm tra |
 |---|---|---|
-| P1a · Câu và sổ cá | Hợp nhất hai yêu cầu đa dạng cá câu. Giữ rô, diếc, thêm chép, lóc rồi mở rộng loài câu theo mùa, giờ và vùng nước. Đề xuất thử cá trê và cá mè ở đợt tiếp theo. | Sổ cá chỉ mở dấu tự câu khi giật thành công. Cá từ ao không thay thế thành tích câu. Luôn có cá thường để bán khi hết xu. |
+| P1a · Câu và sổ cá | Hồ và cầu có rô, diếc, chép, lóc. Ruộng ngập có ba loài đầu. Tự câu hai loài để ghim giờ thuận lợi của một loài đã gặp. Ghim theo từng vườn. Đề xuất thử cá trê và cá mè ở đợt tiếp theo. | Sổ cá chỉ mở dấu tự câu khi giật thành công. Cá từ ao không thay thế thành tích câu. Luôn có cá thường để bán khi hết xu. |
 | P1b · Chợ và bếp | Phân biệt loài, kích thước, độ hiếm và nguồn gốc để dùng cho giá bán, món ăn và hiệu ứng câu cá. | Cá lớn chưa chắc hiếm. Không cộng thưởng ruộng khi bán, chế biến hoặc thu cá ao. |
 | P2 · Khu chăn nuôi | Gà cho trứng, bò cho sữa, heo cho thịt heo. Giữ vịt trong lộ trình. Sản phẩm dùng để bán hoặc nấu. Mở rộng từ một gà sau khi thử cho ăn, lớn khi tắt game và nâng chuồng. | Phân biệt thu trứng, vắt sữa theo lứa với thu thịt. Trước khi làm cần chốt cách nhận thịt và xác nhận nếu thao tác làm mất vật nuôi. |
 | P2 · Khu nuôi cá | Thả cá phù hợp vào ao để nuôi lớn. Cá nuôi cho thịt chất lượng cao hơn cá câu trực tiếp. Thêm trứng cá và cơ hội nuôi được cá hiếm có giá cao hơn cá thường. Cho phép giữ cá hiếm sống để làm cảnh. | Tách cá sống, thịt và trứng. Không thể vừa bán, vừa lấy thịt, vừa giữ cùng một con làm cảnh. Thử chuyển giữa ao và khu trưng bày khi đầy chỗ, hủy hoặc lưu lỗi. |

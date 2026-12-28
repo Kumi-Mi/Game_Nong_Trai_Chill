@@ -3,6 +3,8 @@ extends RefCounted
 const WINDOW := 1.5
 
 var water := Vector2.ZERO
+var zone: String
+var minute: int
 var field: bool
 var guided: bool
 var wait_seconds: int
@@ -12,7 +14,9 @@ var biting: bool:
 	get:
 		return roundi(elapsed * 1000000.0) >= wait_seconds * 1000000 and result == &""
 
-func _init(at_field: bool, tutorial: bool, delay: int) -> void:
+func _init(at_field: bool, tutorial: bool, delay: int, start_minute := 360, pier := true) -> void:
+	minute = start_minute
+	zone = "field" if at_field else ("pier" if pier else "lake")
 	field = at_field
 	guided = tutorial
 	wait_seconds = delay

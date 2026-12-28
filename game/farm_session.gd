@@ -1,6 +1,7 @@
 extends RefCounted
 ## Dữ liệu của một lượt chơi. Bên gọi cấp mốc UTC và nguồn số ngẫu nhiên.
 const Garden := preload("res://garden.gd")
+const FishBook := preload("res://fish_book.gd")
 const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const FOREST_ITEMS := [&"wood", &"forest_seed"]
@@ -63,6 +64,7 @@ var bonus_fish := 0
 var silt := false
 var harvested: Array[String] = []
 var wide_can := false
+var fish_book := FishBook.new()
 var pier_taught := false
 var line: FishingCast
 var offline_seconds_used := 0
@@ -299,7 +301,7 @@ func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
 	if not can_fish(cell, facing):
 		return false
 	var field := cell == Garden.BANK
-	line = FishingCast.new(field, not field and not pier_taught, random_int.call(2, 5))
+	line = FishingCast.new(field, not field and not pier_taught, random_int.call(2, 5), minute_of_day)
 	if field:
 		line.water = Vector2(nearest_field() * 16) + Vector2(8,8) if continuous else Vector2(282,222)
 	else:
@@ -323,7 +325,8 @@ func cast_at(cell: Vector2i, point: Vector2) -> bool:
 		if not Garden.open_water(landing):
 			return false
 		point = landing
-		line = FishingCast.new(false, Garden.PIER.has_point(cell) and not pier_taught, random_int.call(2,5))
+		var pier := Garden.PIER.has_point(cell)
+		line = FishingCast.new(false, pier and not pier_taught, random_int.call(2,5), minute_of_day, pier)
 	else:
 		return false
 	line.water = point
@@ -336,7 +339,11 @@ func finish_cast() -> StringName:
 	line = null
 	if completed.result != &"caught":
 		return completed.result
-	var fish := &"perch" if random_int.call(0, 1) == 0 else &"crucian"
+	var fish: StringName
+	if continuous:
+		fish = fish_book.draw(day,completed.minute,weather,completed.zone,random_int)
+	else:
+		fish = &"perch" if random_int.call(0, 1) == 0 else &"crucian"
 	var stock: int = items.get(fish, 0)
 	if stock >= MAX_INT:
 		return &"full"
@@ -345,6 +352,8 @@ func finish_cast() -> StringName:
 	if rewarded and coins > MAX_INT - FIELD_BONUS:
 		return &"wallet_full"
 	items[fish] = stock + 1
+	if continuous:
+		fish_book.record(fish,day,completed.minute,weather,completed.zone)
 	if rewarded:
 		bonus_fish += 1
 		coins += FIELD_BONUS

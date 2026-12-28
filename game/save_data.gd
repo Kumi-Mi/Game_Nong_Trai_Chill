@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 12
+const P1A_VERSION := 13
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := 9007199254740991
 
@@ -42,6 +42,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 	if s.continuous:
 		snapshot.layout_id = Garden.Land.ID
 		snapshot.silt = s.silt
+		snapshot.fish_first = s.fish_book.first.duplicate(true)
+		snapshot.pinned_fish = String(s.fish_book.pinned)
 		snapshot.harvested = s.harvested.duplicate()
 		snapshot.wide_can = s.wide_can
 		snapshot.trees = []
@@ -78,6 +80,8 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.coins = int(data.coins)
 	s.silt = data.get("silt", false)
 	s.wide_can = data.get("wide_can", false)
+	s.fish_book.first = data.get("fish_first",{}).duplicate(true)
+	s.fish_book.pinned = StringName(data.get("pinned_fish",""))
 	s.harvested.assign(data.get("harvested", []))
 	s.items.clear()
 	for item: String in data.items:
@@ -183,6 +187,11 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		return false
 	if not _integer(d.get("coins"), 0, SAFE_INT) or not d.get("items") is Dictionary:
 		return false
+	if d.version >= 13:
+		if not _valid_book(d,layout.calendar):
+			return false
+	elif d.has("fish_first") or d.has("pinned_fish"):
+		return false
 	if d.version >= 10:
 		if not d.get("silt") is bool or not d.get("wide_can") is bool or not d.get("harvested") is Array:
 			return false
@@ -267,7 +276,26 @@ static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool
 		return layout.land.restriction(p) == ""
 	return layout.plots.has(p)
 
+static func _valid_book(d: Dictionary, calendar: Calendar) -> bool:
+	if not d.get("fish_first") is Dictionary or not d.get("pinned_fish") is String:
+		return false
+	for fish: Variant in d.fish_first:
+		var entry: Variant = d.fish_first[fish]
+		if not fish is String or fish not in Session.FishBook.SPECIES or not entry is Dictionary:
+			return false
+		if not _integer(entry.get("day"),1,int(d.day)) or not _integer(entry.get("minute"),360,1319):
+			return false
+		if entry.day == d.day and entry.minute > d.minute:
+			return false
+		if entry.get("zone") not in Session.FishBook.ZONES or entry.get("weather") != calendar.weather_on(int(entry.day)):
+			return false
+		if entry.zone == "field" and (fish == "snakehead" or entry.weather != Calendar.RAIN):
+			return false
+	return d.pinned_fish == "" or (d.fish_first.size() >= Session.FishBook.UNLOCK and d.fish_first.has(d.pinned_fish))
+
 static func _known_in(item: Variant, version: int) -> bool:
+	if item in [&"carp",&"snakehead"]:
+		return version >= 13
 	if item in [&"tomato",&"tomato_seed"]:
 		return version >= 12
 	return version >= 11 or item not in Session.Catalog.NEW_GOODS
