@@ -87,7 +87,7 @@ func _layout() -> void:
 		var p := pending.pop_back() as Vector2i
 		for dir: Vector2i in DIRECTIONS:
 			var next := p + dir
-			if not reached.has(next) and scene.board.can_walk(next):
+			if not reached.has(next) and scene._can_step(p, dir):
 				reached[next] = true
 				pending.append(next)
 	check(reached.size() == 332 + 171 - land.edge_trees.size(), "Các ô mới còn lối đi, thực tế %d" % reached.size())

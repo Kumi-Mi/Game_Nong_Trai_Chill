@@ -119,7 +119,7 @@ func _trials() -> void:
 	scene.session.random_int = func(a: int, _b: int) -> int: return a
 	_press(KEY_3)
 	_press(KEY_SPACE)
-	scene._physics_process(2.25)
+	scene._physics_process(scene.session.line.target_time)
 	_press(KEY_SPACE)
 	scene._physics_process(60.0)
 	check(scene.session.coins == 45 and scene.session.bonus_fish == 1, "Thưởng chỉ vào mẫu trống")

@@ -63,7 +63,7 @@ func _month(gate: StringName) -> int:
 	for ticket in [0,6]:
 		s.random_int = func(lo: int, _hi: int) -> int: return 2 if lo == 2 else ticket
 		check(s.cast_line(spot,Vector2i.DOWN),"Thả câu")
-		s.line.advance(2)
+		s.line.advance(s.line.target_time)
 		s.line.hook()
 		var fish := s.finish_cast()
 		check(fish == (&"perch" if ticket == 0 else &"carp") and s.sell(fish,1),"Bán rô và chép")

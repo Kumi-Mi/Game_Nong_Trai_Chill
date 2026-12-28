@@ -117,7 +117,7 @@ func keeps_access(player: Vector2i, blocked := Vector2i(-1,-1)) -> bool:
 		var p := pending.pop_back() as Vector2i
 		for step: Vector2i in STEPS:
 			var next := p + step
-			if next != blocked and not reached.has(next) and can_walk(next):
+			if next != blocked and not reached.has(next) and can_walk(next) and (not land or land.can_cross(p, next)):
 				reached[next] = true
 				pending.append(next)
 	if not reached.has(HOME + Vector2i.DOWN) or not reached.has(BANK):

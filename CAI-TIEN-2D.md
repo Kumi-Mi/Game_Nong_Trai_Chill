@@ -4,7 +4,7 @@ P1b-06 tạm dừng. Bản này giữ 24 luống gốc, vị trí cửa, sạp, 
 
 ## Chơi thử trong hai phút
 
-1. Bấm **M** hoặc **Toàn vườn**. Hai vườn phía bắc thuộc bờ cao, hai vườn phía nam nằm ở bãi thấp. Khi chọn Giữ nước ngày mưa, chỉ luống thấp ngập. Ranh giới chạy qua bờ đất có bậc ở đường chính. Chỗ trống vẫn đi ngang qua được. Bấm M để trở về camera bám người 2×.
+1. Bấm **M** hoặc **Toàn vườn**. Hai vườn phía bắc thuộc bờ cao, hai vườn phía nam nằm ở bãi thấp. Khi chọn Giữ nước ngày mưa, chỉ luống thấp ngập. Đi thẳng lên hoặc xuống qua bốn bậc thang. Trong Godot, các sprite thuộc nhóm `stairs` dưới `Terrace` đánh dấu chân thang ở hàng 12. Bấm M để trở về camera bám người 2×.
 2. Giữ hai phím như **W + D** để đi chéo. Dùng **Shift + W + D** để nhìn chéo tại chỗ ngoài sân. Bước chéo lâu hơn theo đúng quãng đường và không lách qua góc vật cản. Nhân vật dùng lại khung đi ngang ở hướng chéo. Đích công cụ theo đúng cả tám hướng.
 3. Đến bãi cỏ bên trái luống cà rốt, chọn **4** và bấm trái vào các ô sát người. Chọn **1** để cuốc. Kiểm tra chỗ hai ô chỉ chạm góc và đường nối hai ô chung cạnh. Viền nằm trong từng ô 16 × 16. Tưới chéo bằng bình nâng cấp sẽ lấy ô góc cùng hai ô kề chạm góc đó. Bấm phải hoặc **E** để tương tác.
 4. Đi sau tán cây rồi vòng ra trước. Tán che nhân vật mờ đi và đậm lại khi người đi ra. Dùng **5** để hạ cây trưởng thành trong ba nhát và dọn gốc bằng nhát thứ tư. Mọi cây rừng đều dùng chung quy tắc. **0** và **E** cho phép nhổ cây non. Hoa, bụi thấp và sậy là vật trang trí.

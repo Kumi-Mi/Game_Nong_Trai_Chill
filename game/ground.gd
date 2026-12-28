@@ -84,6 +84,10 @@ func bind(active: Session) -> void:
 	board = active.garden
 	if active.continuous:
 		var land := Land.new($Rules/Elevation, $Rules/Obstacles, $Rules/Protected, $Terrain, $Water, $Paths)
+		for step in $Terrace.get_children():
+			if step.is_in_group(&"stairs"):
+				var foot: Vector2i = $Terrain.local_to_map($Terrain.to_local(step.to_global(step.get_rect().get_center())))
+				land.stairs[foot] = true
 		for view in $Forest.get_children():
 			var p := Vector2i(view.position / 16.0)
 			if not view is TreeView or view.position != Vector2(p * 16) or _trees.has(p) or board.plots.has(p) or land.restriction(p) != "":

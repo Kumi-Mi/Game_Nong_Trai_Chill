@@ -5,6 +5,7 @@ const HIGH := Vector2i(0, 0)
 const LOW := Vector2i(1, 0)
 var starting_trees: Array[Vector2i] = []
 var edge_trees: Array[Vector2i] = []
+var stairs: Dictionary[Vector2i, bool] = {}
 
 var _heights: Dictionary[Vector2i, bool] = {}
 var _obstacles: Dictionary[Vector2i, bool] = {}
@@ -33,6 +34,12 @@ func can_walk(p: Vector2i, on_pier: bool) -> bool:
 
 func is_low(p: Vector2i) -> bool:
 	return _heights.get(p, false)
+
+func can_cross(origin: Vector2i, dest: Vector2i) -> bool:
+	# Cầu tre nằm ngoài lớp cao độ, lối ra cầu vẫn theo va chạm của bản đồ.
+	if not _heights.has(origin) or not _heights.has(dest) or is_low(origin) == is_low(dest):
+		return true
+	return origin.x == dest.x and stairs.has(dest if is_low(dest) else origin)
 
 func is_reserved(p: Vector2i) -> bool:
 	return _reserved.has(p)

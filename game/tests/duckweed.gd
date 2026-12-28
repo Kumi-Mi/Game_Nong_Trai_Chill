@@ -100,11 +100,14 @@ func _rules() -> void:
 	check(s.cast_at(LAKE,WATER),"Câu hồ")
 	s.line.result = &"caught"
 	check(s.finish_cast() == &"perch" and s.weed.active(),"Hồ không dùng quyền")
-	for result in [&"cancel",&"early",&"late",&"full"]:
+	for result in [&"cancel",&"early",&"miss",&"late",&"full"]:
 		check(s.cast_line(PIER,Vector2i.DOWN) and not s.line.guided,"Bèo cần tự giật")
 		match result:
 			&"cancel": s.line.cancel()
 			&"early": s.line.hook()
+			&"miss":
+				s.line.advance(s.line.wait_seconds)
+				s.line.hook()
 			&"late": s.line.advance(10)
 			&"full":
 				s.items[&"crucian"] = Session.MAX_INT
@@ -112,7 +115,7 @@ func _rules() -> void:
 		check(s.finish_cast() == result and s.weed.active(),str(result))
 	s.items.erase(&"crucian")
 	check(s.cast_at(PIER,Vector2(220,310)) and not s.line.guided,"Chuột ở cầu")
-	s.line.advance(2)
+	s.line.advance(s.line.target_time)
 	s.line.hook()
 	check(s.finish_cast() == &"crucian" and s.coins == 40 and not s.pier_taught,"Nhận đúng loài không thưởng")
 	check(not s.weed.active() and not s.till(PLOT),"Dùng xong vẫn giữ đất")
@@ -190,7 +193,7 @@ func _ui() -> void:
 	warp(PIER,Vector2i.DOWN)
 	key(KEY_3)
 	key(KEY_SPACE)
-	scene._physics_process(2.01)
+	scene._physics_process(s.line.target_time)
 	var blocker := temp.get_current_dir().path_join("farm.json.tmp")
 	DirAccess.make_dir_absolute(blocker)
 	key(KEY_SPACE)
@@ -276,7 +279,7 @@ func _midnight() -> void:
 	warp(PIER,Vector2i.DOWN)
 	key(KEY_3)
 	key(KEY_SPACE)
-	scene._physics_process(2.01)
+	scene._physics_process(s.line.target_time)
 	key(KEY_SPACE)
 	open_farm()
 	s = scene.session

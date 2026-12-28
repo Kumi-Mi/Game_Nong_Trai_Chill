@@ -134,7 +134,7 @@ func _pier_weekend(snapshot: Dictionary) -> void:
 			check(s.fund.held == {&"perch":4,&"crucian":1} and s.items == {&"carrot_seed":1},"Giỏ tách khỏi túi")
 			check(s.cast_line(Vector2i(10,18),Vector2i.DOWN),"Thả ở cầu sau kỳ nghỉ")
 			if s.line:
-				s.line.advance(s.line.wait_seconds)
+				s.line.advance(s.line.target_time)
 				s.line.hook()
 				check(s.finish_cast() == &"crucian" and s.weed.used,"Nhận diếc đúng một lần")
 			check(s.contribute(&"crucian",1) and s.repair_stall("leaf") and s.decorate_stall("water","crucian"),"Góp đủ, sửa và trưng cá")
@@ -177,7 +177,7 @@ func _build() -> Dictionary:
 			check(false,"Câu ở cầu tre")
 			break
 		s.advance_time(2)
-		s.line.advance(2)
+		s.line.advance(s.line.target_time)
 		s.line.hook()
 		check(s.finish_cast() == (&"perch" if ticket == 0 else &"crucian"),"Ghi lần bắt ở cầu")
 	for date in range(3,7):

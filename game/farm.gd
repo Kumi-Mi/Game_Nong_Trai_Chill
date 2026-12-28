@@ -822,6 +822,7 @@ func _resolve_cast() -> void:
 	var result := session.finish_cast()
 	match result:
 		&"early": notice = "Giật sớm quá!   ·   Đợi phao chìm"
+		&"miss": notice = "Hụt cá! Giật khi kim vào vùng xanh."
 		&"late": notice = "Cá đã tuột mất   ·   Giật sớm hơn nhé"
 		&"cancel": notice = "Đã thu cần"
 		&"full": notice = "Túi không còn chỗ cho loại cá này"
@@ -1199,6 +1200,8 @@ func _walkable(p: Vector2i) -> bool:
 
 func _can_step(origin: Vector2i, dir: Vector2i) -> bool:
 	if not Garden.adjacent(dir) or not _walkable(origin + dir):
+		return false
+	if not $Interior.visible and board.land and not board.land.can_cross(origin, origin + dir):
 		return false
 	return not (dir.x and dir.y) or (_walkable(origin + Vector2i(dir.x,0)) and _walkable(origin + Vector2i(0,dir.y)))
 

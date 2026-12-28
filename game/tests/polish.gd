@@ -16,6 +16,7 @@ func _run() -> void:
 	check(scene.board.land.is_low(Vector2i(0,12)) and scene.board.land.restriction(Vector2i(0,8)) == "", "Đất mới ở biên")
 	check(scene._snapshot().version == 17, "Save mở rừng")
 	if not failed:
+		_stairs()
 		_camera()
 		_directions()
 		_eight_plots()
@@ -26,6 +27,20 @@ func _run() -> void:
 	scene.free()
 	print("POLISH failed=", failed)
 	quit(int(failed != 0))
+
+func _stairs() -> void:
+	for x in [12, 19, 27, 30, 14, 18, 20]:
+		var upper := Vector2i(x, 11)
+		var lower := upper + Vector2i.DOWN
+		var stairs: bool = x in [12, 19, 27, 30]
+		check(scene._can_step(upper, Vector2i.DOWN) == stairs, "Xuống đúng thang %d" % x)
+		check(scene._can_step(lower, Vector2i.UP) == stairs, "Lên đúng thang %d" % x)
+		check(not scene._can_step(lower, NE), "Chặn cắt chéo bờ %d" % x)
+	check(scene._can_step(Vector2i(10,17), Vector2i.DOWN), "Còn lối ra cầu tre")
+	warp(Vector2i(14,11), Vector2i.DOWN)
+	scene._step(Vector2i.DOWN)
+	check(scene.cell == Vector2i(14,11), "Không bước xuyên bờ")
+	scene._physics_process(0.5)
 
 func _camera() -> void:
 	var crown: Sprite2D = scene.get_node("Ground/Forest/Oak_26_6/Crown")

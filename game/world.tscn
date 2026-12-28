@@ -4178,7 +4178,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(16, 0, 16, 14)
 
-[node name="Steps12" type="Sprite2D" parent="Terrace" unique_id=436291714]
+[node name="Steps12" type="Sprite2D" parent="Terrace" unique_id=436291714 groups=["stairs"]]
 position = Vector2(192, 0)
 texture = ExtResource("12_k3n1d")
 centered = false
@@ -4227,7 +4227,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(32, 0, 16, 14)
 
-[node name="Steps19" type="Sprite2D" parent="Terrace" unique_id=885205848]
+[node name="Steps19" type="Sprite2D" parent="Terrace" unique_id=885205848 groups=["stairs"]]
 position = Vector2(304, 0)
 texture = ExtResource("12_k3n1d")
 centered = false
@@ -4283,7 +4283,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(32, 0, 16, 14)
 
-[node name="Steps27" type="Sprite2D" parent="Terrace" unique_id=1198217118]
+[node name="Steps27" type="Sprite2D" parent="Terrace" unique_id=1198217118 groups=["stairs"]]
 position = Vector2(432, 0)
 texture = ExtResource("12_k3n1d")
 centered = false
@@ -4304,7 +4304,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(48, 0, 16, 14)
 
-[node name="Steps30" type="Sprite2D" parent="Terrace" unique_id=1682793811]
+[node name="Steps30" type="Sprite2D" parent="Terrace" unique_id=1682793811 groups=["stairs"]]
 position = Vector2(480, 0)
 texture = ExtResource("12_k3n1d")
 centered = false

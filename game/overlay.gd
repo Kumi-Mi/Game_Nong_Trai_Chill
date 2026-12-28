@@ -132,8 +132,19 @@ func refresh() -> void:
 			_hints()
 	$Bite.visible = s.line != null and s.line.biting and farm.panel == ""
 	if $Bite.visible:
-		var left := 1.0 - (s.line.elapsed - s.line.wait_seconds) / FishingCast.WINDOW
-		$Bite/Time.size.x = $Bite/Track.size.x * clampf(left, 0.0, 1.0)
+		var line: FishingCast = s.line
+		var track: ColorRect = $Bite/Track
+		$Bite/Time.visible = line.guided
+		$Bite/Green.visible = not line.guided
+		$Bite/Needle.visible = not line.guided
+		if line.guided:
+			$Bite/Prompt.text = "Cá cắn!   Giật ngay!"
+			$Bite/Time.size.x = track.size.x * (1.0 - line.needle)
+		else:
+			$Bite/Prompt.text = "Giật ngay!" if line.in_green else "Canh vùng xanh"
+			$Bite/Green.position.x = track.position.x + track.size.x * line.green_start
+			$Bite/Green.size.x = track.size.x * FishingCast.GREEN_WIDTH
+			$Bite/Needle.position.x = track.position.x + track.size.x * line.needle - $Bite/Needle.size.x / 2
 	if _active:
 		_active.hide()
 	_active = _dialog()
@@ -335,7 +346,9 @@ func _fishing(line: FishingCast) -> void:
 			_ripple(line.water, fposmod(phase + 0.5, 1.0))
 
 func _fishing_hints(line: FishingCast) -> void:
-	var hint := "Giật ngay!" if line.biting else "Chờ cá cắn hẳn…"
+	var hint := "Chờ cá cắn hẳn…"
+	if line.biting:
+		hint = "Giật ngay!" if line.guided or line.in_green else "Giật khi kim vào vùng xanh"
 	var info: String = FishBook.ZONES[line.zone]
 	if not farm.session.playable:
 		info += "   ·   Lượt cuối ngày"
@@ -609,7 +622,7 @@ func _message(page: Panel, p: Vector2i) -> void:
 		session.minute_of_day % 60, session.weather]
 	match farm.panel:
 		"Cầu tre":
-			status = "Đợi phao chìm rồi giật cần."
+			status = "Cá cắn, giật khi kim vào vùng xanh."
 		"Tạm dừng":
 			if farm.in_trial:
 				page.get_node("Info").text = "Vườn thử   ·   " + farm.TRIAL_NAMES[farm.trial_row]

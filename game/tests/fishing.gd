@@ -75,11 +75,16 @@ func _rules(s: RefCounted) -> void:
 	s.line.hook()
 	check(s.finish_cast() == &"late" and s.items[&"perch"] == 1, "Đúng hạn đóng cửa sổ giật")
 	species = 1
+	for time in [2.01, 3.499]:
+		s.cast_line(PIER, Vector2i.DOWN)
+		s.line.advance(time)
+		s.line.hook()
+		check(s.finish_cast() == &"miss" and not s.items.has(&"crucian"), "Kim ngoài vùng xanh %s" % time)
 	s.cast_line(PIER, Vector2i.DOWN)
-	s.line.advance(3.499)
+	s.line.advance(2.85)
 	s.line.hook()
 	s.line.cancel()
-	check(s.finish_cast() == &"crucian" and s.items.get(&"crucian") == 1, "Giật sát hạn, kết quả chỉ chốt một lần")
+	check(s.finish_cast() == &"crucian" and s.items.get(&"crucian") == 1, "Giật trong vùng xanh chỉ nhận một lần")
 	check(s.coins == 40 and s.bonus_fish == 0, "Cá vào túi, không cộng tiền")
 
 func _ticks(s: RefCounted) -> void:
@@ -99,13 +104,13 @@ func _field(s: RefCounted) -> void:
 	s.line.advance(3.5)
 	check(s.finish_cast() == &"late" and not s.items.has(&"crucian"), "Hụt ở bãi không nhận cá")
 	s.cast_line(BANK, Vector2i.LEFT)
-	s.line.advance(2.0)
+	s.line.advance(s.line.target_time)
 	s.line.hook()
 	check(s.finish_cast() == &"crucian" and not s.pier_taught and s.coins == 45, "Cá ruộng được thưởng, không dùng hướng dẫn cầu")
 	check(s.finish_cast() == &"" and s.bonus_fish == 1 and s.coins == 45, "Không nhận thưởng hai lần cho một cá")
 	s.coins = Session.MAX_INT - 4
 	s.cast_line(BANK, Vector2i.LEFT)
-	s.line.advance(2.0)
+	s.line.advance(s.line.target_time)
 	s.line.hook()
 	check(s.finish_cast() == &"wallet_full" and s.coins == Session.MAX_INT - 4 and s.bonus_fish == 1 and s.items[&"crucian"] == 1, "Không tràn ví hoặc nhận lẻ cá khi ví đầy")
 	s.advance_time(720.0)
@@ -146,7 +151,7 @@ func _bank(scene: Node) -> void:
 func _catch(scene: Node, kind: int) -> void:
 	species = kind
 	_press(KEY_SPACE)
-	scene._physics_process(2.0)
+	scene._physics_process(scene.session.line.target_time)
 	_press(KEY_SPACE)
 
 func _shop(scene: Node, row: int) -> void:
@@ -374,7 +379,7 @@ func _random() -> void:
 	for i in 60:
 		s.cast_line(PIER, Vector2i.DOWN)
 		check(s.line.wait_seconds >= 2 and s.line.wait_seconds <= 5, "Khoảng chờ ngẫu nhiên")
-		s.line.advance(s.line.wait_seconds)
+		s.line.advance(s.line.target_time)
 		s.line.hook()
 		s.finish_cast()
 	check(s.items.get(&"perch", 0) + s.items.get(&"crucian", 0) == 60 and s.items.has(&"perch") and s.items.has(&"crucian"), "Hai loài trong 60 lượt")
@@ -415,7 +420,7 @@ func _visual() -> void:
 	await RenderingServer.frame_post_draw
 	check(detail.text.contains("Còn 2 lượt"), "Bắt đầu với hai lượt thưởng")
 	var first := root.get_texture().get_image().get_region(counter)
-	scene._physics_process(2.0)
+	scene._physics_process(scene.session.line.target_time)
 	_press(KEY_SPACE)
 	_press(KEY_SPACE)
 	await RenderingServer.frame_post_draw
