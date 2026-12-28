@@ -1,5 +1,7 @@
 # Nông Trại Chill
 
+**[P1b-06 · Bản thử Windows x64](P1b-06.md)** · Giải nén `build/P1b-06/NongTraiChill-P1b-06-Windows-x64.zip` tại máy phát triển rồi chạy `NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Đóng game và sao lưu cả thư mục trước khi mở vườn cũ. Bản này ghi v17. Các gói xuất nằm ngoài Git.
+
 **Chỉnh vườn bằng Godot 2D** · Mở [world.tscn](game/world.tscn) để vẽ đường và di chuyển cây, [farmer.tscn](game/farmer.tscn) để sửa hoạt ảnh, [hud.tscn](game/hud.tscn) để sửa giao diện. Xem [hướng dẫn từng bước](HUONG-DAN-GODOT-2D.md) trước khi đổi bố cục.
 
 Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-12 chơi liên tục qua bốn mùa. Bạn có thể trồng rau, mua bán với Dì Mận, câu cá ở hồ và giữ nước để nhận thưởng khi câu ở bờ ruộng. Cây tiếp tục lớn khi đóng game.
@@ -110,9 +112,10 @@ godot --headless --path game --script res://tests/p1b_hints.gd
 godot --headless --path game --script res://tests/duckweed.gd
 godot --headless --path game --script res://tests/contributions.gd
 godot --headless --path game --script res://tests/repair.gd
+godot --headless --path game --script res://tests/polish.gd
 ```
 
-Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 30 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
+Hai ca đầu kiểm tra G01 và giao dịch trong bộ nhớ. Các ca còn lại dùng thư mục tạm riêng. Cả 31 bộ phải in `failed=0` và thoát mã 0. Bỏ `--headless` ở `planting.gd`, `water.gd`, `fishing.gd`, `land.gd` và `results.gd` để kiểm tra dấu tưới, mưa, phao, viền luống và menu kết quả trên GPU. Kiểm tra cả nhật ký để phát hiện lỗi nạp tài nguyên.
 
 ### Đo thời gian khung, lưu game và bộ nhớ
 

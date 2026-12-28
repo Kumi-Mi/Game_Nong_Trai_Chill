@@ -1,6 +1,6 @@
 # Nông Trại Chill · Kế hoạch P1b
 
-**Đã duyệt A1, B1, C1 · [Bốn vườn đối chứng](P1b-01.md) · Hoàn thành kỹ thuật đến [P1b-05](P1b-05.md)**
+**Đã duyệt A1, B1, C1 · [Bốn vườn đối chứng](P1b-01.md) · Đã kiểm tra kỹ thuật đến [P1b-06](P1b-06.md) · Chưa có quan sát người mới**
 
 Mốc đối chiếu là [P1a-12](P1a-12.md), commit `769956b`. [GDD §6](GDD.md#6-hướng-phát-triển-sau-p0) giữ hướng dài hạn. Đã duyệt phạm vi 01–06, cách chọn luống và hai đường góp quầy. Giá trị cân bằng và các nhánh sau 06 vẫn cần thử riêng.
 
@@ -47,7 +47,7 @@ Mỗi mốc bắt đầu bằng việc rà đề xuất liên quan, liệt kê g
 | [x] 03 · [Mẫu ô bèo](P1b-03.md) · 4–6 giờ | 02, B1 | Viết test vị trí, thời điểm, lượt đầu và tải lại. Thêm một dấu bèo chỉnh được trong Godot, thao tác từ ô đất và sổ, phản hồi ở cầu. Thử với và không có bèo trước khi thêm quầy. | Qua tất cả ca mục 4. Ghi việc người chơi đánh đổi. Nếu cần quá hai buổi 3 giờ, thu gọn hình và dừng ở mẫu riêng. Không hy sinh an toàn dữ liệu để kịp giờ. |
 | [x] 04 · [Góp sửa quầy](P1b-04.md) · 4–6 giờ | Đã đánh giá 03, C1 | Thêm thẻ Bến Cũ tại sạp, hai danh sách vật liệu, chọn số lượng, góp, rút và đổi đường. Hiển thị số còn thiếu và giá bán hôm nay. Thử từng đường độc lập. | Không giao dịch cùng một vật phẩm hai lần. Có thể tiếp tục sau khi góp dở, đổi đường không mất đồ, không đổi giá sạp. Giới hạn hai buổi cho mẫu đầu. |
 | [x] 05 · [Hoàn thành và trưng bày](P1b-05.md) · 4–6 giờ | 04 | Thêm bước xác nhận sửa, đổi màu bạt, lời cảm ơn một lần và đúng một vị trí trưng bày. Hoàn thiện lưu, chuột, bàn phím và hình ảnh của mẫu được giữ. | Thử cả hai đường, hủy ở bước cuối, bấm lặp, lỗi ghi, khôi phục. Mở lại thấy đúng màu và hình. Đổi hình khi đã bán hết đồ. Có thể tiếp tục chơi và giao dịch. |
-| [ ] 06 · Chốt bản thử · 4–5 giờ | 05 | Thử đối chứng ở mục 6, đo thời gian khung và ghi lưu, chạy hồi quy và xuất Windows kèm hướng dẫn, giấy phép. Cập nhật kết quả, chi phí thật và sổ đề xuất. | Có kết luận riêng cho bèo, quầy và độ ổn định. Nếu quầy chỉ là nơi nộp đồ thừa, dừng mở rộng Bến Cũ. Nếu chưa có người thử, chỉ chốt kỹ thuật. Dừng để chủ dự án duyệt đợt kế. |
+| [x] 06 · [Chốt kỹ thuật bản thử](P1b-06.md) · dự trù 4–5 giờ | 05 | Đã đo khung, lưu, thử hai đường sửa quầy, đối chiếu bèo và kinh tế, chạy hồi quy và xuất Windows kèm hướng dẫn, giấy phép. | Giữ mẫu bèo và một quầy. Ghi đồng bộ còn gây khựng ở vườn lớn. Chờ thử người mới và duyệt đợt sau. |
 
 Với 8 giờ mỗi tuần, 19–29 giờ tương đương khoảng 3–4 tuần tập trung. Trần tiền mặt tăng thêm là **0 đồng** trên máy hiện có. Dùng lại gỗ, bạt, biểu tượng rau cá, phông chữ và hoạt ảnh hiện có. Nếu thiếu hình, vẽ thêm đúng phần cần thiết và ghi nguồn. Không cần plugin trả phí, máy chủ hay gói AI mới.
 

@@ -35,6 +35,7 @@ func _run() -> void:
 			_verify(id,samples[id])
 	if failed == 0:
 		_weekend(samples.spent)
+		_pier_weekend(samples.angler)
 	if failed == 0:
 		_export(samples)
 	print("BASELINE failed=",failed)
@@ -109,6 +110,41 @@ func _weekend(snapshot: Dictionary) -> void:
 		if i == 0:
 			check(after.harvest(LOW) == 2 and after.sell(&"tomato",2) and farm._save(),"Thu và bán sau kỳ nghỉ")
 		check(after.coins == 123 and after.items.get(&"tomato",0) == 0 and after.harvest(LOW) == 0,"Không nhân đôi khi mở lại")
+		farm.free()
+
+## P1b-06 · Nghỉ khi đã góp một phần và còn một lượt bèo. Qua tháng vẫn chỉ có một quầy.
+func _pier_weekend(snapshot: Dictionary) -> void:
+	var temp := DirAccess.create_temp("chill-pier-weekend")
+	var path := temp.get_current_dir()
+	var s := Session.new(UTC,func(lo: int,_hi: int) -> int: return lo,true)
+	s.garden.use_land(land)
+	Data.apply(snapshot,s)
+	check(s.place_weed(LOW,&"crucian") and s.contribute(&"perch",4) and s.contribute(&"crucian",1),"Góp trước kỳ nghỉ")
+	check(Store.new(path,Data.P1A,land).commit(_snapshot(s)),"Ghi giỏ và bèo")
+	for i in 2:
+		var farm := FARM.instantiate()
+		farm.save_dir = path
+		farm.utc_now = func() -> int: return UTC + 48*3600
+		root.add_child(farm)
+		farm._start_game(false)
+		s = farm.session
+		check(farm.save_message == "" and s.wide_can and s.coins == 58,"Mở lại giữ bình và tiền")
+		if i == 0:
+			check(s.day == 7 and s.weed.active() and s.weed.cell == LOW,"Nghỉ 48 giờ giữ lịch và bèo")
+			check(s.fund.held == {&"perch":4,&"crucian":1} and s.items == {&"carrot_seed":1},"Giỏ tách khỏi túi")
+			check(s.cast_line(Vector2i(10,18),Vector2i.DOWN),"Thả ở cầu sau kỳ nghỉ")
+			if s.line:
+				s.line.advance(s.line.wait_seconds)
+				s.line.hook()
+				check(s.finish_cast() == &"crucian" and s.weed.used,"Nhận diếc đúng một lần")
+			check(s.contribute(&"crucian",1) and s.repair_stall("leaf") and s.decorate_stall("water","crucian"),"Góp đủ, sửa và trưng cá")
+			for day in range(7,29):
+				check(s.end_day(day),"Qua ngày %d" % day)
+			check(not s.advance_time(600) and farm._save(),"Mô phỏng 10 phút ở tháng hai")
+		else:
+			check(s.day == 29 and s.active_seconds == 600 and s.weed.fish == &"","Tháng hai đã hết bèo")
+			check(s.fund.color == "water" and s.fund.icon == "crucian" and s.fund.held.is_empty(),"Giữ quầy và hình")
+			check(not s.refund_all() and not s.repair_stall("leaf") and s.items == {&"carrot_seed":1},"Không hoàn hoặc dùng lại cá")
 		farm.free()
 
 func _build() -> Dictionary:

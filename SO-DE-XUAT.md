@@ -24,7 +24,7 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Y06 | Đo lãi cà chua theo phút chơi và số lần quay lại vườn trước khi thêm cây đếm phút. | Chăm đủ, chưa tính phù sa, mỗi vụ lãi 1 xu ngoài mùa Hạ hoặc 3 xu mùa Hạ. Mở túi vẫn chạy giờ thực trong khi lịch dừng nên 6 vụ mỗi ngày chỉ là ví dụ khi chơi liên tục. So sánh với ngô trên cùng diện tích. | Trước khi mở rộng cây và tổng kết P1a-12 |
 | Y07 | Người chơi có tự tìm được giờ thuận lợi và phân biệt cầu với bờ hồ khi nhắm cá lóc? | P1b-02 hiện vùng khi cầm cần và trong lượt câu, chỉ gợi ý Space khi thả được. Theo dõi cách tìm khoảng giờ trước khi thêm trê và mè. | Đã thử kỹ thuật, chờ người chơi |
 | Y08 | Người chơi có nhận ra tháng mới khi thời tiết bất lợi? | P1b-02 hiện tháng cạnh ngày để lời nhắc chọn cống hoặc tưới vẫn đủ chỗ. Đã thử tháng 2 có mưa và hạn. | Đã thử kỹ thuật, chờ người chơi |
-| Y09 | Đo lại thời gian ghi khi tăng diện tích. | P95 ghi đồng bộ 29,12 ms trên vườn 178 luống. Kiểm tra lúc chạm dụng cụ và khi tự lưu trước khi cân nhắc đổi cơ chế ghi. | Khi mở rộng bản đồ, chờ duyệt |
+| Y09 | Ưu tiên thử giảm khựng khi lưu trước khi tăng số công trình. | [P1b-06](P1b-06.md) đo 266 luống, P95 khung tưới 45,82 ms và tự lưu 46,44 ms. Đo riêng từng bước ghi tệp, giữ kiểm tra toàn vẹn, chống ghi đè và thử lại khi lỗi. | Đã đo, chưa đổi cách ghi. Chờ duyệt thử tối ưu riêng. |
 
 Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
 
@@ -49,6 +49,8 @@ Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi
 | Y14 | Nếu người chơi sửa xong rồi rời đi mà không biết cách treo hình, thử đổi nhãn nút “Bến Cũ” thành “Trưng bày” sau khi sửa. Giữ phím B. | Ở mốc 06, quan sát xem người chơi có tự mở lại sạp, tìm được mục đổi hình và quay ra xem biển hay không. | Đề xuất sau [P1b-05](P1b-05.md), chưa triển khai |
 
 **[Đối chứng P1b-01](P1b-01.md)** · Y08 tái hiện được cả khi mưa đầu tháng. Y07 có ảnh ở cầu tre với ghim cá nhưng thiếu tên vùng đang đứng. Ở mốc 02 đã thử từng nhãn riêng, giữ chỉ dẫn chăm cây và ghim. Chưa có ý kiến của người mới để kết luận mức độ khó hiểu.
+
+**[Sau P1b-06](P1b-06.md)** · Y10 giúp rõ khi chỉ thiếu một diếc, lợi thế nhỏ khi túi cá trống. Giữ một quầy và công thức Y11 hiện tại. Chưa có bằng chứng để đổi giá, thêm dịch vụ Y04, tô luống Y13, đổi nhãn Y14 hay xây tiếp Bến Cũ. Thử người mới trước khi quyết định. Xem lại Y12 trước khi duyệt nâng đất.
 
 ## Đã thực hiện
 
