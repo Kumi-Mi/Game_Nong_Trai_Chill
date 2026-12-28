@@ -9,7 +9,7 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 | Tệp trong FileSystem | Chọn ở cây Scene | Có thể sửa |
 |---|---|---|
 | [farm.tscn](game/farm.tscn) | NongTraiChill | Xem toàn cảnh. Biểu tượng scene cạnh Ground, Farmer và Screen → Overlay mở tệp gốc. |
-| [start_menu.tscn](game/start_menu.tscn) | Card → Continue, New, Keys | Mở scene riêng để chỉnh bố cục, kiểu nút và lời nhắc phím. Khi chạy, [start_menu.gd](game/start_menu.gd) đổi nhãn ở bước xác nhận. |
+| [start_menu.tscn](game/start_menu.tscn) | Card → Continue, New, Exit | Mở scene riêng để chỉnh bố cục và kiểu nút. Khi chạy, [start_menu.gd](game/start_menu.gd) đổi nhãn ở bước xác nhận. |
 | [world.tscn](game/world.tscn) | Terrain, Water, Paths | Ba lớp TileMapLayer dùng chung [bộ ô 16 × 16](game/art/farm_tiles.tres). |
 | world.tscn | Forest, Flowers, Grass, Pond, Reeds | Kéo từng cây, hoa, bụi cỏ, lá súng và sậy. |
 | world.tscn | Ambience | Sửa khói, gió, gợn nước, lá súng và Dì Mận trong AnimationPlayer. |
@@ -65,7 +65,7 @@ Nếu Godot còn mở bản cũ, giữ một bản riêng cho thay đổi chưa 
 - Mở [plot.tscn](game/plot.tscn). Bật mắt **Countdown** để chỉnh đồng hồ cà chua hoặc **Steps** để chỉnh số bước cây mùa. Giữ nhãn trong ô 16 × 16, đặt Z Index bằng 0 để nhãn nằm dưới giao diện. Tắt mắt khi xong. Kiểm tra hai hàng liền nhau và lúc mở túi. Thời gian còn lại và số bước do [plot.gd](game/plot.gd) cập nhật.
 - Bật mắt **Dialogs/FishBook** để chỉnh Row0–Row3, Detail và nút Pin. Chỉnh **HUD/FishPin** để dời ghim. Chỉ bật một hình Fish0–Fish3 khi xem trước. Chép và lóc lấy hai ô 16 × 16 từ [river_fish.svg](game/art/river_fish.svg). Tắt mắt hai bảng sau khi chỉnh. F5 rồi F để thử sổ.
 - Trong **Dialogs/Seeds**, chỉnh Row0–Row4 và các nhãn Season, Stages (ngày thu hoặc thời lượng), Yield. Trong **Dialogs/Shop**, chỉnh Row0–Row13, Order và Pricing. Giữ nguyên tên node. Các số khi chạy lấy từ [catalog.gd](game/catalog.gd) và phiên chơi. Để kiểm tra, chọn hạt bí ở sạp rồi gieo tại luống đã xới. Tắt mắt các bảng sau khi xem.
-- Chỉnh nút chọn dòng tại Row…/Pick. Nút Confirm và Close nằm ở chân bảng. Ở sạp, Order/Minus và Order/Plus đổi số lượng, Order/Action/Pick chốt đơn. Thử bấm ở mép nút để kiểm tra không xuyên xuống bản đồ.
+- Chỉnh nút chọn dòng tại Row…/Pick. Ở các bảng lựa chọn trực tiếp, bấm vào dòng sẽ thực hiện luôn. Close đóng bảng. Trong Save và Results, Submit và Close thay cho hướng dẫn phím. Ở sạp, Order/Minus và Order/Plus đổi số lượng, Order/Action/Pick chốt đơn. Thử bấm ở mép nút để kiểm tra không xuyên xuống bản đồ.
 - Trong [plot.tscn](game/plot.tscn), bật mắt Basket để xem riêng giỏ. Phần trong suốt để lộ cây phía sau. Giữ đường dẫn Basket cho hoạt ảnh nhấp nhô. Chạy F5, mở túi để kiểm tra giỏ tạm dừng.
 
 ## Chỉnh động tác và căn nhà

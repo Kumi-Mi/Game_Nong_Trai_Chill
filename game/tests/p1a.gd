@@ -62,7 +62,7 @@ func _run() -> void:
 var expected_balance := 0
 
 func _play() -> void:
-	check(scene.get_node("Screen/StartMenu/Card/Keys").text.contains("Thoát"), "Esc thoát ở menu chính")
+	check(scene.has_node("Screen/StartMenu/Card/Exit"), "Thoát bằng chuột ở menu chính")
 	check(scene.get_node("Screen/StartMenu/Card/Continue").disabled, "Không tiếp tục khi chưa có save")
 	_key(KEY_ENTER)
 	check(not scene.get_node("Screen/StartMenu").visible and scene.session.coins == 40 and scene.board.plots.size() == 24, "Vườn mới")
@@ -108,7 +108,7 @@ func _reload_and_reset() -> void:
 	_open()
 	_key(KEY_S)
 	_key(KEY_ENTER)
-	check(scene.get_node("Screen/StartMenu/Card/Keys").text.contains("Hủy"), "Esc hủy đặt lại")
+	check(scene.get_node("Screen/StartMenu/Card/New").text == "Hủy", "Có nút hủy đặt lại")
 	_key(KEY_ESCAPE)
 	check(scene.get_node("Screen/StartMenu").visible and FileAccess.get_file_as_string(file) == saved, "Hủy chơi mới không ghi")
 	check(FileAccess.get_file_as_string(dir.path_join("previous.json")) == backup, "Không xoay dự phòng khi hủy")

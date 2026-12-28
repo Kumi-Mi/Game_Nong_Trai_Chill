@@ -63,6 +63,14 @@ func _press(code: Key) -> void:
 		event.pressed = down
 		root.push_input(event, true)
 
+func _tap(point: Vector2) -> void:
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.pressed = down
+		root.push_input(event, true)
+
 func _files(dir: String) -> Array:
 	var files := []
 	for name in ["farm.json", "previous.json"]:
@@ -84,15 +92,17 @@ func _trials() -> void:
 	scene.session.coins = 50
 	scene._physics_process(720.0)
 	var original := _files(dir)
-	_press(KEY_ENTER)
+	var dialogs := scene.get_node("Screen/Overlay/Dialogs")
+	_tap(dialogs.get_node("Results/Submit").get_global_rect().get_center())
 	if not scene.get("trial_menu"):
 		check(false, "Mở menu thử từ bảng kết quả")
 		scene.free()
 		return
-	_press(KEY_ESCAPE)
+	check(not dialogs.get_node("Trials/Right").get_rect().intersects(dialogs.get_node("Trials/Close").get_rect()), "Ngày không bị nút Trở lại che")
+	_tap(dialogs.get_node("Trials/Close").get_global_rect().get_center())
 	check(scene.session.finished and not scene.trial_menu, "Hủy menu về kết quả")
 	_press(KEY_ENTER)
-	_press(KEY_ENTER)
+	_tap(dialogs.get_node("Trials/Row0").get_global_rect().get_center())
 	check(scene.in_trial and scene.session.day == 2 and scene.session.minute_of_day == 360 and scene.session.gate == &"", "Bắt đầu sáng mưa")
 	check(scene.session.items == {&"carrot_seed": 2} and scene.session.coins == 40 and scene.session.bonus_fish == 0, "Không sao chép tài sản chính")
 	check(scene.session.gate_preview().drain == 0 and scene.session.gate_preview().blocked == 12, "Bãi trống")
@@ -114,7 +124,7 @@ func _trials() -> void:
 	scene._physics_process(60.0)
 	check(scene.session.coins == 45 and scene.session.bonus_fish == 1, "Thưởng chỉ vào mẫu trống")
 	_press(KEY_ESCAPE)
-	_press(KEY_E)
+	_tap(dialogs.get_node("Message/Return").get_global_rect().get_center())
 	check(scene.trial_menu and not scene.in_trial and scene.session.coins == 50, "Tạm dừng, lưu và trở về menu")
 	var empty_saved := _files(empty)
 	check(empty_saved[0] != null and empty_saved[1] != null, "Mẫu trống có lưu và dự phòng")
@@ -132,8 +142,11 @@ func _trials() -> void:
 	check(scene.session.gate == &"drain" and scene.session.drain_reason == &"rest" and scene.session.minute_of_day == 440, "Mẫu đầy tiếp tục đúng giờ, tự xả khi nghỉ")
 	scene._physics_process(720.0)
 	check(scene.session.finished and scene.session.gate_preview().drain == 24, "Chín đủ 24 bắp sau khi nghỉ")
-	_press(KEY_ENTER)
-	_press(KEY_ESCAPE)
+	dialogs = scene.get_node("Screen/Overlay/Dialogs")
+	var replay: Vector2 = dialogs.get_node("Results/Submit").get_global_rect().get_center()
+	_tap(replay)
+	check(scene.restart_trial and not dialogs.get_node("Results/Submit").get_global_rect().has_point(replay), "Nhấp đúp không thể xóa lượt thử")
+	_tap(dialogs.get_node("Results/Close").get_global_rect().get_center())
 	check(scene.session.finished and scene.in_trial, "Hủy chơi lại giữ kết quả mẫu")
 	_press(KEY_ENTER)
 	_press(KEY_ENTER)

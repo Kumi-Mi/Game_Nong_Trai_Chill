@@ -8,11 +8,11 @@ var _confirming := false
 var _summary := ""
 @onready var resume: Button = $Card/Continue
 @onready var fresh: Button = $Card/New
-@onready var _main_keys: String = $Card/Keys.text
 
 func _ready() -> void:
 	resume.pressed.connect(_choose.bind(resume))
 	fresh.pressed.connect(_choose.bind(fresh))
+	$Card/Exit.pressed.connect(get_tree().quit)
 
 func open(mode: StringName, summary: String) -> void:
 	_can_continue = mode in [&"ready", &"recover", &"damaged"]
@@ -25,7 +25,7 @@ func _main() -> void:
 	_confirming = false
 	$Card/Title.text = "Nông Trại Chill"
 	$Card/Detail.text = _summary
-	$Card/Keys.text = _main_keys
+	$Card/Exit.show()
 	resume.text = "Tiếp tục"
 	fresh.text = "Chơi mới"
 	resume.disabled = not _can_continue
@@ -54,7 +54,7 @@ func _confirm_reset() -> void:
 	_confirming = true
 	$Card/Title.text = "Chơi lại từ đầu?"
 	$Card/Detail.text = "Vườn thử P1b hiện tại sẽ được thay thế."
-	$Card/Keys.text = "W/S   Chọn      Enter   Đồng ý      Esc   Hủy"
+	$Card/Exit.hide()
 	resume.text = "Xác nhận chơi mới"
 	fresh.text = "Hủy"
 	fresh.grab_focus()

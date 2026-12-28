@@ -8,21 +8,23 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-12 chơi
 
 **Bản EXE cũ P1a-12** dùng vườn tại `user://farm-p1a`. P1a-12 tiếp tục dùng v13 như P1a-11, đọc v5–v12 và ghi v13 khi lưu, kể cả lúc tính giờ nghỉ. Nếu muốn chơi lại P1a-10, hãy sao lưu thư mục trước khi mở. Bản cũ không đọc được v13. Khi nâng từ v12 trở về trước, cá cũ vẫn còn trong túi và sổ tính từ lần câu mới. Vụ đã gieo giữ cách tính cũ tới khi thu. [P0-15](P0-15.md) cùng hai vườn thử vẫn dùng `user://farm` riêng.
 
-**[Bản cải thiện 2D sau P1b-05](CAI-TIEN-2D.md)** · Chạy bằng F5 hoặc mở `build/Polish/Windows/NongTraiChill.exe`. Bấm **M** để đổi giữa toàn vườn và camera theo chân. Có thể tiếp tục vườn P1b cũ. Sao lưu `user://farm-p1b` trước khi mở nếu cần quay lại [P1b-05](P1b-05.md). Bản mới ghi v17 kể cả lúc tính giờ nghỉ. P1b-05 chỉ đọc đến v16.
+**[Bản cải thiện 2D sau P1b-05](CAI-TIEN-2D.md)** · Chạy bằng F5 hoặc mở `build/MouseUI/Windows/NongTraiChill.exe`. Bấm **M** để đổi giữa toàn vườn và camera theo chân. Có thể tiếp tục vườn P1b cũ. Sao lưu `user://farm-p1b` trước khi mở nếu cần quay lại [P1b-05](P1b-05.md). Bản mới ghi v17 kể cả lúc tính giờ nghỉ. P1b-05 chỉ đọc đến v16.
 
-**Bến Cũ** · Gặp Dì Mận và nhấn B. Chọn 6 cà rốt + 2 bắp cải hoặc 4 cá rô + 2 cá diếc. W/S chọn món, A/D đổi số lượng, R chuyển giữa góp và rút, Enter xác nhận. Có thể bấm trực tiếp vào các nút. Esc hoặc chuột phải để quay lại. Đủ hàng vẫn có thể rút tới khi xác nhận sửa quầy.
+**Bến Cũ** · Mở sạp Dì Mận, bấm **Bến Cũ**. Chọn nhóm 6 cà rốt + 2 bắp cải hoặc 4 cá rô + 2 cá diếc. Bấm dòng hoặc cuộn để chọn món, dùng +/− để đổi số lượng, bấm **Góp** để chuyển hàng. Chọn **Sang rút** để lấy lại đồ trước khi sửa quầy. Bấm **Dì Mận** để quay lại sạp.
 
-**Sửa và trang trí quầy** · Khi đủ hàng, bấm **Xem trước quầy** hoặc E. Dùng A/D chọn bạt, Enter mở xác nhận. Mặc định là **Hủy**. Nhấn D rồi Enter hoặc bấm **Xác nhận sửa** để dùng hết đồ đã góp. Sau khi sửa, vào lại Bến Cũ để đổi màu bạt và dùng W/S chọn hình rau đã thu hoặc cá đã bắt. Chọn **Bỏ hình** để gỡ. Bấm **Lưu thay đổi** hoặc Enter. Trang trí miễn phí và vẫn dùng được hình khi đã bán hết hàng.
+**Sửa và trang trí quầy** · Khi đủ hàng, bấm **Xem trước quầy**, chọn màu bạt rồi bấm **Sửa quầy**. Chỉ **Xác nhận sửa** mới dùng hết vật phẩm đã góp. Sau khi sửa, vào lại Bến Cũ để đổi màu bạt và dùng hai mũi tên để chọn hình rau đã thu hoặc cá đã bắt. Chọn **Bỏ hình** để gỡ. Bấm **Lưu thay đổi** để áp dụng. Trang trí miễn phí, kể cả khi đã bán hết hàng.
 
 **Lịch và câu cá** · Đồng hồ hiện mùa, ngày và tháng. Chọn 3 để xem vùng câu.
 
-**Thả bèo** · Trước lần thả cần đầu ngày không mưa, hướng vào luống thấp trống trong 6 ô từ bờ câu ruộng. Nhấn F, chọn loài đã bắt rồi bấm B. Nhấn mũi tên phải rồi Enter hoặc bấm nút Thả bèo để xác nhận. Tự giật ở cầu tre để nhận đúng loài một lần. Bèo giữ luống đến sáng mai.
+**Thả bèo** · Trước lần thả cần đầu ngày không mưa, hướng vào luống thấp trống trong 6 ô từ bờ câu ruộng. Mở **Túi → Cá → Sổ cá**, chọn loài đã bắt, bấm **Thả bèo** rồi xác nhận trên bảng hiện ra. Tự giật ở cầu tre để nhận đúng loài một lần. Bèo giữ luống đến sáng mai.
 
 ## Thanh công cụ và chuột
 
 - Đi bằng WASD hoặc phím hướng. Bấm ô công cụ phía dưới hoặc nhấn 0–5. Mở **Túi** hoặc Tab để xem số lượng, chọn ô bằng chuột hoặc phím hướng, chọn công cụ để cầm.
 - Bấm trái vào một trong tám ô kề để tự quay và dùng dụng cụ. Tay không tương tác, riêng cây cần rơm thì bấm trái để phủ. Bấm phải để xem, tương tác như E hoặc đóng bảng. Bấm xa không tự đi.
-- Chọn dòng trong bảng rồi bấm nút xác nhận. Ở sạp, dùng +/− chỉnh số lượng, bấm dòng bình 3 ô để xem nâng cấp. Khi câu, chuột trái thả hoặc giật, chuột phải hủy. Túi tạm dừng câu, đóng túi để tiếp tục.
+- Bấm trực tiếp vào dòng để gieo, ngủ, chọn nước, lấp luống, trồng cây, nhổ cây non hoặc nâng bình. **Đóng** và chuột phải giúp hủy trước khi chọn. Các phím tắt cũ vẫn hoạt động.
+- Cuộn để chuyển nhóm trong túi hoặc đổi dòng ở sạp, Bến Cũ, sổ cá và bảng gieo hạt. Cuộn chỉ đổi lựa chọn. Khi giao dịch, chọn dòng, chỉnh số lượng bằng +/− rồi bấm **Mua**, **Bán**, **Góp** hoặc **Rút**.
+- Khi câu, bấm trái để thả hoặc giật, bấm phải hoặc **Hủy câu** để thu cần. Mở túi tạm dừng câu, đóng túi để tiếp tục.
 
 Xem [sổ đề xuất và quyết định](SO-DE-XUAT.md) trước khi lên mốc tiếp theo.
 

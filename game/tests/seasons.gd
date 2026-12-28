@@ -227,7 +227,7 @@ func _controls() -> void:
 	key(KEY_E)
 	tap("Dialogs/Seeds/Row3")
 	check(scene.get_node("Screen/Overlay/Dialogs/Seeds/Row3/Stages").text == "25/1", "Ngày dự kiến thu bí")
-	tap("Dialogs/Seeds/Confirm")
+	check(scene._working(), "Bấm hạt bí một lần là gieo")
 	scene._physics_process(0.7)
 	check(s.garden.plots[next].crop == &"pumpkin" and s.garden.plots[next].sown_season == "Đông", "Gieo bí từ giao diện")
 	open_farm()

@@ -65,6 +65,14 @@ func _run() -> void:
 	for i in 6:
 		check(scene.get_node_or_null("Screen/Overlay/HUD/Hints/Bar/Slot%d" % i) is Button, "Nút công cụ %d" % i)
 	check(scene.has_node("Screen/Overlay/Dialogs/Bag/Detail/Title"), "Ô chi tiết")
+	var dialogs := scene.get_node("Screen/Overlay/Dialogs")
+	for page in ["Home","Gate","Fill","PlantTree","Uproot","Upgrade","Seeds"]:
+		check(not dialogs.has_node(page + "/Confirm") and dialogs.get_node(page + "/Close").text == "Đóng", "Một lần bấm " + page)
+	for label in scene.get_node("Screen").find_children("*", "Control", true, false):
+		if label is Button or label is Label:
+			for shortcut in ["Enter","Esc","W/S","A/D","WASD","Space","Q/R","W / S","A / D"]:
+				check(not label.text.contains(shortcut), "Dư phím tại " + str(label.get_path()))
+	check(dialogs.has_node("Save/Submit") and dialogs.has_node("Save/Close"), "Bảng lưu cần nút bấm")
 	if failed == 0:
 		_tools()
 		_field()
@@ -118,9 +126,9 @@ func _field() -> void:
 	at(PLOT,MOUSE_BUTTON_RIGHT)
 	check(scene.seed_row == 0, "Chuột phải mở hạt")
 	tap("Dialogs/Seeds/Row1")
-	check(scene.seed_row == 1 and not scene._working(), "Chọn hạt chưa gieo")
+	check(scene.seed_row == 1 and not scene._working(), "Hết hạt vẫn xem được")
 	tap("Dialogs/Seeds/Row0")
-	tap("Dialogs/Seeds/Confirm")
+	check(scene._working() and scene.panel == "", "Bấm dòng có hạt để gieo ngay")
 	finish()
 	check(scene.board.plots[PLOT].crop == &"carrot" and scene.session.items.get(&"carrot_seed") == 1, "Gieo đúng một hạt")
 	key(KEY_2)
@@ -134,15 +142,26 @@ func _field() -> void:
 	check(scene.session.items.get(&"carrot") == 3, "Tay không thu hoạch")
 	key(KEY_4)
 	at(Vector2i(16,8))
-	tap("Dialogs/Fill/Row1")
-	check(scene.work_selected and scene.board.plots.has(Vector2i(16,8)), "Chọn chưa lấp")
+	tap("Dialogs/Fill/Row0")
+	check(not scene._working() and scene.panel == "" and scene.board.plots.has(Vector2i(16,8)), "Hủy giữ luống")
+	at(Vector2i(16,8))
 	click(Vector2(50,50),MOUSE_BUTTON_RIGHT)
 	check(not scene._working() and scene.panel == "", "Hủy không xuyên bảng")
+	at(Vector2i(16,8))
+	tap("Dialogs/Fill/Row1")
+	check(scene._working() and scene.board.plots.has(Vector2i(16,8)), "Bấm lấp một lần, chờ chạm")
+	finish()
+	check(not scene.board.plots.has(Vector2i(16,8)), "Đã lấp")
 
 func _shop() -> void:
 	warp(Vector2i(7,13),Vector2i.LEFT)
 	at(Vector2i(7,12), MOUSE_BUTTON_RIGHT)
 	tap("Dialogs/Shop/Row4")
+	var row: Control = scene.get_node("Screen/Overlay/Dialogs/Shop/Row4")
+	click(row.get_global_rect().get_center(), MOUSE_BUTTON_WHEEL_DOWN)
+	check(scene.market_row != 4 and scene.session.coins == 40, "Cuộn danh sách không mua")
+	click(row.get_global_rect().get_center(), MOUSE_BUTTON_WHEEL_UP)
+	check(scene.market_row == 4, "Cuộn lên chọn lại món")
 	tap("Dialogs/Shop/Order/Plus")
 	tap("Dialogs/Shop/Order/Plus")
 	tap("Dialogs/Shop/Order/Minus")
@@ -152,6 +171,8 @@ func _shop() -> void:
 	at(Vector2i(7,12),MOUSE_BUTTON_RIGHT)
 	tap("Dialogs/Shop/UpgradeHint")
 	check(scene.panel == scene.UPGRADE, "Mở bảng nâng bình")
+	tap("Dialogs/Upgrade/Row1")
+	check(scene.panel == scene.UPGRADE and not scene.session.wide_can, "Chưa đủ điều kiện vẫn xem được lý do")
 	tap("Dialogs/Upgrade/Close")
 	tap("Dialogs/Shop/Close")
 	check(scene.panel == "" and not scene.session.wide_can, "Không mua nhầm")
@@ -164,14 +185,10 @@ func _house() -> void:
 	warp(Vector2i(15,11), Vector2i.DOWN)
 	at(Vector2i(15,10))
 	tap("Dialogs/Home/Row1")
-	check(scene.session.day == 1 and scene.sleep_selected, "Chưa ngủ")
-	tap("Dialogs/Home/Confirm")
 	check(scene.session.day == 2 and not scene.get_node("Interior").visible, "Qua đêm")
 	warp(Vector2i(30,13),Vector2i.UP)
 	at(Vector2i(31,13))
 	tap("Dialogs/Gate/Row1")
-	check(scene.session.gate == &"" and scene.hold_selected, "Chưa chốt cống")
-	tap("Dialogs/Gate/Confirm")
 	check(scene.session.gate == &"hold", "Chốt Giữ")
 
 func _pond() -> void:
@@ -191,3 +208,8 @@ func _pond() -> void:
 	check(scene.panel == "" and scene.session.line != null, "Đóng túi tiếp tục câu")
 	click(Vector2(620,168),MOUSE_BUTTON_RIGHT)
 	check(scene.session.line == null, "Hủy câu chuột phải")
+	click(Vector2(620,168))
+	check(scene.session.line != null, "Thả lại để thử nút hủy")
+	if scene.get_node("Screen/Overlay/HUD/Pause").visible:
+		tap("HUD/Pause")
+	check(scene.session.line == null and scene.panel == "", "Nút hủy câu không giật cá")

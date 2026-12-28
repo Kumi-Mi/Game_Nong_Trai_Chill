@@ -403,7 +403,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Trở lại   Esc"
+text = "Trở lại"
 
 [node name="Backdrop" type="Panel" parent="." unique_id=1423269216]
 layout_mode = 0
@@ -576,7 +576,7 @@ offset_right = 476.0
 offset_bottom = 69.0
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.20392, 0.36471, 0.27451, 1)
-text = "MÀU BẠT     A / D"
+text = "MÀU BẠT"
 vertical_alignment = 1
 
 [node name="Leaf" type="Button" parent="." unique_id=476486232]
@@ -625,7 +625,7 @@ offset_right = 476.0
 offset_bottom = 132.0
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.20392, 0.36471, 0.27451, 1)
-text = "TRƯNG BÀY     W / S"
+text = "TRƯNG BÀY"
 vertical_alignment = 1
 
 [node name="Prev" type="Button" parent="." unique_id=903541515]
@@ -768,7 +768,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 11
-text = "Sửa quầy   Enter"
+text = "Sửa quầy"
 
 [node name="Confirm" type="Panel" parent="." unique_id=1955110337]
 visible = false
@@ -829,15 +829,3 @@ theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 11
 toggle_mode = true
 text = "Xác nhận sửa"
-
-[node name="Help" type="Label" parent="Confirm" unique_id=541704775]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 46.0
-offset_right = 476.0
-offset_bottom = 77.0
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
-text = "A / D   Chọn      Enter   Xác nhận      Esc   Quay lại"
-horizontal_alignment = 1
-vertical_alignment = 1

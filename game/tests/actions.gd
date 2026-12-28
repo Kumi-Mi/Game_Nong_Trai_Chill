@@ -220,6 +220,6 @@ func _nature() -> void:
 	warp(Vector2i(17,10), Vector2i.UP)
 	key(KEY_1)
 	key(KEY_SPACE)
-	scene._prompt("Lỗi khi thoát", "Không thể lưu", "Esc")
+	scene._prompt("Lỗi khi thoát", "Không thể lưu", "", "Thoát")
 	key(KEY_ESCAPE)
 	check(scene.get_node("Farmer").action == &"", "Không khóa bảng lỗi khi rời giữa động tác")

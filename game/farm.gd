@@ -43,7 +43,8 @@ var quantity := 1
 var notice := ""
 var save_dir := "user://farm-p1b"
 var save_message := ""
-var save_actions := ""
+var save_submit := ""
+var save_cancel := ""
 var sleep_selected := false
 var hold_selected := false
 var work_selected := false
@@ -106,7 +107,7 @@ func _save_summary() -> String:
 		&"blocked":
 			if _store.map_error != "":
 				return _store.map_error
-			return "Không thể đọc bản lưu. Esc để thoát."
+			return "Không thể đọc bản lưu."
 	return "Mùa Xuân  ·  Ngày 1  ·  40 xu"
 
 func _start_game(fresh: bool) -> void:
@@ -134,11 +135,11 @@ func _load_store() -> void:
 			_resume_garden()
 		&"recover":
 			var time := Time.get_datetime_string_from_unix_time(int(_store.data.utc), true)
-			_prompt("Khôi phục vườn?", "Bản hiện tại bị thiếu hoặc hỏng. Bản trước lưu lúc %s UTC." % time, "Enter   Khôi phục      Esc   " + cancel)
+			_prompt("Khôi phục vườn?", "Bản hiện tại bị thiếu hoặc hỏng. Bản trước lưu lúc %s UTC." % time, "Khôi phục", cancel)
 		&"damaged":
-			_prompt("Không còn bản lưu hợp lệ", "Tạo vườn mới sẽ giữ riêng các tệp hỏng.", "Enter   Tạo vườn mới      Esc   " + cancel)
+			_prompt("Không còn bản lưu hợp lệ", "Tạo vườn mới sẽ giữ riêng các tệp hỏng.", "Tạo vườn mới", cancel)
 		&"blocked":
-			_prompt("Không thể mở bản lưu", "Không đọc được tệp hoặc phiên bản không phù hợp. Tệp được giữ nguyên.", "Esc   " + cancel)
+			_prompt("Không thể mở bản lưu", "Không đọc được tệp hoặc phiên bản không phù hợp. Tệp được giữ nguyên.", "", cancel)
 		&"empty":
 			if in_trial:
 				_new_trial()
@@ -152,7 +153,7 @@ func _new_trial() -> void:
 	var fresh := FarmSession.rainy_trial(trial_row == 1, now, _rng.randi_range)
 	var next := _store.snapshot(fresh, Garden.HOME + Vector2i.DOWN, Vector2i.UP, now)
 	if not _store.commit(next, true):
-		_prompt("Chưa tạo được vườn thử", "Kiểm tra quyền ghi và cửa sổ game khác.", "Enter   Thử lại      Esc   Về menu")
+		_prompt("Chưa tạo được vườn thử", "Kiểm tra quyền ghi và cửa sổ game khác.", "Thử lại", "Về menu")
 		return
 	restart_trial = false
 	save_message = ""
@@ -240,12 +241,13 @@ func _resume_garden() -> void:
 		notice = _rest_notice
 		$Ground.refresh()
 
-func _prompt(title: String, message: String, actions: String) -> void:
+func _prompt(title: String, message: String, submit: String, cancel: String) -> void:
 	if _working():
 		_stop_motion()
 	panel = title
 	save_message = message
-	save_actions = actions
+	save_submit = submit
+	save_cancel = cancel
 	market_row = -1
 	seed_row = -1
 	_held.clear()
@@ -268,7 +270,7 @@ func _save(before: Dictionary = {}, now := -1) -> bool:
 	if not before.is_empty():
 		SaveData.apply(before, session)
 	_prompt("Chưa lưu được", "Kiểm tra quyền ghi, dung lượng và các cửa sổ game khác.",
-		"Enter   Thử lại      Esc   Thoát không lưu" if _closing or _rest_pending or not session.playable else "Enter   Thử lại      Esc   Hủy thay đổi")
+		"Thử lại", "Thoát không lưu" if _closing or _rest_pending or not session.playable else "Hủy thay đổi")
 	return false
 
 func _save_input(event: InputEvent) -> void:
@@ -341,7 +343,7 @@ func _close_requested() -> void:
 		else:
 			_closing = true
 			_to_menu = false
-			save_actions = "Enter   Thử lại      Esc   Thoát không lưu"
+			save_cancel = "Thoát không lưu"
 			_refresh()
 		return
 	_request_leave(false)
@@ -354,7 +356,7 @@ func _request_leave(to_menu: bool) -> void:
 		var duration := "%d giờ %02d phút %02d giây" % [floori(threshold / 3600.0), floori(threshold / 60.0) % 60, threshold % 60]
 		var action := "Lưu và về menu" if to_menu else "Lưu và thoát"
 		_prompt("Cây ở bãi thấp sắp chín", "Nghỉ thêm ít nhất %s, cống sẽ tự xả khi mở lại." % duration,
-			"Enter   %s      Esc   Trở lại chọn nước" % action)
+			action, "Trở lại chọn nước")
 		return
 	_leave_garden()
 
@@ -415,7 +417,7 @@ func _tree_input(p: Vector2i) -> void:
 	work_selected = false
 	if board.trees.has(p):
 		if board.trees[p].mature():
-			notice = "Dùng 5 rồi Space để chặt"
+			notice = "Dùng rìu để chặt cây"
 		else:
 			panel = "Nhổ cây non?"
 		return
@@ -518,6 +520,10 @@ func select_tool(slot: int) -> void:
 	_refresh()
 
 func _pointer(event: InputEventMouseButton) -> void:
+	if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if panel != "" and $Screen/Overlay.scroll_list(event.position, event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+			get_viewport().set_input_as_handled()
+		return
 	var right := event.button_index == MOUSE_BUTTON_RIGHT
 	if not right and event.button_index != MOUSE_BUTTON_LEFT:
 		return
@@ -541,7 +547,7 @@ func _pointer(event: InputEventMouseButton) -> void:
 		return
 	var dir := Vector2i((point / 16.0).floor()) - cell
 	if not Garden.adjacent(dir):
-		notice = "Đứng cạnh ô cần dùng   ·   Đi bằng WASD hoặc phím mũi tên"
+		notice = "Đến gần ô cần dùng"
 		_refresh()
 		return
 	_held.clear()
@@ -707,7 +713,7 @@ func _dispatch(event: InputEvent) -> void:
 			if not session.water_targets(cell + facing, facing).is_empty():
 				_start_work(&"water")
 			else:
-				notice = "Trời rét   ·   0 rồi Space để phủ rơm" if session.weather == FarmSession.Calendar.COLD else "Hàng này không có cây cần tưới"
+				notice = "Trời rét   ·   Phủ rơm bằng tay" if session.weather == FarmSession.Calendar.COLD else "Hàng này không có cây cần tưới"
 		elif event.is_action_pressed("use_tool") and tool == 3 and _remaining <= 0:
 			_use_rake(cell + facing)
 		elif event.is_action_pressed("use_tool") and at_field_bank() and _remaining <= 0:
@@ -722,14 +728,14 @@ func _dispatch(event: InputEvent) -> void:
 			elif plot and plot.covered:
 				notice = "Ô này đã phủ rơm"
 			else:
-				notice = "Tay không   ·   Chọn dụng cụ bằng phím 1–5" if session.continuous else "Tay không   ·   Chọn dụng cụ bằng 1, 2 hoặc 3"
+				notice = "Chọn dụng cụ trước"
 		elif target() == board.targets[Garden.HOME]:
 			if event.is_action_pressed("interact"):
 				_show_room(true)
 		elif target() != "":
 			var p := cell + facing
 			if event.is_action_pressed("use_tool") and p == Garden.GATE:
-				notice = "Nhấn E để xem cống điều tiết"
+				notice = "Xem cống điều tiết"
 			elif event.is_action_pressed("use_tool") and tool == 2:
 				if session.cast_line(cell, facing):
 					_begin_cast()
@@ -742,7 +748,7 @@ func _dispatch(event: InputEvent) -> void:
 				if tool == 0 and plot.tilled:
 					notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
 				elif tool == 1 and plot.needs_cover(session.day):
-					notice = "Trời rét   ·   0 rồi Space để phủ rơm"
+					notice = "Trời rét   ·   Phủ rơm bằng tay"
 				elif tool == 1 and not plot.needs_water(session.day, session.gate):
 					notice = "Cần gieo hạt trước" if plot.crop == &"" else "Hôm nay không cần tưới thêm"
 				else:
@@ -826,7 +832,7 @@ func _resolve_cast() -> void:
 				notice = "Đã câu được   ·   %s  ×  1" % NAMES[result]
 			if session.continuous and not before.fish_first.has(result):
 				var bonus := "  +%d xu" % FarmSession.FIELD_BONUS if session.bonus_fish > before.bonus_fish else ""
-				notice = "Loài mới   ·   %s%s   ·   F  Sổ cá" % [NAMES[result],bonus]
+				notice = "Loài mới   ·   %s%s" % [NAMES[result],bonus]
 	if not session.playable:
 		# Bản lưu không có trạng thái 22 giờ dở dang. Ghi cá và đổi ngày cùng lúc.
 		_end_day(before, notice)
@@ -888,7 +894,7 @@ func _end_day(before: Dictionary = {}, message: String = "") -> void:
 				FarmSession.Calendar.RAIN:
 					notice = "Mưa lớn   ·   Chọn nước ở cống phía đông" if board.lowland_count() else "Mưa lớn   ·   Cào bãi thấp để mở cống"
 				FarmSession.Calendar.DROUGHT: notice = "Hạn   ·   Tưới bờ cao, bãi thấp đã đủ ẩm"
-				FarmSession.Calendar.COLD: notice = "Rét   ·   0 rồi Space phủ rơm khi cần"
+				FarmSession.Calendar.COLD: notice = "Rét   ·   Phủ rơm bằng tay khi cần"
 				_: notice = "Tháng %d   ·   %s   ·   Ngày %d" % [session.month, session.season, session.day_of_month]
 		$Ground.refresh()
 	else:
@@ -944,7 +950,7 @@ func _contact(name: StringName) -> void:
 		elif name in [&"rake", &"fill"]:
 			var fill := name == &"fill"
 			if session.reshape(p, fill, int(utc_now.call())) and _save(before):
-				notice = "Đã lấp luống" if fill else "Luống mới   ·   1 rồi Space để cuốc"
+				notice = "Đã lấp luống" if fill else "Luống mới   ·   Dùng cuốc để xới đất"
 				$Ground.refresh()
 		elif name == &"harvest":
 			var crop := board.plots[p].crop
@@ -973,7 +979,7 @@ func _work_soil(p: Vector2i) -> void:
 		if not session.till(p):
 			notice = "Luống đã xới" if plot.crop == &"" else "Ô này đã có cây"
 			return
-		notice = "Đã xới đất   ·   E để chọn hạt" if plot.can_sow(session.day, session.gate) else "Đã xới   ·   Chỉ gieo được khi xả nước"
+		notice = "Đã xới đất   ·   Chọn hạt để gieo" if plot.can_sow(session.day, session.gate) else "Đã xới   ·   Chỉ gieo được khi xả nước"
 	else:
 		var cells := session.water_targets(p, facing)
 		if cells.is_empty():
@@ -1097,7 +1103,7 @@ func _tick_crops() -> void:
 			_refresh()
 			if warning:
 				_exit_warning = true
-				_prompt("Cà chua đã chín", "Vườn đã được lưu. Bạn vẫn muốn rời vườn?", "Enter   Rời vườn      Esc   Chơi tiếp")
+				_prompt("Cà chua đã chín", "Vườn đã được lưu. Bạn vẫn muốn rời vườn?", "Rời vườn", "Chơi tiếp")
 	elif $Ground.drain_at or (panel == "" and board.plots.has(cell + facing) and board.plots[cell + facing].ripe_at):
 		$Screen/Overlay.refresh()
 	$Ground.update_clocks(now)

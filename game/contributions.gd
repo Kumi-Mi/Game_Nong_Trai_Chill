@@ -110,8 +110,7 @@ func refresh() -> void:
 		return
 	var fund := _session.fund
 	$Preview.visible = fund.complete() and not _swapping
-	$Keys.text = "W/S   Món     A/D   Số lượng     R   Góp / Rút" if $Preview.visible else "W/S   Chọn món      A/D   Số lượng      R   Góp / Rút      B   Mua bán"
-	$Keys.size.x = 286 if $Preview.visible else 464
+	$Progress.visible = not $Preview.visible
 	var item: StringName = Fund.GOODS[_row]
 	var other := not fund.accepts(item)
 	$Progress.text = "Góp sửa quầy   ·   Rau hoặc cá"
@@ -129,19 +128,19 @@ func refresh() -> void:
 	$Swap.visible = _swapping
 	if _swapping:
 		$Swap/Ask.text = "Trả hết đồ đã góp vào túi để chuyển sang %s?" % Fund.group(item).to_lower()
-		$Swap/Cancel.text = "Hủy   Esc" if _accept else "Hủy   Enter"
-		$Swap/Accept.text = "Rút hết và đổi   Enter" if _accept else "Rút hết và đổi   →"
+		$Swap/Cancel.set_pressed_no_signal(not _accept)
+		$Swap/Accept.set_pressed_no_signal(_accept)
 	var limit := _limit()
-	$Mode.text = "R   Sang góp" if _withdraw else "R   Sang rút"
+	$Mode.text = "Sang góp" if _withdraw else "Sang rút"
 	$Mode.disabled = other
 	$Minus.disabled = other or _quantity <= 1
 	$Plus.disabled = other or _quantity >= limit
 	$Quantity.text = "–" if other or limit == 0 else str(_quantity)
 	$Submit.disabled = _receipt != "" or (not other and limit == 0)
-	$Submit.text = "%s %d %s   Enter" % ["Rút" if _withdraw else "Góp",_quantity,Session.Catalog.NAMES[item].to_lower()]
+	$Submit.text = "%s %d %s" % ["Rút" if _withdraw else "Góp",_quantity,Session.Catalog.NAMES[item].to_lower()]
 	$Hint.text = "Nếu bán %d món hôm nay, bạn nhận %d xu. Góp không nhận xu." % [_quantity,_session.sell_price(item)*_quantity]
 	if other:
-		$Submit.text = "Đổi sang %s   Enter" % Fund.group(item).to_lower()
+		$Submit.text = "Đổi sang %s" % Fund.group(item).to_lower()
 		$Hint.text = "Đổi hướng sẽ trả toàn bộ đồ đã góp. Không tự góp món mới."
 	elif _receipt != "":
 		$Submit.text = "Chọn món tiếp theo"

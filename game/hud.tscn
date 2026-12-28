@@ -202,19 +202,6 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shnbk"]
-bg_color = Color(1, 0.8039216, 0.39215687, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 2
-border_color = Color(0.7372549, 0.4745098, 0.20784314, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-anti_aliasing = false
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kc73"]
 bg_color = Color(1, 0.9647059, 0.8509804, 1)
 border_width_left = 1
@@ -742,6 +729,42 @@ shadow_color = Color(0.09411765, 0.15686275, 0.19215687, 0.26666668)
 shadow_size = 1
 shadow_offset = Vector2(0, 2)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shnbk"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wt5i"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoatb"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nopnl"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_notb1"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_esitc"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcfrd"]
 bg_color = Color(1, 0.9647059, 0.8509804, 1)
 border_width_left = 1
@@ -752,6 +775,38 @@ border_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 shadow_color = Color(0.09411765, 0.15686275, 0.19215687, 0.26666668)
 shadow_size = 1
 shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4foq8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10yip"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4txrg"]
+bg_color = Color(0.98, 0.62, 0.12, 0.18)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m81a1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_timck"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v73bu"]
+bg_color = Color(0.98, 0.62, 0.12, 0.18)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74qv5"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1b45"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqtd3"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qb75m"]
 bg_color = Color(1, 0.9647059, 0.8509804, 1)
@@ -764,6 +819,42 @@ shadow_color = Color(0.09411765, 0.15686275, 0.19215687, 0.26666668)
 shadow_size = 1
 shadow_offset = Vector2(0, 2)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vriku"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0g2u"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygni4"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hniu"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4e8e1"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_euypk"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1wfm"]
 bg_color = Color(1, 0.9647059, 0.8509804, 1)
 border_width_left = 1
@@ -774,6 +865,24 @@ border_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 shadow_color = Color(0.09411765, 0.15686275, 0.19215687, 0.26666668)
 shadow_size = 1
 shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqfai"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_puooo"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjpsh"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eotx5"]
 bg_color = Color(0.9764706, 0.9098039, 0.7490196, 1)
@@ -1141,7 +1250,7 @@ offset_right = 355.0
 offset_bottom = 20.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
-text = "E   Vào nhà"
+text = "Vào nhà"
 vertical_alignment = 1
 
 [node name="Detail" type="Label" parent="HUD/Hints" unique_id=139344843]
@@ -1193,17 +1302,17 @@ offset_left = 127.0
 offset_top = 7.0
 offset_right = 175.0
 offset_bottom = 29.0
-tooltip_text = "Tạm dừng và xem dự báo"
+tooltip_text = "Tạm dừng"
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Ⅱ  Esc"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+text = "Ⅱ"
 
 [node name="FishPin" type="Panel" parent="HUD" unique_id=1711377029]
 visible = false
@@ -1274,7 +1383,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "M    Toàn vườn"
+text = "Toàn vườn"
 
 [node name="Levels" type="Control" parent="HUD" unique_id=1810523446]
 visible = false
@@ -1318,9 +1427,9 @@ mouse_filter = 2
 visible = false
 layout_mode = 0
 offset_left = 148.0
-offset_top = 78.0
+offset_top = 95.0
 offset_right = 492.0
-offset_bottom = 282.0
+offset_bottom = 265.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
 
@@ -1348,14 +1457,14 @@ offset_right = 238.0
 offset_bottom = 38.0
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Nghỉ ngơi ở nhà"
+text = "Nghỉ ngơi"
 vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Home" unique_id=1841690707]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 142.0
 offset_top = 2.0
-offset_right = 334.0
+offset_right = 264.0
 offset_bottom = 38.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
@@ -1482,67 +1591,30 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
-[node name="Footer" type="ColorRect" parent="Dialogs/Home" unique_id=1021172766]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 170.0
-offset_right = 342.0
-offset_bottom = 202.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Home" unique_id=1027371447]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 170.0
-offset_right = 139.0
-offset_bottom = 202.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/Home" unique_id=736249732]
 layout_mode = 0
-offset_left = 253.0
-offset_top = 174.0
+offset_left = 275.0
+offset_top = 8.0
 offset_right = 334.0
-offset_bottom = 198.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/Home" unique_id=1184965813]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 174.0
-offset_right = 247.0
-offset_bottom = 198.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="Gate" type="Panel" parent="Dialogs" unique_id=464332523]
 visible = false
 layout_mode = 0
 offset_left = 124.0
-offset_top = 49.0
+offset_top = 66.0
 offset_right = 516.0
-offset_bottom = 311.0
+offset_bottom = 294.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5kc73")
 
@@ -1575,9 +1647,9 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Gate" unique_id=1718942343]
 layout_mode = 0
-offset_left = 256.0
+offset_left = 190.0
 offset_top = 2.0
-offset_right = 382.0
+offset_right = 312.0
 offset_bottom = 38.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
@@ -1857,67 +1929,30 @@ theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 text = "Hết ngày mưa mà chưa chọn, cống sẽ tự xả."
 vertical_alignment = 1
 
-[node name="Footer" type="ColorRect" parent="Dialogs/Gate" unique_id=1035925768]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 228.0
-offset_right = 390.0
-offset_bottom = 260.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Gate" unique_id=1566687235]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 228.0
-offset_right = 187.0
-offset_bottom = 260.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/Gate" unique_id=1899383324]
 layout_mode = 0
-offset_left = 301.0
-offset_top = 232.0
+offset_left = 323.0
+offset_top = 8.0
 offset_right = 382.0
-offset_bottom = 256.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/Gate" unique_id=776148709]
-layout_mode = 0
-offset_left = 190.0
-offset_top = 232.0
-offset_right = 295.0
-offset_bottom = 256.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="Seeds" type="Panel" parent="Dialogs" unique_id=818509926]
 visible = false
 layout_mode = 0
 offset_left = 95.0
-offset_top = 20.0
+offset_top = 37.0
 offset_right = 545.0
-offset_bottom = 340.0
+offset_bottom = 323.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bp16l")
 
@@ -1950,12 +1985,12 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Seeds" unique_id=539368451]
 layout_mode = 0
-offset_left = 314.0
+offset_left = 248.0
 offset_top = 2.0
-offset_right = 440.0
+offset_right = 370.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 text = "Bờ cao"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -2217,64 +2252,27 @@ offset_left = 18.0
 offset_top = 233.0
 offset_right = 434.0
 offset_bottom = 256.0
-theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 theme_override_font_sizes/font_size = 9
-text = "Sau khi gieo, chọn bình tưới bằng phím 2 rồi nhấn Space."
-vertical_alignment = 1
-
-[node name="Footer" type="ColorRect" parent="Dialogs/Seeds" unique_id=1214911940]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 286.0
-offset_right = 448.0
-offset_bottom = 318.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Seeds" unique_id=461901245]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 286.0
-offset_right = 149.0
-offset_bottom = 318.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
+theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
+text = "Tưới sau khi gieo."
 vertical_alignment = 1
 
 [node name="Close" type="Button" parent="Dialogs/Seeds" unique_id=1987981541]
 layout_mode = 0
-offset_left = 359.0
-offset_top = 290.0
+offset_left = 381.0
+offset_top = 8.0
 offset_right = 440.0
-offset_bottom = 314.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/Seeds" unique_id=1178905325]
-layout_mode = 0
-offset_left = 248.0
-offset_top = 290.0
-offset_right = 353.0
-offset_bottom = 314.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="Row2" type="ColorRect" parent="Dialogs/Seeds" unique_id=1241327437]
 layout_mode = 0
@@ -2614,9 +2612,9 @@ vertical_alignment = 1
 visible = false
 layout_mode = 0
 offset_left = 8.0
-offset_top = 46.0
+offset_top = 63.0
 offset_right = 632.0
-offset_bottom = 314.0
+offset_bottom = 297.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5iihh")
 script = ExtResource("12_4u2vk")
@@ -2650,18 +2648,18 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Bag" unique_id=1720350272]
 layout_mode = 0
-offset_left = 488.0
+offset_left = 422.0
 offset_top = 2.0
-offset_right = 614.0
+offset_right = 544.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 text = "40 xu"
 horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Coin" type="Sprite2D" parent="Dialogs/Bag" unique_id=464802376]
-position = Vector2(539, 12)
+position = Vector2(469, 12)
 texture = ExtResource("3_g10ll")
 centered = false
 region_enabled = true
@@ -2963,26 +2961,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_l1ws3")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_g1v4a")
 toggle_mode = true
-
-[node name="Footer" type="ColorRect" parent="Dialogs/Bag" unique_id=2056133332]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 234.0
-offset_right = 622.0
-offset_bottom = 266.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Bag" unique_id=2142512437]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 234.0
-offset_right = 428.0
-offset_bottom = 266.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "Q/R   Đổi nhóm      WASD   Xem đồ      0–5   Chọn công cụ"
-vertical_alignment = 1
 
 [node name="Row6" type="Panel" parent="Dialogs/Bag" unique_id=1932458428]
 visible = false
@@ -3344,20 +3322,20 @@ region_rect = Rect2(16, 0, 16, 16)
 
 [node name="Close" type="Button" parent="Dialogs/Bag" unique_id=773275653]
 layout_mode = 0
-offset_left = 533.0
-offset_top = 238.0
+offset_left = 555.0
+offset_top = 8.0
 offset_right = 614.0
-offset_bottom = 262.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+text = "Đóng"
 
 [node name="Row8" type="Panel" parent="Dialogs/Bag" unique_id=1450453035]
 visible = false
@@ -3841,15 +3819,15 @@ offset_top = 109.0
 offset_right = 329.0
 offset_bottom = 143.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_0dr30")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
-text = "F    Sổ cá"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+text = "Sổ cá"
 
 [node name="Shop" type="Panel" parent="Dialogs" unique_id=917385661]
 visible = false
@@ -4661,7 +4639,7 @@ offset_right = 113.0
 offset_bottom = 28.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Enter   Xác nhận"
+text = "Mua"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -4875,26 +4853,15 @@ offset_bottom = 346.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 
-[node name="Keys" type="Label" parent="Dialogs/Shop" unique_id=1094215436]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 314.0
-offset_right = 180.0
-offset_bottom = 346.0
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "W/S  Món    A/D  Số lượng"
-vertical_alignment = 1
-
 [node name="UpgradeHint" type="Label" parent="Dialogs/Shop" unique_id=778472463]
 layout_mode = 0
 offset_left = 141.0
 offset_top = 2.0
 offset_right = 307.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
-text = "2   Bình 3 ô   ·   80 xu"
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
+text = "Bình 3 ô   ·   80 xu"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -4915,20 +4882,20 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
 [node name="Close" type="Button" parent="Dialogs/Shop" unique_id=284817415]
 layout_mode = 0
-offset_left = 305.0
+offset_left = 274.0
 offset_top = 318.0
-offset_right = 386.0
+offset_right = 384.0
 offset_bottom = 342.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+text = "Đóng"
 
 [node name="Row6" type="ColorRect" parent="Dialogs/Shop" unique_id=346752122]
 layout_mode = 0
@@ -5656,9 +5623,9 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
 [node name="OldPier" type="Button" parent="Dialogs/Shop" unique_id=541515101]
 layout_mode = 0
-offset_left = 185.0
+offset_left = 12.0
 offset_top = 318.0
-offset_right = 293.0
+offset_right = 157.0
 offset_bottom = 342.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -5671,7 +5638,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Bến Cũ   B"
+text = "Bến Cũ"
 
 [node name="Results" type="Panel" parent="Dialogs" unique_id=585931151]
 visible = false
@@ -6086,25 +6053,47 @@ offset_bottom = 314.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 
-[node name="Keys" type="Label" parent="Dialogs/Results" unique_id=1327968958]
+[node name="Submit" type="Button" parent="Dialogs/Results" unique_id=1323913786]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 279.0
-offset_right = 446.0
-offset_bottom = 314.0
+offset_left = 12.0
+offset_top = 284.0
+offset_right = 222.0
+offset_bottom = 308.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2wt5i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qoatb")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Enter   Thử lại ngày mưa               Esc   Thoát game"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Thử lại ngày mưa"
+
+[node name="Close" type="Button" parent="Dialogs/Results" unique_id=546243115]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 284.0
+offset_right = 444.0
+offset_bottom = 308.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_nopnl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_notb1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_esitc")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Thoát game"
 
 [node name="Trials" type="Panel" parent="Dialogs" unique_id=1638269640]
 visible = false
 layout_mode = 0
 offset_left = 117.0
-offset_top = 51.0
+offset_top = 68.0
 offset_right = 523.0
-offset_bottom = 309.0
+offset_bottom = 292.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tcfrd")
 
@@ -6128,7 +6117,7 @@ region_rect = Rect2(0, 0, 16, 16)
 layout_mode = 0
 offset_left = 39.0
 offset_top = 2.0
-offset_right = 300.0
+offset_right = 190.0
 offset_bottom = 38.0
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
@@ -6137,9 +6126,9 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Trials" unique_id=1385456812]
 layout_mode = 0
-offset_left = 270.0
+offset_left = 192.0
 offset_top = 2.0
-offset_right = 396.0
+offset_right = 318.0
 offset_bottom = 38.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
@@ -6181,16 +6170,6 @@ offset_bottom = 52.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
-[node name="Enter" type="Label" parent="Dialogs/Trials/Row0/Selected" unique_id=5245439]
-layout_mode = 0
-offset_left = 315.0
-offset_right = 364.0
-offset_bottom = 52.0
-theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
-text = "Enter"
-vertical_alignment = 1
-
 [node name="Name" type="Label" parent="Dialogs/Trials/Row0" unique_id=1351871786]
 layout_mode = 0
 offset_left = 17.0
@@ -6212,6 +6191,20 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 text = "Lúc đầu   ·   12 ô bãi thấp chưa xới"
 vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="Dialogs/Trials/Row0" unique_id=100000938]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4foq8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_10yip")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4txrg")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_font_sizes/font_size = 10
 
 [node name="Row1" type="ColorRect" parent="Dialogs/Trials" unique_id=285755318]
 layout_mode = 0
@@ -6237,16 +6230,6 @@ offset_bottom = 52.0
 mouse_filter = 2
 color = Color(0.59607846, 0.26666668, 0.15686275, 1)
 
-[node name="Enter" type="Label" parent="Dialogs/Trials/Row1/Selected" unique_id=1619961555]
-layout_mode = 0
-offset_left = 315.0
-offset_right = 364.0
-offset_bottom = 52.0
-theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.59607846, 0.26666668, 0.15686275, 1)
-text = "Enter"
-vertical_alignment = 1
-
 [node name="Name" type="Label" parent="Dialogs/Trials/Row1" unique_id=1934696841]
 layout_mode = 0
 offset_left = 17.0
@@ -6269,6 +6252,20 @@ theme_override_colors/font_color = Color(0.20784314, 0.4, 0.2627451, 1)
 text = "Lúc đầu   ·   12 cây bắp cải đã lớn 1/2"
 vertical_alignment = 1
 
+[node name="Pick" type="Button" parent="Dialogs/Trials/Row1" unique_id=1183856339]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m81a1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_timck")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v73bu")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+
 [node name="Tip" type="Label" parent="Dialogs/Trials" unique_id=2096768834]
 layout_mode = 0
 offset_left = 21.0
@@ -6280,26 +6277,22 @@ theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 text = "Chọn mẫu đã chơi để tiếp tục hoặc xem kết quả."
 vertical_alignment = 1
 
-[node name="Footer" type="ColorRect" parent="Dialogs/Trials" unique_id=586826019]
+[node name="Close" type="Button" parent="Dialogs/Trials" unique_id=578619244]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 224.0
-offset_right = 404.0
-offset_bottom = 256.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Trials" unique_id=982699453]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 224.0
+offset_left = 328.0
+offset_top = 7.0
 offset_right = 396.0
-offset_bottom = 256.0
+offset_bottom = 31.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_74qv5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j1b45")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lqtd3")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "W/S   Chọn         Enter   Mở vườn         Esc   Về kết quả"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Trở lại"
 
 [node name="Save" type="Panel" parent="Dialogs" unique_id=1498033358]
 visible = false
@@ -6342,17 +6335,39 @@ offset_bottom = 122.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 
-[node name="Keys" type="Label" parent="Dialogs/Save" unique_id=1984667180]
+[node name="Submit" type="Button" parent="Dialogs/Save" unique_id=1727310518]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 79.0
-offset_right = 422.0
-offset_bottom = 122.0
+offset_left = 12.0
+offset_top = 87.0
+offset_right = 208.0
+offset_bottom = 114.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_vriku")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_q0g2u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ygni4")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Enter   Thử lại"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Thử lại"
+
+[node name="Close" type="Button" parent="Dialogs/Save" unique_id=297639127]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 87.0
+offset_right = 420.0
+offset_bottom = 114.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1hniu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4e8e1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_euypk")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Hủy"
 
 [node name="Message" type="Panel" parent="Dialogs" unique_id=926586406]
 visible = false
@@ -6383,7 +6398,7 @@ offset_right = 282.0
 offset_bottom = 60.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-text = "WASD hoặc phím mũi tên để đi bốn hướng."
+text = "Vườn đang nghỉ"
 vertical_alignment = 1
 
 [node name="Status" type="Label" parent="Dialogs/Message" unique_id=1734825518]
@@ -6406,17 +6421,6 @@ offset_bottom = 114.0
 mouse_filter = 2
 color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 
-[node name="Keys" type="Label" parent="Dialogs/Message" unique_id=750241951]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 79.0
-offset_right = 198.0
-offset_bottom = 114.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "Chuột phải để đóng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/Message" unique_id=2100299914]
 layout_mode = 0
 offset_left = 201.0
@@ -6424,23 +6428,41 @@ offset_top = 83.0
 offset_right = 282.0
 offset_bottom = 107.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+text = "Đóng"
+
+[node name="Return" type="Button" parent="Dialogs/Message" unique_id=1381448462]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 83.0
+offset_right = 182.0
+offset_bottom = 107.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_cqfai")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_puooo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mjpsh")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Lưu và về menu"
 
 [node name="Fill" type="Panel" parent="Dialogs" unique_id=377679130]
 visible = false
 layout_mode = 0
 offset_left = 148.0
-offset_top = 78.0
+offset_top = 95.0
 offset_right = 492.0
-offset_bottom = 282.0
+offset_bottom = 265.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
 
@@ -6473,9 +6495,9 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Fill" unique_id=1709779646]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 142.0
 offset_top = 2.0
-offset_right = 334.0
+offset_right = 264.0
 offset_bottom = 38.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
@@ -6602,67 +6624,30 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
-[node name="Footer" type="ColorRect" parent="Dialogs/Fill" unique_id=708545505]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 170.0
-offset_right = 342.0
-offset_bottom = 202.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Fill" unique_id=1368803395]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 170.0
-offset_right = 139.0
-offset_bottom = 202.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/Fill" unique_id=454266923]
 layout_mode = 0
-offset_left = 253.0
-offset_top = 174.0
+offset_left = 275.0
+offset_top = 8.0
 offset_right = 334.0
-offset_bottom = 198.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/Fill" unique_id=1489432092]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 174.0
-offset_right = 247.0
-offset_bottom = 198.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="PlantTree" type="Panel" parent="Dialogs" unique_id=182653683]
 visible = false
 layout_mode = 0
 offset_left = 148.0
-offset_top = 78.0
+offset_top = 95.0
 offset_right = 492.0
-offset_bottom = 282.0
+offset_bottom = 265.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
 
@@ -6695,12 +6680,12 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/PlantTree" unique_id=218909298]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 142.0
 offset_top = 2.0
-offset_right = 334.0
+offset_right = 264.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 text = "1 hạt rừng"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -6824,67 +6809,30 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
-[node name="Footer" type="ColorRect" parent="Dialogs/PlantTree" unique_id=542032652]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 170.0
-offset_right = 342.0
-offset_bottom = 202.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/PlantTree" unique_id=286351070]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 170.0
-offset_right = 139.0
-offset_bottom = 202.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/PlantTree" unique_id=312369241]
 layout_mode = 0
-offset_left = 253.0
-offset_top = 174.0
+offset_left = 275.0
+offset_top = 8.0
 offset_right = 334.0
-offset_bottom = 198.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/PlantTree" unique_id=310309183]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 174.0
-offset_right = 247.0
-offset_bottom = 198.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="Uproot" type="Panel" parent="Dialogs" unique_id=1045044133]
 visible = false
 layout_mode = 0
 offset_left = 148.0
-offset_top = 78.0
+offset_top = 95.0
 offset_right = 492.0
-offset_bottom = 282.0
+offset_bottom = 265.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
 
@@ -6917,12 +6865,12 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Uproot" unique_id=1947224520]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 142.0
 offset_top = 2.0
-offset_right = 334.0
+offset_right = 264.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 text = "1 hạt rừng"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -7046,67 +6994,30 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
-[node name="Footer" type="ColorRect" parent="Dialogs/Uproot" unique_id=30440052]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 170.0
-offset_right = 342.0
-offset_bottom = 202.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Uproot" unique_id=1797980708]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 170.0
-offset_right = 139.0
-offset_bottom = 202.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/Uproot" unique_id=1547780274]
 layout_mode = 0
-offset_left = 253.0
-offset_top = 174.0
+offset_left = 275.0
+offset_top = 8.0
 offset_right = 334.0
-offset_bottom = 198.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/Uproot" unique_id=426316396]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 174.0
-offset_right = 247.0
-offset_bottom = 198.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="Upgrade" type="Panel" parent="Dialogs" unique_id=1876871762]
 visible = false
 layout_mode = 0
 offset_left = 148.0
-offset_top = 78.0
+offset_top = 95.0
 offset_right = 492.0
-offset_bottom = 282.0
+offset_bottom = 265.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ap7yk")
 
@@ -7139,12 +7050,12 @@ vertical_alignment = 1
 
 [node name="Right" type="Label" parent="Dialogs/Upgrade" unique_id=667981076]
 layout_mode = 0
-offset_left = 208.0
+offset_left = 142.0
 offset_top = 2.0
-offset_right = 334.0
+offset_right = 264.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
 text = "80 xu"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -7268,59 +7179,22 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8w6vd")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8w6vd")
 
-[node name="Footer" type="ColorRect" parent="Dialogs/Upgrade" unique_id=473282357]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 170.0
-offset_right = 342.0
-offset_bottom = 202.0
-mouse_filter = 2
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Dialogs/Upgrade" unique_id=226788616]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 170.0
-offset_right = 139.0
-offset_bottom = 202.0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn dòng"
-vertical_alignment = 1
-
 [node name="Close" type="Button" parent="Dialogs/Upgrade" unique_id=595113040]
 layout_mode = 0
-offset_left = 253.0
-offset_top = 174.0
+offset_left = 275.0
+offset_top = 8.0
 offset_right = 334.0
-offset_bottom = 198.0
+offset_bottom = 32.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_rgb5v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Đóng  Esc"
-
-[node name="Confirm" type="Button" parent="Dialogs/Upgrade" unique_id=719211022]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 174.0
-offset_right = 247.0
-offset_bottom = 198.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBoxFlat_shnbk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8vq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r1aso")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_2r8vq")
-text = "Chọn  Enter"
+text = "Đóng"
 
 [node name="FishBook" type="Panel" parent="Dialogs" unique_id=303122631]
 visible = false
@@ -7577,58 +7451,47 @@ theme_override_colors/font_color = Color(0.19607843, 0.27450982, 0.20784314, 1)
 theme_override_font_sizes/font_size = 10
 vertical_alignment = 1
 
-[node name="Help" type="Label" parent="Dialogs/FishBook" unique_id=1624441877]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 232.0
-offset_right = 97.0
-offset_bottom = 255.0
-theme_override_colors/font_color = Color(0.19607843, 0.27450982, 0.20784314, 1)
-theme_override_font_sizes/font_size = 10
-text = "W/S   Chọn loài"
-vertical_alignment = 1
-
 [node name="Pin" type="Button" parent="Dialogs/FishBook" unique_id=992177077]
 layout_mode = 0
-offset_left = 212.0
+offset_left = 165.0
 offset_top = 229.0
-offset_right = 359.0
+offset_right = 344.0
 offset_bottom = 256.0
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_disabled_color = Color(0.4, 0.33333334, 0.25490198, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_0dr30")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_qog5c")
-text = "Ghim   Enter"
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.33333334, 0.25490198, 1)
+theme_override_font_sizes/font_size = 10
+text = "Ghim"
 
 [node name="Close" type="Button" parent="Dialogs/FishBook" unique_id=863882507]
 layout_mode = 0
-offset_left = 368.0
+offset_left = 355.0
 offset_top = 229.0
 offset_right = 454.0
 offset_bottom = 256.0
 focus_mode = 0
-theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
-theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_5fukr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_knjrn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6r4q7")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_knjrn")
-text = "Đóng   Esc"
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+text = "Đóng"
 
 [node name="Weed" type="Button" parent="Dialogs/FishBook" unique_id=139023141]
 layout_mode = 0
-offset_left = 99.0
+offset_left = 14.0
 offset_top = 229.0
-offset_right = 203.0
+offset_right = 154.0
 offset_bottom = 256.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_0dr30")
@@ -7641,7 +7504,7 @@ theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_disabled_color = Color(0.4, 0.33333334, 0.25490198, 1)
 theme_override_font_sizes/font_size = 10
-text = "Thả bèo   B"
+text = "Thả bèo"
 
 [node name="WeedTip" type="Label" parent="Dialogs/FishBook" unique_id=1366397655]
 layout_mode = 0
@@ -7714,7 +7577,7 @@ theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
-text = "Hủy   Esc"
+text = "Hủy"
 
 [node name="Accept" type="Button" parent="Dialogs/Weed" unique_id=1248266506]
 layout_mode = 0
@@ -7748,9 +7611,9 @@ color = Color(0.784, 0.377, 0.164, 1)
 visible = false
 layout_mode = 0
 offset_left = 76.0
-offset_top = 22.0
+offset_top = 36.0
 offset_right = 564.0
-offset_bottom = 338.0
+offset_bottom = 324.0
 
 [node name="Bite" type="ColorRect" parent="." unique_id=481034044]
 visible = false
@@ -7776,7 +7639,7 @@ offset_top = 5.0
 offset_right = 8.0
 offset_bottom = 5.0
 theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "Cá cắn!   Chuột trái / Space"
+text = "Cá cắn!   Giật ngay!"
 
 [node name="Track" type="ColorRect" parent="Bite" unique_id=1482608368]
 layout_mode = 0

@@ -67,7 +67,8 @@ func _cast(zone: String, label: String, point := Vector2.ZERO) -> void:
 	if s.line == null:
 		return
 	var info: Label = hud.get_node("Hints/Detail")
-	check(info.text.contains(label) and info.text.contains("Hủy"),"Đang thả ở " + label)
+	var cancel := hud.get_node("Pause") as Button
+	check(info.text.contains(label) and cancel.visible and cancel.text == "Hủy câu","Đang thả ở " + label)
 	if s.line.guided:
 		check(info.text.contains("hỗ trợ"),"Hỗ trợ lượt đầu")
 	if s.line.field:
@@ -91,16 +92,16 @@ func _fishing() -> void:
 	var tip := _stand(pier,Vector2i.UP)
 	check(tip.contains("Cầu tre") and not tip.contains("Space"),"Trên cầu quay lưng với điểm Space")
 	tip = _stand(pier,Vector2i.DOWN)
-	check(tip.contains("Cầu tre") and tip.contains("Space"),"Quay về điểm câu trên cầu")
+	check(tip.contains("Cầu tre") and tip.contains("Thả câu") and not tip.contains("Space"),"Quay về điểm câu trên cầu")
 	_cast("pier","Cầu tre")
 	tip = _stand(Vector2i(31,10),Vector2i.RIGHT)
-	check(tip.contains("Bờ hồ") and tip.contains("Chuột trái") and not tip.contains("Space"),"Câu hồ bằng chuột")
+	check(tip.contains("Bờ hồ") and tip.contains("mặt nước") and not tip.contains("Space"),"Câu hồ bằng chuột")
 	_cast("lake","Bờ hồ",Vector2(560,168))
 	check(_stand(Vector2i(12,10),Vector2i.DOWN).contains("Ngoài tầm"),"Đứng xa nước")
 	check(_stand(Garden.BANK,Vector2i.LEFT).contains("Giữ"),"Chưa chọn cống")
 	check(s.choose_gate(&"hold"),"Giữ nước")
 	tip = _stand(Garden.BANK,Vector2i.LEFT)
-	check(tip.contains("Ruộng ngập") and tip.contains("Space"),"Bờ câu có luống trong tầm")
+	check(tip.contains("Ruộng ngập") and tip.contains("ô ngập") and not tip.contains("Space"),"Bờ câu có luống trong tầm")
 	_cast("field","Ruộng ngập")
 	for p in s.garden.plots.keys():
 		if s.field_in_range(p):

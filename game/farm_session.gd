@@ -220,7 +220,7 @@ func chop(p: Vector2i) -> String:
 		return ""
 	if tree.hits == Garden.ForestTree.STUMP:
 		garden.trees.erase(p)
-		return "Đã dọn gốc   ·   4 rồi Space để cào"
+		return "Đã dọn gốc   ·   Có thể cào đất"
 	if tree.hits + 1 == Garden.ForestTree.STUMP:
 		items[&"wood"] = items.get(&"wood",0) + WOOD_YIELD
 		items[&"forest_seed"] = items.get(&"forest_seed",0) + 1
@@ -262,7 +262,7 @@ func rake_reason(p: Vector2i, now: int) -> String:
 	if not continuous or not garden.land or not playable or line != null:
 		return "Chưa thể cào đất"
 	if garden.trees.has(p):
-		return "Dùng rìu dọn cây và gốc trước" if garden.trees[p].mature() else "Tay không rồi E để nhổ cây non"
+		return "Dùng rìu dọn cây và gốc trước" if garden.trees[p].mature() else "Dùng tay không để nhổ cây non"
 	if garden.plots.has(p):
 		var plot := garden.plots[p]
 		if plot.crop != &"":

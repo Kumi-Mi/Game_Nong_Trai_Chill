@@ -121,6 +121,24 @@ shadow_color = Color(0.07058824, 0.15294118, 0.1254902, 0.5019608)
 shadow_size = 1
 shadow_offset = Vector2(0, 2)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vpdu5"]
+bg_color = Color(0.21, 0.38, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2mkm"]
+bg_color = Color(1, 0.81, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ctwoq"]
+bg_color = Color(1, 0.88, 0.56, 1)
+border_width_bottom = 2
+border_color = Color(0.15, 0.28, 0.21, 1)
+anti_aliasing = false
+
 [node name="StartMenu" type="Control" unique_id=884676988]
 layout_mode = 3
 anchors_preset = 0
@@ -230,21 +248,19 @@ theme_override_colors/font_disabled_color = Color(0.45490196, 0.4745098, 0.42352
 theme_override_font_sizes/font_size = 12
 text = "Chơi mới"
 
-[node name="Footer" type="ColorRect" parent="Card" unique_id=1475485615]
+[node name="Exit" type="Button" parent="Card" unique_id=659497691]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 167.0
-offset_right = 242.0
-offset_bottom = 198.0
-color = Color(0.1254902, 0.23921569, 0.20392157, 1)
-
-[node name="Keys" type="Label" parent="Card" unique_id=694429769]
-layout_mode = 0
-offset_top = 167.0
-offset_right = 244.0
-offset_bottom = 198.0
-theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
-text = "W/S   Chọn      Enter   Mở      Esc   Thoát"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 25.0
+offset_top = 163.0
+offset_right = 219.0
+offset_bottom = 190.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_vpdu5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v2mkm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ctwoq")
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.24, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "Thoát"

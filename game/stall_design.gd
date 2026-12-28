@@ -96,7 +96,7 @@ func _refresh() -> void:
 	$Tip.text = "Thu rau hoặc câu cá để mở hình." if done else "Sửa xong sẽ mở một chỗ\ntrưng bày trên quầy."
 	if _icons.size() > 1:
 		$Tip.text = "Chỉ dùng hình, bạn vẫn có thể\nbán hết hàng trong túi."
-	$Apply.text = "Lưu thay đổi   Enter" if done else "Sửa quầy   Enter"
+	$Apply.text = "Lưu thay đổi" if done else "Sửa quầy"
 	$Apply.disabled = done and _color == _fund.color and icon == _fund.icon
 	if done:
 		$Info.text = "Đổi màu hoặc chọn hình từ những cây đã thu và cá đã bắt."

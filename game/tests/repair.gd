@@ -105,7 +105,7 @@ func _blocked() -> void:
 	key(KEY_ENTER)
 	check(scene.save_message != "" and scene.session.fund.complete() and not scene.get_node(TRIM).visible, "Lỗi ghi giữ giỏ và bạt cũ")
 	DirAccess.remove_absolute(blocker)
-	key(KEY_ENTER)
+	tap("Dialogs/Save/Submit")
 	var serial: int = scene._store.data.serial
 	key(KEY_ENTER)
 	check(scene.notice == scene.THANKS and scene._store.data.serial == serial, "Thử lại có cảm ơn, không chốt lặp")
@@ -147,7 +147,7 @@ func _recover_stall() -> void:
 	broken.close()
 	open_farm()
 	check(scene.save_message != "", "Hỏi phục hồi")
-	key(KEY_ENTER)
+	tap("Dialogs/Save/Submit")
 	check(scene.session.fund.repaired() and scene.session.fund.held.is_empty() and scene.session.fund.icon == "", "Khôi phục bạt từ bản dự phòng, không hoàn vật liệu")
 	check(scene.notice != scene.THANKS, "Phục hồi không cảm ơn lần nữa")
 	var s = scene.session

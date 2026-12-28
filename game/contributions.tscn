@@ -447,7 +447,7 @@ anti_aliasing = false
 
 [node name="Contributions" type="Panel" unique_id=1268883758]
 offset_right = 488.0
-offset_bottom = 316.0
+offset_bottom = 288.0
 theme = SubResource("Theme_betl0")
 theme_override_styles/panel = SubResource("StyleBoxFlat_l54ny")
 script = ExtResource("2_fqeb3")
@@ -505,7 +505,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Dì Mận   Esc"
+text = "Dì Mận"
 
 [node name="Column0" type="Label" parent="." unique_id=386140288]
 layout_mode = 0
@@ -928,7 +928,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "R   Chuyển rút"
+text = "Sang rút"
 
 [node name="Minus" type="Button" parent="." unique_id=1584556692]
 layout_mode = 0
@@ -997,7 +997,7 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Góp 1 cà rốt   Enter"
+text = "Góp 1 cà rốt"
 
 [node name="Hint" type="Label" parent="." unique_id=744457963]
 layout_mode = 0
@@ -1008,27 +1008,6 @@ offset_bottom = 273.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.58824, 0.28627, 0.18039, 1)
 text = "Góp rau hoặc cá. Có thể rút lại trước khi sửa."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Footer" type="ColorRect" parent="." unique_id=13121542]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 284.0
-offset_right = 486.0
-offset_bottom = 314.0
-mouse_filter = 2
-color = Color(0.12549, 0.23922, 0.20392, 1)
-
-[node name="Keys" type="Label" parent="." unique_id=1098396670]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 284.0
-offset_right = 476.0
-offset_bottom = 314.0
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.96078, 0.84706, 1)
-text = "W/S   Chọn món      A/D   Số lượng      R   Góp / Rút      B   Mua bán"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1070,7 +1049,8 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Hủy   Enter"
+toggle_mode = true
+text = "Hủy"
 
 [node name="Accept" type="Button" parent="Swap" unique_id=1698090550]
 layout_mode = 0
@@ -1089,15 +1069,16 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Rút hết và đổi   →"
+toggle_mode = true
+text = "Rút hết và đổi"
 
 [node name="Preview" type="Button" parent="." unique_id=1174416386]
 visible = false
 layout_mode = 0
-offset_left = 305.0
-offset_top = 285.0
-offset_right = 478.0
-offset_bottom = 311.0
+offset_left = 173.0
+offset_top = 7.0
+offset_right = 361.0
+offset_bottom = 31.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_6yhp4")
@@ -1109,8 +1090,10 @@ theme_override_colors/font_pressed_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_hover_color = Color(0.12549, 0.23922, 0.20392, 1)
 theme_override_colors/font_disabled_color = Color(0.40392, 0.30196, 0.21176, 1)
 theme_override_font_sizes/font_size = 10
-text = "Xem trước quầy   E"
+text = "Xem trước quầy"
 
 [node name="Design" parent="." unique_id=3962356 instance=ExtResource("6_fqeb3")]
 visible = false
 layout_mode = 0
+offset_top = -14.0
+offset_bottom = 302.0

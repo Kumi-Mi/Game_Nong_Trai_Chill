@@ -54,7 +54,7 @@ func _conflicts(record: Dictionary) -> bool:
 		return false
 	var p := Data.point(record.cell)
 	if not _land.can_walk(p, Garden.PIER.has_point(p)):
-		map_error = "Ô đã lưu %s bị chặn. Esc để thoát." % p
+		map_error = "Ô đã lưu %s bị chặn." % p
 		return true
 	for key in ["plots", "regrowing", "trees"]:
 		if record.get(key) is Array:

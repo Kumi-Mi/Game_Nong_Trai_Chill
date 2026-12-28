@@ -186,7 +186,7 @@ class ForestTree:
 	func detail() -> String:
 		if not mature():
 			var minutes := ceili((MATURE - age) / 60.0)
-			return "Cây non   ·   Còn %d giờ %02d phút nghỉ   ·   0 + E nhổ" % [floori(minutes / 60.0), minutes % 60]
+			return "Cây non   ·   Còn %d giờ %02d phút nghỉ   ·   Nhổ bằng tay" % [floori(minutes / 60.0), minutes % 60]
 		if hits == STUMP:
 			return "Gốc cây   ·   Dọn để mở đất"
 		return "Cây rừng   ·   %d/3 nhát   ·   3 gỗ và 1 hạt" % hits
