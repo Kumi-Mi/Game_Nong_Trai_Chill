@@ -1,22 +1,22 @@
 # Nông Trại Chill · Kế hoạch P1b
 
-**Bản 0.1 để duyệt · Chưa triển khai**
+**Đã duyệt A1, B1, C1 · [P1b-01 đã có bản đối chứng](P1b-01.md)**
 
-Mốc đối chiếu là [P1a-12](P1a-12.md), commit `769956b`. [GDD §6](GDD.md#6-hướng-phát-triển-sau-p0) giữ hướng dài hạn. Các luật mới, con số thử và thứ tự dưới đây đều là đề xuất. Duyệt đợt đầu không đồng nghĩa duyệt các đợt sau.
+Mốc đối chiếu là [P1a-12](P1a-12.md), commit `769956b`. [GDD §6](GDD.md#6-hướng-phát-triển-sau-p0) giữ hướng dài hạn. Đã duyệt phạm vi 01–06, cách chọn luống và hai đường góp quầy. Giá trị cân bằng và các nhánh sau 06 vẫn cần thử riêng.
 
-## 1. Đích đến và những việc cần duyệt
+## 1. Đích đến và những quyết định đã duyệt
 
 **Câu hỏi quyết định** — Khi đã đủ xu và có bình tưới 3 ô, người chơi có tự đổi cách gieo trồng hoặc giờ đi câu để làm đẹp Bến Cũ rồi muốn quay lại xem thành quả không?
 
 Ví dụ, một người đã góp 4 cá rô và 1 cá diếc cho quầy. Sáng mùa Đông trời rét, họ có thể câu diếc vào 10–16 giờ, dành một luống thấp thả bèo để chắc đúng loài khi bắt thành công ở cầu, hoặc cứ trồng bắp cải rồi hoàn thành quầy hôm khác. Nếu chọn bèo, vẫn phải tự giật cá. Đổi màu bạt và đặt hình con cá từng câu lên quầy là phần thưởng nhìn thấy ngay. Không có hạn nộp, phí duy trì hay chuỗi đăng nhập.
 
-| Quyết định | Phương án mình đề nghị | Đánh đổi và phương án còn lại |
+| Quyết định | Phương án đã chọn | Đánh đổi và phương án còn lại |
 |---|---|---|
-| A · Làm đến đâu trước khi dừng để xem lại | Chỉ duyệt **01–06**. Lấy số liệu gốc, thử bèo riêng, thử một quầy, mở một chỗ trưng bày và xuất bản thử. | Nếu thời gian rất ít, bỏ mẫu bèo sau lần thử đầu và tập trung quầy. Thêm cả bếp, cây quả và thương nhân cùng lúc sẽ khó biết người chơi quay lại vì điều gì. |
-| B · Chỗ đặt bèo | Một luống thấp trống do người chơi chọn trong tầm 6 ô của bờ câu ruộng, kể cả luống cào mới. Chỉ nhắm loài đã tự bắt. | Ô cố định dễ hướng dẫn hơn nhưng có thể bị lấp hoặc trồng rừng. Cho chọn loài chưa gặp sẽ làm sổ cá mất phần khám phá. |
-| C · Cách sửa quầy | Hai đường độc lập. Bắt đầu thử với 6 cà rốt + 2 bắp cải **hoặc** 4 rô + 2 diếc. Có thể góp dần và rút trước khi chốt. Chưa thu xu hoặc gỗ. | Nếu hàng đầu vườn khiến người chơi chỉ nộp đồ thừa, thử thay yêu cầu rau bằng 4 cà rốt + 2 ngô, giá chuẩn 48 xu. Chỉ đổi sau lượt đối chứng. Ép thêm gỗ sẽ chặn người muốn chuyên một nghề. |
+| A1 · Làm đến đâu trước khi dừng để xem lại | Chỉ duyệt **01–06**. Lấy số liệu gốc, thử bèo riêng, thử một quầy, mở một chỗ trưng bày và xuất bản thử. | Nếu thời gian rất ít, bỏ mẫu bèo sau lần thử đầu và tập trung quầy. Thêm cả bếp, cây quả và thương nhân cùng lúc sẽ khó biết người chơi quay lại vì điều gì. |
+| B1 · Chỗ đặt bèo | Một luống thấp trống do người chơi chọn trong tầm 6 ô của bờ câu ruộng, kể cả luống cào mới. Chỉ nhắm loài đã tự bắt. | Ô cố định dễ hướng dẫn hơn nhưng có thể bị lấp hoặc trồng rừng. Cho chọn loài chưa gặp sẽ làm sổ cá mất phần khám phá. |
+| C1 · Cách sửa quầy | Hai đường độc lập. Bắt đầu thử với 6 cà rốt + 2 bắp cải **hoặc** 4 rô + 2 diếc. Có thể góp dần và rút trước khi chốt. Chưa thu xu hoặc gỗ. | Nếu hàng đầu vườn khiến người chơi chỉ nộp đồ thừa, thử thay yêu cầu rau bằng 4 cà rốt + 2 ngô, giá chuẩn 48 xu. Chỉ đổi sau lượt đối chứng. Ép thêm gỗ sẽ chặn người muốn chuyên một nghề. |
 
-**Đề nghị duyệt A, B, C độc lập.** Có thể giữ quầy nếu bèo thất bại. Các việc 07 trở đi chỉ chọn sau khi xem kết quả 06. Việc đã được duyệt về hướng thiết kế ở [sổ đề xuất](SO-DE-XUAT.md) vẫn được giữ.
+Có thể giữ quầy nếu bèo thất bại. Các việc 07 trở đi chỉ chọn sau khi xem kết quả 06. Việc đã được duyệt về hướng thiết kế ở [sổ đề xuất](SO-DE-XUAT.md) vẫn được giữ.
 
 ## 2. Tự phản biện thiết kế
 
@@ -42,10 +42,10 @@ Mỗi mốc bắt đầu bằng việc rà đề xuất liên quan, liệt kê g
 
 | Mốc | Phụ thuộc | Công việc và kết quả cần có | Nghiệm thu trước khi đi tiếp |
 |---|---|---|---|
-| [ ] 01 · Lượt đối chứng · 2–3 giờ | Duyệt A | Chạy lại bản P1a-12 và bộ test hiện có. Tạo bản sao hồ sơ thử gồm vườn mới, vườn hết quà, vườn có bình và sổ, vườn đã lấp luống thấp. Ghi lượt chơi theo mục 6. | Giữ bản gốc để đối chiếu. Ghi chỗ người chơi bị kẹt khi bán, chọn cống, ghim cá và sang tháng. Tách tự thử với quan sát người mới. |
+| [x] 01 · [Lượt đối chứng](P1b-01.md) · 2–3 giờ | A1 | Chạy lại bản P1a-12 và bộ test hiện có. Tạo bản sao hồ sơ thử gồm vườn mới, vườn hết quà, vườn có bình và sổ, vườn đã lấp luống thấp. Ghi lượt chơi theo mục 6. | Đã giữ 4 bản gốc và kiểm tra các luồng trên Windows. Có nhận xét giao diện, chưa có quan sát người mới. |
 | [ ] 02 · Chỉ dẫn tối thiểu · 1–3 giờ | 01 | Thử Y08 ở ngày đầu tháng có hạn, rét hoặc mưa. Thử Y07 khi cầm cần nếu dễ nhầm vùng. Ưu tiên nhãn sẵn có. Kiểm tra từng thay đổi riêng. | Thấy được ngày 1 tháng 2 cùng việc cần làm vì thời tiết. Phân biệt cầu, hồ, ruộng và tình trạng ngoài tầm, không che phao hoặc ghim. Nếu đã rõ, ghi lý do bỏ qua. Cố định cùng giao diện cho các lượt sau. |
-| [ ] 03 · Mẫu ô bèo · 4–6 giờ | 02, duyệt B | Viết test vị trí, thời điểm, lượt đầu và tải lại. Thêm một dấu bèo chỉnh được trong Godot, thao tác từ ô đất và sổ, phản hồi ở cầu. Thử với và không có bèo trước khi thêm quầy. | Qua tất cả ca mục 4. Ghi việc người chơi đánh đổi. Nếu cần quá hai buổi 3 giờ, thu gọn hình và dừng ở mẫu riêng. Không hy sinh an toàn dữ liệu để kịp giờ. |
-| [ ] 04 · Góp sửa quầy · 4–6 giờ | Đã đánh giá 03, duyệt C | Thêm thẻ Bến Cũ tại sạp, hai danh sách vật liệu, chọn số lượng, góp, rút và đổi đường. Hiển thị số còn thiếu và giá bán hôm nay. Thử từng đường độc lập. | Không giao dịch cùng một vật phẩm hai lần. Có thể tiếp tục sau khi góp dở, đổi đường không mất đồ, không đổi giá sạp. Giới hạn hai buổi cho mẫu đầu. |
+| [ ] 03 · Mẫu ô bèo · 4–6 giờ | 02, B1 | Viết test vị trí, thời điểm, lượt đầu và tải lại. Thêm một dấu bèo chỉnh được trong Godot, thao tác từ ô đất và sổ, phản hồi ở cầu. Thử với và không có bèo trước khi thêm quầy. | Qua tất cả ca mục 4. Ghi việc người chơi đánh đổi. Nếu cần quá hai buổi 3 giờ, thu gọn hình và dừng ở mẫu riêng. Không hy sinh an toàn dữ liệu để kịp giờ. |
+| [ ] 04 · Góp sửa quầy · 4–6 giờ | Đã đánh giá 03, C1 | Thêm thẻ Bến Cũ tại sạp, hai danh sách vật liệu, chọn số lượng, góp, rút và đổi đường. Hiển thị số còn thiếu và giá bán hôm nay. Thử từng đường độc lập. | Không giao dịch cùng một vật phẩm hai lần. Có thể tiếp tục sau khi góp dở, đổi đường không mất đồ, không đổi giá sạp. Giới hạn hai buổi cho mẫu đầu. |
 | [ ] 05 · Hoàn thành và trưng bày · 4–6 giờ | 04 | Thêm bước xác nhận sửa, đổi màu bạt, lời cảm ơn một lần và đúng một vị trí trưng bày. Hoàn thiện lưu, chuột, bàn phím và hình ảnh của mẫu được giữ. | Thử cả hai đường, hủy ở bước cuối, bấm lặp, lỗi ghi, khôi phục. Mở lại thấy đúng màu và hình. Đổi hình khi đã bán hết đồ. Có thể tiếp tục chơi và giao dịch. |
 | [ ] 06 · Chốt bản thử · 4–5 giờ | 05 | Thử đối chứng ở mục 6, đo thời gian khung và ghi lưu, chạy hồi quy và xuất Windows kèm hướng dẫn, giấy phép. Cập nhật kết quả, chi phí thật và sổ đề xuất. | Có kết luận riêng cho bèo, quầy và độ ổn định. Nếu quầy chỉ là nơi nộp đồ thừa, dừng mở rộng Bến Cũ. Nếu chưa có người thử, chỉ chốt kỹ thuật. Dừng để chủ dự án duyệt đợt kế. |
 
@@ -128,7 +128,7 @@ Với 8 giờ mỗi tuần, 19–29 giờ tương đương khoảng 3–4 tuần
 - **Lưu và phục hồi.** Thử nghiệm dùng bản sao thư mục riêng. [Save v13](game/save_data.gd) là đầu vào, không thay save thật khi chỉ xem. Khi phát hành có trạng thái mới, tăng phiên bản có đường đọc v13 và các bản P1a cũ còn hỗ trợ. Mặc định chưa đặt bèo, chưa góp, không mất tiến độ cũ. Chỉ tăng khi cấu trúc đổi, không ấn định mỗi mốc một phiên bản. Khi chỉ có bản nháp, quyết định đặt lại vườn thử không có nghĩa là xóa hoặc đổi vườn v13 của người chơi. Giữ P0 độc lập. Không mở tệp mới bằng bản cũ, giữ bản sao trước nâng cấp.
 - **Trạng thái tối thiểu.** Bèo cần ngày, dấu đã thả, vị trí, loài và đã dùng hay chưa. Quầy cần đường góp, số đã nhận theo từng loại, trạng thái sửa, màu và hình. Bác số âm, vượt định mức, trộn hai đường, hình chưa mở, bèo sai ô hoặc sai ngày. Khi đã sửa chỉ giữ dữ liệu cần để dựng lại kết quả. Không lưu sprite hoặc chuỗi chữ giao diện.
 - **Thử lỗi trước khi sửa.** Bổ sung ca đúng một hành vi, xác nhận lỗi hoặc thiếu chức năng rồi mới sửa. Khi [kho lưu](game/save_store.gd) từ chối ghi, khôi phục đồng thời túi, quyền nhận cá, quầy và phần thưởng. Thử hỏng tệp chính, chặn ghi dự phòng, thoát giữa bảng, nhấn Enter cùng lúc bấm chuột và bấm lại sau khi thử ghi. Chỉ phát hiệu ứng hoàn tất một lần sau khi ghi thành công.
-- **Kiểm tra phát hành.** Giữ 25 bộ hiện tại, thêm ca riêng cho bèo, quầy và nâng phiên bản khi cần. Kiểm tra nghỉ qua 120 giây, 4 giờ, 8 giờ, 12 giờ và mốc ngày 28. Đo lại vườn đầy như [P1a-12](P1a-12.md), ít nhất 20 lần lưu, quan sát cả khung chạm dụng cụ, tự lưu, góp và rút. Ghi P95, cực đại, dung lượng dưới 1 MiB và số node sau khi lặp mở bảng. Nếu tụt rõ so với cùng máy và cùng cảnh, đo nguyên nhân trước khi tối ưu.
+- **Kiểm tra phát hành.** Giữ 25 bộ P1a-12 và bộ đối chứng P1b-01, thêm ca riêng cho bèo, quầy và nâng phiên bản khi cần. Kiểm tra nghỉ qua 120 giây, 4 giờ, 8 giờ, 12 giờ và mốc ngày 28. Đo lại vườn đầy như [P1a-12](P1a-12.md), ít nhất 20 lần lưu, quan sát cả khung chạm dụng cụ, tự lưu, góp và rút. Ghi P95, cực đại, dung lượng dưới 1 MiB và số node sau khi lặp mở bảng. Nếu tụt rõ so với cùng máy và cùng cảnh, đo nguyên nhân trước khi tối ưu.
 - **Kỷ luật phạm vi.** Mỗi nhánh làm việc chỉ chạm phần đã duyệt. Không đóng gói save, cấu hình riêng, công cụ AI hoặc tệp thử vào bản Windows. Kiểm tra giấy phép trước khi dùng thêm tài nguyên. Ưu tiên tái sử dụng thành phần có sẵn, không phát sinh phí.
 
 ## 8. Việc còn mở sau rà soát

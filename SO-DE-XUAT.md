@@ -36,15 +36,17 @@ Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi
 - **Y03, Y07, Y08** · Đề xuất thử riêng ô bèo trước quầy Bến Cũ. Ghi nhận người mới có tìm được giờ câu, phân biệt bờ với cầu và nhận ra tháng mới trước khi thêm chỉ dẫn.
 - **Y04, Y05** · Để dịch vụ chăm cây sau quầy. Ưu tiên thử mua hạt rừng khi thực hiện R01. R02–R04 vẫn theo giai đoạn đã ghi ở đầu sổ.
 
-## Đề xuất khi lập P1b · Chưa duyệt
+## Theo dõi P1b · Đã duyệt A1, B1, C1
 
-[Kế hoạch P1b](P1b.md) tổng hợp việc còn mở ở mục 8. R01–R04 giữ hướng đã duyệt. Y02 đã xong. Chưa đổi trạng thái các mục khác khi chỉ lập kế hoạch.
+[Kế hoạch P1b](P1b.md) tổng hợp việc còn mở ở mục 8. R01–R04 giữ hướng đã duyệt. Y02 đã xong. Y03 và Y10 được duyệt để thử ở mốc 03. C1 giữ công thức góp quầy cũ cho lượt đầu, phương án đổi vật liệu Y11 và nâng cấp Y12 chưa duyệt.
 
 | Mã | Đề xuất | Điều cần quan sát | Xem lại |
 |---|---|---|---|
 | Y10 | Thử Y03 trên một luống thấp trống tùy chọn trong tầm bờ câu, nhắm loài đã bắt. | Người chơi có thực sự dành đất cho cá khi được cào thêm luống và ngủ sớm không? Thử cả vườn đã lấp hết ô gốc. | P1b-03 và 06 |
 | Y11 | Giữ hai đường góp quầy cũ cho lượt đầu. Nếu chỉ nộp đồ khởi đầu, thử 4 cà rốt và 2 ngô thay cho 6 cà rốt và 2 bắp cải. | Đo lượt đổi kế hoạch trước khi góp, công đi bán, cá hụt và số ngày chờ. Không đổi cả đường cá cùng lúc. | P1b-04 và 06 |
 | Y12 | Thử nâng cấp đất trên cây theo mùa riêng trước khi quyết định luật cho cây ngắn ngày và cộng dồn với phù sa. | Thêm 1 quả cà chua ngoài Hạ có thể tăng lãi một vụ từ 1 lên 3 xu. Đo hoàn vốn theo vụ và phút chơi cho cả bí, cà rốt và cà chua. | P1b-08 |
+
+**[Đối chứng P1b-01](P1b-01.md)** · Y08 tái hiện được cả khi mưa đầu tháng. Y07 có ảnh ở cầu tre với ghim cá nhưng thiếu tên vùng đang đứng. Ở mốc 02 thử từng nhãn riêng, giữ chỉ dẫn chăm cây và ghim. Chưa có ý kiến của người mới để kết luận mức độ khó hiểu.
 
 ## Đã thực hiện
 
