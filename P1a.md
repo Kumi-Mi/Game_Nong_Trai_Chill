@@ -2,7 +2,7 @@
 
 [Thiết kế đã duyệt](GDD.md#6-hướng-phát-triển-sau-p0) · [Bản Windows P0](P0-15.md) · [Kiến trúc nền](THIET-KE-KY-THUAT.md) · [Chỉnh cảnh trong Godot](HUONG-DAN-GODOT-2D.md)
 
-**Đã hoàn thành phần thử P1a-11.** Sổ cá ghi bốn loài và mở ghim sau khi tự bắt hai loài. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
+**[P1a-12 đạt nghiệm thu kỹ thuật](P1a-12.md).** Còn thiếu quan sát người mới để chốt cân bằng. [Cách chỉnh bản đồ và hoạt ảnh](HUONG-DAN-GODOT-2D.md).
 
 ## 1. Phạm vi và quyết định
 
@@ -95,7 +95,7 @@ Mỗi hàng là một mốc có thể kiểm tra độc lập. Làm từ trên x
 | [x] 10 | Đồng hồ trên cây và thử một giống ngắn ngày | Cà chua và cây mùa cùng vườn. Không nhân tiến độ lúc ngủ, đóng hoặc tải. |
 | [ ] Sau thử nghiệm 10 | Lúa, dưa hấu và nho theo đợt | Đo lãi mỗi ô và công chăm. Kiểm tra thu nhiều lứa trước khi duyệt nho. |
 | [x] 11 | Sổ cá, chép và lóc thêm vào rô và diếc | Đúng mùa, giờ, thời tiết và vùng nước theo bảng thử. Cầu luôn có cá thường. Chỉ giật thành công mới ghi sổ. Bắt 3 cá ruộng vẫn tối đa 10 xu thưởng chung. Thử thêm trê và mè sau khi đo. |
-| [ ] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử tiếp tục sau cả Xả lẫn Giữ, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
+| [x] 12 | Nghiệm thu tháng đầu và xuất Windows | Đi từ ngày 1 tới tháng 2, thử tiếp tục sau cả Xả lẫn Giữ, mở vườn đông cây và phục hồi save. Đo thời gian khung, kích thước bản lưu, lỗi khi đi lại, xu/phút và chơi ngoại tuyến. Ghi riêng tự động và quan sát người mới. |
 
 ### Kiểm tra P1a-01 đến P1a-03
 
@@ -210,4 +210,6 @@ Dì Mận bán đủ bốn loại hạt quanh năm. Chọn hạt trên luống �
 - F hoặc Túi → Cá → Sổ cá. Loài chưa bắt hiện bóng và một gợi ý. Tự câu hai loài khác nhau để xem giờ thuận lợi tiếp theo và ghim một loài đã gặp. Ghim không đổi xác suất. Khi đang thả câu, mở sổ tạm dừng lượt và chỉ xem được thông tin.
 - Save v13 đọc v5–v12, giữ cá trong túi và khởi tạo sổ trống nếu chưa có lịch sử. Kiểm tra [luật, điều khiển, ghi lỗi và mở lại](game/tests/fish_book.gd).
 
-Tiếp theo là P1a-12, nghiệm thu tháng đầu và bản Windows. Chưa thêm trê, mè hoặc cây mở rộng.
+## 16. P1a-12 · Nghiệm thu kỹ thuật
+
+Đã thử hai nhánh cống đến tháng 2, vườn 178 luống, giờ nghỉ, khôi phục và bản Windows. [Báo cáo và cách đo lại](P1a-12.md). Ghi vườn đầy còn có thể khựng. Chưa có lượt quan sát người mới. Chưa thêm trê, mè hoặc cây mở rộng.

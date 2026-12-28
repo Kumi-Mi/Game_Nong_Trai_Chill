@@ -23,10 +23,18 @@ Các mốc trên là lịch đề xuất. Đợt giao diện P1a-08 chưa thêm 
 | Y05 | Ưu tiên thử nguồn hạt mua được với giá cố định. | Rơi ngẫu nhiên có thể khiến người muốn trồng rừng phải chặt cây liên tục. So thời gian để có cây thứ sáu bằng hai cách trước khi chốt. | Cùng R01 |
 | Y06 | Đo lãi cà chua theo phút chơi và số lần quay lại vườn trước khi thêm cây đếm phút. | Chăm đủ, chưa tính phù sa, mỗi vụ lãi 1 xu ngoài mùa Hạ hoặc 3 xu mùa Hạ. Mở túi vẫn chạy giờ thực trong khi lịch dừng nên 6 vụ mỗi ngày chỉ là ví dụ khi chơi liên tục. So sánh với ngô trên cùng diện tích. | Trước khi mở rộng cây và tổng kết P1a-12 |
 | Y07 | Thử xem người chơi có tự tìm được giờ thuận lợi và phân biệt cầu với bờ hồ khi nhắm cá lóc. | Nếu dễ nhầm, cân nhắc hiện tên điểm câu khi cầm cần. Đo trước khi thêm trê và mè để tránh làm loãng cơ hội bắt đủ loài. | P1a-12, chờ duyệt |
+| Y08 | Thử thêm tháng vào thông báo đầu ngày 1 khi có thời tiết bất lợi. | Trên bản Windows, sáng tháng 2 gặp hạn, đồng hồ hiện Xuân ngày 1 và thông báo chỉ hướng dẫn tưới. Kiểm tra người chơi có nhận ra đã qua tháng. | Trước P1b, chờ duyệt |
+| Y09 | Đo lại thời gian ghi khi tăng diện tích. | P95 ghi đồng bộ 29,12 ms trên vườn 178 luống. Kiểm tra lúc chạm dụng cụ và khi tự lưu trước khi cân nhắc đổi cơ chế ghi. | Khi mở rộng bản đồ, chờ duyệt |
 
 Những mục hồi cứu dựa trên tài liệu trong kho và các trao đổi còn lưu. Danh sách này có thể thiếu ý tưởng từng nêu miệng.
 
 **Theo dõi Y01 sau P1a-09.** Mỗi phần phù sa dùng cho bí có thể đáng 19–25 xu nếu chăm đủ, so với 5–7 xu khi dùng cho cà rốt. Giá còn tùy ngày bán và bí chiếm đất 3 bước. Tới P1a-12, thử cùng lịch, số cá và thời gian sử dụng đất trước khi quyết định đổi thưởng.
+
+## Rà soát cuối P1a
+
+- **Y01, Y06** · [Kết quả theo giá của game](P1a-12.md). Giữ nguyên thưởng trong bản này. Phù sa dùng cho bí và cà rốt dẫn tới hai lựa chọn cống trái ngược trong mô hình đã thử. Cà chua có lãi theo phút cao hơn ngô khi chơi liên tục, đổi lại cần quay lại thường xuyên hơn. Chờ quan sát thực tế.
+- **Y03, Y07, Y08** · Đề xuất thử riêng ô bèo trước quầy Bến Cũ. Ghi nhận người mới có tìm được giờ câu, phân biệt bờ với cầu và nhận ra tháng mới trước khi thêm chỉ dẫn.
+- **Y04, Y05** · Để dịch vụ chăm cây sau quầy. Ưu tiên thử mua hạt rừng khi thực hiện R01. R02–R04 vẫn theo giai đoạn đã ghi ở đầu sổ.
 
 ## Đã thực hiện
 

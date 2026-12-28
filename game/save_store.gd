@@ -89,9 +89,10 @@ func commit(next: Dictionary, confirmed := false) -> bool:
 		return false
 	var tmp := _main + ".tmp"
 	var text := JSON.stringify(next)
-	if not _stage(tmp, text):
+	if not _stage(tmp, text) or not Data.valid(_parse(text), _world, _land):
 		return false
 	if mode == &"ready":
+		# _original đã hợp lệ khi nạp hoặc ghi lần trước. Bản dự phòng phải khớp nguyên văn.
 		if not _stage(_backup + ".tmp", _original) or DirAccess.rename_absolute(_backup + ".tmp", _backup) != OK:
 			return false
 		_previous = _original
@@ -121,7 +122,7 @@ func _stage(path: String, text: String) -> bool:
 	var clean := file.get_error() == OK
 	file.close()
 	var stored: Variant = _read(path)
-	return written and clean and stored == text and Data.valid(_parse(stored), _world, _land)
+	return written and clean and stored == text
 
 # null = không tồn tại, false = không đọc được, chuỗi = nội dung đã đọc.
 static func _read(path: String) -> Variant:
