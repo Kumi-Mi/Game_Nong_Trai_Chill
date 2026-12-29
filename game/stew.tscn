@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bm0n7cvolrcfs"]
+
+[ext_resource type="FontFile" path="res://art/BeVietnamPro-Bold.ttf" id="1_ljfr8"]
+[ext_resource type="Texture2D" path="res://art/kitchen.svg" id="2_bghwv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23q8o"]
+bg_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Stew" type="Panel" unique_id=625147205]
+visible = false
+offset_left = 9.0
+offset_top = 60.0
+offset_right = 82.0
+offset_bottom = 81.0
+tooltip_text = "Cá kho · Nới vùng xanh khi gặp cá lớn hoặc hiếm"
+theme_override_styles/panel = SubResource("StyleBoxFlat_23q8o")
+
+[node name="Time" type="Label" parent="." unique_id=646308080]
+layout_mode = 0
+offset_left = 28.0
+offset_right = 73.0
+offset_bottom = 21.0
+theme_override_fonts/font = ExtResource("1_ljfr8")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
+text = "05:00"
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1277039464]
+position = Vector2(13, 10)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_bghwv")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)

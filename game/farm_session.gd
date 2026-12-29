@@ -28,6 +28,7 @@ const US_PER_MINUTE := 750000
 const Calendar := preload("res://calendar.gd")
 
 const Recipes := preload("res://recipes.gd")
+var stew_seconds := 0.0
 var soup_seconds := 0.0
 var meals: Dictionary[String, int] = {}
 const Trader := preload("res://trader.gd")
@@ -112,6 +113,8 @@ func advance_time(seconds: float) -> bool:
 	if finished or not is_finite(seconds) or seconds < 0.0:
 		return false
 	# Làm tròn phần dư nhỏ hơn độ phân giải micro giây của save.
+	if stew_seconds > 0:
+		stew_seconds = 0.0 if stew_seconds - seconds < 0.0000005 else stew_seconds - seconds
 	if soup_seconds > 0:
 		soup_seconds = 0.0 if soup_seconds - seconds < 0.0000005 else soup_seconds - seconds
 	active_seconds = minf(DAY_SECONDS, active_seconds + seconds)
@@ -447,6 +450,9 @@ func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
 func _start_line(field: bool, pier: bool) -> void:
 	var guided := pier and not pier_taught and not weed.active()
 	line = FishingCast.new(field,guided,random_int.call(2,5),minute_of_day,pier)
+	if continuous:
+		var species := weed.fish if pier and weed.active() else fish_book.draw(day,line.minute,weather,line.zone,random_int)
+		line.prepare(species,random_int,stew_seconds > 0)
 	weed.cast_today = true
 
 func cast_line(cell: Vector2i, facing: Vector2i) -> bool:
@@ -490,13 +496,9 @@ func finish_cast() -> StringName:
 	line = null
 	if completed.result != &"caught":
 		return completed.result
-	var fish: StringName
+	var fish := completed.fish
 	var targeted := completed.zone == "pier" and weed.active()
-	if targeted:
-		fish = weed.fish
-	elif continuous:
-		fish = fish_book.draw(day,completed.minute,weather,completed.zone,random_int)
-	else:
+	if not continuous:
 		fish = &"perch" if random_int.call(0, 1) == 0 else &"crucian"
 	var stock: int = items.get(fish, 0)
 	if stock >= MAX_INT:
@@ -509,7 +511,7 @@ func finish_cast() -> StringName:
 	if targeted:
 		weed.used = true
 	if continuous:
-		fish_book.record(fish,day,completed.minute,weather,completed.zone)
+		fish_book.record_cast(completed,day,weather)
 	if rewarded:
 		bonus_fish += 1
 		coins += FIELD_BONUS
@@ -703,16 +705,23 @@ func cook(recipe: int, heat: float) -> bool:
 	meals[key] = meals.get(key, 0) + 1
 	return true
 
-func eat_soup(id: int, replace := false) -> bool:
-	if not continuous or not playable or line != null or id < 0 or id >= Recipes.SOUP_SECONDS.size():
+func effect_seconds(id: int) -> float:
+	return soup_seconds if Recipes.recipe(id) == 0 else stew_seconds
+
+func eat_meal(id: int, replace := false) -> bool:
+	if not continuous or not playable or line != null or id < 0 or id >= Recipes.COUNT:
 		return false
 	var key := str(id)
-	if meals.get(key, 0) <= 0 or (soup_seconds > 0 and not replace):
+	if meals.get(key, 0) <= 0 or (effect_seconds(id) > 0 and not replace):
 		return false
 	meals[key] -= 1
 	if meals[key] == 0:
 		meals.erase(key)
-	soup_seconds = Recipes.SOUP_SECONDS[id]
+	var duration: int = Recipes.EFFECT_SECONDS[id%3]
+	if Recipes.recipe(id) == 0:
+		soup_seconds = duration
+	else:
+		stew_seconds = duration
 	return true
 
 func sell_meal(id: int, amount: int) -> bool:

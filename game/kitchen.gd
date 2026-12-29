@@ -69,9 +69,9 @@ func cancel_replace() -> void:
 	refresh()
 
 func _eat(replace: bool) -> void:
-	if mode != BAG or replacing != replace or selected >= Recipes.SOUP_SECONDS.size():
+	if mode != BAG or replacing != replace or selected >= Recipes.COUNT:
 		return
-	if not replace and session.soup_seconds > 0:
+	if not replace and session.effect_seconds(selected) > 0:
 		replacing = true
 		refresh()
 		return
@@ -164,12 +164,12 @@ func refresh() -> void:
 		$Quote.text = "Nhận %d xu   ·   Ví mới %d xu" % [amount*price, session.coins+amount*price] if sale and stock else "Cô Sen mua cạnh sạp Dì Mận"
 		if sale and not stock:
 			$Quote.text = "Nấu tại bếp trong nhà"
-		if mode == BAG and recipe == 0:
-			var duration := Recipes.duration(Recipes.SOUP_SECONDS[selected])
+		if mode == BAG:
+			var duration := Recipes.duration(Recipes.EFFECT_SECONDS[selected%3])
 			$Action.visible = stock > 0 and not replacing
 			$Action.disabled = controller._remaining > 0 or session.line != null
 			$Action.text = "Ăn một phần" if not $Action.disabled else "Đợi đứng yên"
-			$Quote.text = "Đi nhanh hơn 20%   ·   " + duration
+			$Quote.text = ("Đi nhanh hơn 20%" if recipe == 0 else "Nới vùng xanh cá lớn, hiếm") + "  ·  " + duration
 			if replacing:
-				$Title.text = "Thay hiệu lực canh?"
-				$Quote.text = "Còn %s   →   Thay bằng %s" % [Recipes.duration(session.soup_seconds),duration]
+				$Title.text = "Thay hiệu lực canh?" if recipe == 0 else "Thay hiệu lực cá kho?"
+				$Quote.text = "Còn %s   →   Thay bằng %s" % [Recipes.duration(session.effect_seconds(selected)),duration]

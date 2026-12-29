@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dpku87ao5p8k6"]
 
+[ext_resource type="PackedScene" path="res://stew.tscn" id="15_5iihh"]
 [ext_resource type="PackedScene" path="res://visit.tscn" id="14_bp16l"]
 [ext_resource type="PackedScene" path="res://trader_shop.tscn" id="21_5iihh"]
 [ext_resource type="PackedScene" path="res://meal_tab.tscn" id="16_pw7dr"]
@@ -8192,3 +8193,15 @@ color = Color(1, 0.93, 0.72, 1)
 [node name="TraderShop" parent="Dialogs" unique_id=624126337 instance=ExtResource("21_5iihh")]
 
 [node name="Visit" parent="HUD" unique_id=1328138786 instance=ExtResource("14_bp16l")]
+
+[node name="Stew" parent="HUD" unique_id=625147205 instance=ExtResource("15_5iihh")]
+
+[node name="Latest" type="Label" parent="Dialogs/FishBook/Detail" unique_id=943639053]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 150.0
+offset_right = 281.0
+offset_bottom = 169.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.15, 0.42, 0.31, 1)
+vertical_alignment = 1

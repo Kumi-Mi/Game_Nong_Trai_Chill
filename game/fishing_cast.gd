@@ -1,17 +1,31 @@
 extends RefCounted
 ## Một lượt duy nhất. Chỉ trả kết quả, không sửa túi hay ghi tệp.
 const WINDOW := 1.5
-const GREEN_WIDTH := 0.28
+const WIDTHS := [0.28, 0.22, 0.18, 0.16]
+const GRADES := ["Thường","Lớn","Hiếm","Lớn và hiếm"]
+const LARGE := 1
+const RARE := 2
+var fish := &""
+var grade := 0
+var green_width: float = WIDTHS[0]
+
+func prepare(species: StringName, roll: Callable, assisted: bool) -> void:
+	fish = species
+	grade = LARGE if roll.call(1,100) > 80 else 0
+	if roll.call(1,100) > 95:
+		grade |= RARE
+	green_width = minf(WIDTHS[0], WIDTHS[grade] + (0.06 if assisted else 0.0))
+
 var target_time: float
 var green_start: float:
 	get:
-		return (target_time - wait_seconds) / WINDOW - GREEN_WIDTH / 2.0
+		return (target_time - wait_seconds) / WINDOW - green_width / 2.0
 var needle: float:
 	get:
 		return clampf((elapsed - wait_seconds) / WINDOW, 0.0, 1.0)
 var in_green: bool:
 	get:
-		return biting and needle >= green_start and needle <= green_start + GREEN_WIDTH
+		return biting and needle >= green_start and needle <= green_start + green_width
 
 var water := Vector2.ZERO
 var zone: String

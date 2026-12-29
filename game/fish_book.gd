@@ -9,6 +9,8 @@ const WATER := ["Ruộng ngập","Trời rét","Mưa lớn","Cầu tre khi hạn
 const ZONES := {"pier":"Cầu tre", "lake":"Bờ hồ", "field":"Ruộng ngập"}
 const UNLOCK := 2
 
+const Cast := preload("res://fishing_cast.gd")
+var stats := {}
 var first := {}
 var pinned := &""
 
@@ -36,6 +38,17 @@ func draw(day: int, minute: int, weather: String, zone: String, roll: Callable) 
 func record(fish: StringName, day: int, minute: int, weather: String, zone: String) -> void:
 	if not first.has(fish):
 		first[String(fish)] = {"day":day, "minute":minute, "weather":weather, "zone":zone}
+
+func record_cast(cast: Cast, day: int, weather: String) -> void:
+	record(cast.fish,day,cast.minute,weather,cast.zone)
+	var row: Dictionary = stats.get(cast.fish,{"large":0,"rare":0})
+	row.large = int(row.large) + int(bool(cast.grade & Cast.LARGE))
+	row.rare = int(row.rare) + int(bool(cast.grade & Cast.RARE))
+	row.grade = cast.grade
+	row.zone = cast.zone
+	row.day = day
+	row.minute = cast.minute
+	stats[String(cast.fish)] = row
 
 func toggle(fish: StringName) -> bool:
 	if first.size() < UNLOCK or not first.has(fish):

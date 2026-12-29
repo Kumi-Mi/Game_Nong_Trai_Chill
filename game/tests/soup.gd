@@ -5,7 +5,7 @@ const NOW := 1900000000
 
 func _run() -> void:
 	open_farm()
-	check(scene.session.has_method("eat_soup"), "Thiếu hiệu lực canh")
+	check(scene.session.has_method("eat_meal"), "Thiếu hiệu lực canh")
 	check(scene.has_node("Screen/Overlay/HUD/Soup"), "Thiếu đồng hồ canh")
 	if not failed:
 		_rules()
@@ -20,14 +20,14 @@ func _rules() -> void:
 		var s: Variant = Session.new(NOW,func(a: int,_b: int) -> int: return a,true)
 		s.meals[str(id)] = 2
 		s.meals["3"] = 1
-		check(not s.eat_soup(3) and not s.eat_soup(-1), "Cá kho chỉ bán")
-		check(s.eat_soup(id) and s.soup_seconds == [180,300,420][id], "Thời hạn theo hạng")
-		check(not s.eat_soup(id) and s.meals[str(id)] == 1, "Không âm thầm thay thế")
+		check(not s.eat_meal(6) and not s.eat_meal(-1), "Từ chối mã món sai")
+		check(s.eat_meal(id) and s.soup_seconds == [180,300,420][id], "Thời hạn theo hạng")
+		check(not s.eat_meal(id) and s.meals[str(id)] == 1, "Không âm thầm thay thế")
 		s.advance_time(120)
 		s.apply_rest(NOW + 14400)
 		s.end_day(1)
 		check(s.soup_seconds == [60,180,300][id], "Ngủ và nghỉ giữ thời lượng")
-		check(s.eat_soup(id,true) and s.soup_seconds == [180,300,420][id], "Thay mới không cộng dồn")
+		check(s.eat_meal(id,true) and s.soup_seconds == [180,300,420][id], "Thay mới không cộng dồn")
 		check(not s.sell_meal(id,1), "Không bán lại phần đã ăn")
 		for tick in int([180,300,420][id]) * 60:
 			s.advance_time(1.0/60.0)
@@ -49,7 +49,7 @@ func _meals() -> void:
 	s.meals["3"] = 1
 	check(scene._save(), "Lưu nguyên liệu")
 	_menu(3)
-	check(not scene.kitchen.get_node("Action").visible, "Ẩn ăn cá kho")
+	check(scene.kitchen.get_node("Action").visible, "Cho ăn cá kho")
 	tap(MENU+"Row1")
 	tap(MENU+"Action")
 	scene._physics_process(0.1)
@@ -137,6 +137,6 @@ func _steps() -> void:
 	s.soup_seconds = 15.0
 	check(s.cast_line(scene.cell,scene.facing), "Bắt đầu câu")
 	scene._physics_process(0.2)
-	check(is_equal_approx(s.soup_seconds,14.8) and not s.eat_soup(0,true), "Câu cá vẫn tính giờ, không ăn")
+	check(is_equal_approx(s.soup_seconds,14.8) and not s.eat_meal(0,true), "Câu cá vẫn tính giờ, không ăn")
 	_menu(0)
 	check(scene.kitchen.get_node("Action").disabled, "Không ăn qua túi khi đang câu")

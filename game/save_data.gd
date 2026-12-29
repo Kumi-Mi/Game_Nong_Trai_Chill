@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 23
+const P1A_VERSION := 24
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -48,6 +48,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.layout_id = Garden.Land.ID
 		snapshot.trader = s.trader.snapshot()
 		snapshot.silt = s.silt
+		snapshot.stew_us = roundi(s.stew_seconds * 1000000.0)
+		snapshot.fish_stats = s.fish_book.stats.duplicate(true)
 		snapshot.fish_first = s.fish_book.first.duplicate(true)
 		snapshot.pinned_fish = String(s.fish_book.pinned)
 		snapshot.cast_today = s.weed.cast_today
@@ -119,6 +121,8 @@ static func apply(data: Dictionary, s: Session) -> void:
 	s.coins = int(data.coins)
 	s.silt = data.get("silt", false)
 	s.wide_can = data.get("wide_can", false)
+	s.stew_seconds = float(data.stew_us) / 1000000.0 if data.version >= 24 else 0.0
+	s.fish_book.stats = data.fish_stats.duplicate(true) if data.version >= 24 else {}
 	s.fish_book.first = data.get("fish_first",{}).duplicate(true)
 	s.fish_book.pinned = StringName(data.get("pinned_fish",""))
 	s.harvested.assign(data.get("harvested", []))
@@ -294,6 +298,11 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
+	if d.version >= 24:
+		if not _integer(d.get("stew_us"),0,Session.Recipes.EFFECT_SECONDS.back()*1000000):
+			return false
+		if not _valid_stats(d,layout.calendar):
+			return false
 	if d.version >= 23:
 		if not d.get("trader") is Dictionary:
 			return false
@@ -310,7 +319,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			if not Session.Trader.PRICE.has(key) or not _integer(visit.stock[key],0,Session.Trader.capacity(key)):
 				return false
 	if d.version >= 22:
-		if not _integer(d.get("soup_us"), 0, Session.Recipes.SOUP_SECONDS.back() * 1000000):
+		if not _integer(d.get("soup_us"), 0, Session.Recipes.EFFECT_SECONDS.back() * 1000000):
 			return false
 	elif d.get("soup_us", 0) != 0:
 		return false
@@ -440,6 +449,27 @@ static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool
 	if layout.land:
 		return layout.land.restriction(p) == ""
 	return layout.plots.has(p)
+
+static func _valid_stats(d: Dictionary, calendar: Calendar) -> bool:
+	if not d.get("fish_stats") is Dictionary:
+		return false
+	for fish: Variant in d.fish_stats:
+		var row: Variant = d.fish_stats[fish]
+		if not d.fish_first.has(fish) or not row is Dictionary or not _integer(row.get("grade"),0,3):
+			return false
+		var grade := int(row.grade)
+		if not _integer(row.get("large"),grade & 1,SAFE_INT) or not _integer(row.get("rare"),grade >> 1,SAFE_INT):
+			return false
+		var first: Dictionary = d.fish_first[fish]
+		if not _integer(row.get("day"),int(first.day),int(d.day)) or not _integer(row.get("minute"),360,1319):
+			return false
+		if (row.day == first.day and row.minute < first.minute) or (row.day == d.day and row.minute > d.minute):
+			return false
+		if row.get("zone") not in Session.FishBook.ZONES:
+			return false
+		if row.zone == "field" and (fish == "snakehead" or calendar.weather_on(int(row.day)) != Calendar.RAIN):
+			return false
+	return true
 
 static func _valid_book(d: Dictionary, calendar: Calendar) -> bool:
 	if not d.get("fish_first") is Dictionary or not d.get("pinned_fish") is String:

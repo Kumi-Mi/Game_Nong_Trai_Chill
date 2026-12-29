@@ -38,8 +38,8 @@ var cell := Garden.HOME + Vector2i.DOWN
 var facing := Vector2i.UP
 var tool := -1
 var tree_seed := &"forest_seed"
-var _soup_id := -1
-var _replace_soup := false
+var _meal_id := -1
+var _replace_meal := false
 var _seed: StringName = &""
 var panel := ""
 var market_row := -1
@@ -899,6 +899,12 @@ func _resolve_cast() -> void:
 			if session.continuous and not before.fish_first.has(result):
 				var bonus := "  +%d xu" % FarmSession.FIELD_BONUS if session.bonus_fish > before.bonus_fish else ""
 				notice = "Loài mới   ·   %s%s" % [NAMES[result],bonus]
+			if session.continuous:
+				var grade := int(session.fish_book.stats[result].grade)
+				if grade:
+					var prefix := "" if before.fish_first.has(result) else "Mới · "
+					var reward := " · +%d xu" % FarmSession.FIELD_BONUS if session.bonus_fish > before.bonus_fish else ""
+					notice = prefix + NAMES[result] + " · " + FarmSession.FishingCast.GRADES[grade] + reward
 	if not session.playable:
 		# Bản lưu không có trạng thái 22 giờ dở dang. Ghi cá và đổi ngày cùng lúc.
 		_end_day(before, notice)
@@ -1017,7 +1023,7 @@ func _working() -> bool:
 	return $Farmer.action in [&"eat", &"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill", &"chop", &"plant_tree", &"uproot"]
 
 func _stop_motion() -> void:
-	_soup_id = -1
+	_meal_id = -1
 	$Farmer.stop_action()
 	$Angling.hide()
 	_seed = &""
@@ -1037,9 +1043,9 @@ func _contact(name: StringName) -> void:
 	else:
 		var before := _snapshot()
 		if name == &"eat":
-			if session.eat_soup(_soup_id, _replace_soup) and _save(before):
-				notice = "Canh rau củ   ·   Đi nhanh hơn 20%"
-			_soup_id = -1
+			if session.eat_meal(_meal_id, _replace_meal) and _save(before):
+				notice = "Canh rau củ   ·   Đi nhanh hơn 20%" if _meal_id < 3 else "Cá kho   ·   Dễ giật cá lớn và hiếm"
+			_meal_id = -1
 		elif tool == 5 and name in [&"plant_tree", &"uproot"]:
 			if not session.toggle_fence(p, cell):
 				notice = "Cần giữ lối đi quanh vườn"
@@ -1234,8 +1240,9 @@ func _start_eating(id: int, replace: bool) -> void:
 		return
 	if _working() or _remaining > 0 or session.line != null or not session.meals.has(str(id)):
 		return
-	_soup_id = id
-	_replace_soup = replace
+	_meal_id = id
+	_replace_meal = replace
+	$Farmer/Bowl.region_rect.position.x = 64 + 32 * FarmSession.Recipes.recipe(id)
 	_start_work(&"eat")
 	_refresh()
 
@@ -1284,9 +1291,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var minute := session.minute_of_day
 	var previous := session.soup_seconds
+	var stew := session.stew_seconds
 	var at_end := session.advance_time(delta)
-	if ceili(previous) != ceili(session.soup_seconds):
-		$Screen/Overlay.update_soup()
+	if ceili(previous) != ceili(session.soup_seconds) or ceili(stew) != ceili(session.stew_seconds):
+		$Screen/Overlay.update_effects()
 	# _remaining tính bằng thời gian đi thường. Chỉ tăng quãng đường trong phần còn hiệu lực.
 	var travel := delta + minf(delta, previous) * FarmSession.Recipes.SPEED_BONUS
 	if at_end and session.line == null:

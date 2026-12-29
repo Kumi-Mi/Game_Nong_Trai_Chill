@@ -215,14 +215,29 @@ Dì Mận đang mua rau, cá và bán hạt. Giữ nguyên quầy này để ng�
 
 **Một lượt nấu.** Tại bếp ở nhà, chọn công thức rồi xem số nguyên liệu đang có, giá trị bán thô, khoảng giá món và tác dụng khi ăn. Chọn thời điểm tắt bếp trên một thanh nhiệt có vùng chín rộng và tâm hoàn hảo. Có chế độ hỗ trợ nhấn từng bước. Hủy trước khi bắt đầu giữ nguyên đồ. Khi hoàn tất, trừ nguyên liệu và nhận đúng một phần ăn trong cùng lần lưu. Lưu từng loại món theo cả công thức và hạng. Một phần chỉ được ăn hoặc bán một lần.
 
-**P1b-10** · Bếp bên phải trong nhà, cô Sen bên trái Dì Mận. Canh dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Thanh nhiệt chạy 4 giây hoặc tăng 10% mỗi lần bấm ở chế độ hỗ trợ. Vùng 25–75% cho món vừa chín, vùng 45–55% cho món hoàn hảo. Hết giờ vẫn nhận món lệch lửa. Cá kho hiện chỉ nấu, cất và bán.
+**P1b-10** · Bếp bên phải trong nhà, cô Sen bên trái Dì Mận. Canh dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Thanh nhiệt chạy 4 giây hoặc tăng 10% mỗi lần bấm ở chế độ hỗ trợ. Vùng 25–75% cho món vừa chín, vùng 45–55% cho món hoàn hảo. Hết giờ vẫn nhận món lệch lửa. Từ P1b-13 có thể ăn cá kho trước khi câu.
+
+**P1b-13 · Hạng cá**. Lúc thả, chốt loài theo vùng, mùa, giờ, thời tiết và bèo. Rút độc lập kích thước lớn (20%) và độ hiếm (5%). Thanh giật chạy 1,5 giây. Cá kho thêm 6 điểm phần trăm chiều rộng vùng xanh cho cá khó, tối đa 28%. Giữ lượt hướng dẫn ở cầu tre khi chưa dùng bèo. Ngoài lượt hướng dẫn, người chơi tự giật.
+
+| Hạng | Xác suất khi thả | Vùng xanh | Có cá kho |
+|---|---:|---:|---:|
+| Thường | 76% | 28% | 28% |
+| Lớn | 19% | 22% | 28% |
+| Hiếm | 4% | 18% | 24% |
+| Lớn và hiếm | 1% | 16% | 22% |
+
+Mở Túi đồ → Món ăn → Cá kho cà rốt → Ăn một phần. Vùng xanh rộng hơn khi gặp cá lớn hoặc hiếm trong 3, 5 hoặc 7 phút chơi tùy hạng món. Hiệu lực canh vẫn chạy riêng. Nếu cá kho hết giờ giữa lượt, vùng xanh giữ nguyên đến khi thu cần.
+
+Mở Sổ cá để xem số cá lớn, số cá hiếm và lần bắt gần nhất của từng loài. Một con vừa lớn vừa hiếm tăng cả hai bộ đếm nhưng chỉ thêm một cá vào túi. Giá bán vẫn là 8 xu/con.
+
+Canh và cá kho có hai đồng hồ riêng. Ăn lại cùng loại cần xác nhận thay thời lượng, mặc định hủy. Ăn món khác giữ hiệu lực trước. Chỉ ghi sổ sau khi nhận cá thành công. Lưu v24 giữ thành tích qua lần bán hoặc nấu. Cá có từ trước v24 không được gán hạng hồi tố.
 
 **Giá món** · Lấy tổng giá nguyên liệu ngày bán làm mốc. Ba hạng lệch lửa, vừa chín và hoàn hảo lần lượt bằng 90%, 110% và 130%, làm tròn xuống một lần cuối. Ví dụ với giá gốc P0, 1 cá rô và 1 cà rốt bán thô được 14 xu. Nấu thành cá kho cà rốt bán được 12, 15 hoặc 18 xu. Nếu nấu luôn có lợi áp đảo, điều chỉnh thưởng trước khi thêm nguyên liệu hiếm. Giá món không tự cộng vào ví.
 
 | Món thử | Nguyên liệu | Tác dụng khi ăn |
 |---|---|---|
 | Canh rau củ | Cà rốt và bắp cải | Tăng tốc đi bộ nhẹ. Không thay đổi tốc độ đồng hồ. |
-| Cá kho cà rốt | Cá thường và cà rốt | Nới cửa sổ giật cần khi gặp cá lớn, hiếm hoặc đặc biệt. Vẫn phải thao tác đúng. |
+| Cá kho cà rốt | Cá rô và cà rốt | Nới cửa sổ giật cần khi gặp cá lớn hoặc hiếm. Vẫn phải thao tác đúng. |
 | Trứng cuộn rau | Trứng gà và bắp cải | Tăng sát thương trong ải. Chỉ mở khi đã có nguồn trứng và quái. |
 
 **Đồng hồ tác dụng đã chốt.** Chỉ trừ thời gian chơi thực sự. Dừng khi mở menu, mất tiêu điểm hoặc đóng game. Lưu số giây còn lại cùng lần tiêu món. Ngủ sớm hay chuyển vùng giữ thời lượng còn lại. P1b-11 cho ăn canh khi đứng yên ngoài lượt câu. Nhân vật tăng tốc đi bộ 20% trong 3 phút (lệch lửa), 5 phút (vừa chín) hoặc 7 phút (hoàn hảo). Món được trừ khi bát chạm miệng. Chỉ thay thời lượng sau xác nhận, mặc định Hủy. Với canh vừa chín, sau 2 phút chơi, đóng game 4 giờ rồi quay lại phải còn 3 phút, dù cây đã lớn một bước. Khi hết giờ gỡ hiệu ứng đúng một lần. Báo trước khi thay thế. Hạng món thay đổi giá bán, chưa nhân đồng thời cả sức mạnh và thời hạn.
@@ -252,7 +267,7 @@ Khi đã mở tuyến, tự do quay lại bản đồ 1 mà không trả thêm x
 
 ### Lộ trình chung
 
-Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-12 đã có khai hoang, nâng cấp đất, táo, bếp, hiệu lực canh và thương nhân. Chăn nuôi và chèo thuyền thuộc các mốc sau.
+Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-13 đã có khai hoang, nâng cấp đất, táo, bếp, thương nhân, hạng cá và hiệu lực hai món. Chăn nuôi và chèo thuyền thuộc các mốc sau.
 
 | Mốc | Hệ thống liên kết | Lý do mới để chơi |
 |---|---|---|

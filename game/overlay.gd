@@ -87,16 +87,19 @@ func scroll_list(point: Vector2, down: bool) -> bool:
 		return false
 	return true
 
-func update_soup() -> void:
-	var seconds: float = farm.session.soup_seconds
-	$HUD/Soup.visible = seconds > 0
+func update_effects() -> void:
+	_timer($HUD/Soup,farm.session.soup_seconds)
+	_timer($HUD/Stew,farm.session.stew_seconds)
+
+func _timer(panel: Panel, seconds: float) -> void:
+	panel.visible = seconds > 0
 	if seconds > 0:
-		$HUD/Soup/Time.text = FarmSession.Recipes.duration(seconds)
-		$HUD/Soup.modulate.a = 0.72 if seconds <= 10 and ceili(seconds) % 2 else 1.0
+		panel.get_node("Time").text = FarmSession.Recipes.duration(seconds)
+		panel.modulate.a = 0.72 if seconds <= 10 and ceili(seconds) % 2 else 1.0
 
 func refresh() -> void:
 	var s: FarmSession = farm.session
-	update_soup()
+	update_effects()
 	$HUD/Visit.visible = s.continuous and s.trader.active()
 	$HUD.visible = not s.finished or farm.save_message != ""
 	if $HUD.visible:
@@ -159,7 +162,7 @@ func refresh() -> void:
 		else:
 			$Bite/Prompt.text = "Giật ngay!" if line.in_green else "Canh vùng xanh"
 			$Bite/Green.position.x = track.position.x + track.size.x * line.green_start
-			$Bite/Green.size.x = track.size.x * FishingCast.GREEN_WIDTH
+			$Bite/Green.size.x = track.size.x * line.green_width
 			$Bite/Needle.position.x = track.position.x + track.size.x * line.needle - $Bite/Needle.size.x / 2
 	if _active:
 		_active.hide()
@@ -529,6 +532,11 @@ func _fish_book(page: Panel, s: FarmSession) -> void:
 	var entry: Dictionary = book.first.get(fish,{})
 	detail.get_node("When").text = "Ngày %d   ·   Tháng %d   ·   %s" % [Calendar.day_of_month(entry.day),Calendar.month(entry.day),FishBook.clock(entry.minute)] if known else "Chưa ghi nhận"
 	detail.get_node("Where").text = "%s   ·   %s" % [FishBook.ZONES[entry.zone],entry.weather] if known else "Thử câu theo gợi ý ở trên."
+	var stats: Dictionary = book.stats.get(fish,{})
+	detail.get_node("Latest").text = ""
+	if not stats.is_empty():
+		detail.get_node("Title").text += "   ·   Lớn %d   ·   Hiếm %d" % [stats.large,stats.rare]
+		detail.get_node("Latest").text = "Gần nhất %d/%d   ·   %s   ·   %s" % [Calendar.day_of_month(stats.day),Calendar.month(stats.day),FishBook.ZONES[stats.zone],FishingCast.GRADES[int(stats.grade)]]
 	var pin: Button = page.get_node("Pin")
 	var reason: String = farm.weed_hint()
 	page.get_node("Weed").disabled = reason != ""
