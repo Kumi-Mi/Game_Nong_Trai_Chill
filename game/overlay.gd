@@ -26,7 +26,8 @@ func bind(controller: Node) -> void:
 			page.get_node("Close").pressed.connect(farm.command.bind(&"back"))
 	$Dialogs/Results/Submit.pressed.connect(farm.command.bind(&"confirm"))
 	$Dialogs/Save/Submit.pressed.connect(farm.command.bind(&"confirm"))
-	$Dialogs/Message/Improve.pressed.connect(farm.improve_soil)
+	$Dialogs/Message/Improve.pressed.connect(farm.use_soil_button)
+	$Dialogs/TraderShop.ordered.connect(farm.buy_offer)
 	$Dialogs/Seeds/Soil.pressed.connect(farm.show_soil)
 	$Dialogs/Message/Return.pressed.connect(farm.command.bind(&"interact"))
 	for page: Panel in [$Dialogs/Home, $Dialogs/Gate, $Dialogs/Seeds, $Dialogs/Fill, $Dialogs/PlantTree, $Dialogs/Uproot, $Dialogs/Upgrade, $Dialogs/Trials]:
@@ -96,6 +97,7 @@ func update_soup() -> void:
 func refresh() -> void:
 	var s: FarmSession = farm.session
 	update_soup()
+	$HUD/Visit.visible = s.continuous and s.trader.active()
 	$HUD.visible = not s.finished or farm.save_message != ""
 	if $HUD.visible:
 		_fish_pin(s)
@@ -203,6 +205,8 @@ func _draw() -> void:
 	elif line == null and farm.aiming_outside() and farm.at_field_bank():
 		if farm.session.can_fish(farm.cell, farm.facing):
 			draw_rect(Rect2(Vector2(farm.session.nearest_field() * 16), Vector2(16,16)), GOLD, false, 1.5)
+	elif line == null and farm.target() == FarmSession.Trader.TITLE:
+		return # Không vẽ viền ô ngang mặt người bán.
 	elif line == null and (farm.target() != "" or (farm.aiming_outside() and (farm.tool in [3,4,5] or _tree_aim()))):
 		var p: Vector2i = farm.cell + farm.facing
 		var rect := Rect2(Vector2(p*16), Vector2(16,16))
@@ -260,6 +264,10 @@ func _hints() -> void:
 	if farm.tool == 4 and name_here == "":
 		$HUD/Hints/Action.text = "Rìu"
 		$HUD/Hints/Detail.text = "Bấm vào thân cây bên cạnh"
+		return
+	if name_here == FarmSession.Trader.TITLE:
+		$HUD/Hints/Action.text = name_here
+		$HUD/Hints/Detail.text = "Xem hàng tại bến"
 		return
 	if farm.tool < 0 and _tree_aim():
 		var why: String = farm.session.tree_site(p, farm.session.default_tree())
@@ -322,7 +330,7 @@ func _hints() -> void:
 			return
 		var place := ""
 		if farm.cell.y >= 16 and farm.cell.x in range(26,29):
-			place = "Bến thuyền · Chưa mở"
+			place = "Chú Hải ở bến" if farm.session.trader.active() else "Bến thuyền · Chưa mở"
 		if farm.session.continuous and place == "":
 			place = "Bãi thấp" if farm.board.land.is_low(farm.cell) else "Bờ cao"
 		$HUD/Hints/Action.text = place if place != "" else "Nông trại"
@@ -432,6 +440,9 @@ func _dialog() -> Panel:
 		return $Dialogs/Results
 	if farm.panel == "":
 		return null
+	if farm.panel == FarmSession.Trader.TITLE:
+		$Dialogs/TraderShop.refresh()
+		return $Dialogs/TraderShop
 	if farm.panel in [farm.Kitchen.STOVE, farm.Kitchen.CHEF, farm.Kitchen.BAG]:
 		farm.kitchen.refresh()
 		return farm.kitchen
@@ -697,6 +708,12 @@ func _message(page: Panel, p: Vector2i) -> void:
 					status = "Đất đã sẵn sàng để gieo"
 				elif plot.crop == &"":
 					status = "Cần xả nước trước khi gieo ở bãi thấp"
+				if plot.fertilized:
+					page.get_node("Title").text += "  ·  Đã bón"
+				elif session.can_fertilize(p):
+					improve.show()
+					improve.disabled = false
+					improve.text = "Bón phân  × %d" % session.trader.compost
 				if plot.improved:
 					page.get_node("Title").text += "  ·  Đất cấp 1"
 				elif session.can_improve(p):
@@ -792,6 +809,10 @@ func _market(page: Panel) -> void:
 			elif buy:
 				var crop: StringName = FarmSession.SEEDS[key]
 				note = "Vụ chính   %s\nChín sau %d lần lớn" % [Garden.Catalog.SEASON[crop], Garden.STAGES[crop]]
+			if farm.session.continuous:
+				var next: int = farm.session.trader.next_day
+				var date := "%d/%d" % [FarmSession.Calendar.day_of_month(next),FarmSession.Calendar.month(next)]
+				note += ("\nHải ở bến · Hẹn " if farm.session.trader.active() else "\nHải ghé bến ") + date
 			page.get_node("Pricing").text = note
 			_order(page.get_node("Order"), key, price, buy)
 

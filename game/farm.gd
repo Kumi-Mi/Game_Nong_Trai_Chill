@@ -397,6 +397,8 @@ func target() -> String:
 		return $Interior.target(cell + facing)
 	if session.continuous and cell + facing == Vector2i($Ground/Shop/Chef.position / 16):
 		return Kitchen.CHEF
+	if session.continuous and session.trader.active() and Garden.DOCK.has_point(cell + facing):
+		return FarmSession.Trader.TITLE
 	return board.targets.get(cell + facing, "")
 
 func rake_hint() -> String:
@@ -582,6 +584,9 @@ func _pointer(event: InputEventMouseButton) -> void:
 		if stove.grow_side(SIDE_TOP, 12).has_point(point):
 			dir = Vector2i((point / 16.0).floor().x, stove.position.y / 16) - cell
 	elif session.continuous and (right or tool < 0):
+		var merchant: Sprite2D = $Ground/Pier/Trader/Merchant
+		if merchant.is_visible_in_tree() and merchant.get_rect().has_point(merchant.to_local(point)):
+			dir = Vector2i(27,18) - cell
 		var cook: Sprite2D = $Ground/Shop/Chef/Cook
 		if cook.get_rect().grow_side(SIDE_LEFT,-6).grow_side(SIDE_RIGHT,-6).has_point(cook.to_local(point)):
 			dir = Vector2i($Ground/Shop/Chef.position / 16) - cell
@@ -677,6 +682,10 @@ func _dispatch(event: InputEvent) -> void:
 			elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
 				panel = "Sổ cá"
 			_refresh()
+		elif panel == FarmSession.Trader.TITLE:
+			if event.is_action_pressed("back"):
+				panel = ""
+				_refresh()
 		elif panel in [Kitchen.STOVE, Kitchen.CHEF, Kitchen.BAG]:
 			if kitchen.replacing and event.is_action_pressed("back"):
 				kitchen.cancel_replace()
@@ -813,7 +822,7 @@ func _dispatch(event: InputEvent) -> void:
 				panel = target()
 				sleep_selected = false
 				hold_selected = false
-				if panel == Kitchen.CHEF or event.is_action_pressed("interact"):
+				if panel in [Kitchen.CHEF,FarmSession.Trader.TITLE] or event.is_action_pressed("interact"):
 					_interact(p)
 	if panel != "":
 		_held.clear()
@@ -967,19 +976,33 @@ func show_soil() -> void:
 	panel = board.targets[cell + facing]
 	_refresh()
 
-func improve_soil() -> void:
+func buy_offer(key: String, amount: int) -> void:
+	if panel != FarmSession.Trader.TITLE or _suspended or not _focused or save_message != "":
+		return
+	var before := _snapshot()
+	if session.buy_offer(key,amount):
+		_save(before)
+	_refresh()
+
+func use_soil_button() -> void:
 	var p := cell + facing
 	if panel == "" or panel != board.targets.get(p) or _suspended or not _focused or save_message != "":
 		return
 	var before := _snapshot()
-	if session.improve_soil(p) and _save(before):
+	if session.can_fertilize(p):
+		if session.fertilize(p) and _save(before):
+			panel = ""
+			notice = "Đã bón phân   ·   Chăm đủ để nhận thêm 1"
+	elif session.improve_soil(p) and _save(before):
 		panel = ""
 		notice = "Đã cải tạo đất lên cấp 1"
 		$Ground.refresh()
 	_refresh()
 
 func _interact(p: Vector2i) -> void:
-	if panel == Kitchen.CHEF:
+	if panel == FarmSession.Trader.TITLE:
+		$Screen/Overlay/Dialogs/TraderShop.open(session)
+	elif panel == Kitchen.CHEF:
 		kitchen.open(panel, session)
 	elif p == Garden.MARKET:
 		market_row = 0

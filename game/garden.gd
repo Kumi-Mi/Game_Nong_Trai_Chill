@@ -234,6 +234,7 @@ class Plot:
 	var watered := false
 	var covered := false
 	var silt := false
+	var fertilized := false
 	var locked_yield := 0
 	var rest_seconds := 0
 	var missed_days := 0
@@ -274,7 +275,7 @@ class Plot:
 		if surface(day, gate) == &"pending":
 			return 0
 		var misses := _misses(day, gate)
-		var bonus := int(improved and misses == 0 and surface(day, gate) != &"flooded")
+		var bonus := (int(improved) + int(fertilized)) if misses == 0 and surface(day, gate) != &"flooded" else 0
 		return maxi(1, Catalog.base_yield(crop, sown_season) + int(silt) + bonus - misses)
 
 	func _misses(day: int, gate: StringName) -> int:
@@ -335,6 +336,7 @@ class Plot:
 		ripe_at = 0
 		tended = false
 		silt = false
+		fertilized = false
 		crop = &""
 		sown_season = "Xuân"
 		progress = 0

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dpku87ao5p8k6"]
 
+[ext_resource type="PackedScene" path="res://visit.tscn" id="14_bp16l"]
+[ext_resource type="PackedScene" path="res://trader_shop.tscn" id="21_5iihh"]
 [ext_resource type="PackedScene" path="res://meal_tab.tscn" id="16_pw7dr"]
 [ext_resource type="PackedScene" path="res://kitchen.tscn" id="18_ap7yk"]
 [ext_resource type="PackedScene" path="res://fence.tscn" id="1_fence"]
@@ -8186,3 +8188,7 @@ color = Color(1, 0.93, 0.72, 1)
 [node name="Meals" parent="Dialogs/Bag" unique_id=1741192716 instance=ExtResource("16_pw7dr")]
 
 [node name="Soup" parent="HUD" unique_id=2063440857 instance=ExtResource("13_ap7yk")]
+
+[node name="TraderShop" parent="Dialogs" unique_id=624126337 instance=ExtResource("21_5iihh")]
+
+[node name="Visit" parent="HUD" unique_id=1328138786 instance=ExtResource("14_bp16l")]

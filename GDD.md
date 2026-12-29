@@ -227,7 +227,17 @@ Dì Mận đang mua rau, cá và bán hạt. Giữ nguyên quầy này để ng�
 
 **Đồng hồ tác dụng đã chốt.** Chỉ trừ thời gian chơi thực sự. Dừng khi mở menu, mất tiêu điểm hoặc đóng game. Lưu số giây còn lại cùng lần tiêu món. Ngủ sớm hay chuyển vùng giữ thời lượng còn lại. P1b-11 cho ăn canh khi đứng yên ngoài lượt câu. Nhân vật tăng tốc đi bộ 20% trong 3 phút (lệch lửa), 5 phút (vừa chín) hoặc 7 phút (hoàn hảo). Món được trừ khi bát chạm miệng. Chỉ thay thời lượng sau xác nhận, mặc định Hủy. Với canh vừa chín, sau 2 phút chơi, đóng game 4 giờ rồi quay lại phải còn 3 phút, dù cây đã lớn một bước. Khi hết giờ gỡ hiệu ứng đúng một lần. Báo trước khi thay thế. Hạng món thay đổi giá bán, chưa nhân đồng thời cả sức mạnh và thời hạn.
 
-**Lịch ghé chợ.** Tính bằng số ngày game đã qua, kể cả khi đổi mùa. Ví dụ thương nhân ghé ngày 5 và rút khoảng 3 ngày thì lần tới là ngày 8. Đóng game 3 ngày thực vẫn giữ lịch đó. Thử cho thương nhân ở lại cả ngày và báo lịch tiếp theo tại quầy Dì Mận.
+**Lịch ghé chợ.** Tính bằng số ngày game đã qua, kể cả khi đổi mùa. Ví dụ thương nhân ghé ngày 5 và rút khoảng 3 ngày thì lần tới là ngày 8. Đóng game 3 ngày thực vẫn giữ lịch đó. P1b-12 cho Chú Hải ở bến phía nam cả ngày, hẹn lại sau 1–3 ngày. Dì Mận báo lịch. Vườn mới và vườn cũ đến ngày 3 đón chú ngày 3. Khi nâng cấp vườn đã qua ngày 3, hẹn lần đầu vào sáng kế tiếp. Lưu v23 giữ cả số lượng bằng 0 khi bán hết.
+
+Mỗi lần ghé chọn hai mặt hàng khác nhau. Giá theo gói, không thu mua lại.
+
+| Mặt hàng | Xu | Số gói mỗi lần ghé nếu có | Công dụng |
+|---|---:|---:|---|
+| Phân hữu cơ | 10 | 1–3 | Bón một lần cho cà rốt, bắp cải, ngô hoặc bí đỏ đã gieo và chưa chín. Chặn khi đã lỡ chăm, đang chờ cống hoặc đang ngập. Chăm đủ, không ngập thì cộng 1 sản phẩm, cộng dồn với đất cấp 1 và phù sa. Hết vụ mất hiệu lực. |
+| Túi hạt giống | 25 | 1–2 | Nhận ngay 2 hạt cà rốt và 1 hạt bắp cải. |
+| Bó gỗ | 15 | 1–2 | Nhận ngay 6 gỗ. |
+
+Thuyền chở hàng chỉ trang trí. Vũ khí và mồi đặc biệt chờ cơ chế sử dụng tương ứng.
 
 **Thuyền và bản đồ 2 đã chốt.** Mua thuyền cho phép chèo trên tuyến sông tại bản đồ 1 và dừng để câu. Chỉ mở tuyến sang bản đồ 2 khi đồng thời sở hữu thuyền, hoàn thành mục tiêu nông trại bản đồ 1 và vượt ải đầu. Thử mục tiêu thu hoạch đủ 10 ô thuộc ít nhất 2 loại cây, tính cả những lần thu trước khi mua thuyền. Cho phép hoàn thành ba điều kiện theo mọi thứ tự. Chủ bến liệt kê tiến độ từng yêu cầu. Đặt ải đầu và nguồn vũ khí cơ bản ở bản đồ 1, luôn tiếp cận được trước khi mở tuyến.
 
@@ -242,7 +252,7 @@ Khi đã mở tuyến, tự do quay lại bản đồ 1 mà không trả thêm x
 
 ### Lộ trình chung
 
-Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-11 đã có khai hoang, nâng cấp đất, táo, bếp và hiệu lực canh. Chăn nuôi và chèo thuyền thuộc các mốc sau.
+Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-12 đã có khai hoang, nâng cấp đất, táo, bếp, hiệu lực canh và thương nhân. Chăn nuôi và chèo thuyền thuộc các mốc sau.
 
 | Mốc | Hệ thống liên kết | Lý do mới để chơi |
 |---|---|---|

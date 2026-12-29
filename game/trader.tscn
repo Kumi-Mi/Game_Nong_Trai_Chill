@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/trader.svg" id="1_f13pu"]
+
+[node name="Trader" type="Node2D" unique_id=817357426]
+visible = false
+position = Vector2(440, 296)
+
+[node name="Merchant" type="Sprite2D" parent="." unique_id=1059390647]
+texture = ExtResource("1_f13pu")
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="Boat" type="Sprite2D" parent="." unique_id=781393996]
+position = Vector2(46, 12)
+texture = ExtResource("1_f13pu")
+region_enabled = true
+region_rect = Rect2(24, 0, 40, 32)

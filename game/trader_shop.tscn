@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://wqyqxv72qwuk"]
+
+[ext_resource type="Script" path="res://trader_shop.gd" id="1_eo6u0"]
+[ext_resource type="Texture2D" path="res://art/trader.svg" id="2_1ayji"]
+[ext_resource type="FontFile" path="res://art/BeVietnamPro-Bold.ttf" id="3_i4sog"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sp1n6"]
+bg_color = Color(1, 0.9647059, 0.8509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k487n"]
+bg_color = Color(0.9647059, 0.8901961, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaiau"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vs5ub"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a408w"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yk3d"]
+bg_color = Color(0.9647059, 0.8901961, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tm05"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87b2f"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pantv"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mau0a"]
+bg_color = Color(0.9647059, 0.8901961, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scfu8"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdswq"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gx8yk"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drltr"]
+bg_color = Color(0.9647059, 0.8901961, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06v12"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cgcwl"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytgsa"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6taq"]
+bg_color = Color(0.9647059, 0.8901961, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2vgq"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14gdb"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ruciq"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mblhu"]
+bg_color = Color(0.19607843, 0.39215687, 0.29803923, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fhpq7"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a1q83"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvtu2"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[node name="TraderShop" type="Panel" unique_id=624126337]
+visible = false
+offset_left = 136.0
+offset_top = 53.0
+offset_right = 504.0
+offset_bottom = 307.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sp1n6")
+script = ExtResource("1_eo6u0")
+
+[node name="Top" type="ColorRect" parent="." unique_id=735049005]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 41.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Portrait" type="Sprite2D" parent="." unique_id=552118199]
+position = Vector2(22, 19)
+texture = ExtResource("2_1ayji")
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 32)
+
+[node name="Title" type="Label" parent="." unique_id=1989125716]
+layout_mode = 0
+offset_left = 44.0
+offset_right = 219.0
+offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+text = "Chú Hải  ·  Bến Nam"
+vertical_alignment = 1
+
+[node name="Wallet" type="Label" parent="." unique_id=163340127]
+layout_mode = 0
+offset_left = 219.0
+offset_right = 294.0
+offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.8117647, 0.39607844, 1)
+text = "40 xu"
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="." unique_id=1124484816]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 7.0
+offset_right = 357.0
+offset_bottom = 34.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_k487n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yaiau")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vs5ub")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_a408w")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+text = "Đóng"
+
+[node name="Row0" type="Button" parent="." unique_id=1228940294]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 51.0
+offset_right = 354.0
+offset_bottom = 82.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6yk3d")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0tm05")
+theme_override_styles/hover = SubResource("StyleBoxFlat_87b2f")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pantv")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+
+[node name="Row1" type="Button" parent="." unique_id=1390190993]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 86.0
+offset_right = 354.0
+offset_bottom = 117.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mau0a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_scfu8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xdswq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_gx8yk")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+
+[node name="Detail" type="Label" parent="." unique_id=632219779]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 120.0
+offset_right = 350.0
+offset_bottom = 165.0
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+vertical_alignment = 1
+
+[node name="Minus" type="Button" parent="." unique_id=26275408]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 172.0
+offset_right = 52.0
+offset_bottom = 204.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_drltr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06v12")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cgcwl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ytgsa")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+text = "−"
+
+[node name="Amount" type="Label" parent="." unique_id=884663861]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 172.0
+offset_right = 105.0
+offset_bottom = 204.0
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+text = "1"
+vertical_alignment = 1
+
+[node name="Plus" type="Button" parent="." unique_id=1130570824]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 172.0
+offset_right = 138.0
+offset_bottom = 204.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_u6taq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g2vgq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_14gdb")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ruciq")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+text = "+"
+
+[node name="Buy" type="Button" parent="." unique_id=792832866]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 172.0
+offset_right = 354.0
+offset_bottom = 204.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mblhu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fhpq7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a1q83")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pvtu2")
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+text = "Mua"
+
+[node name="Foot" type="ColorRect" parent="." unique_id=435788233]
+layout_mode = 0
+offset_top = 215.0
+offset_right = 368.0
+offset_bottom = 254.0
+mouse_filter = 2
+color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+
+[node name="Next" type="Label" parent="." unique_id=430007739]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 215.0
+offset_right = 361.0
+offset_bottom = 254.0
+theme_override_fonts/font = ExtResource("3_i4sog")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+vertical_alignment = 1

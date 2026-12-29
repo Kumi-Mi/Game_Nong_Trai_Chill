@@ -39,6 +39,7 @@ func refresh(s: FarmSession) -> void:
 	_session = s
 	var groups := _groups()
 	_group = mini(_group, groups.size()-1)
+	$ItemsLabel.text = "Phân hữu cơ × %d" % s.trader.compost if s.continuous and _group == 3 else "Vật phẩm"
 	$Book.visible = s.continuous and _group == 2
 	var rows: Array = groups[_group]
 	_cursor[_group] = mini(_cursor[_group], rows.size()-1)

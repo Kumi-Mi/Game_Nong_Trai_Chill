@@ -1,6 +1,12 @@
 # Nông Trại Chill
 
-**[P1b-11 · Ăn canh và tăng tốc đi bộ](P1b.md)** · Mở `build/Soup/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v21 và ghi v22. Nếu cần quay lại P1b-10, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+**[P1b-12 · Chú Hải ở Bến Nam](P1b.md)** · Mở `build/Trader/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v22 và ghi v23. Nếu cần quay lại P1b-11, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+
+**Thương nhân** · Vườn mới đón Chú Hải ở bến phía nam vào ngày 3. Vườn cũ đã qua ngày 3 đón chú vào sáng hôm sau. Xem ngày hẹn ở sạp Dì Mận. Đứng sát bến, bấm vào Chú Hải bằng tay không hoặc chuột phải. Chọn hàng, chỉnh số lượng rồi bấm Mua. Hạt và gỗ vào túi ngay.
+
+Xem số phân hữu cơ trong Túi đồ → Vật tư. Sau khi gieo rau mùa, bấm chuột phải vào luống cạnh người rồi chọn Bón phân. Mỗi vụ bón một lần trước khi chín. Chăm đủ và tránh ngập để nhận thêm một sản phẩm.
+
+Trong Godot, chỉnh nhân vật và thuyền ở [trader.tscn](game/trader.tscn), quầy ở [trader_shop.tscn](game/trader_shop.tscn) và thông báo ở [visit.tscn](game/visit.tscn). Bật mắt của node gốc để xem trước. Vùng tương tác dùng bến phía nam hiện có.
 
 **Bếp nhà** · Bấm nồi bên phải trong nhà. Canh rau củ dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Bấm **Bắt đầu nấu**, rồi **Tắt bếp** khi kim chạm vùng xanh. Có thể bật **Hỗ trợ từng bước** trước khi nấu để tự tăng nhiệt. Xem thành phẩm trong **Túi đồ → Món ăn**. Cô Sen đứng bên trái Dì Mận, mua từng hạng theo giá nguyên liệu ngày bán. Cá kho hiện chỉ dùng để bán.
 
@@ -90,7 +96,7 @@ Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ c�
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v22.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v23.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 

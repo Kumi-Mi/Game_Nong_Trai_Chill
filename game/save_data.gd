@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 22
+const P1A_VERSION := 23
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -29,6 +29,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			if plot.ripe_at > 0:
 				plots[-1].ripe_at = plot.ripe_at
 				plots[-1].tended = plot.tended
+			if plot.fertilized:
+				plots[-1].fertilized = true
 			if plot.silt:
 				plots[-1].silt = true
 	var snapshot := {
@@ -44,6 +46,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 	}
 	if s.continuous:
 		snapshot.layout_id = Garden.Land.ID
+		snapshot.trader = s.trader.snapshot()
 		snapshot.silt = s.silt
 		snapshot.fish_first = s.fish_book.first.duplicate(true)
 		snapshot.pinned_fish = String(s.fish_book.pinned)
@@ -88,6 +91,7 @@ static func apply(data: Dictionary, s: Session) -> void:
 			s.garden.calendar.configure(1 + int(data.utc) % Calendar.MAX_SEED, s.day)
 		else:
 			s.garden.calendar.configure(int(data.weather_seed), int(data.calm_until))
+		s.trader.restore(data.get("trader",{}) if data.version >= 23 else {},s.day,s.garden.calendar.weather_seed)
 	s.finished = data.get("finished", false)
 	if data.version >= 3:
 		s.active_seconds = int(data.elapsed_us) / 1000000.0
@@ -162,6 +166,7 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
 		plot.covered = row.get("covered", false)
+		plot.fertilized = row.get("fertilized",false)
 		plot.silt = row.get("silt", false)
 		plot.locked_yield = int(row.locked_yield)
 		# Bản 1 chưa có giờ lẻ và lịch chăm theo vụ.
@@ -289,6 +294,21 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
+	if d.version >= 23:
+		if not d.get("trader") is Dictionary:
+			return false
+		var visit: Dictionary = d.trader
+		if not _integer(visit.get("compost"),0,SAFE_INT) or not _integer(visit.get("next_day"),int(d.day)+1,int(d.day)+3):
+			return false
+		if not visit.get("stock") is Dictionary or visit.stock.size() not in [0,2]:
+			return false
+		if d.day < 3 and (visit.next_day != 3 or not visit.stock.is_empty()):
+			return false
+		if d.day == 3 and visit.stock.is_empty():
+			return false
+		for key: Variant in visit.stock:
+			if not Session.Trader.PRICE.has(key) or not _integer(visit.stock[key],0,Session.Trader.capacity(key)):
+				return false
 	if d.version >= 22:
 		if not _integer(d.get("soup_us"), 0, Session.Recipes.SOUP_SECONDS.back() * 1000000):
 			return false
@@ -459,6 +479,11 @@ static func _valid_crop(row: Dictionary, version: int, day: int, utc: int, impro
 	elif row.has("sown_season"):
 		return false
 	var maximum := Garden.Catalog.base_yield(row.crop, row.get("sown_season","Xuân")) if stages else 0
+	if row.has("fertilized"):
+		if version < 23 or not row.fertilized is bool or not row.fertilized or row.crop in ["","tomato"]:
+			return false
+		if row.get("missed_days") == 0:
+			maximum += 1
 	if improved and stages > 0 and row.get("missed_days") == 0:
 		maximum += 1
 	if row.has("silt"):

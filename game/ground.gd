@@ -48,6 +48,9 @@ func advance(delta: float) -> void:
 	if session.minute_of_day != _light_minute:
 		_update_light()
 	_wind_time += delta
+	if $Pier/Trader.visible:
+		$Pier/Trader/Boat.position.y = 12 + roundf(sin(_wind_time * 2.4))
+		$Pier/Trader/Merchant.position.y = roundf(sin(_wind_time * 3.0) * 0.6)
 	if _wind_time >= _next_gust:
 		_next_gust = _wind_time + 1.0 / 24.0
 		_sway(_plants)
@@ -209,6 +212,7 @@ func _sync_plots() -> void:
 			_views[p].fit_border(p, board.plots)
 
 func refresh() -> void:
+	$Pier/Trader.visible = session.continuous and session.trader.active()
 	$Shop/Trim.present(session.fund.color, session.fund.icon)
 	match session.weather:
 		Session.Calendar.COLD: _weather_color = Color("d2e6ff")

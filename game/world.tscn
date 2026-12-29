@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://3ux00ywbsb3v"]
 
+[ext_resource type="PackedScene" path="res://trader.tscn" id="11_70uel"]
 [ext_resource type="PackedScene" path="res://chef.tscn" id="9_2o6r5"]
 [ext_resource type="Script" uid="uid://c6pvjyqufw78s" path="res://ground.gd" id="1_gbfbk"]
 [ext_resource type="TileSet" uid="uid://c3dlr6kg33par" path="res://art/farm_tiles.tres" id="2_ioo17"]
@@ -4345,3 +4346,5 @@ region_rect = Rect2(16, 0, 16, 14)
 [editable path="Plots/Plot_23_14"]
 
 [node name="Chef" parent="Shop" unique_id=2027045277 instance=ExtResource("9_2o6r5")]
+
+[node name="Trader" parent="Pier" unique_id=817357426 instance=ExtResource("11_70uel")]

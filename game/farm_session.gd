@@ -30,6 +30,8 @@ const Calendar := preload("res://calendar.gd")
 const Recipes := preload("res://recipes.gd")
 var soup_seconds := 0.0
 var meals: Dictionary[String, int] = {}
+const Trader := preload("res://trader.gd")
+var trader := Trader.new()
 var garden := Garden.new()
 var coins := 40
 var apple_ages: Array[int] = [] # Chỉ lưu tuổi cây đã bứng, cây mua mới luôn bắt đầu từ 0.
@@ -185,6 +187,8 @@ func end_day(expected_day: int) -> bool:
 		active_seconds = DAY_SECONDS
 	else:
 		day += 1
+		if continuous:
+			trader.dawn(day,garden.calendar.weather_seed)
 		weed = Duckweed.new()
 		active_seconds = 0.0
 		gate = &""
@@ -320,6 +324,40 @@ func uproot(p: Vector2i) -> bool:
 		apple_ages.append(tree.age)
 	garden.trees.erase(p)
 	items[seed] = items.get(seed,0) + 1
+	return true
+
+func buy_offer(key: String, amount: int) -> bool:
+	if not continuous or not playable or line != null or amount <= 0 or amount > trader.stock.get(key,0):
+		return false
+	var total: int = Trader.PRICE[key] * amount
+	if coins < total:
+		return false
+	if key == "compost":
+		if trader.compost > SAVE_LIMIT - amount:
+			return false
+		trader.compost += amount
+	else:
+		var pack: Dictionary = Trader.PACK[key]
+		for item: StringName in pack:
+			if items.get(item,0) > SAVE_LIMIT - pack[item] * amount:
+				return false
+		for item: StringName in pack:
+			items[item] = items.get(item,0) + pack[item] * amount
+	trader.stock[key] -= amount
+	coins -= total
+	return true
+
+func can_fertilize(p: Vector2i) -> bool:
+	if not continuous or not playable or line != null or trader.compost < 1 or not garden.plots.has(p):
+		return false
+	var plot := garden.plots[p]
+	return plot.crop not in [&"", &"tomato"] and not plot.fertilized and plot.locked_yield == 0 and plot.missed_days == 0 and plot.surface(day,gate) not in [&"pending",&"flooded"]
+
+func fertilize(p: Vector2i) -> bool:
+	if not can_fertilize(p):
+		return false
+	garden.plots[p].fertilized = true
+	trader.compost -= 1
 	return true
 
 func can_improve(p: Vector2i) -> bool:
