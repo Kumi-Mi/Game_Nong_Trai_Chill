@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 24
+const P1A_VERSION := 25
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -29,6 +29,8 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			if plot.ripe_at > 0:
 				plots[-1].ripe_at = plot.ripe_at
 				plots[-1].tended = plot.tended
+			if plot.second:
+				plots[-1].second = true
 			if plot.fertilized:
 				plots[-1].fertilized = true
 			if plot.silt:
@@ -170,6 +172,7 @@ static func apply(data: Dictionary, s: Session) -> void:
 		plot.progress = int(row.progress)
 		plot.watered = row.watered
 		plot.covered = row.get("covered", false)
+		plot.second = row.get("second",false)
 		plot.fertilized = row.get("fertilized",false)
 		plot.silt = row.get("silt", false)
 		plot.locked_yield = int(row.locked_yield)
@@ -467,7 +470,9 @@ static func _valid_stats(d: Dictionary, calendar: Calendar) -> bool:
 			return false
 		if row.get("zone") not in Session.FishBook.ZONES:
 			return false
-		if row.zone == "field" and (fish == "snakehead" or calendar.weather_on(int(row.day)) != Calendar.RAIN):
+		if not Session.FishBook.available(fish,int(row.minute),row.zone):
+			return false
+		if row.zone == "field" and calendar.weather_on(int(row.day)) != Calendar.RAIN:
 			return false
 	return true
 
@@ -484,11 +489,15 @@ static func _valid_book(d: Dictionary, calendar: Calendar) -> bool:
 			return false
 		if entry.get("zone") not in Session.FishBook.ZONES or entry.get("weather") != calendar.weather_on(int(entry.day)):
 			return false
-		if entry.zone == "field" and (fish == "snakehead" or entry.weather != Calendar.RAIN):
+		if not _known_in(fish,int(d.version)) or not Session.FishBook.available(fish,int(entry.minute),entry.zone):
+			return false
+		if entry.zone == "field" and entry.weather != Calendar.RAIN:
 			return false
 	return d.pinned_fish == "" or (d.fish_first.size() >= Session.FishBook.UNLOCK and d.fish_first.has(d.pinned_fish))
 
 static func _known_in(item: Variant, version: int) -> bool:
+	if item in Session.Catalog.EXTRA:
+		return version >= 25
 	if item in Session.Catalog.ORCHARD:
 		return version >= 20
 	if item in [&"carp",&"snakehead"]:
@@ -501,6 +510,10 @@ static func _valid_crop(row: Dictionary, version: int, day: int, utc: int, impro
 	if not row.get("tilled") is bool or not row.get("watered") is bool or not row.get("crop") is String:
 		return false
 	var stages: int = Garden.STAGES.get(row.crop, 0)
+	if row.has("second"):
+		if version < 25 or row.crop != "grape" or not is_same(row.second,true) or row.has("silt"):
+			return false
+		stages = 2
 	if row.crop != "" and (stages == 0 or not _known_in(row.crop,version)):
 		return false
 	if version >= 11 and stages > 0:

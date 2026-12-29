@@ -39,6 +39,8 @@ func bind(controller: Node) -> void:
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
 	$Dialogs/Bag/Meals.visible = farm.session.continuous
 	$Dialogs/Contributions.bind(farm)
+	$Dialogs/FishBook/Page.pressed.connect(_turn_book)
+	$Dialogs/Seeds/Page.pressed.connect(_turn_seeds)
 	$Dialogs/Shop/Orchard.pressed.connect(_toggle_orchard)
 	$Dialogs/PlantTree/Switch.pressed.connect(farm.switch_tree)
 	$Dialogs/Shop/OldPier.pressed.connect(farm.toggle_contributions)
@@ -57,6 +59,13 @@ func bind(controller: Node) -> void:
 	$Dialogs/Shop/Order/Minus.pressed.connect(farm.command.bind(&"walk_left"))
 	$Dialogs/Shop/Order/Plus.pressed.connect(farm.command.bind(&"walk_right"))
 	$Dialogs/Shop/Order/Action/Pick.pressed.connect(farm.command.bind(&"confirm"))
+
+func _turn_book() -> void:
+	_choose_row($Dialogs/FishBook,0 if farm.book_row >= 4 else 4)
+
+func _turn_seeds() -> void:
+	farm.seed_row = 0 if farm.seed_row >= 5 else 5
+	refresh()
 
 func _choose_row(page: Panel, index: int) -> void:
 	if page == $Dialogs/FishBook:
@@ -309,7 +318,7 @@ func _hints() -> void:
 			if plant.ripe_at:
 				detail += "   ·   Còn %s" % _remaining_time(plant.ripe_at)
 			elif plant.crop != &"" and not plant.locked_yield:
-				var left: int = Garden.STAGES[plant.crop] - plant.progress
+				var left: int = plant.steps() - plant.progress
 				var seconds := ceili(FarmSession.DAY_SECONDS - farm.session.active_seconds)
 				detail += "   ·   Còn %d bước   ·   Bước tới %02d:%02d" % [left,floori(seconds/60.0),seconds%60]
 			elif plant.crop == &"" and farm.session.weed_reason(p) == "":
@@ -360,6 +369,9 @@ func _rod_hints() -> void:
 	detail.text = "Chọn mặt nước trống   ·   Tầm ném tối đa %d ô" % FarmSession.CAST_RANGE
 	if s.weed.active():
 		var species: String = farm.NAMES[s.weed.fish]
+		if not s.targeting_weed():
+			detail.text = "Bèo nhắm %s tại cầu tre · %s" % [species,FishBook.hours(FishBook.SPECIES.find(s.weed.fish))]
+			return
 		detail.text = "Bèo   ·   Tự giật để nhận %s một lần" % species if Garden.PIER.has_point(farm.cell) else "Bèo nhắm %s chỉ có tác dụng ở cầu tre" % species
 
 func _ripple(at: Vector2, phase: float) -> void:
@@ -386,7 +398,7 @@ func _fishing_hints(line: FishingCast) -> void:
 	var info: String = FishBook.ZONES[line.zone]
 	if not farm.session.playable:
 		info += "   ·   Lượt cuối ngày"
-	elif line.zone == "pier" and farm.session.weed.active():
+	elif line.zone == "pier" and farm.session.weed.active() and line.fish == farm.session.weed.fish:
 		info += "   ·   Bèo nhắm " + farm.NAMES[farm.session.weed.fish]
 	elif line.field:
 		var remaining: int = FarmSession.FIELD_BONUS_LIMIT - farm.session.bonus_fish
@@ -495,6 +507,7 @@ func _dialog() -> Panel:
 		var page := $Dialogs/Weed
 		var fish: StringName = FishBook.SPECIES[farm.book_row]
 		page.get_node("Title").text = "%s   ·   Thả bèo ở ô %s?" % [farm.NAMES[fish], farm.cell + farm.facing]
+		page.get_node("Info").text = "Cầu tre · %s · Tự giật một lần" % FishBook.hours(farm.book_row) if fish in FishBook.TIMED else "Tự giật ở cầu tre hôm nay để nhận đúng loài một lần."
 		page.get_node("Cursor").position.x = page.get_node("Accept" if farm.work_selected else "Close").position.x
 		return page
 	if farm.panel == "Túi đồ":
@@ -517,10 +530,12 @@ func _fish_book(page: Panel, s: FarmSession) -> void:
 	var book := s.fish_book
 	var index: int = farm.book_row
 	var fish: StringName = FishBook.SPECIES[index]
+	page.get_node("Page").text = "‹ Trang 2/2" if index >= 4 else "Trang 1/2 ›"
 	page.get_node("Header/Progress").text = "Đã câu    %d / %d loài" % [book.first.size(),FishBook.SPECIES.size()]
 	for i in FishBook.SPECIES.size():
 		var species: StringName = FishBook.SPECIES[i]
 		var row: Button = page.get_node("Row%d" % i)
+		row.visible = (i >= 4) == (index >= 4)
 		row.set_pressed_no_signal(i == index)
 		row.get_node("Fish").modulate = Color.WHITE if book.first.has(species) else Color("455950")
 		row.get_node("Name").text = farm.NAMES[species] if book.first.has(species) else "???"
@@ -528,6 +543,9 @@ func _fish_book(page: Panel, s: FarmSession) -> void:
 	var known := book.first.has(fish)
 	detail.get_node("Title").text = farm.NAMES[fish] if known else "Dấu cá"
 	detail.get_node("Hint").text = "Mùa %s   ·   %s   ·   %s" % [FishBook.SEASONS[index],FishBook.hours(index),FishBook.WATER[index]] if known else "Gợi ý    ·    " + FishBook.WATER[index]
+	if fish in FishBook.TIMED:
+		var zones := "Hồ, cầu, ruộng" if fish == &"catfish" else "Hồ, cầu"
+		detail.get_node("Hint").text = "%s · %s · %s · %s" % [zones,FishBook.hours(index),FishBook.SEASONS[index],FishBook.WATER[index]]
 	detail.get_node("Hour").text = book.window(fish,s.minute_of_day) if known and book.first.size() >= FishBook.UNLOCK else ""
 	var entry: Dictionary = book.first.get(fish,{})
 	detail.get_node("When").text = "Ngày %d   ·   Tháng %d   ·   %s" % [Calendar.day_of_month(entry.day),Calendar.month(entry.day),FishBook.clock(entry.minute)] if known else "Chưa ghi nhận"
@@ -542,6 +560,8 @@ func _fish_book(page: Panel, s: FarmSession) -> void:
 	page.get_node("Weed").disabled = reason != ""
 	if s.weed.active():
 		reason = "Bèo ở ô %s   ·   %s   ·   Tự giật ở cầu tre hôm nay." % [s.weed.cell,farm.NAMES[s.weed.fish]]
+	if s.weed.fish in FishBook.TIMED:
+			reason = "Bèo · %s · Cầu tre %s" % [farm.NAMES[s.weed.fish],FishBook.hours(FishBook.SPECIES.find(s.weed.fish))]
 	elif reason == "":
 		reason = "Giữ ô %s đến sáng mai để nhắm %s ở cầu tre hôm nay." % [farm.cell + farm.facing,String(farm.NAMES[fish]).to_lower()]
 	page.get_node("WeedTip").text = reason
@@ -609,7 +629,7 @@ func _gate(page: Panel) -> void:
 	var held := s.gate == &"hold"
 	var lines := [
 		"Ngày mai mưa lớn", "Ngày mai hãy quay lại để chọn hướng nước.",
-		"Xả   ·   Bãi thấp đủ ẩm, có thể gieo hạt.", "Giữ   ·   Ngập bãi, giảm sản lượng, mở điểm câu ruộng.",
+		"Xả   ·   Bãi thấp đủ ẩm, có thể gieo hạt.", "Giữ   ·   Mở câu ruộng. Lúa chịu ngập, cây khác giảm vụ." if s.continuous else "Giữ   ·   Ngập bãi, giảm sản lượng, mở điểm câu ruộng.",
 		"", "Hết ngày mưa mà chưa chọn, cống sẽ tự xả."
 	]
 	if s.weather_on(s.day + 1) != Calendar.RAIN:
@@ -704,7 +724,7 @@ func _message(page: Panel, p: Vector2i) -> void:
 						status = "Chờ chọn hướng nước tại cống"
 					elif plot.ripe_at:
 						status = "Dự kiến %d quả nếu giữ mức chăm hiện tại" % amount
-					elif plot.progress + 1 == Garden.STAGES[plot.crop]:
+					elif plot.progress + 1 == plot.steps():
 						status = "Nếu hết ngày lúc này, cây sẽ cho %d %s" % [amount, unit]
 					else:
 						status = "Dự kiến %d %s nếu chăm đủ từ ngày mai" % [amount, unit]
@@ -736,6 +756,8 @@ func _message(page: Panel, p: Vector2i) -> void:
 func _seeds(page: Panel) -> void:
 	var enriched: bool = farm.session.silt and farm.board.plots[farm.cell + farm.facing].lowland
 	var improved: bool = farm.board.plots[farm.cell + farm.facing].improved
+	page.get_node("Page").visible = farm.session.continuous
+	page.get_node("Page").text = "‹ Trang 2/2" if farm.seed_row >= 5 else "Trang 1/2 ›"
 	page.get_node("Soil").visible = farm.session.continuous
 	page.get_node("Right").text = farm.board.targets[farm.cell + farm.facing] + (" · Cấp 1" if improved else "")
 	var s: FarmSession = farm.session
@@ -744,7 +766,7 @@ func _seeds(page: Panel) -> void:
 		var crop: StringName = FarmSession.SEEDS[seed]
 		var stock: int = farm.session.items.get(seed, 0)
 		var row := page.get_node("Row%d" % i)
-		row.visible = s.continuous or i < 2
+		row.visible = ((i >= 5) == (farm.seed_row >= 5)) if s.continuous else i < 2
 		row.get_node("Selected").visible = i == farm.seed_row
 		row.get_node("Count").text = str(stock)
 		row.get_node("Count").add_theme_color_override("font_color", LEAF if stock else RUST)
@@ -762,8 +784,10 @@ func _seeds(page: Panel) -> void:
 		tip = "Bắp cải chịu rét. Cây khác cần phủ rơm."
 	elif s.weather == Calendar.DROUGHT:
 		tip = "Bãi thấp đã đủ ẩm." if farm.board.plots[farm.cell + farm.facing].lowland else "Ngô chịu hạn. Cây khác cần tưới."
-	page.get_node("Tip").text = ("Dùng phù sa +1   ·   " if enriched else "") + tip
+	page.get_node("Tip").text = ("Dùng phù sa +1 · " if enriched else "") + tip
 	page.get_node("Forecast").text = "Bí đỏ cần 3 lần lớn, vượt dự báo 2 ngày." if chosen == &"pumpkin_seed" else "Ngày thu dự kiến nếu ngủ mỗi đêm. Nghỉ có thể giúp chín sớm."
+	if farm.seed_row >= 5:
+		page.get_node("Forecast").text = "Lúa chịu ngập. Nho cho 2 lứa, lứa sau cần thêm 2 lần lớn."
 	if chosen == &"tomato_seed":
 		page.get_node("Forecast").text = "2 phút thực kể cả khi nghỉ. Chăm 1 lần. Ngập lúc chín giảm 1 quả."
 	if not available:
@@ -787,7 +811,7 @@ func _toggle_orchard() -> void:
 func _market(page: Panel) -> void:
 	var orchard: bool = farm.market_row >= farm.SHOP_ORDER.size()
 	$Dialogs/Shop/Orchard.visible = farm.session.continuous
-	$Dialogs/Shop/Orchard.text = "Mặt hàng khác" if orchard else "Vườn táo"
+	$Dialogs/Shop/Orchard.text = "‹ Trang 2/2" if orchard else "Trang 1/2 ›"
 	page.get_node("OldPier").visible = farm.session.continuous
 	page.get_node("Right").text = "%d xu" % farm.session.coins
 	var hint := page.get_node("UpgradeHint")
@@ -806,7 +830,13 @@ func _market(page: Panel) -> void:
 		page.get_node("Order/Icon%d" % i).visible = i == farm.market_row
 		if i == farm.market_row:
 			var note := "Giá cố định"
-			if key == &"apple_tree":
+			if key == &"rice_seed":
+				note = "Xuân · Chịu ngập\nChín sau 2 lần lớn"
+			elif key == &"grape_seed":
+				note = "Thu · Hai lứa\n3 rồi 2 lần lớn"
+			elif key in FishBook.TIMED:
+				note = FishBook.hours(FishBook.SPECIES.find(key))
+			elif key == &"apple_tree":
 				note = "3 đêm hoặc 12 giờ nghỉ\nRa quả Hạ và Thu"
 			elif key == &"forest_seed":
 				note = "Trồng trên cỏ trống\n3 đêm hoặc 12 giờ nghỉ"

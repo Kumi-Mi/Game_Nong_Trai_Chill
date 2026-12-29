@@ -28,7 +28,8 @@ func refresh(plot: Garden.Plot, day: int, gate: StringName, continuous := true) 
 	var crop: Sprite2D = get_node("Crop")
 	crop.visible = plot.crop != &""
 	if crop.visible:
-		var stage := 3 if plot.locked_yield > 0 else mini(1, 3 - Garden.STAGES[plot.crop]) + plot.progress
+		crop.texture = Garden.Catalog.plants(plot.crop)
+		var stage := 3 if plot.locked_yield > 0 else mini(1, 3 - plot.steps()) + plot.progress
 		crop.region_rect.position = Vector2(stage * 16, Garden.Catalog.SPRITE_Y[plot.crop])
 	var status: Sprite2D = get_node("Status")
 	if COLD_ICONS.has(surface):
@@ -45,7 +46,7 @@ func refresh(plot: Garden.Plot, day: int, gate: StringName, continuous := true) 
 	$Countdown.visible = plot.ripe_at > 0
 	$Steps.visible = continuous and crop.visible and not $Basket.visible and not $Countdown.visible
 	if $Steps.visible:
-		$Steps.text = str(Garden.STAGES[plot.crop] - plot.progress)
+		$Steps.text = str(plot.steps() - plot.progress)
 
 func show_time(seconds: int) -> void:
 	$Countdown.text = "%02d:%02d" % [floori(seconds / 60.0), seconds % 60]

@@ -1,6 +1,12 @@
 # Nông Trại Chill
 
-**[P1b-13 · Hạng cá và cá kho](P1b.md)** · Mở `build/Catch/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v23 và ghi v24. Nếu cần quay lại P1b-12, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+**[P1b-14 · Lúa, dưa hấu, nho, cá trê và cá mè](P1b.md)** · Mở `build/Harvest/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v24 và ghi v25. Nếu cần quay lại P1b-13, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+
+**Giống và loài mới** · Ở sạp Dì Mận, bấm Trang 1/2 để sang trang có táo, lúa, dưa hấu, nho, cá trê và cá mè. Bảng chọn hạt, các nhóm Nông sản, Hạt giống, Cá trong túi và Sổ cá cũng có nút đổi trang.
+
+Gieo lúa trước ngày mưa để tận dụng bãi thấp. Khi Giữ nước, lúa chịu ngập nhưng mất thưởng đất cải tạo và phân bón. Sau khi hái nho lần đầu, chăm lại cây trên cùng luống để thu lứa cuối. Cá mè xuất hiện từ 10:00 đến trước 14:00 tại hồ và cầu. Cá trê từ 18:00 đến trước 22:00 tại hồ, cầu và ruộng ngập. Bèo chỉ nhắm hai loài này trong giờ xuất hiện.
+
+Chỉnh nút Page và các dòng mới trong [hud.tscn](game/hud.tscn) dưới Dialogs → Shop, Bag, Seeds và FishBook. Hình cây và cá nằm trong [harvest.svg](game/art/harvest.svg).
 
 **Câu cá** · Mở Túi đồ → Món ăn → Cá kho cà rốt → Ăn một phần. Vùng xanh rộng hơn khi gặp cá lớn hoặc hiếm trong 3, 5 hoặc 7 phút chơi tùy hạng món. Hiệu lực canh vẫn chạy riêng. Nếu cá kho hết giờ giữa lượt, vùng xanh giữ nguyên đến khi thu cần.
 
@@ -22,7 +28,7 @@ Trong Godot, mở [farmer.tscn](game/farmer.tscn) → Actions → eat để sử
 
 Chỉnh [bảng nấu và bán](game/kitchen.tscn), [bếp](game/stove.tscn) và [chủ quán](game/chef.tscn) trong Godot. Dữ liệu món ở [recipes.gd](game/recipes.gd).
 
-**Vườn táo** · Mở **Sạp Dì Mận → Vườn táo** để mua cây 30 xu hoặc bán táo 3 xu/quả. Chọn tay không và bấm ô cỏ trống bên cạnh. Nếu mang cả hạt rừng, bấm **Chọn táo** rồi **Trồng tại đây**. Sau 3 đêm hoặc 12 giờ nghỉ, cây trưởng thành. Từ sáng kế tiếp vào mùa Hạ và Thu, cây thêm 2 quả mỗi ngày, giữ tối đa 6. Bấm vào gốc bằng tay không để hái hết. Bấm khi hết quả để bứng về túi. Cây trong túi giữ tuổi và ngừng lớn. Xem cây ở **Vật tư**, táo ở **Nông sản**. Chỉnh vị trí quả trong [apples.tscn](game/apples.tscn).
+**Vườn táo** · Mở **Sạp Dì Mận → Trang 2** để mua cây 30 xu hoặc bán táo 3 xu/quả. Chọn tay không và bấm ô cỏ trống bên cạnh. Nếu mang cả hạt rừng, bấm **Chọn táo** rồi **Trồng tại đây**. Sau 3 đêm hoặc 12 giờ nghỉ, cây trưởng thành. Từ sáng kế tiếp vào mùa Hạ và Thu, cây thêm 2 quả mỗi ngày, giữ tối đa 6. Bấm vào gốc bằng tay không để hái hết. Bấm khi hết quả để bứng về túi. Cây trong túi giữ tuổi và ngừng lớn. Xem cây ở **Vật tư**, táo ở **Nông sản**. Chỉnh vị trí quả trong [apples.tscn](game/apples.tscn).
 
 **Cải tạo đất** · Bấm phải vào luống trống. Nếu bảng hạt giống mở ra, chọn **Xem đất**. Bấm **Cải tạo** để trả 30 xu một lần cho ô này. Dấu vàng đánh dấu đất cấp 1. Mỗi vụ chăm đủ và không ngập được thêm 1 sản phẩm, cộng dồn với phù sa. Cà chua cần chăm một lần và xét ngập lúc chín. Lấp luống vẫn giữ cấp đất.
 
@@ -102,7 +108,7 @@ Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ c�
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v24.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v25.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 

@@ -169,6 +169,8 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 	if plot.crop == &"":
 		return ("Đất trống  ·  Đã xới" if plot.tilled else "Đất trống  ·  Chưa xới") + suffix
 	var label: String = Catalog.NAMES[plot.crop]
+	if plot.crop == &"grape":
+		label += " · Lứa 2" if plot.second else " · Lứa 1"
 	if plot.locked_yield > 0:
 		var unit: String = Catalog.UNITS[plot.crop]
 		return "%s  ·  Đã chín  ·  %d %s" % [label, plot.locked_yield, unit] + suffix
@@ -176,7 +178,7 @@ func detail(p: Vector2i, moisture: String = "") -> String:
 		moisture = "Đủ ẩm" if plot.watered else "Chưa tưới"
 	if plot.ripe_at > 0:
 		return "%s  ·  %s" % [label, moisture]
-	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, STAGES[plot.crop]]
+	return "%s  ·  %s  ·  %d/%d" % [label, moisture, plot.progress, plot.steps()]
 
 class ForestTree:
 	const DAY := 4 * 3600
@@ -235,6 +237,7 @@ class Plot:
 	var covered := false
 	var silt := false
 	var fertilized := false
+	var second := false
 	var locked_yield := 0
 	var rest_seconds := 0
 	var missed_days := 0
@@ -279,13 +282,17 @@ class Plot:
 		return maxi(1, Catalog.base_yield(crop, sown_season) + int(silt) + bonus - misses)
 
 	func _misses(day: int, gate: StringName) -> int:
-		var neglected := surface(day, gate) in [&"dry", &"cold", &"flooded"]
+		var state := surface(day,gate)
+		var neglected := state in [&"dry",&"cold"] or (state == &"flooded" and crop != &"rice")
 		return mini(2, missed_days + int(neglected and care_day < day))
+
+	func steps() -> int:
+		return 2 if second else STAGES[crop]
 
 	func seconds_to_ripe() -> int:
 		if ripe_at > 0 or crop == &"" or locked_yield > 0:
 			return 0
-		return (STAGES[crop] - progress) * REST_STEP - rest_seconds
+		return (steps() - progress) * REST_STEP - rest_seconds
 
 	func grow_at_rest(seconds: int, day: int, gate: StringName) -> void:
 		var remaining := seconds_to_ripe()
@@ -306,7 +313,7 @@ class Plot:
 		ripe_at = 0
 		tended = false
 		care_day = day
-		progress = STAGES[crop]
+		progress = steps()
 		rest_seconds = 0
 		watered = false
 		covered = false
@@ -322,7 +329,7 @@ class Plot:
 			watered = false
 			covered = false
 			return false
-		if progress + 1 == STAGES[crop]:
+		if progress + 1 == steps():
 			finish_growth(day, gate)
 			return true
 		missed_days = _misses(day, gate)
@@ -332,7 +339,18 @@ class Plot:
 		covered = false
 		return true
 
+	func after_harvest(rain: bool) -> void:
+		var regrow := crop == &"grape" and not second
+		var season := sown_season
+		clear_crop()
+		if regrow:
+			crop = &"grape"
+			second = true
+			sown_season = season
+			watered = rain
+
 	func clear_crop() -> void:
+		second = false
 		ripe_at = 0
 		tended = false
 		silt = false

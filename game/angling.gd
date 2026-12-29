@@ -71,8 +71,7 @@ func retrieve(result: StringName) -> void:
 	var index := preload("res://fish_book.gd").SPECIES.find(result)
 	$Catch.visible = index >= 0
 	if index >= 0:
-		$Catch.texture = preload("res://art/details.png") if index < 2 else preload("res://art/river_fish.svg")
-		$Catch.region_rect.position.x = 216 + 16 * index if index < 2 else 16 * (index - 2)
+		preload("res://fish_book.gd").set_icon($Catch,index)
 	$Catch.position = _start
 
 func pull(tip: Vector2, progress: float) -> void:

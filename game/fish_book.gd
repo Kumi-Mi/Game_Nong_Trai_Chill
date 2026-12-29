@@ -1,11 +1,12 @@
 extends RefCounted
-## Luật câu và dấu mốc của một vườn. Thứ tự trùng với bốn dòng trong sổ.
+## Luật câu và dấu mốc của một vườn. Thứ tự trùng với các dòng trong sổ.
 const Calendar := preload("res://calendar.gd")
-const SPECIES := [&"perch", &"crucian", &"carp", &"snakehead"]
-const SEASONS := ["Xuân", "Đông", "Thu", "Hạ"]
-const START := [960,600,960,360]
-const END := [1200,960,1200,600]
-const WATER := ["Ruộng ngập","Trời rét","Mưa lớn","Cầu tre khi hạn"]
+const TIMED := [&"catfish",&"silver_carp"]
+const SPECIES := [&"perch", &"crucian", &"carp", &"snakehead"] + TIMED
+const SEASONS := ["Xuân", "Đông", "Thu", "Hạ", "Hạ", "Xuân"]
+const START := [960,600,960,360,1080,600]
+const END := [1200,960,1200,600,1320,840]
+const WATER := ["Ruộng ngập","Trời rét","Mưa lớn","Cầu tre khi hạn","Mưa lớn","Trời êm"]
 const ZONES := {"pier":"Cầu tre", "lake":"Bờ hồ", "field":"Ruộng ngập"}
 const UNLOCK := 2
 
@@ -14,14 +15,27 @@ var stats := {}
 var first := {}
 var pinned := &""
 
+static func available(fish: StringName, minute: int, zone: String) -> bool:
+	if zone == "field" and fish in [&"snakehead",&"silver_carp"]:
+		return false
+	return fish not in TIMED or _in_window(SPECIES.find(fish),minute)
+
 func weights(day: int, minute: int, weather: String, zone: String) -> Array[int]:
-	var water := [zone == "field",weather == Calendar.COLD,weather == Calendar.RAIN,zone == "pier" and weather == Calendar.DROUGHT]
+	var water := [zone == "field",weather == Calendar.COLD,weather == Calendar.RAIN,zone == "pier" and weather == Calendar.DROUGHT,weather == Calendar.RAIN,weather == Calendar.CLEAR]
 	var values: Array[int] = []
 	var season := Calendar.season(day)
 	for i in SPECIES.size():
 		var score := 1 + 2 * int(season == SEASONS[i]) + 2 * int(_in_window(i,minute)) + 2 * int(water[i])
-		values.append(0 if zone == "field" and SPECIES[i] == &"snakehead" else score)
+		values.append(score if available(SPECIES[i],minute,zone) else 0)
 	return values
+
+static func set_icon(sprite: Sprite2D, index: int) -> void:
+	if index >= 4:
+		sprite.texture = preload("res://art/harvest.svg")
+		sprite.region_rect = Rect2((index-4)*16,48,16,16)
+	else:
+		sprite.texture = preload("res://art/details.png") if index < 2 else preload("res://art/river_fish.svg")
+		sprite.region_rect = Rect2((216 if index < 2 else 0) + (index%2)*16,0,16,16)
 
 func draw(day: int, minute: int, weather: String, zone: String, roll: Callable) -> StringName:
 	var values := weights(day,minute,weather,zone)
@@ -56,7 +70,7 @@ func toggle(fish: StringName) -> bool:
 	pinned = &"" if pinned == fish else fish
 	return true
 
-func _in_window(i: int, minute: int) -> bool:
+static func _in_window(i: int, minute: int) -> bool:
 	return START[i] <= minute and minute < END[i]
 
 func window(fish: StringName, minute: int, compact := false) -> String:

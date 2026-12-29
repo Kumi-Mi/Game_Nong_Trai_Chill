@@ -180,7 +180,17 @@ Vườn sẵn có là điểm khởi đầu. Khi mở tính năng khai hoang, di
 
 Đồng hồ chỉ hiển thị tiến độ của ô. Mở lại sau khi cây đã chín phải cho đúng một lượt thu với sản lượng đã khóa. Khi có nhiều luống sát nhau, thử hiển thị số trên từng cây ở mức phóng hiện tại và kiểm tra số không che cây, viền chọn, giọt nước hay giỏ ở hàng kế bên.
 
-Giữ bốn cây mùa vụ ban đầu rồi thêm **lúa, dưa hấu, nho**. Trước khi đưa từng giống vào chợ, chốt nhóm thời gian, mùa thuận, nhu cầu nước, phản ứng khi ngập, giá hạt, sản lượng và công thức nấu. Riêng nho cần thử phương án thu nhiều lứa. Chưa gán mặc định cả ba giống vào nhóm 2 phút.
+**P1b-14 · Giống theo mùa**. Mỗi bước ứng với một đêm hoặc 4 giờ nghỉ theo giới hạn hiện tại. Tính mùa lúc gieo, mỗi lứa chăm đủ cho 2 sản phẩm, thêm 1 khi đúng mùa. Giá bán thay đổi theo ngày như rau mùa. Bảng tính theo giá chuẩn, đã trừ giá một hạt, chưa cộng đất cải tạo, phân hay phù sa.
+
+| Giống | Mùa | Hạt | Giá bán | Bước | Lãi đúng mùa | Lãi trái mùa |
+|---|---|---:|---:|---|---:|---:|
+| Lúa | Xuân | 12 | 9/bó | 2 | 15 | 6 |
+| Dưa hấu | Hạ | 25 | 21/quả | 3 | 38 | 17 |
+| Nho | Thu | 32 | 13/chùm | 3 rồi 2 | 46 | 20 |
+
+Cả ba cần tưới khi khô và phủ rơm khi rét. Dưa và nho chịu phạt ngập như rau thường. Lúa đã gieo không bị tính thiếu chăm vì ngập, vẫn chặn gieo khi ngập. Đất cải tạo và phân chỉ cộng nếu đủ chăm, không ngập lúc chín. Nho giữ mùa gieo cho cả hai lứa. Hái xong lứa đầu mới bắt đầu lứa sau, đặt lại công chăm và phân, không nhận lại phù sa. Hái lần hai trả luống trống. Đầu ra là bán và trưng ở sạp đã sửa. Giữ nguyên nguyên liệu bếp và đơn góp Bến Cũ.
+
+**P1b-14 · Cá theo giờ**. Cá mè ở hồ và cầu từ 10:00 đến trước 14:00, thuận Xuân và trời êm. Cá trê thêm cả ruộng ngập từ 18:00 đến trước 22:00, thuận Hạ và mưa. Giá 8 xu, giữ luật phân hạng. Xét giờ lúc thả. Có thể đặt bèo trước khung giờ, thả câu ngoài giờ sẽ câu thường và giữ bèo. Hết khung giờ không cho đặt mới cho loài đó. Bèo tan khi qua ngày. Lưu v25 đọc v24, ghi lứa nho và kiểm tra vùng, giờ trong sổ cá.
 
 **Cần thử trước khi cân giá** một cây chín sau 2 phút có thể cho tới 6 lượt trong một ngày chơi liên tục 12 phút nếu gieo lại ngay. So sánh lãi sau tiền hạt và công chăm, tính cả lúc nghỉ. Kiểm tra cây ngắn ngày ở bãi thấp chín khi chưa chốt cống để giữ nguyên nguyên tắc tự xả an toàn, kể cả khi mở lại. [P1a-10](P1a.md) đã chốt cà chua giá hạt 3 xu, bán cố định 2 xu/quả. Chăm một lần cho cả vụ. Khi chín, lấy 2 quả, cộng 1 nếu gieo mùa Hạ, cộng 1 nếu có phù sa. Thiếu chăm hoặc ngập lúc chín trừ tổng cộng 1 quả, tối thiểu còn 1.
 
@@ -196,7 +206,7 @@ Thêm **táo, cam, dừa, chuối và xoài**. Cây non → trưởng thành →
 
 | Mốc | Nội dung triển khai cùng hệ thống cũ | Cách kiểm tra |
 |---|---|---|
-| P1a · Câu và sổ cá | Hồ và cầu có rô, diếc, chép, lóc. Ruộng ngập có ba loài đầu. Tự câu hai loài để ghim giờ thuận lợi của một loài đã gặp. Ghim theo từng vườn. Đề xuất thử cá trê và cá mè ở đợt tiếp theo. | Sổ cá chỉ mở dấu tự câu khi giật thành công. Cá từ ao không thay thế thành tích câu. Luôn có cá thường để bán khi hết xu. |
+| P1a · Câu và sổ cá | Hồ và cầu có rô, diếc, chép, lóc. Ruộng ngập có ba loài đầu. Tự câu hai loài để ghim giờ thuận lợi của một loài đã gặp. Ghim theo từng vườn. P1b-14 thêm trê và mè theo khung giờ. | Sổ cá chỉ mở dấu tự câu khi giật thành công. Cá từ ao không thay thế thành tích câu. Luôn có cá thường để bán khi hết xu. |
 | P1b · Chợ và bếp | Phân biệt loài, kích thước, độ hiếm và nguồn gốc để dùng cho giá bán, món ăn và hiệu ứng câu cá. | Cá lớn chưa chắc hiếm. Không cộng thưởng ruộng khi bán, chế biến hoặc thu cá ao. |
 | P2 · Khu chăn nuôi | Gà cho trứng, bò cho sữa, heo cho thịt heo. Giữ vịt trong lộ trình. Sản phẩm dùng để bán hoặc nấu. Mở rộng từ một gà sau khi thử cho ăn, lớn khi tắt game và nâng chuồng. | Phân biệt thu trứng, vắt sữa theo lứa với thu thịt. Trước khi làm cần chốt cách nhận thịt và xác nhận nếu thao tác làm mất vật nuôi. |
 | P2 · Khu nuôi cá | Thả cá phù hợp vào ao để nuôi lớn. Cá nuôi cho thịt chất lượng cao hơn cá câu trực tiếp. Thêm trứng cá và cơ hội nuôi được cá hiếm có giá cao hơn cá thường. Cho phép giữ cá hiếm sống để làm cảnh. | Tách cá sống, thịt và trứng. Không thể vừa bán, vừa lấy thịt, vừa giữ cùng một con làm cảnh. Thử chuyển giữa ao và khu trưng bày khi đầy chỗ, hủy hoặc lưu lỗi. |
@@ -267,7 +277,7 @@ Khi đã mở tuyến, tự do quay lại bản đồ 1 mà không trả thêm x
 
 ### Lộ trình chung
 
-Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-13 đã có khai hoang, nâng cấp đất, táo, bếp, thương nhân, hạng cá và hiệu lực hai món. Chăn nuôi và chèo thuyền thuộc các mốc sau.
+Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-14 đã có khai hoang, nâng cấp đất, táo, bếp, thương nhân, hạng cá và hiệu lực hai món. Chăn nuôi và chèo thuyền thuộc các mốc sau.
 
 | Mốc | Hệ thống liên kết | Lý do mới để chơi |
 |---|---|---|

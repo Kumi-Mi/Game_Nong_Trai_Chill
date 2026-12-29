@@ -3,7 +3,7 @@ extends Panel
 const FarmSession := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
 # Chỉ số ô trong BAG_ITEMS, tương ứng Row và Art trong hud.tscn.
-const GROUPS := [[0,1,8,9,12,17], [4,5,10,11,13,7], [2,3,14,15], [6,16]]
+const GROUPS := [[0,1,8,9,12,17,18,19,20], [4,5,10,11,13,7,21,22,23], [2,3,14,15,24,25], [6,16]]
 const P0_GROUPS := [[0,1], [4,5], [2,3]]
 var _group := 1
 var _cursor := [0,0,0,0]
@@ -12,6 +12,7 @@ var _session: FarmSession
 
 func bind(items: Array) -> void:
 	_items = items
+	$Page.pressed.connect(_turn_page)
 	for i in GROUPS.size():
 		get_node("Group%d" % i).pressed.connect(_show_group.bind(i))
 	for i in items.size():
@@ -27,6 +28,14 @@ func _show_group(index: int) -> void:
 func change_group(step: int) -> void:
 	_show_group(posmod(_group + step, _groups().size()))
 
+func _page_size() -> int:
+	return 4 if _group == 2 else 6
+
+func _turn_page() -> void:
+	var limit := _page_size()
+	_cursor[_group] = 0 if _cursor[_group] >= limit else limit
+	refresh(_session)
+
 func move_cursor(dir: Vector2i) -> void:
 	var rows: Array = _groups()[_group]
 	_inspect(rows[posmod(_cursor[_group] + dir.x + dir.y, rows.size())])
@@ -40,9 +49,13 @@ func refresh(s: FarmSession) -> void:
 	var groups := _groups()
 	_group = mini(_group, groups.size()-1)
 	$ItemsLabel.text = "Phân hữu cơ × %d" % s.trader.compost if s.continuous and _group == 3 else "Vật phẩm"
-	$Book.visible = s.continuous and _group == 2
 	var rows: Array = groups[_group]
 	_cursor[_group] = mini(_cursor[_group], rows.size()-1)
+	var limit := _page_size()
+	$Page.visible = rows.size() > limit
+	var next: bool = _cursor[_group] >= limit
+	$Page.text = "‹ Trang 2/2" if next else "Trang 1/2 ›"
+	$Book.visible = s.continuous and _group == 2
 	var item: int = rows[_cursor[_group]]
 	for i in GROUPS.size():
 		var tab: Button = get_node("Group%d" % i)
@@ -51,7 +64,7 @@ func refresh(s: FarmSession) -> void:
 	get_node("Right").text = "%d xu" % s.coins
 	for i: int in _items.size():
 		var row := get_node("Row%d" % i)
-		row.visible = i in rows
+		row.visible = i in rows and (rows.find(i) >= limit) == next
 		var stock: int = s.items.get(_items[i], 0)
 		var count: Label = row.get_node("Count")
 		count.text = "× %d" % stock if stock < 10000 else "9999+"
@@ -83,6 +96,10 @@ func refresh(s: FarmSession) -> void:
 		about = "Gieo mùa %s được thêm 1. Chín sau %d lần lớn." % [FarmSession.Catalog.SEASON[crop], Garden.STAGES[crop]]
 		if crop == &"tomato":
 			about = "Chín sau 2 phút thực kể cả khi nghỉ. Chăm một lần. Gieo mùa Hạ thêm 1 quả."
+		elif crop == &"grape":
+			about = "Thuận mùa Thu. Lứa đầu 3 lần lớn, lứa sau thêm 2. Chăm lại sau khi hái."
+		elif crop == &"rice":
+			about += " Chịu ngập khi giữ nước."
 		elif crop == &"corn":
 			about += " Ngô chịu hạn."
 		elif crop == &"cabbage":

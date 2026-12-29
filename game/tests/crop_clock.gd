@@ -120,7 +120,9 @@ func _ui() -> void:
 	scene.cell = HIGH + Vector2i.DOWN
 	s.till(HIGH)
 	key(KEY_E)
-	key(KEY_W)
+	for i in 4:
+		key(KEY_S)
+	check(scene.seed_row == 4,"Chọn cà chua trên trang đầu")
 	check(scene.get_node("Screen/Overlay/Dialogs/Seeds/Row4/Stages").text == "02:00","Bảng hạt")
 	key(KEY_ENTER)
 	scene._physics_process(0.07)

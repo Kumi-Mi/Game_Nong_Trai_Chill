@@ -417,6 +417,8 @@ func weed_reason(p: Vector2i, species: StringName = &"") -> String:
 	var reason := weed.reason(raining,known)
 	if reason != "":
 		return reason
+	if species in FishBook.TIMED and minute_of_day >= FishBook.END[FishBook.SPECIES.find(species)]:
+		return "Đã hết giờ câu loài này. Hãy thả bèo ngày mai."
 	if not field_in_range(p):
 		return "Nhắm luống thấp trong %d ô từ bờ câu ruộng. Có thể cào thêm luống." % CAST_RANGE
 	if garden.plots[p].crop != &"":
@@ -447,11 +449,14 @@ func can_fish(cell: Vector2i, facing: Vector2i) -> bool:
 		return true
 	return raining and gate == &"hold" and cell == Garden.BANK and (continuous or facing == Vector2i.LEFT) and nearest_field() != Garden.BANK
 
+func targeting_weed() -> bool:
+	return weed.active() and FishBook.available(weed.fish,minute_of_day,"pier")
+
 func _start_line(field: bool, pier: bool) -> void:
-	var guided := pier and not pier_taught and not weed.active()
+	var guided := pier and not pier_taught and not targeting_weed()
 	line = FishingCast.new(field,guided,random_int.call(2,5),minute_of_day,pier)
 	if continuous:
-		var species := weed.fish if pier and weed.active() else fish_book.draw(day,line.minute,weather,line.zone,random_int)
+		var species := weed.fish if pier and targeting_weed() else fish_book.draw(day,line.minute,weather,line.zone,random_int)
 		line.prepare(species,random_int,stew_seconds > 0)
 	weed.cast_today = true
 
@@ -497,7 +502,7 @@ func finish_cast() -> StringName:
 	if completed.result != &"caught":
 		return completed.result
 	var fish := completed.fish
-	var targeted := completed.zone == "pier" and weed.active()
+	var targeted := completed.zone == "pier" and weed.active() and completed.fish == weed.fish
 	if not continuous:
 		fish = &"perch" if random_int.call(0, 1) == 0 else &"crucian"
 	var stock: int = items.get(fish, 0)
@@ -594,7 +599,7 @@ func harvest(cell: Vector2i) -> int:
 	items[plot.crop] = stock + amount
 	if continuous and String(plot.crop) not in harvested:
 		harvested.append(String(plot.crop))
-	plot.clear_crop()
+	plot.after_harvest(raining)
 	return amount
 
 func buy_can() -> bool:

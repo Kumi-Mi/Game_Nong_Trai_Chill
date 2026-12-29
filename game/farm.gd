@@ -15,13 +15,13 @@ const CONTRIBUTIONS := "Bến Cũ"
 const THANKS := "Dì Mận cảm ơn bạn đã sửa quầy!"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
-const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
+const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed",&"rice_seed",&"melon_seed",&"grape_seed"]
 const Kitchen := preload("res://kitchen.gd")
 @onready var kitchen: Kitchen = $Screen/Overlay/Dialogs/Kitchen
 const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
 const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
-const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS + [&"forest_seed"] + FarmSession.Catalog.ORCHARD
-const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS + FarmSession.Catalog.ORCHARD
+const GOODS := P0_GOODS + FarmSession.Catalog.INITIAL_GOODS + [&"forest_seed"] + FarmSession.Catalog.ORCHARD + FarmSession.Catalog.EXTRA
+const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.INITIAL_GOODS + FarmSession.Catalog.ORCHARD + FarmSession.Catalog.EXTRA
 const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 12, 13, 4, 5, 8, 9, 11, 14]
 const FishBook := FarmSession.FishBook
 const NAMES := FarmSession.Catalog.NAMES
@@ -636,7 +636,8 @@ func accept_weed() -> void:
 	var fish: StringName = FishBook.SPECIES[book_row]
 	if session.place_weed(cell + facing,fish) and _save(before):
 		panel = ""
-		notice = "Bèo   ·   %s   ·   Tự giật ở cầu tre hôm nay" % NAMES[fish]
+		var when := FishBook.hours(book_row) if fish in FishBook.TIMED else "Hôm nay"
+		notice = "%s · Cầu tre · %s" % [NAMES[fish],when]
 		$Ground.refresh()
 	_refresh()
 
@@ -1181,7 +1182,7 @@ func _market_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
 		var step := -1 if event.is_action_pressed("walk_up") else 1
 		if market_row >= SHOP_ORDER.size():
-			market_row = SHOP_ORDER.size() + posmod(market_row - SHOP_ORDER.size() + step, FarmSession.Catalog.ORCHARD.size())
+			market_row = SHOP_ORDER.size() + posmod(market_row - SHOP_ORDER.size() + step, GOODS.size() - SHOP_ORDER.size())
 		elif session.continuous:
 			market_row = SHOP_ORDER[posmod(SHOP_ORDER.find(market_row) + step, SHOP_ORDER.size())]
 		else:

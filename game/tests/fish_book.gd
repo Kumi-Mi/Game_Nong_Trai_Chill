@@ -73,17 +73,17 @@ func _run() -> void:
 
 func _rules() -> void:
 	var book: RefCounted = scene.session.fish_book
-	check(book.weights(1,960,"Mưa lớn","field") == [7,1,5,0],"Xuân, ruộng, 16 giờ")
-	check(book.weights(8,599,"Hạn","pier") == [1,1,1,7],"Hạ, hạn, cầu")
-	check(book.weights(8,600,"Hạn","lake") == [1,3,1,3],"10 giờ ở hồ")
-	check(book.weights(15,1199,"Mưa lớn","lake") == [3,1,7,1],"Thu, 19:59")
-	check(book.weights(15,1200,"Mưa lớn","pier") == [1,1,5,1],"20 giờ hết khung")
-	check(book.weights(28,959,"Rét","pier") == [1,7,1,1],"Đông và rét")
-	check(book.weights(29,360,"Trời êm","pier") == [3,1,1,3],"Tháng mới")
+	check(book.weights(1,960,"Mưa lớn","field") == [7,1,5,0,0,0],"Xuân, ruộng, 16 giờ")
+	check(book.weights(8,599,"Hạn","pier") == [1,1,1,7,0,0],"Hạ, hạn, cầu")
+	check(book.weights(8,600,"Hạn","lake") == [1,3,1,3,0,3],"10 giờ ở hồ")
+	check(book.weights(15,1199,"Mưa lớn","lake") == [3,1,7,1,5,0],"Thu, 19:59")
+	check(book.weights(15,1200,"Mưa lớn","pier") == [1,1,5,1,5,0],"20 giờ hết khung")
+	check(book.weights(28,959,"Rét","pier") == [1,7,1,1,0,0],"Đông và rét")
+	check(book.weights(29,360,"Trời êm","pier") == [3,1,1,3,0,0],"Tháng mới")
 	for day in range(1,29):
 		for minute in [360,599,600,959,960,1199,1200,1319]:
 			var weights: Array = book.weights(day,minute,"Trời êm","pier")
-			check(weights.min() >= 1,"Cầu đủ 4 loài")
+			check(weights.slice(0,4).min() >= 1,"Cầu đủ 4 loài")
 			check(book.weights(day,minute,"Mưa lớn","field")[3] == 0,"Ruộng không có lóc")
 	check(book.window(&"snakehead",359).contains("06:00"),"Trước khung")
 	check(book.window(&"snakehead",360).contains("Đang"),"Đúng đầu khung")
@@ -108,6 +108,7 @@ func _catches() -> void:
 	check(s.finish_cast() == &"snakehead" and not book.toggle(&"snakehead"),"Bắt lóc chưa mở ghim")
 	var record: Dictionary = book.first.get("snakehead",{})
 	check(record.get("zone") == "pier" and record.get("minute") == 599,"Chốt khi thả")
+	s.minute_of_day = 840 # Sau giờ mè, vé cuối vẫn là cá lóc.
 	s.cast_at(Vector2i(31,10),Vector2(550,170))
 	check(s.line != null and s.line.zone == "lake","Phân biệt mép hồ")
 	s.line.result = &"caught"
@@ -133,7 +134,7 @@ func _catches() -> void:
 	s.advance_time(2)
 	s.line.result = &"caught"
 	s.finish_cast()
-	check(s.fish_book.first["snakehead"].minute == 1319,"Cá kéo qua 22 giờ ghi giờ thả")
+	check(s.fish_book.first["catfish"].minute == 1319,"Cá kéo qua 22 giờ ghi giờ thả")
 	for ticket in 8:
 		s = _session()
 		s.random_int = func(lo: int,_hi: int) -> int: return 2 if lo == 2 else ticket
