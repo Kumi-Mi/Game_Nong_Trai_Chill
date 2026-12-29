@@ -3101,9 +3101,9 @@ offset_left = 20.0
 offset_top = 162.0
 offset_right = 225.0
 offset_bottom = 185.0
-theme_override_colors/font_color = Color(0.28627452, 0.40392157, 0.27058825, 1)
 theme_override_font_sizes/font_size = 10
-text = "Chọn công cụ"
+theme_override_colors/font_color = Color(0.28627452, 0.40392157, 0.27058825, 1)
+text = "Thanh nhanh"
 vertical_alignment = 1
 
 [node name="ItemsLabel" type="Label" parent="Dialogs/Bag" unique_id=1078736501]
@@ -3576,7 +3576,7 @@ toggle_mode = true
 layout_mode = 0
 offset_left = 16.0
 offset_top = 50.0
-offset_right = 92.0
+offset_right = 78.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3593,9 +3593,9 @@ text = "Nông sản"
 
 [node name="Group1" type="Button" parent="Dialogs/Bag" unique_id=767647944]
 layout_mode = 0
-offset_left = 96.0
+offset_left = 81.0
 offset_top = 50.0
-offset_right = 172.0
+offset_right = 143.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3613,9 +3613,9 @@ text = "Hạt giống"
 
 [node name="Group2" type="Button" parent="Dialogs/Bag" unique_id=1452971514]
 layout_mode = 0
-offset_left = 176.0
+offset_left = 146.0
 offset_top = 50.0
-offset_right = 252.0
+offset_right = 208.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -3632,9 +3632,9 @@ text = "Cá"
 
 [node name="Group3" type="Button" parent="Dialogs/Bag" unique_id=1568817756]
 layout_mode = 0
-offset_left = 256.0
+offset_left = 211.0
 offset_top = 50.0
-offset_right = 332.0
+offset_right = 273.0
 offset_bottom = 76.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -10014,3 +10014,41 @@ theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156
 theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
 theme_override_font_sizes/font_size = 10
 text = "Trang 1/2 ›"
+
+
+[node name="Group4" type="Button" parent="Dialogs/Bag" unique_id=1861959580]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 50.0
+offset_right = 338.0
+offset_bottom = 76.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1fv7p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4u2vk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_np8ax")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4u2vk")
+theme_override_colors/font_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.21960784, 0.15686275, 0.12156863, 1)
+theme_override_font_sizes/font_size = 10
+toggle_mode = true
+text = "Công cụ"
+
+[node name="Palette" parent="Dialogs/Bag" unique_id=1812990386 instance=ExtResource("9_1fv7p")]
+visible = false
+anchors_preset = 0
+offset_left = -12.0
+offset_top = 112.0
+offset_right = 230.0
+offset_bottom = 142.0
+mouse_filter = 2
+
+[node name="Shortcuts" parent="Dialogs/Kitchen" unique_id=912760075 instance=ExtResource("9_1fv7p")]
+visible = false
+anchors_preset = 0
+offset_left = 107.0
+offset_top = 279.0
+offset_right = 349.0
+offset_bottom = 309.0
+mouse_filter = 2

@@ -7,6 +7,8 @@ const StallFund := preload("res://stall_fund.gd")
 const FishingCast := preload("res://fishing_cast.gd")
 const TOOLS := ["Cuốc", "Bình tưới", "Cần tre"]
 const FOREST_ITEMS := [&"wood", &"forest_seed"]
+const Quick := preload("res://quick_bar.gd")
+var quick := Quick.new()
 const FENCE_COST := 2
 const WOOD_YIELD := 3
 const Catalog := preload("res://catalog.gd")
@@ -251,9 +253,11 @@ func fence_reason(p: Vector2i) -> String:
 	var wood: int = items.get(&"wood", 0)
 	if garden.fences.has(p):
 		return "Túi gỗ đầy" if wood > SAVE_LIMIT - FENCE_COST else ""
+	if garden.has_fence(p):
+		return ""
 	if wood < FENCE_COST:
 		return "Cần %d gỗ" % FENCE_COST
-	if garden.land.restriction(p) != "" or garden.land.stairs.has(p) or garden.land.stairs.has(p + Vector2i.DOWN):
+	if garden.land.restriction(p,garden.removed,true) != "" or garden.land.stairs.has(p) or garden.land.stairs.has(p + Vector2i.DOWN):
 		return "Chừa lối đi và công trình"
 	if garden.regrowing.has(p) or Garden.near_cell(p, garden.trees) or Garden.near_cell(p, garden.plots):
 		return "Cách cây và luống một ô trống"
@@ -264,6 +268,9 @@ func toggle_fence(p: Vector2i, player: Vector2i) -> bool:
 		return false
 	if garden.fences.erase(p):
 		items[&"wood"] = items.get(&"wood", 0) + FENCE_COST
+		return true
+	if garden.has_fence(p):
+		garden.removed[p] = true
 		return true
 	garden.fences[p] = true
 	# Kiểm tra cả lối tháo đoạn mới giống lúc mở lại vườn.
@@ -285,7 +292,7 @@ func tree_site(p: Vector2i, seed := &"forest_seed") -> String:
 		return "Chừa một ô trống quanh rào"
 	if garden.trees.has(p) or garden.plots.has(p) or garden.regrowing.has(p):
 		return "Cần ô cỏ trống đã mọc đủ"
-	if garden.land.restriction(p) != "":
+	if garden.land.restriction(p,garden.removed) != "":
 		return "Chừa đường, bờ câu và khoảng trống quanh vật cản"
 	if seed not in [&"forest_seed", &"apple_tree"] or items.get(seed,0) < 1:
 		return "Chưa có hạt rừng"
@@ -394,7 +401,7 @@ func rake_reason(p: Vector2i, now: int) -> String:
 	var seconds := int(garden.regrowing.get(p, 0)) - now
 	if seconds > 0:
 		return "Cỏ mọc lại sau %02d:%02d" % [floori(seconds / 60.0), seconds % 60]
-	return garden.land.restriction(p)
+	return garden.land.restriction(p,garden.removed)
 
 func reshape(p: Vector2i, fill: bool, now: int) -> bool:
 	if fill != garden.plots.has(p) or rake_reason(p, now) != "":

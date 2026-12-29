@@ -3,10 +3,10 @@ extends Panel
 const FarmSession := preload("res://farm_session.gd")
 const Garden := preload("res://garden.gd")
 # Chỉ số ô trong BAG_ITEMS, tương ứng Row và Art trong hud.tscn.
-const GROUPS := [[0,1,8,9,12,17,18,19,20], [4,5,10,11,13,7,21,22,23], [2,3,14,15,24,25], [6,16]]
+const GROUPS := [[0,1,8,9,12,17,18,19,20], [4,5,10,11,13,7,21,22,23], [2,3,14,15,24,25], [6,16], []]
 const P0_GROUPS := [[0,1], [4,5], [2,3]]
 var _group := 1
-var _cursor := [0,0,0,0]
+var _cursor := [0,0,0,0,0]
 var _items: Array
 var _session: FarmSession
 
@@ -38,6 +38,8 @@ func _turn_page() -> void:
 
 func move_cursor(dir: Vector2i) -> void:
 	var rows: Array = _groups()[_group]
+	if rows.is_empty():
+		return
 	_inspect(rows[posmod(_cursor[_group] + dir.x + dir.y, rows.size())])
 
 func _inspect(index: int) -> void:
@@ -56,7 +58,10 @@ func refresh(s: FarmSession) -> void:
 	var next: bool = _cursor[_group] >= limit
 	$Page.text = "‹ Trang 2/2" if next else "Trang 1/2 ›"
 	$Book.visible = s.continuous and _group == 2
-	var item: int = rows[_cursor[_group]]
+	var item: int = -1 if rows.is_empty() else rows[_cursor[_group]]
+	$Palette.visible = _group == 4
+	$Palette/Slot0.hide()
+	$ToolsLabel.text = "Thanh nhanh" if s.continuous else "Chọn công cụ"
 	for i in GROUPS.size():
 		var tab: Button = get_node("Group%d" % i)
 		tab.visible = i < groups.size()
@@ -72,6 +77,13 @@ func refresh(s: FarmSession) -> void:
 		row.get_node("Icon").modulate.a = 1.0 if stock else 0.48
 		row.get_node("Pick").set_pressed_no_signal(i == item)
 		get_node("Detail/Art%d" % i).visible = i == item
+	if item == -1:
+		$ItemsLabel.text = "Chọn công cụ"
+		$Detail/Title.text = "Thanh nhanh"
+		$Detail/Amount.text = "6 ô tùy chọn"
+		$Detail/About.text = "Kéo món xuống một ô hoặc nhấp đúp để gán vào ô trống."
+		$Detail/Trade.text = "Chuột phải vào ô để bỏ gán"
+		return
 	var key: StringName = _items[item]
 	var detail := get_node("Detail")
 	detail.get_node("Title").text = get_node("Row%d/Pick" % item).tooltip_text
@@ -88,7 +100,7 @@ func refresh(s: FarmSession) -> void:
 		trade = "Mua tại sạp   ·   %d xu" % FarmSession.BUY[key]
 		about = "Trồng trên cỏ bằng tay. Hạ và Thu cho 2 quả/ngày, tối đa 6. Bứng giữ tuổi."
 	elif key == &"forest_seed":
-		about = "Chọn tay không rồi bấm vào ô cỏ trống bên cạnh để trồng cây rừng."
+		about = "Gán hạt vào thanh nhanh rồi chọn ô cỏ bên cạnh để trồng rừng."
 		trade = "Mua tại sạp   ·   %d xu" % FarmSession.BUY[key]
 	elif FarmSession.BUY.has(key):
 		trade = "Mua tại sạp   ·   %d xu" % FarmSession.BUY[key]

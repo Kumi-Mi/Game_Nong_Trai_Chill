@@ -34,6 +34,7 @@ func open() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 
 func aim(p: Vector2i) -> void:
 	scene.cell = p + Vector2i.DOWN
@@ -221,6 +222,7 @@ func _saves() -> void:
 		row.care_day = 0
 		row.missed_days = 0
 	d.version = 9
+	d.erase("quick")
 	d.erase("fish_first")
 	d.erase("pinned_fish")
 	for field in ["silt","wide_can","harvested"]:

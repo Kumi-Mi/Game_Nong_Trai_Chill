@@ -1,6 +1,6 @@
 # Nông Trại Chill
 
-**[P1b-14 · Lúa, dưa hấu, nho, cá trê và cá mè](P1b.md)** · Mở `build/Harvest/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v24 và ghi v25. Nếu cần quay lại P1b-13, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+**[P1b-14 · Lúa, dưa hấu, nho, cá trê và cá mè](P1b.md)** · Mở `build/Quick/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v25 và ghi v26. Nếu cần quay lại P1b-14, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
 
 **Giống và loài mới** · Ở sạp Dì Mận, bấm Trang 1/2 để sang trang có táo, lúa, dưa hấu, nho, cá trê và cá mè. Bảng chọn hạt, các nhóm Nông sản, Hạt giống, Cá trong túi và Sổ cá cũng có nút đổi trang.
 
@@ -20,7 +20,7 @@ Xem số phân hữu cơ trong Túi đồ → Vật tư. Sau khi gieo rau mùa, 
 
 Trong Godot, chỉnh nhân vật và thuyền ở [trader.tscn](game/trader.tscn), quầy ở [trader_shop.tscn](game/trader_shop.tscn) và thông báo ở [visit.tscn](game/visit.tscn). Bật mắt của node gốc để xem trước. Vùng tương tác dùng bến phía nam hiện có.
 
-**Bếp nhà** · Bấm nồi bên phải trong nhà. Canh rau củ dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Bấm **Bắt đầu nấu**, rồi **Tắt bếp** khi kim chạm vùng xanh. Có thể bật **Hỗ trợ từng bước** trước khi nấu để tự tăng nhiệt. Xem thành phẩm trong **Túi đồ → Món ăn**. Cô Sen đứng bên trái Dì Mận, mua từng hạng theo giá nguyên liệu ngày bán.
+**Bếp nhà** · Bấm nồi bên phải trong nhà. Canh rau củ dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Bấm **Bắt đầu nấu**, rồi **Tắt bếp** khi kim chạm vùng xanh. Có thể bật **Hỗ trợ từng bước** trước khi nấu để tự tăng nhiệt. Xem thành phẩm trong **Túi đồ → Món ăn**. Cô Sen có quầy riêng bên trái Dì Mận, mua từng hạng theo giá nguyên liệu ngày bán.
 
 **Ăn canh** · Đứng yên, mở **Túi đồ → Món ăn**, chọn canh rồi bấm **Ăn một phần**. Tốc độ đi bộ tăng 20% trong 3 phút với canh lệch lửa, 5 phút với canh vừa chín hoặc 7 phút với canh hoàn hảo. Ăn tiếp sẽ hỏi trước khi thay thời lượng cũ. Chọn **Hủy** để giữ cả món và thời gian đang có. Đồng hồ ở góc trên bên trái tạm dừng trong các bảng, khi mất tiêu điểm hoặc khi đóng game. Ngủ qua ngày giữ nguyên thời gian còn lại.
 
@@ -52,7 +52,9 @@ Game nông trại pixel art 2D chơi ngoại tuyến trên Windows. P1a-12 chơi
 
 ## Thanh công cụ và chuột
 
-- Đi bằng WASD hoặc phím hướng. Bấm ô công cụ phía dưới hoặc nhấn 0–6. Mở **Túi** hoặc Tab để xem số lượng, chọn ô bằng chuột hoặc phím hướng, chọn công cụ để cầm.
+- Đi bằng WASD hoặc phím hướng. Mở Túi → Công cụ hoặc một nhóm vật phẩm. Kéo món vào ô 1–6 hoặc nhấp đúp để gán vào ô trống đầu tiên. Kéo đè để thay, bấm phải để bỏ gán. Bấm ô hoặc phím số tương ứng để cầm, bấm lại hoặc nhấn 0 để cất.
+- Mỗi vườn nhớ sáu ô riêng. Khi chưa từng gán, thanh trống. Mở lại game luôn bắt đầu tay không. Món vừa nhận tự vào ô trống nếu chưa có trên thanh. Hết món sẽ trống ô. Thanh đầy vẫn nhận vào túi. Cầm hạt và bấm từng ô hợp lệ để gieo liên tiếp.
+- Dấu vàng chỉ vị trí trước cửa nhà và các quầy. Có thể tiếp cận từ ô kề. Phần mái mờ khi che người, thân công trình vẫn chặn bước.
 - Bấm trái vào một trong tám ô kề để tự quay và dùng dụng cụ. Tay không tương tác, riêng cây cần rơm thì bấm trái để phủ. Bấm phải để xem, tương tác như E hoặc đóng bảng. Bấm xa không tự đi.
 - Bấm trực tiếp vào dòng để gieo, ngủ, chọn nước, lấp luống, trồng cây, nhổ cây non hoặc nâng bình. **Đóng** và chuột phải giúp hủy trước khi chọn. Các phím tắt cũ vẫn hoạt động.
 - Cuộn để chuyển nhóm trong túi hoặc đổi dòng ở sạp, Bến Cũ, sổ cá và bảng gieo hạt. Cuộn chỉ đổi lựa chọn. Khi giao dịch, chọn dòng, chỉnh số lượng bằng +/− rồi bấm **Mua**, **Bán**, **Góp** hoặc **Rút**.
@@ -81,7 +83,7 @@ Xem [kết quả nghiệm thu tháng đầu](P1a-12.md) về hai nhánh cống, 
 1. Mở Godot 4.8 Standard và chọn **Import** → [game/project.godot](game/project.godot).
 2. Chờ Godot nhập tài nguyên rồi bấm **F5**. Dự án dùng GDScript và trình dựng hình Compatibility.
 3. Đi bằng WASD hoặc mũi tên, bấm hai hướng cùng lúc để đi chéo, kể cả trên cây và luống ngập. Giữ **Shift** rồi nhấn hướng để quay tại chỗ ngoài sân. Viền vàng đánh dấu ô liền kề sẽ nhận thao tác. E tương tác, Tab mở túi và Esc đóng bảng.
-4. Mặc định tay không. Nhấn 0 để cất dụng cụ. Đứng cạnh đất trống và quay về phía ô. Chọn cuốc bằng 1, bấm Space. Bấm E để chọn hạt, ↑/↓ để đổi loại và Enter để gieo. Chọn bình bằng 2, bấm Space để tưới. Bấm E xem dự báo hoặc thu cây có giỏ. Xem [hướng dẫn trồng cây](P0-07.md).
+4. Mặc định tay không. Nhấn 0 để cất dụng cụ. Đứng cạnh đất trống và quay về phía ô. Chọn ô đã gán cuốc, bấm Space. Bấm E để chọn hạt, ↑/↓ để đổi loại và Enter để gieo. Chọn ô đã gán bình, bấm Space để tưới. Bấm E xem dự báo hoặc thu cây có giỏ. Xem [hướng dẫn trồng cây](P0-07.md).
 5. Tại sạp, nhấn E, dùng ↑/↓ chọn hàng và ←/→ đổi số lượng. Enter xác nhận, Esc hủy. Xem [cách thử vụ đầu](P0-05.md).
 
 6. Nhấn E ở cửa để vào nhà. Đứng cạnh giường bên trái, quay về giường và nhấn E, sau đó ↓ và Enter để ngủ. Esc đóng bảng. Đứng trên thảm ở cửa dưới, nhìn xuống và nhấn E để ra sân. Mỗi ngày kéo dài 12 phút hoạt động. Xem [đồng hồ và kết quả](P0-08.md).
@@ -90,7 +92,7 @@ Xem [kết quả nghiệm thu tháng đầu](P1a-12.md) về hai nhánh cống, 
 
 8. Đóng game để nghỉ. Bốn cây mùa lớn một bước mỗi 4 giờ thực, tối đa 8 giờ chung mỗi ngày game. Nếu bãi thấp có thể chín trong lúc vắng và chưa chọn nước, game cảnh báo trước khi thoát. Enter lưu và thoát, Esc quay lại. Xem [giờ nghỉ và tự xả](P0-10.md).
 
-9. Chọn 3 khi đứng sát bờ đông, bờ nam hoặc trên cầu tre. Nhấp chuột trái vào nước để ném theo hướng đó, tối đa 6 ô. Ở điểm câu cũ có thể dùng Space. Chờ qua các nhịp nhấp mồi, nhấn chuột trái hoặc Space khi kim vào vùng xanh. Esc thu cần, Tab dừng để xem túi. Lượt hướng dẫn chỉ có ở cầu tre.
+9. Chọn cần khi đứng sát bờ đông, bờ nam hoặc trên cầu tre. Nhấp chuột trái vào nước để ném theo hướng đó, tối đa 6 ô. Ở điểm câu cũ có thể dùng Space. Chờ qua các nhịp nhấp mồi, nhấn chuột trái hoặc Space khi kim vào vùng xanh. Esc thu cần, Tab dừng để xem túi. Lượt hướng dẫn chỉ có ở cầu tre.
 
 10. Ngày mưa, cần ít nhất một luống thấp để chọn Xả hoặc Giữ. Luống thấp mở thêm trong ngày theo lựa chọn đã chốt. Khi Giữ nước, đứng ở bờ câu giữa hai bãi. Space nhắm ô ngập gần nhất, chuột trái chọn ô ngập trong bán kính 6 ô. Nếu không có ô phù hợp, hãy ra hồ. Hai con đầu ở đây thưởng 5 xu mỗi con. Cá vẫn vào túi, có thể bán cho Dì Mận với giá 8 xu mỗi con. Xem [cách nhận thưởng và mua lại hạt khi hết xu](P0-12.md).
 
@@ -98,17 +100,17 @@ Xem [kết quả nghiệm thu tháng đầu](P1a-12.md) về hai nhánh cống, 
 
 12. Ngày rét, bắp cải có dấu khiên và tự chịu rét. Đứng cạnh cây có dấu bông tuyết, quay về phía cây, nhấn 0 để cất dụng cụ rồi Space để phủ rơm miễn phí. E vẫn xem thông tin hoặc thu hoạch. Rơm vàng ở gốc báo cây đã được giữ ấm.
 
-13. Chọn **4** và hướng về cỏ. Viền vàng cho phép **Space** mở luống, viền đỏ kèm lý do. Cuốc trước khi gieo. **4 rồi Space** trên luống trống chưa ngập sẽ hỏi trước khi lấp. Mặc định Hủy, nhấn S rồi Enter để lấp. Hướng cào vào ô vừa lấp để xem thời gian còn lại. Cỏ hồi sau 120 giây thực kể cả khi đóng game.
+13. Chọn **cào đất** và hướng về cỏ. Viền vàng cho phép **Space** mở luống, viền đỏ kèm lý do. Cuốc trước khi gieo. **Cào đất rồi Space** trên luống trống chưa ngập sẽ hỏi trước khi lấp. Mặc định Hủy, nhấn S rồi Enter để lấp. Hướng cào vào ô vừa lấp để xem thời gian còn lại. Cỏ hồi sau 120 giây thực kể cả khi đóng game.
 
-14. **Rừng** có 60 cây khi chơi mới. Chặt được mọi cây trưởng thành kể cả ở rìa vườn. Chọn **5**, nhấn Space từng nhát. Nhát 3 nhận 3 gỗ và 1 hạt, nhát 4 dọn gốc. Chọn **0** rồi nhấn **E** vào ô cỏ để trồng hoặc cây non để nhổ lấy lại hạt. Nhấn S và Enter để xác nhận. Cây trưởng thành sau 3 đêm hoặc 12 giờ nghỉ, có thể cộng dồn. Dì Mận bán hạt rừng giá 5 xu mỗi hạt. Có thể trồng thêm khi còn chỗ và lối đi.
+14. **Rừng** có 60 cây khi chơi mới. Chặt được mọi cây trưởng thành kể cả ở rìa vườn. Chọn **rìu**, nhấn Space từng nhát. Nhát 3 nhận 3 gỗ và 1 hạt, nhát 4 dọn gốc. Chọn **0** rồi nhấn **E** vào ô cỏ để trồng hoặc cây non để nhổ lấy lại hạt. Nhấn S và Enter để xác nhận. Cây trưởng thành sau 3 đêm hoặc 12 giờ nghỉ, có thể cộng dồn. Dì Mận bán hạt rừng giá 5 xu mỗi hạt. Có thể trồng thêm khi còn chỗ và lối đi.
 
-15. **Hàng rào** · Chọn ô **6** rồi bấm trái vào ô cỏ kề để dựng với 2 gỗ. Bấm vào rào tự dựng để tháo và nhận lại đủ gỗ. Các đoạn có thể nối liền nhau. Chừa một ô trống cả tám hướng giữa rào với cây và luống. Game tự lưu khi dựng hoặc tháo.
+15. **Hàng rào** · Chọn **hàng rào** rồi bấm trái vào ô cỏ kề để dựng với 2 gỗ. Bấm phải để tháo rào. Chỉ rào tự dựng hoàn 2 gỗ. Các đoạn có thể nối liền nhau. Chừa một ô trống cả tám hướng giữa rào với cây và luống. Game tự lưu khi dựng hoặc tháo.
 
 Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ cây rừng, cào, lấp, cuốc, gieo, tưới, thu hoạch, giao dịch, chốt cống, bắt cá, đổi ngày, xử lý giờ nghỉ, đóng cửa sổ và mỗi 60 giây hoạt động. Lượt tự lưu định kỳ đợi hết động tác hoặc lượt câu. Trong nhà, vị trí ghi xuống đĩa là ô trước cửa ngoài sân. Thoát trước mốc chạm của động tác làm vườn sẽ không đổi đất hay vật phẩm. Cá được chốt trước hoạt ảnh kéo về.
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v25.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v26.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 

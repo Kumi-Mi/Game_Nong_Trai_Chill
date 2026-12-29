@@ -37,6 +37,7 @@ var board: Garden:
 var cell := Garden.HOME + Vector2i.DOWN
 var facing := Vector2i.UP
 var tool := -1
+var selected := ""
 var tree_seed := &"forest_seed"
 var _meal_id := -1
 var _replace_meal := false
@@ -123,6 +124,8 @@ func _save_summary() -> String:
 	return "Mùa Xuân  ·  Ngày 1  ·  40 xu"
 
 func _start_game(fresh: bool) -> void:
+	selected = ""
+	tool = -1
 	if fresh:
 		# Menu chưa nạp vườn cũ. Chỉ vào sân sau khi đã ghi vườn mới.
 		var now := int(utc_now.call())
@@ -275,6 +278,9 @@ func _snapshot(utc: int = 0) -> Dictionary:
 func _save(before: Dictionary = {}, now := -1) -> bool:
 	# Mốc nghỉ đã được dùng để tính tiến độ. Không đọc giờ lần hai khi ghi.
 	_pending = _snapshot(session.last_utc if _rest_pending else (now if now >= 0 else int(utc_now.call())))
+	if session.continuous:
+		session.quick.reconcile(before if not before.is_empty() else _pending,_pending)
+		_pending.quick = session.quick.slots.duplicate()
 	if _store.commit(_pending):
 		session.last_utc = int(_pending.utc)
 		_pending = {}
@@ -542,14 +548,29 @@ func command(action: StringName) -> void:
 func select_tool(slot: int) -> void:
 	if _suspended or not _focused or _working() or session.line != null or session.finished:
 		return
-	if panel not in ["", "Túi đồ"] or slot < 0 or slot > (6 if session.continuous else 3):
+	if panel not in ["", "Túi đồ",Kitchen.BAG] or slot < 0 or slot > (6 if session.continuous else 3):
 		return
 	if $Farmer.action == &"reel":
 		_stop_motion()
 	panel = ""
 	notice = ""
-	tool = slot - 1
+	if session.continuous:
+		var key: String = session.quick.slots[slot-1] if slot else ""
+		selected = "" if key == selected else key
+		tool = FarmSession.Quick.TOOLS.find(selected)
+	else:
+		tool = slot - 1
 	_refresh()
+
+func assign_slot(key: String, index := -1) -> void:
+	if not session.continuous or _working() or session.line or panel not in ["","Túi đồ",Kitchen.BAG] or save_message != "":
+		return
+	var before := _snapshot()
+	if key != "" and key not in FarmSession.Quick.TOOLS and not FarmSession.Quick.stock(before).get(key,0):
+		return
+	if session.quick.assign(key,index):
+		_save(before)
+		_refresh()
 
 func _pointer(event: InputEventMouseButton) -> void:
 	if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
@@ -560,6 +581,9 @@ func _pointer(event: InputEventMouseButton) -> void:
 	if not right and event.button_index != MOUSE_BUTTON_LEFT:
 		return
 	if session.finished or save_message != "":
+		return
+	if right and session.continuous and $Screen/Overlay.clear_at(event.position):
+		get_viewport().set_input_as_handled()
 		return
 	if panel != "":
 		if right:
@@ -600,6 +624,15 @@ func _pointer(event: InputEventMouseButton) -> void:
 	$Farmer.pose(facing, false, tool)
 	var plot := board.plots.get(cell + dir) as Garden.Plot
 	var cover: bool = plot != null and plot.needs_cover(session.day)
+	if tool == 5 and not $Interior.visible:
+		if right == board.has_fence(cell+dir):
+			command(&"use_tool")
+		else:
+			_refresh()
+		return
+	if not right and selected != "" and tool < 0:
+		command(&"use_tool")
+		return
 	var interact: bool = right or $Interior.visible or (tool < 0 and not cover)
 	command(&"interact" if interact else &"use_tool")
 
@@ -751,7 +784,9 @@ func _dispatch(event: InputEvent) -> void:
 	elif event.is_action_pressed("bag"):
 		panel = "Túi đồ"
 	elif event.is_action_pressed("interact") or event.is_action_pressed("use_tool"):
-		if $Interior.visible:
+		if event.is_action_pressed("use_tool") and tool < 0 and selected != "" and _remaining <= 0:
+			_use_item(cell+facing)
+		elif $Interior.visible:
 			if event.is_action_pressed("interact"):
 				if target() == "Ra sân":
 					_show_room(false)
@@ -764,7 +799,7 @@ func _dispatch(event: InputEvent) -> void:
 		elif _remaining <= 0 and event.is_action_pressed("use_tool") and tool == 5:
 			notice = session.fence_reason(cell + facing)
 			if notice == "":
-				_start_work(&"uproot" if board.fences.has(cell + facing) else &"plant_tree")
+				_start_work(&"uproot" if board.has_fence(cell + facing) else &"plant_tree")
 		elif _remaining <= 0 and event.is_action_pressed("use_tool") and tool == 4:
 			var tree := board.trees.get(cell + facing) as Garden.ForestTree
 			if tree and tree.is_apple():
@@ -1051,7 +1086,9 @@ func _contact(name: StringName) -> void:
 			if not session.toggle_fence(p, cell):
 				notice = "Cần giữ lối đi quanh vườn"
 			elif _save(before):
-				notice = "Đã dựng rào   ·   −2 gỗ" if board.fences.has(p) else "Đã tháo rào   ·   +2 gỗ"
+				notice = "Đã dựng rào   ·   −2 gỗ" if board.fences.has(p) else "Đã tháo rào"
+				if session.items.get(&"wood",0) > before.items.get(&"wood",0):
+					notice += "   ·   +2 gỗ"
 				$Ground.refresh()
 		elif name == &"chop":
 			var result := session.chop(p)
@@ -1230,6 +1267,35 @@ func _tick_crops() -> void:
 		$Screen/Overlay.refresh()
 	$Ground.update_clocks(now)
 
+func _use_item(p: Vector2i) -> void:
+	if selected.begins_with("meal"):
+		panel = Kitchen.BAG
+		kitchen.open(panel,session)
+		kitchen._choose(int(selected.trim_prefix("meal")))
+		kitchen._eat(false)
+	elif $Interior.visible:
+		notice = "Dùng ngoài sân"
+	elif selected in ["forest_seed","apple_tree"]:
+		tree_seed = StringName(selected)
+		notice = session.tree_site(p, tree_seed)
+		if notice == "":
+			_start_work(&"plant_tree")
+	elif selected in FarmSession.SEEDS:
+		if board.plots.has(p) and board.plots[p].can_sow(session.day,session.gate):
+			_seed = StringName(selected)
+			_start_work(&"sow",FarmSession.SEEDS[_seed])
+		else:
+			notice = "Chọn đất đã cuốc, không ngập"
+	elif selected == "compost":
+		var before := _snapshot()
+		if session.fertilize(p):
+			if _save(before):
+				notice = "Đã bón phân"
+		else:
+			notice = "Chọn rau mùa chưa chín, chưa bón"
+	else:
+		notice = "Dùng chuột phải để tương tác"
+
 func _open_meals() -> void:
 	if panel == "Túi đồ" and session.continuous and save_message == "":
 		panel = Kitchen.BAG
@@ -1393,6 +1459,9 @@ func _update_player_light() -> void:
 	$Farmer/Shadow.position.x = 1.0 + shift
 
 func _refresh() -> void:
+	if selected != "" and selected not in session.quick.slots:
+		selected = ""
+		tool = -1
 	$Ground.reveal_player($Farmer.position)
 	var camera: Camera2D = $Farmer/Camera
 	camera.enabled = session.continuous and not _overview and not $Interior.visible and not $Screen/StartMenu.visible

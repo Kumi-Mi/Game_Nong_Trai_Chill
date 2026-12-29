@@ -53,6 +53,7 @@ func _camera() -> void:
 	warp(Vector2i(15,10), Vector2i.UP)
 	cam.force_update_scroll()
 	var tile := Vector2i(16,9)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 	key(KEY_1)
 	click(root.canvas_transform * Vector2(tile*16+Vector2i(8,8)))
 	check(scene._working() and scene.facing == NE, "Click chéo đúng ô sau zoom")
@@ -124,6 +125,7 @@ func _directions() -> void:
 func _eight_plots() -> void:
 	var center := Vector2i(14,9)
 	warp(center, Vector2i.UP)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 	key(KEY_4)
 	for x in [-1,0,1]:
 		for y in [-1,0,1]:

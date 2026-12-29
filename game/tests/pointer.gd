@@ -24,6 +24,8 @@ func open_farm() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
+	scene._refresh()
 
 func key(code: Key) -> void:
 	for down in [true, false]:
@@ -62,7 +64,7 @@ func _run() -> void:
 	await process_frame
 	var basket := scene.get_node("Ground/Plots/Plot_16_8/Basket")
 	check(basket.visible and not basket.has_node("Backing"), "Giỏ chín không nền")
-	for i in 7:
+	for i in range(1,7):
 		check(scene.get_node_or_null("Screen/Overlay/HUD/Hints/Bar/Slot%d" % i) is Button, "Nút công cụ %d" % i)
 	check(scene.has_node("Screen/Overlay/Dialogs/Bag/Detail/Title"), "Ô chi tiết")
 	var dialogs := scene.get_node("Screen/Overlay/Dialogs")
@@ -84,7 +86,7 @@ func _run() -> void:
 	quit(1 if failed else 0)
 
 func _tools() -> void:
-	for i in 7:
+	for i in range(1,7):
 		tap("HUD/Hints/Bar/Slot%d" % i)
 		check(scene.tool == i-1, "Chọn bằng chuột %d" % i)
 	key(KEY_1)
@@ -108,7 +110,7 @@ func _tools() -> void:
 	key(KEY_5)
 	check(scene.tool == 4 and scene.panel == "", "Phím 5 chọn rìu từ túi")
 	warp(Vector2i(26,7),Vector2i.RIGHT)
-	tap("HUD/Hints/Bar/Slot5")
+
 	at(Vector2i(26,6))
 	finish()
 	check(scene.board.trees[Vector2i(26,6)].hits == 1, "Chặt đúng một nhát")

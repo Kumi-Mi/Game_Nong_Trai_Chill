@@ -26,6 +26,7 @@ func open_farm() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 
 func key(code: Key) -> void:
 	for down in [true, false]:
@@ -197,6 +198,7 @@ func _storage() -> void:
 	for change in [{"pinned_fish":"carp"},{"fish_first":[]},{"fish_first":{"perch":{}}},{"fish_first":{"snakehead":{"day":1,"minute":600,"zone":"field","weather":"Mưa lớn"}}}]:
 		check(not Data.valid(d.merged(change,true),Data.P1A,land),"Chặn dữ liệu sai")
 	d.version = 12
+	d.erase("quick")
 	d.erase("cast_today")
 	d.erase("fish_first")
 	d.erase("pinned_fish")

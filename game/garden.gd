@@ -12,7 +12,7 @@ const STALL := Rect2i(5, 10, 5, 3)
 const WOODS := Rect2i(25, 3, 5, 4)
 const PIER := Rect2i(10, 18, 2, 2)
 const DOCK := Rect2i(26, 18, 3, 2)
-const FENCES := [Rect2i(15, 6, 10, 1), Rect2i(15, 16, 10, 1)]
+const FENCES := preload("res://land.gd").RAILS
 const BEDS := [Vector2i(16,8), Vector2i(21,8), Vector2i(16,13), Vector2i(21,13)]
 const Catalog := preload("res://catalog.gd")
 const STAGES := Catalog.STAGES
@@ -23,6 +23,7 @@ var calendar := Calendar.new()
 var land: Land
 var trees: Dictionary[Vector2i, ForestTree] = {}
 var improved: Dictionary[Vector2i, bool] = {}
+var removed: Dictionary[Vector2i,bool] = {}
 var fences: Dictionary[Vector2i, bool] = {}
 var walk_plots := false
 var plots: Dictionary[Vector2i, Plot] = {}
@@ -92,13 +93,16 @@ static func near_cell(p: Vector2i, cells: Dictionary) -> bool:
 				return true
 	return false
 
+func has_fence(p: Vector2i) -> bool:
+	return fences.has(p) or (land != null and land.original(p) and not removed.has(p))
+
 func can_walk(p: Vector2i) -> bool:
 	if trees.has(p) or fences.has(p):
 		return false
 	if targets.has(p) and not (walk_plots and plots.has(p)):
 		return false
 	if land:
-		return land.can_walk(p, PIER.has_point(p))
+		return removed.has(p) or land.can_walk(p, PIER.has_point(p))
 	# Bản P0 không có lớp quy hoạch.
 	if COTTAGE.has_point(p) or STALL.has_point(p) or WOODS.has_point(p):
 		return false

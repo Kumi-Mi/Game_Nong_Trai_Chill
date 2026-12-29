@@ -48,6 +48,8 @@ func advance(delta: float) -> void:
 	if session.minute_of_day != _light_minute:
 		_update_light()
 	_wind_time += delta
+	for marker: Polygon2D in [$FindDoor,$FindSen,$FindMan,$FindHai]:
+		marker.offset.y = roundf(1.5*sin(_wind_time*3))
 	if $Pier/Trader.visible:
 		$Pier/Trader/Boat.position.y = 12 + roundf(sin(_wind_time * 2.4))
 		$Pier/Trader/Merchant.position.y = roundf(sin(_wind_time * 3.0) * 0.6)
@@ -133,6 +135,13 @@ func bind(active: Session) -> void:
 	refresh()
 
 func _sync_fences() -> void:
+	for tile: Sprite2D in $Fences.get_children():
+		if tile.owner == null:
+			continue
+		var cell := Vector2i(tile.position / 16)
+		tile.visible = not board.removed.has(cell)
+		if tile.region_rect.position.x == 32:
+			tile.visible = tile.visible and not board.has_fence(cell+Vector2i.RIGHT)
 	for p: Vector2i in _fences.keys():
 		if not board.fences.has(p):
 			_fences[p].free()
@@ -143,6 +152,11 @@ func _sync_fences() -> void:
 			segment.position = p * 16
 			$Fences.add_child(segment)
 			_fences[p] = segment
+		var fence := _fences[p]
+		var vertical := board.has_fence(p+Vector2i.DOWN) or board.has_fence(p+Vector2i.UP)
+		var horizontal := board.has_fence(p+Vector2i.LEFT) or board.has_fence(p+Vector2i.RIGHT)
+		fence.rotation = PI/2 if vertical and not horizontal else 0.0
+		fence.position = p*16 + (Vector2i(16,0) if vertical and not horizontal else Vector2i.ZERO)
 
 func _sync_trees() -> void:
 	for p: Vector2i in _trees.keys():
@@ -158,6 +172,15 @@ func _sync_trees() -> void:
 		_trees[p].refresh(board.trees[p])
 
 func reveal_player(feet: Vector2) -> void:
+	var center := feet + Vector2(8,8)
+	var house := Rect2(78,46,116,36).has_point(center)
+	var stall := Rect2(74,156,88,20).has_point(center)
+	$House.z_index = 1 if house else -3
+	$House.modulate.a = 0.38 if house else 1.0
+	$Shop.z_index = 1 if stall else -3
+	for part in $Shop.get_children():
+		var sen := part == $Shop/Chef or part == $Shop/Prop or part.name.begins_with("Sen")
+		part.modulate.a = 0.34 if stall and sen == (center.x < 107) else 1.0
 	for crown in _veiled:
 		if is_instance_valid(crown):
 			crown.self_modulate.a = 1.0
@@ -213,6 +236,10 @@ func _sync_plots() -> void:
 
 func refresh() -> void:
 	$Pier/Trader.visible = session.continuous and session.trader.active()
+	$FindHai.visible = $Pier/Trader.visible
+	$FindSen.visible = session.continuous
+	$Shop/SenAwning.visible = session.continuous
+	$Shop/SenCounter.visible = session.continuous
 	$Shop/Trim.present(session.fund.color, session.fund.icon)
 	match session.weather:
 		Session.Calendar.COLD: _weather_color = Color("d2e6ff")

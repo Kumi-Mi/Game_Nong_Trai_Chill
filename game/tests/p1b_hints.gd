@@ -54,6 +54,8 @@ func _calendar() -> void:
 func _stand(cell: Vector2i, facing: Vector2i) -> String:
 	farm.cell = cell
 	farm.facing = facing
+	farm.session.quick.slots = farm.session.Quick.TOOLS.duplicate()
+	farm.select_tool(0)
 	farm.select_tool(3)
 	return hud.get_node("Hints/Action").text + " " + hud.get_node("Hints/Detail").text
 

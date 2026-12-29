@@ -31,6 +31,7 @@ func open_farm() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 
 func key(code: Key) -> void:
 	for down in [true, false]:

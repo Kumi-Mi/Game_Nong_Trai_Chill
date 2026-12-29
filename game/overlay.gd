@@ -15,6 +15,12 @@ const MOISTURE := {
 	&"cold": "Đất lạnh", &"covered": "Đã phủ rơm", &"hardy": "Tự chịu rét"
 }
 var farm: Node
+const QuickView := preload("res://quick_view.gd")
+var quick_view: QuickView
+
+func clear_at(point: Vector2) -> bool:
+	return quick_view.clear_at(point)
+
 var _active: Panel
 @onready var _title: String = $HUD/Title/Name.text
 
@@ -37,6 +43,7 @@ func bind(controller: Node) -> void:
 		for slot: Button in strip.get_children():
 			slot.pressed.connect(farm.select_tool.bind(slot.get_index()))
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
+	quick_view = QuickView.new(farm,$Dialogs/Bag,$HUD/Hints/Bar)
 	$Dialogs/Bag/Meals.visible = farm.session.continuous
 	$Dialogs/Contributions.bind(farm)
 	$Dialogs/FishBook/Page.pressed.connect(_turn_book)
@@ -144,6 +151,8 @@ func refresh() -> void:
 			for slot: Button in strip.get_children():
 				slot.set_pressed_no_signal(slot.get_index() == farm.tool + 1)
 				slot.disabled = s.line != null or farm._working() or (not s.continuous and slot.get_index() > 3)
+		if s.continuous:
+			quick_view.refresh($HUD/Tool)
 		var message: String = farm.notice
 		var warning := _drain_warning()
 		if warning != "" and farm.panel == "":
@@ -229,7 +238,7 @@ func _draw() -> void:
 		elif farm.tool == 4:
 			blocked = not farm.board.trees.has(p) or farm.board.trees[p].is_apple() or not farm.board.trees[p].mature()
 		elif farm.tool < 0 and _tree_aim() and not farm.board.trees.has(p):
-			blocked = farm.session.tree_site(p, farm.session.default_tree()) != ""
+			blocked = farm.session.tree_site(p, StringName(farm.selected) if farm.selected != "" else farm.session.default_tree()) != ""
 		draw_rect(rect, Color("f07856") if blocked else GOLD, false, 1.5)
 		draw_rect(rect.grow(-1), Color("ffed811c"))
 		# Hai góc sáng vẫn thấy được khi vành nón che nửa ô phía trên.
@@ -239,6 +248,8 @@ func _draw() -> void:
 
 func _tree_aim() -> bool:
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.tool < 0 and farm.selected != "":
+		return farm.selected in ["forest_seed","apple_tree"] and not farm.board.targets.has(p)
 	return farm.board.trees.has(p) or (farm.tool < 0 and (farm.session.items.has(&"forest_seed") or farm.session.items.has(&"apple_tree")) and not farm.board.targets.has(p))
 
 func _hints() -> void:
@@ -248,10 +259,24 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Giường trái   ·   Bếp phải   ·   Cửa dưới" if farm.session.continuous else "Giường bên trái   ·   Cửa phía dưới"
 		return
 	var p: Vector2i = farm.cell + farm.facing
+	if farm.tool < 0 and farm.selected != "":
+		var key: String = farm.selected
+		$HUD/Hints/Action.text = quick_view.title(key)
+		var detail := "Chuột phải để tương tác"
+		if key in FarmSession.SEEDS:
+			detail = "Gieo trên đất đã cuốc"
+		elif key in ["forest_seed","apple_tree"]:
+			detail = "Trồng trên cỏ trống"
+		elif key == "compost":
+			detail = "Bón cho rau mùa chưa chín"
+		elif key.begins_with("meal"):
+			detail = "Bấm ô cạnh bên để ăn"
+		$HUD/Hints/Detail.text = detail
+		return
 	if farm.tool == 5:
 		var why: String = farm.session.fence_reason(p)
-		$HUD/Hints/Action.text = "Tháo rào   ·   +2 gỗ" if farm.board.fences.has(p) else "Dựng rào   ·   2 gỗ"
-		$HUD/Hints/Detail.text = why if why != "" else "Trong túi   ·   %d gỗ" % farm.session.items.get(&"wood", 0)
+		$HUD/Hints/Action.text = "Tháo rào   ·   +2 gỗ" if farm.board.fences.has(p) else ("Tháo rào" if farm.board.has_fence(p) else "Dựng rào   ·   2 gỗ")
+		$HUD/Hints/Detail.text = why if why != "" else ("Chuột phải để tháo" if farm.board.has_fence(p) else "Trong túi   ·   %d gỗ" % farm.session.items.get(&"wood", 0))
 		return
 	if farm.session.weed.occupies(p) and not farm.at_field_bank():
 		$HUD/Hints/Action.text = "Bèo   ·   " + farm.NAMES[farm.session.weed.fish]

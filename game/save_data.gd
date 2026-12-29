@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 25
+const P1A_VERSION := 26
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -70,6 +70,10 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 		snapshot.improved = []
 		for p in s.garden.improved:
 			snapshot.improved.append({"cell": [p.x, p.y]})
+		snapshot.quick = s.quick.slots.duplicate()
+		snapshot.removed = []
+		for p in s.garden.removed:
+			snapshot.removed.append([p.x,p.y])
 		snapshot.fences = []
 		for p in s.garden.fences:
 			snapshot.fences.append({"cell": [p.x, p.y]})
@@ -142,6 +146,10 @@ static func apply(data: Dictionary, s: Session) -> void:
 		s.garden.improved.clear()
 		for row: Dictionary in data.get("improved", []):
 			s.garden.improved[point(row.cell)] = true
+		s.quick.slots = data.get("quick",Session.Quick.EMPTY).duplicate()
+		s.garden.removed.clear()
+		for pair: Array in data.get("removed",[]):
+			s.garden.removed[point(pair)] = true
 		s.garden.fences.clear()
 		for row: Dictionary in data.get("fences", []):
 			s.garden.fences[point(row.cell)] = true
@@ -348,6 +356,15 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		return false
 	if not Garden.adjacent(point(d.facing)) or (d.version < 17 and point(d.facing).length_squared() != 1):
 		return false
+	if d.version >= 26:
+		if not Session.Quick.valid(d) or not d.get("removed") is Array:
+			return false
+		for pair: Variant in d.removed:
+			if not is_pair(pair) or not Garden.FENCES.any(func(r: Rect2i) -> bool: return r.has_point(point(pair))) or layout.removed.has(point(pair)):
+				return false
+			layout.removed[point(pair)] = true
+	elif d.get("removed",[]) != [] or d.get("quick",Session.Quick.EMPTY) != Session.Quick.EMPTY:
+		return false
 	if not layout.can_walk(point(d.cell)) or not d.get("plots") is Array:
 		return false
 	var seen: Dictionary[Vector2i, bool] = {}
@@ -364,7 +381,7 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 		if not d.get("fences") is Array:
 			return false
 		for row: Variant in d.fences:
-			if not _claim(row, layout, seen):
+			if not _claim(row, layout, seen, true):
 				return false
 			var p := point(row.cell)
 			if p == point(d.cell) or (land and (land.stairs.has(p) or land.stairs.has(p + Vector2i.DOWN))):
@@ -442,7 +459,7 @@ static func _valid_weed(d: Dictionary, land: Garden.Land, weather: String) -> bo
 			return row.crop == ""
 	return false
 
-static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool]) -> bool:
+static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool], placing := false) -> bool:
 	if not row is Dictionary or not is_pair(row.get("cell")):
 		return false
 	var p := point(row.cell)
@@ -450,7 +467,7 @@ static func _claim(row: Variant, layout: Garden, seen: Dictionary[Vector2i, bool
 		return false
 	seen[p] = true
 	if layout.land:
-		return layout.land.restriction(p) == ""
+		return layout.land.restriction(p,layout.removed,placing) == ""
 	return layout.plots.has(p)
 
 static func _valid_stats(d: Dictionary, calendar: Calendar) -> bool:

@@ -42,7 +42,10 @@ func _equip() -> void:
 		$Grip.hide()
 		return
 	var picking := action in [&"sow", &"harvest", &"cover", &"plant_tree", &"uproot"]
-	$Grip.visible = _held_tool >= 0 or picking
+	var item := get_node_or_null("Grip/Swing/HeldItem") as Sprite2D
+	if item:
+		item.visible = not picking
+	$Grip.visible = _held_tool >= 0 or picking or item != null
 	$Grip/Swing/Hoe.visible = _held_tool == 0 and not picking
 	$Grip/Swing/Water.visible = _held_tool == 1 and not picking
 	$Grip/Swing/Rod.visible = _held_tool == 2 and not picking

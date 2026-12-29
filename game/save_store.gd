@@ -56,7 +56,12 @@ func _conflicts(record: Dictionary) -> bool:
 	if not _land or not Data.is_pair(record.get("cell")):
 		return false
 	var p := Data.point(record.cell)
-	if not _land.can_walk(p, Garden.PIER.has_point(p)):
+	var removed := {}
+	if record.get("removed") is Array:
+		for pair: Variant in record.removed:
+			if Data.is_pair(pair) and Garden.Land.original(Data.point(pair)):
+				removed[Data.point(pair)] = true
+	if not removed.has(p) and not _land.can_walk(p, Garden.PIER.has_point(p)):
 		map_error = "Ô đã lưu %s bị chặn." % p
 		return true
 	for key in ["plots", "regrowing", "trees", "fences", "improved"]:
@@ -64,7 +69,7 @@ func _conflicts(record: Dictionary) -> bool:
 			for row: Variant in record[key]:
 				if row is Dictionary and Data.is_pair(row.get("cell")):
 					var cell := Data.point(row.cell)
-					if _land.restriction(cell) != "":
+					if _land.restriction(cell,removed,key == "fences") != "":
 						map_error = "Kiểm tra đất %s trên bản đồ." % cell
 						return true
 	return false

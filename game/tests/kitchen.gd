@@ -81,6 +81,7 @@ func _play() -> void:
 	tap(KITCHEN+"Close")
 	key(KEY_ESCAPE)
 	warp(CHEF+Vector2i.DOWN,Vector2i.UP)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 	key(KEY_1)
 	key(KEY_SPACE)
 	check(scene.kitchen.mode == "Quán cô Sen", "Mở đúng quầy khi đang cầm cuốc")

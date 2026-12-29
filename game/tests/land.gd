@@ -38,6 +38,7 @@ func _start() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	_key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 
 func _run() -> void:
 	_load_scene()
@@ -90,7 +91,7 @@ func _layout() -> void:
 			if not reached.has(next) and scene._can_step(p, dir):
 				reached[next] = true
 				pending.append(next)
-	check(reached.size() == 332 + 171 - land.edge_trees.size(), "Các ô mới còn lối đi, thực tế %d" % reached.size())
+	check(reached.size() == 332 + 171 + 19 - land.edge_trees.size(), "Các ô mới còn lối đi, thực tế %d" % reached.size())
 	var low := 0
 	for p: Vector2i in scene.board.plots:
 		var view: Sprite2D = scene.get_node("Ground/Plots/Plot_%d_%d" % [p.x,p.y])
@@ -143,6 +144,7 @@ func _walk() -> void:
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(temp.get_current_dir().path_join("farm.json")))
 	check(saved.version == Data.P1A_VERSION and Data.valid(saved, Data.P1A, scene.board.land), "Bản lưu trên luống hợp lệ")
 	saved.version = 6
+	saved.erase("quick")
 	saved.erase("fish_first")
 	saved.erase("pinned_fish")
 	for row: Dictionary in saved.plots:

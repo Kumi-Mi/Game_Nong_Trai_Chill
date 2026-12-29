@@ -34,6 +34,7 @@ func open() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 
 func _run() -> void:
 	open()

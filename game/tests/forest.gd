@@ -34,6 +34,7 @@ func open() -> void:
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	key(KEY_ENTER)
+	scene.session.quick.slots = scene.session.Quick.TOOLS.duplicate()
 
 func aim(p: Vector2i) -> void:
 	scene.cell = p + Vector2i.DOWN
@@ -85,6 +86,7 @@ func _fences() -> void:
 	s.items[&"wood"] = 4
 	var previous: Dictionary = scene._snapshot(now)
 	previous.version = 17
+	previous.erase("quick")
 	previous.erase("fences")
 	check(Data.valid(previous, Data.P1A, scene.board.land), "Đọc vườn v17 chưa có rào")
 	for dir in Garden.STEPS:
@@ -92,6 +94,9 @@ func _fences() -> void:
 	check(not s.toggle_fence(site, site + Vector2i(-1,1)), "Không dựng đoạn rào bị vây kín")
 	scene.board.fences.clear()
 	Data.apply(previous, s)
+	scene._refresh()
+	scene.assign_slot("fence",5)
+	key(KEY_6)
 	s.items[&"forest_seed"] = 1
 	check(not s.toggle_fence(Vector2i(15,10), scene.cell), "Chừa ô chéo cạnh luống")
 	key(KEY_SPACE)
@@ -298,6 +303,7 @@ func _saves() -> void:
 		d.erase(field)
 	d.items.erase("wood")
 	d.version = 8
+	d.erase("quick")
 	d.erase("fish_first")
 	d.erase("pinned_fish")
 	for row: Dictionary in d.plots:

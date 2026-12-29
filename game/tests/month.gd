@@ -176,6 +176,7 @@ func _dense() -> void:
 	farm.cell = Vector2i(10,18)
 	farm.facing = Vector2i.DOWN
 	farm.get_node("Farmer").position = farm.cell * 16
+	farm.session.quick.slots = farm.session.Quick.TOOLS.duplicate()
 	farm.select_tool(3)
 	_key(KEY_SPACE)
 	check(s.line != null,"Thả câu khi vườn đầy")
