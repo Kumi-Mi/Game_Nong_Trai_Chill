@@ -37,6 +37,8 @@ func bind(controller: Node) -> void:
 			slot.pressed.connect(farm.select_tool.bind(slot.get_index()))
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
 	$Dialogs/Contributions.bind(farm)
+	$Dialogs/Shop/Orchard.pressed.connect(_toggle_orchard)
+	$Dialogs/PlantTree/Switch.pressed.connect(farm.switch_tree)
 	$Dialogs/Shop/OldPier.pressed.connect(farm.toggle_contributions)
 	$Dialogs/Bag/Book.pressed.connect(farm.toggle_book)
 	$Dialogs/FishBook/Pin.pressed.connect(farm.command.bind(&"confirm"))
@@ -200,9 +202,9 @@ func _draw() -> void:
 		if farm.tool == 5:
 			blocked = farm.session.fence_reason(p) != ""
 		elif farm.tool == 4:
-			blocked = not farm.board.trees.has(p) or not farm.board.trees[p].mature()
+			blocked = not farm.board.trees.has(p) or farm.board.trees[p].is_apple() or not farm.board.trees[p].mature()
 		elif farm.tool < 0 and _tree_aim() and not farm.board.trees.has(p):
-			blocked = farm.session.tree_site(p) != ""
+			blocked = farm.session.tree_site(p, farm.session.default_tree()) != ""
 		draw_rect(rect, Color("f07856") if blocked else GOLD, false, 1.5)
 		draw_rect(rect.grow(-1), Color("ffed811c"))
 		# Hai góc sáng vẫn thấy được khi vành nón che nửa ô phía trên.
@@ -212,7 +214,7 @@ func _draw() -> void:
 
 func _tree_aim() -> bool:
 	var p: Vector2i = farm.cell + farm.facing
-	return farm.board.trees.has(p) or (farm.tool < 0 and farm.session.items.has(&"forest_seed") and not farm.board.targets.has(p))
+	return farm.board.trees.has(p) or (farm.tool < 0 and (farm.session.items.has(&"forest_seed") or farm.session.items.has(&"apple_tree")) and not farm.board.targets.has(p))
 
 func _hints() -> void:
 	var name_here: String = farm.target()
@@ -242,6 +244,8 @@ func _hints() -> void:
 	if farm.board.trees.has(p) and farm.tool != 3:
 		var tree: Garden.ForestTree = farm.board.trees[p]
 		$HUD/Hints/Action.text = ("Chặt" if farm.tool == 4 else "Chọn rìu") if tree.mature() else "Cây non"
+		if tree.is_apple():
+			$HUD/Hints/Action.text = "Hái táo" if tree.fruit > 0 else "Bứng táo"
 		$HUD/Hints/Detail.text = tree.detail()
 		return
 	if farm.tool == 4 and name_here == "":
@@ -249,9 +253,9 @@ func _hints() -> void:
 		$HUD/Hints/Detail.text = "Bấm vào thân cây bên cạnh"
 		return
 	if farm.tool < 0 and _tree_aim():
-		var why: String = farm.session.tree_site(p)
-		$HUD/Hints/Action.text = "Trồng cây" if why == "" else "Hạt rừng"
-		$HUD/Hints/Detail.text = "Dùng 1 hạt rừng   ·   Cây chặn lối khi trồng" if why == "" else why
+		var why: String = farm.session.tree_site(p, farm.session.default_tree())
+		$HUD/Hints/Action.text = "Trồng cây"
+		$HUD/Hints/Detail.text = "Chọn cây để trồng   ·   Cây sẽ chặn lối" if why == "" else why
 		return
 	if farm.tool == 3:
 		var reason: String = farm.rake_hint()
@@ -424,6 +428,23 @@ func _dialog() -> Panel:
 		return $Dialogs/Home
 	if farm.CONFIRM_WORK.has(farm.panel):
 		var page: Panel = {&"fill": $Dialogs/Fill, &"plant_tree": $Dialogs/PlantTree, &"uproot": $Dialogs/Uproot}[farm.CONFIRM_WORK[farm.panel]]
+		if page == $Dialogs/PlantTree:
+			var apple: bool = farm.tree_seed == &"apple_tree"
+			var both: bool = farm.session.items.has(&"forest_seed") and farm.session.items.has(&"apple_tree")
+			$Dialogs/PlantTree/Switch.visible = both
+			$Dialogs/PlantTree/Switch.text = "Chọn hạt rừng" if apple else "Chọn táo"
+			$Dialogs/PlantTree/Right.visible = not both
+			$Dialogs/PlantTree/Right.text = "1 cây táo" if apple else "1 hạt rừng"
+			$Dialogs/PlantTree/Title.text = "Trồng táo?" if apple else "Trồng cây rừng?"
+			$Dialogs/PlantTree/Summary.text = "Hạ và Thu   ·   2 quả/ngày, giữ tối đa 6 quả." if apple else "Cây lớn sau 3 đêm hoặc 12 giờ nghỉ."
+			$Dialogs/PlantTree/Info.text = "Trồng lại cây đã bứng trước, giữ nguyên tuổi." if apple and not farm.session.apple_ages.is_empty() else "Cây chặn lối ngay. Lớn sau 3 đêm hoặc 12 giờ nghỉ."
+		elif page == $Dialogs/Uproot:
+			var apple: bool = farm.board.trees[farm.cell + farm.facing].is_apple()
+			$Dialogs/Uproot/Title.text = "Bứng táo?" if apple else "Nhổ cây non?"
+			$Dialogs/Uproot/Right.text = "1 cây táo" if apple else "1 hạt rừng"
+			$Dialogs/Uproot/Summary.text = "Cây giữ nguyên tuổi khi chuyển vào túi." if apple else "Bạn sẽ nhận lại hạt. Cây non chưa cho gỗ."
+			$Dialogs/Uproot/Info.text = "Cây ngừng lớn và ra quả đến khi trồng lại." if apple else "Nếu trồng lại, cây sẽ lớn từ đầu."
+			$Dialogs/Uproot/Row1/Name.text = "Bứng về túi" if apple else "Nhổ và lấy lại hạt"
 		_select(page, int(farm.work_selected))
 		return page
 	if farm.panel == farm.board.targets[Garden.GATE]:
@@ -723,7 +744,13 @@ func _upgrade(page: Panel) -> void:
 	page.get_node("Row1/Name").text = action
 	page.get_node("Row1/Pick").disabled = s.harvested.size() < FarmSession.CAN_CROPS or s.coins < FarmSession.CAN_PRICE
 
+func _toggle_orchard() -> void:
+	_choose_row($Dialogs/Shop, 0 if farm.market_row >= farm.SHOP_ORDER.size() else farm.SHOP_ORDER.size())
+
 func _market(page: Panel) -> void:
+	var orchard: bool = farm.market_row >= farm.SHOP_ORDER.size()
+	$Dialogs/Shop/Orchard.visible = farm.session.continuous
+	$Dialogs/Shop/Orchard.text = "Mặt hàng khác" if orchard else "Vườn táo"
 	page.get_node("OldPier").visible = farm.session.continuous
 	page.get_node("Right").text = "%d xu" % farm.session.coins
 	var hint := page.get_node("UpgradeHint")
@@ -735,14 +762,16 @@ func _market(page: Panel) -> void:
 		var buy := FarmSession.BUY.has(key)
 		var price: int = FarmSession.BUY[key] if buy else farm.session.sell_price(key)
 		var row := page.get_node("Row%d" % i)
-		row.visible = farm.session.continuous or i < farm.P0_GOODS.size()
+		row.visible = (i >= farm.SHOP_ORDER.size()) == orchard and (farm.session.continuous or i < farm.P0_GOODS.size())
 		row.get_node("Selected").visible = i == farm.market_row
 		row.get_node("Price").text = "%d xu" % price
 		row.get_node("Count").text = str(farm.session.items.get(key, 0))
 		page.get_node("Order/Icon%d" % i).visible = i == farm.market_row
 		if i == farm.market_row:
 			var note := "Giá cố định"
-			if key == &"forest_seed":
+			if key == &"apple_tree":
+				note = "3 đêm hoặc 12 giờ nghỉ\nRa quả Hạ và Thu"
+			elif key == &"forest_seed":
 				note = "Trồng trên cỏ trống\n3 đêm hoặc 12 giờ nghỉ"
 			elif key == &"tomato_seed":
 				note = "Vụ chính   Hạ\nChín sau 2 phút thực"

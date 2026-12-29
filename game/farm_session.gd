@@ -29,6 +29,7 @@ const Calendar := preload("res://calendar.gd")
 
 var garden := Garden.new()
 var coins := 40
+var apple_ages: Array[int] = [] # Chỉ lưu tuổi cây đã bứng, cây mua mới luôn bắt đầu từ 0.
 var items: Dictionary[StringName, int] = {&"carrot_seed": 2}
 var day := 1
 var active_seconds := 0.0
@@ -163,7 +164,7 @@ func end_day(expected_day: int) -> bool:
 	if finished or day != expected_day or line != null:
 		return false
 	for tree in garden.trees.values():
-		tree.grow(Garden.ForestTree.DAY)
+		tree.dawn(Calendar.season(day + 1))
 	if raining and gate == &"":
 		gate = &"drain"
 		drain_reason = &"night"
@@ -218,7 +219,7 @@ func choose_gate(choice: StringName) -> bool:
 
 func chop(p: Vector2i) -> String:
 	var tree := garden.trees.get(p) as Garden.ForestTree
-	if not playable or not tree or not tree.mature():
+	if not playable or not tree or tree.is_apple() or not tree.mature():
 		return ""
 	if tree.hits == Garden.ForestTree.STUMP:
 		garden.trees.erase(p)
@@ -261,7 +262,10 @@ func toggle_fence(p: Vector2i, player: Vector2i) -> bool:
 		items.erase(&"wood")
 	return true
 
-func tree_site(p: Vector2i) -> String:
+func default_tree() -> StringName:
+	return &"apple_tree" if items.has(&"apple_tree") and not items.has(&"forest_seed") else &"forest_seed"
+
+func tree_site(p: Vector2i, seed := &"forest_seed") -> String:
 	if not continuous or not playable or not garden.land or line != null:
 		return "Chưa thể trồng cây"
 	if Garden.near_cell(p, garden.fences):
@@ -270,24 +274,46 @@ func tree_site(p: Vector2i) -> String:
 		return "Cần ô cỏ trống đã mọc đủ"
 	if garden.land.restriction(p) != "":
 		return "Chừa đường, bờ câu và khoảng trống quanh vật cản"
-	if items.get(&"forest_seed",0) < 1:
+	if seed not in [&"forest_seed", &"apple_tree"] or items.get(seed,0) < 1:
 		return "Chưa có hạt rừng"
 	return ""
 
-func plant_tree(p: Vector2i, player: Vector2i) -> bool:
-	if not Garden.adjacent(p - player) or tree_site(p) != "" or not garden.keeps_access(player,p):
+func plant_tree(p: Vector2i, player: Vector2i, seed := &"forest_seed") -> bool:
+	if not Garden.adjacent(p - player) or tree_site(p, seed) != "" or not garden.keeps_access(player,p):
 		return false
-	garden.trees[p] = Garden.ForestTree.new()
-	items[&"forest_seed"] -= 1
-	if items[&"forest_seed"] == 0:
-		items.erase(&"forest_seed")
+	var tree := Garden.ForestTree.new()
+	if seed == &"apple_tree":
+		tree.fruit = 0
+		if not apple_ages.is_empty():
+			tree.age = apple_ages.pop_back()
+	garden.trees[p] = tree
+	items[seed] -= 1
+	if items[seed] == 0:
+		items.erase(seed)
 	return true
 
+func pick_apples(p: Vector2i) -> int:
+	var tree := garden.trees.get(p) as Garden.ForestTree
+	if not playable or line != null or not tree or tree.fruit <= 0:
+		return 0
+	var count := tree.fruit
+	if items.get(&"apple", 0) > SAVE_LIMIT - count:
+		return 0
+	items[&"apple"] = items.get(&"apple", 0) + count
+	tree.fruit = 0
+	return count
+
 func uproot(p: Vector2i) -> bool:
-	if not playable or not garden.trees.has(p) or garden.trees[p].mature():
+	var tree := garden.trees.get(p) as Garden.ForestTree
+	if not playable or line != null or not tree or tree.fruit > 0 or (tree.mature() and not tree.is_apple()):
 		return false
+	var seed := &"apple_tree" if tree.is_apple() else &"forest_seed"
+	if items.get(seed, 0) >= SAVE_LIMIT:
+		return false
+	if tree.is_apple():
+		apple_ages.append(tree.age)
 	garden.trees.erase(p)
-	items[&"forest_seed"] = items.get(&"forest_seed",0) + 1
+	items[seed] = items.get(seed,0) + 1
 	return true
 
 func can_improve(p: Vector2i) -> bool:
@@ -309,6 +335,8 @@ func rake_reason(p: Vector2i, now: int) -> String:
 	if not continuous or not garden.land or not playable or line != null:
 		return "Chưa thể cào đất"
 	if garden.trees.has(p):
+		if garden.trees[p].is_apple():
+			return "Hái hết quả và bứng táo trước"
 		return "Dùng rìu dọn cây và gốc trước" if garden.trees[p].mature() else "Dùng tay không để nhổ cây non"
 	if garden.plots.has(p):
 		var plot := garden.plots[p]
@@ -533,11 +561,11 @@ func buy_can() -> bool:
 func buy(seed: StringName, amount: int) -> bool:
 	if not playable or amount <= 0 or not BUY.has(seed):
 		return false
-	if not continuous and (seed == &"forest_seed" or seed in Catalog.NEW_GOODS):
+	if not continuous and (seed in [&"forest_seed", &"apple_tree"] or seed in Catalog.NEW_GOODS):
 		return false
 	var price: int = BUY[seed]
 	var stock: int = items.get(seed, 0)
-	if seed == &"forest_seed" and stock > SAVE_LIMIT - amount:
+	if seed in [&"forest_seed", &"apple_tree"] and stock > SAVE_LIMIT - amount:
 		return false
 	# Kiểm tra trước phép nhân để tổng tiền không tràn số nguyên.
 	@warning_ignore("integer_division")
@@ -549,7 +577,7 @@ func buy(seed: StringName, amount: int) -> bool:
 
 ## Không tiêu lượt ngẫu nhiên câu cá khi xem bảng giá. Dùng ngày tuyệt đối.
 func sell_price(item: StringName) -> int:
-	if not continuous and item in Catalog.NEW_GOODS:
+	if not continuous and (item in Catalog.NEW_GOODS or item == &"apple"):
 		return 0
 	var base: int = SELL.get(item, 0)
 	if not continuous or day <= 2 or item == &"tomato" or not Catalog.STAGES.has(item):

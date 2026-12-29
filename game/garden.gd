@@ -182,6 +182,17 @@ class ForestTree:
 	const DAY := 4 * 3600
 	const MATURE := 3 * DAY
 	const STUMP := 3
+	const CAPACITY := 6
+	var fruit := -1 # -1 là cây rừng, 0 là cây táo chưa có quả.
+
+	func is_apple() -> bool:
+		return fruit >= 0
+
+	func dawn(season: String) -> void:
+		if is_apple() and mature() and season in ["Hạ", "Thu"]:
+			fruit = mini(CAPACITY, fruit + 2)
+		grow(DAY)
+
 	var age: int
 	var hits: int
 
@@ -196,6 +207,12 @@ class ForestTree:
 		age = mini(MATURE, age + seconds)
 
 	func detail() -> String:
+		if fruit > 0:
+			return "Táo   ·   %d/6 quả   ·   Hái bằng tay" % fruit
+		if is_apple():
+			if mature():
+				return "Táo   ·   Ra quả mùa Hạ và Thu   ·   Bứng bằng tay"
+			return "Táo non   ·   Còn %d đêm   ·   Bứng giữ tuổi" % ceili(float(MATURE - age) / DAY)
 		if not mature():
 			var minutes := ceili((MATURE - age) / 60.0)
 			return "Cây non   ·   Còn %d giờ %02d phút nghỉ   ·   Nhổ bằng tay" % [floori(minutes / 60.0), minutes % 60]

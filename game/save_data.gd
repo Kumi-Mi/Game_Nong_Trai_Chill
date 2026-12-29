@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 19
+const P1A_VERSION := 20
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -56,6 +56,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			snapshot.duckweed = {"day":s.day,"cell":[s.weed.cell.x,s.weed.cell.y],"fish":String(s.weed.fish),"used":s.weed.used}
 		snapshot.harvested = s.harvested.duplicate()
 		snapshot.wide_can = s.wide_can
+		snapshot.apple_ages = s.apple_ages.duplicate()
 		snapshot.trees = []
 		snapshot.improved = []
 		for p in s.garden.improved:
@@ -65,7 +66,10 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			snapshot.fences.append({"cell": [p.x, p.y]})
 		for p in s.garden.trees:
 			var tree := s.garden.trees[p]
-			snapshot.trees.append({"cell": [p.x,p.y], "age": tree.age, "hits": tree.hits})
+			var entry := {"cell": [p.x,p.y], "age": tree.age, "hits": tree.hits}
+			if tree.is_apple():
+				entry.fruit = tree.fruit
+			snapshot.trees.append(entry)
 		snapshot.regrowing = []
 		for p in s.garden.regrowing:
 			snapshot.regrowing.append({"cell": [p.x, p.y], "until": s.garden.regrowing[p]})
@@ -116,6 +120,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
 	if data.world == P1A:
+		s.apple_ages.clear()
+		for age: Variant in data.get("apple_ages", []):
+			s.apple_ages.append(int(age))
 		s.garden.improved.clear()
 		for row: Dictionary in data.get("improved", []):
 			s.garden.improved[point(row.cell)] = true
@@ -127,7 +134,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 		else:
 			s.garden.trees.clear()
 			for row: Dictionary in data.trees:
-				s.garden.trees[point(row.cell)] = Garden.ForestTree.new(int(row.age), int(row.hits))
+				var tree := Garden.ForestTree.new(int(row.age), int(row.hits))
+				tree.fruit = int(row.get("fruit", -1))
+				s.garden.trees[point(row.cell)] = tree
 		for p: Vector2i in s.garden.plots.keys():
 			s.garden.remove_plot(p)
 		s.garden.regrowing.clear()
@@ -270,10 +279,18 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 	for key: Variant in d.items:
 		if not _known_in(key, int(d.version)):
 			return false
-		if not Session.SEEDS.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
+		if key != "apple_tree" and not Session.SEEDS.has(key) and not Session.SELL.has(key) and not (d.version >= 9 and key in Session.FOREST_ITEMS):
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
+	if d.version >= 20:
+		if not d.get("apple_ages") is Array or d.apple_ages.size() > d.items.get("apple_tree", 0):
+			return false
+		for age: Variant in d.apple_ages:
+			if not _integer(age, 0, Garden.ForestTree.MATURE):
+				return false
+	elif d.get("apple_ages", []) != []:
+		return false
 	if not is_pair(d.get("cell")) or not is_pair(d.get("facing")):
 		return false
 	if not Garden.adjacent(point(d.facing)) or (d.version < 17 and point(d.facing).length_squared() != 1):
@@ -310,6 +327,11 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 				return false
 			if not _integer(row.get("age"),0,Garden.ForestTree.MATURE):
 				return false
+			if row.has("fruit"):
+				if d.version < 20 or row.get("hits") != 0 or not _integer(row.fruit, 0, Garden.ForestTree.CAPACITY):
+					return false
+				if int(row.fruit) % 2 != 0 or (row.fruit > 0 and row.age < Garden.ForestTree.MATURE):
+					return false
 			if not _integer(row.get("hits"),0, Garden.ForestTree.STUMP if row.age == Garden.ForestTree.MATURE else 0):
 				return false
 	elif d.has("trees"):
@@ -396,6 +418,8 @@ static func _valid_book(d: Dictionary, calendar: Calendar) -> bool:
 	return d.pinned_fish == "" or (d.fish_first.size() >= Session.FishBook.UNLOCK and d.fish_first.has(d.pinned_fish))
 
 static func _known_in(item: Variant, version: int) -> bool:
+	if item in Session.Catalog.ORCHARD:
+		return version >= 20
 	if item in [&"carp",&"snakehead"]:
 		return version >= 13
 	if item in [&"tomato",&"tomato_seed"]:

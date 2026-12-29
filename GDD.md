@@ -188,7 +188,7 @@ Giữ bốn cây mùa vụ ban đầu rồi thêm **lúa, dưa hấu, nho**. Tr�
 
 Thêm **táo, cam, dừa, chuối và xoài**. Cây non → trưởng thành → có quả → hái quả → ra lứa tiếp. Mỗi ngày game chỉ sinh một lượng hữu hạn. Giữ quả chưa hái trên cây qua ngày đến mức chứa tối đa để người chơi không phải canh từng lần ra quả. Khi đầy, tạm dừng sinh thêm. Bán quả cho Dì Mận hoặc dùng làm nguyên liệu trong bếp.
 
-**Đề xuất thử** táo trước, sau đó dùng chung hệ thống cho bốn loại còn lại. Tách mức sinh mỗi ngày và sức chứa trên cây. Ví dụ thử 2 quả/ngày, chứa 6 quả. Sau ba ngày không hái có 6 quả, ngày thứ tư vẫn 6. Hái khi đã dùng hết hạn mức ngày không làm quả mọc lại ngay. Cần chốt tốc độ trưởng thành, mùa cho quả và ảnh hưởng giờ nghỉ. Đóng game không tự tăng số ngày phát quả.
+**P1b-09 · Táo**. Cây giống giá 30 xu, quả bán 3 xu. Trồng trên cỏ theo quy tắc vị trí cây rừng. Cây lớn sau 3 đêm hoặc tích lũy 12 giờ nghỉ, mỗi đêm tương đương 4 giờ. Từ sáng kế tiếp sau khi trưởng thành, cây cho 2 quả mỗi ngày Hạ và Thu, giữ tối đa 6 quả qua mùa. Nghỉ ngoài game chỉ tăng tuổi. Đất cải tạo không tăng số quả. Hái hết một lần, không ra lại ngay. Bứng cây hết quả về túi để dời, giữ nguyên tuổi và tạm ngừng lớn. Khi trồng, ưu tiên cây bứng gần nhất trước cây mới mua.
 
 **Nghiệm thu** cây trưởng thành không chắn đường, cào không xóa cây đang có quả. Hái, bán, nấu hoặc tải lại sau lỗi lưu đều không nhân đôi quả. Đổi mùa và đổi tháng không làm rơi quả đã tích.
 

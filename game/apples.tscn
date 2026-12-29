@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://buvgtf8r4cetv"]
+
+[ext_resource type="Texture2D" path="res://art/apple.svg" id="1_yv0ho"]
+
+[node name="Apples" type="Node2D" unique_id=818123202]
+
+[node name="Fruit0" type="Sprite2D" parent="." unique_id=1040466331]
+position = Vector2(-6, -33)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("1_yv0ho")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Fruit1" type="Sprite2D" parent="." unique_id=99952386]
+position = Vector2(5, -28)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("1_yv0ho")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Fruit2" type="Sprite2D" parent="." unique_id=1836142908]
+position = Vector2(3, -37)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("1_yv0ho")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Fruit3" type="Sprite2D" parent="." unique_id=1767196161]
+position = Vector2(-10, -27)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("1_yv0ho")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Fruit4" type="Sprite2D" parent="." unique_id=1824034308]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("1_yv0ho")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Fruit5" type="Sprite2D" parent="." unique_id=318732732]
+position = Vector2(9, -33)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("1_yv0ho")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)

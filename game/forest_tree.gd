@@ -1,10 +1,20 @@
 extends Node2D
 ## Hình cây trong Godot, không chứa thưởng hay tiến độ trồng.
 const TreeState := preload("res://garden.gd").ForestTree
+var _apples: Node2D
 @onready var motion: AnimationPlayer = $Motion
 
 func refresh(tree: TreeState) -> void:
 	$Crown.region_rect.position.x = 32 if int(position.x / 16 + position.y / 8) % 3 == 0 else 0
+	if tree.is_apple():
+		$Crown.region_rect.position.x = 0
+	if tree.fruit > 0 and not _apples:
+		_apples = preload("res://apples.tscn").instantiate()
+		$Crown.add_child(_apples)
+	if _apples:
+		_apples.visible = tree.fruit > 0
+		for i in _apples.get_child_count():
+			_apples.get_child(i).visible = i < tree.fruit
 	var stump := tree.hits == TreeState.STUMP
 	$Stump.visible = stump
 	$Sprout.visible = tree.age < TreeState.DAY

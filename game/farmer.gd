@@ -64,7 +64,9 @@ func aim_drops(center: Vector2i, cells: Array[Vector2i]) -> void:
 func perform(name: StringName, crop: StringName = &"") -> void:
 	stop_action()
 	action = name
-	$Impact/Produce.region_rect.position.y = preload("res://catalog.gd").SPRITE_Y.get(crop, 0)
+	var apple := crop == &"apple"
+	$Impact/Produce.texture = preload("res://art/apple.svg") if apple else preload("res://art/plants.png")
+	$Impact/Produce.region_rect.position = Vector2.ZERO if apple else Vector2(48, preload("res://catalog.gd").SPRITE_Y.get(crop, 0))
 	$Impact/Sprout.region_rect.position.y = $Impact/Produce.region_rect.position.y
 	_equip()
 	actions.play(name)

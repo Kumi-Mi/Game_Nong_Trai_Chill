@@ -18,8 +18,8 @@ const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
 const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
 const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
-const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS + [&"forest_seed"]
-const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS
+const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS + [&"forest_seed"] + FarmSession.Catalog.ORCHARD
+const BAG_ITEMS := P0_GOODS + FarmSession.FOREST_ITEMS + FarmSession.Catalog.NEW_GOODS + FarmSession.Catalog.ORCHARD
 const SHOP_ORDER := [0, 1, 6, 7, 10, 2, 3, 12, 13, 4, 5, 8, 9, 11, 14]
 const FishBook := FarmSession.FishBook
 const NAMES := FarmSession.Catalog.NAMES
@@ -35,6 +35,7 @@ var board: Garden:
 var cell := Garden.HOME + Vector2i.DOWN
 var facing := Vector2i.UP
 var tool := -1
+var tree_seed := &"forest_seed"
 var _seed: StringName = &""
 var panel := ""
 var market_row := -1
@@ -415,15 +416,27 @@ func _confirm_work_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
 		panel = ""
 
+func switch_tree() -> void:
+	if panel != "Trồng cây rừng?" or save_message != "":
+		return
+	tree_seed = &"apple_tree" if tree_seed == &"forest_seed" else &"forest_seed"
+	work_selected = false
+	_refresh()
+
 func _tree_input(p: Vector2i) -> void:
 	work_selected = false
 	if board.trees.has(p):
-		if board.trees[p].mature():
+		if board.trees[p].fruit > 0:
+			_start_work(&"harvest", &"apple")
+		elif board.trees[p].is_apple():
+			panel = "Nhổ cây non?"
+		elif board.trees[p].mature():
 			notice = "Dùng rìu để chặt cây"
 		else:
 			panel = "Nhổ cây non?"
 		return
-	notice = session.tree_site(p)
+	tree_seed = session.default_tree()
+	notice = session.tree_site(p, tree_seed)
 	if notice == "":
 		if not board.keeps_access(cell,p):
 			notice = "Cây sẽ chắn lối   ·   Chọn ô khác"
@@ -712,11 +725,13 @@ func _dispatch(event: InputEvent) -> void:
 				_start_work(&"uproot" if board.fences.has(cell + facing) else &"plant_tree")
 		elif _remaining <= 0 and event.is_action_pressed("use_tool") and tool == 4:
 			var tree := board.trees.get(cell + facing) as Garden.ForestTree
-			if tree and tree.mature():
+			if tree and tree.is_apple():
+				notice = "Dùng tay không để hái hoặc bứng táo"
+			elif tree and tree.mature():
 				_start_work(&"chop")
 			else:
 				notice = "Cây non chưa cho gỗ" if tree else "Nhắm vào thân hoặc gốc cây"
-		elif _remaining <= 0 and tool < 0 and event.is_action_pressed("interact") and target() == "" and (board.trees.has(cell + facing) or session.items.has(&"forest_seed")):
+		elif _remaining <= 0 and tool < 0 and event.is_action_pressed("interact") and target() == "" and (board.trees.has(cell + facing) or session.items.has(&"forest_seed") or session.items.has(&"apple_tree")):
 			_tree_input(cell + facing)
 		elif event.is_action_pressed("use_tool") and tool == 1 and session.wide_can and _remaining <= 0:
 			if not session.water_targets(cell + facing, facing).is_empty():
@@ -975,20 +990,22 @@ func _contact(name: StringName) -> void:
 				notice = result
 				$Ground.refresh()
 				$Ground.strike(p)
-		elif name == &"plant_tree" and session.plant_tree(p,cell) and _save(before):
-			notice = "Đã trồng cây   ·   3 đêm hoặc 12 giờ nghỉ"
+		elif name == &"plant_tree" and session.plant_tree(p,cell,tree_seed) and _save(before):
+			notice = "Đã trồng táo   ·   Ra quả mùa Hạ và Thu" if board.trees[p].is_apple() else "Đã trồng cây   ·   3 đêm hoặc 12 giờ nghỉ"
 			$Ground.refresh()
-		elif name == &"uproot" and session.uproot(p) and _save(before):
-			notice = "Đã nhổ cây non   ·   Nhận lại 1 hạt rừng"
-			$Ground.refresh()
+		elif name == &"uproot":
+			var apple := board.trees[p].is_apple()
+			if session.uproot(p) and _save(before):
+				notice = "Đã bứng táo   ·   Giữ nguyên tuổi cây" if apple else "Đã nhổ cây non   ·   Nhận lại 1 hạt rừng"
+				$Ground.refresh()
 		elif name in [&"rake", &"fill"]:
 			var fill := name == &"fill"
 			if session.reshape(p, fill, int(utc_now.call())) and _save(before):
 				notice = "Đã lấp luống" if fill else "Luống mới   ·   Dùng cuốc để xới đất"
 				$Ground.refresh()
 		elif name == &"harvest":
-			var crop := board.plots[p].crop
-			var amount := session.harvest(p)
+			var crop := &"apple" if board.trees.has(p) else board.plots[p].crop
+			var amount := session.pick_apples(p) if crop == &"apple" else session.harvest(p)
 			if amount > 0 and _save(before):
 				notice = "Đã thu   ·   %s  ×  %d" % [NAMES[crop], amount]
 				$Ground.refresh()
@@ -1095,7 +1112,9 @@ func _market_input(event: InputEvent) -> void:
 		market_row = -1
 	elif event.is_action_pressed("walk_up") or event.is_action_pressed("walk_down"):
 		var step := -1 if event.is_action_pressed("walk_up") else 1
-		if session.continuous:
+		if market_row >= SHOP_ORDER.size():
+			market_row = SHOP_ORDER.size() + posmod(market_row - SHOP_ORDER.size() + step, FarmSession.Catalog.ORCHARD.size())
+		elif session.continuous:
 			market_row = SHOP_ORDER[posmod(SHOP_ORDER.find(market_row) + step, SHOP_ORDER.size())]
 		else:
 			market_row = posmod(market_row + step, P0_GOODS.size())
