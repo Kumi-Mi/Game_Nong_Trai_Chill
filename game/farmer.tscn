@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://dt5ubfh8dqwm1" path="res://art/plants.png" id="6_rpkfg"]
 [ext_resource type="Texture2D" uid="uid://dh3cqf52jax4b" path="res://art/weather.svg" id="7_0tasj"]
 
+[ext_resource type="Texture2D" path="res://art/kitchen.svg" id="13_4kqr1"]
+
 [sub_resource type="Animation" id="Animation_37tye"]
 length = 0.01
 tracks/0/type = "value"
@@ -2253,12 +2255,69 @@ tracks/13/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_mjyiy"]
+length = 0.8
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"contact",
+"time": 0.4
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bowl:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.34, 0.4, 0.53, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(13, 10), Vector2(11, 7), Vector2(8, 3), Vector2(8, 2), Vector2(8, 3), Vector2(10, 7), Vector2(12, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bowl:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.34, 0.4, 0.53, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.1, 0.0, -0.1, -0.34, -0.2, 0.0, 0.1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bowl:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.34, 0.4, 0.53, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.34, 0.4, 0.53, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-8, -8, -7, -7, -8, -9, -8]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dbhgb"]
 _data = {
 &"RESET": SubResource("Animation_37tye"),
 &"cast": SubResource("Animation_wadt5"),
 &"chop": SubResource("Animation_ab7wi"),
 &"cover": SubResource("Animation_rpkfg"),
+&"eat": SubResource("Animation_mjyiy"),
 &"equip": SubResource("Animation_ut7yn"),
 &"fill": SubResource("Animation_dbhgb"),
 &"harvest": SubResource("Animation_cmjol"),
@@ -2774,3 +2833,11 @@ limit_left = -12
 limit_top = -40
 limit_right = 640
 limit_bottom = 360
+
+[node name="Bowl" type="Sprite2D" parent="." unique_id=1256854156]
+visible = false
+position = Vector2(8, 8)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("13_4kqr1")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)

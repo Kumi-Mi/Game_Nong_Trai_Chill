@@ -86,8 +86,16 @@ func scroll_list(point: Vector2, down: bool) -> bool:
 		return false
 	return true
 
+func update_soup() -> void:
+	var seconds: float = farm.session.soup_seconds
+	$HUD/Soup.visible = seconds > 0
+	if seconds > 0:
+		$HUD/Soup/Time.text = FarmSession.Recipes.duration(seconds)
+		$HUD/Soup.modulate.a = 0.72 if seconds <= 10 and ceili(seconds) % 2 else 1.0
+
 func refresh() -> void:
 	var s: FarmSession = farm.session
+	update_soup()
 	$HUD.visible = not s.finished or farm.save_message != ""
 	if $HUD.visible:
 		_fish_pin(s)

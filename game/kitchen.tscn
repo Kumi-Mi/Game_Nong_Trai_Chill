@@ -151,6 +151,30 @@ bg_color = Color(1, 0.8117647, 0.39607844, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ll65b"]
 bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsyy8"]
+bg_color = Color(0.19607843, 0.39215687, 0.29803923, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i55lv"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4mu54"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1og3"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vuk33"]
+bg_color = Color(0.9647059, 0.8901961, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8yav"]
+bg_color = Color(0.9137255, 0.6627451, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkq7p"]
+bg_color = Color(1, 0.8117647, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xoug"]
+bg_color = Color(0.8980392, 0.84705883, 0.7254902, 1)
+
 [node name="Kitchen" type="Panel" unique_id=746939290]
 visible = false
 offset_left = 74.0
@@ -550,3 +574,45 @@ theme_override_fonts/font = ExtResource("1_ipk1y")
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
 vertical_alignment = 1
+
+[node name="Cancel" type="Button" parent="." unique_id=209453265]
+visible = false
+layout_mode = 0
+offset_left = 268.0
+offset_top = 222.0
+offset_right = 465.0
+offset_bottom = 251.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_xsyy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i55lv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4mu54")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_n1og3")
+theme_override_colors/font_color = Color(1, 0.9647059, 0.8509804, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("1_ipk1y")
+theme_override_font_sizes/font_size = 11
+text = "Hủy"
+
+[node name="Replace" type="Button" parent="." unique_id=276340701]
+visible = false
+layout_mode = 0
+offset_left = 384.0
+offset_top = 7.0
+offset_right = 479.0
+offset_bottom = 33.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_vuk33")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a8yav")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tkq7p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8xoug")
+theme_override_colors/font_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.23921569, 0.20392157, 1)
+theme_override_colors/font_disabled_color = Color(0.53333336, 0.46666667, 0.3647059, 1)
+theme_override_fonts/font = ExtResource("1_ipk1y")
+theme_override_font_sizes/font_size = 11
+text = "Thay thế"

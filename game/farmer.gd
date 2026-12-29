@@ -28,6 +28,8 @@ func pose(direction: Vector2i, walking: bool, tool: int) -> void:
 		if tool >= 0:
 			perform(&"equip")
 	_equip()
+	if action == &"eat":
+		direction = Vector2i.DOWN
 	var next := StringName(("walk_" if walking else "idle_") + DIRECTIONS[direction])
 	if body.animation != next:
 		body.animation = next
@@ -35,6 +37,10 @@ func pose(direction: Vector2i, walking: bool, tool: int) -> void:
 		_accessories()
 
 func _equip() -> void:
+	$Bowl.visible = action == &"eat"
+	if $Bowl.visible:
+		$Grip.hide()
+		return
 	var picking := action in [&"sow", &"harvest", &"cover", &"plant_tree", &"uproot"]
 	$Grip.visible = _held_tool >= 0 or picking
 	$Grip/Swing/Hoe.visible = _held_tool == 0 and not picking

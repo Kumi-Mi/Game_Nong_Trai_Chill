@@ -20,6 +20,8 @@
 
 [ext_resource type="Texture2D" path="res://art/apple.svg" id="16_fu84r"]
 
+[ext_resource type="PackedScene" path="res://soup.tscn" id="13_ap7yk"]
+
 [sub_resource type="Theme" id="Theme_4q17s"]
 default_font = ExtResource("1_rftc2")
 default_font_size = 10
@@ -8182,3 +8184,5 @@ color = Color(1, 0.93, 0.72, 1)
 [node name="Kitchen" parent="Dialogs" unique_id=746939290 instance=ExtResource("18_ap7yk")]
 
 [node name="Meals" parent="Dialogs/Bag" unique_id=1741192716 instance=ExtResource("16_pw7dr")]
+
+[node name="Soup" parent="HUD" unique_id=2063440857 instance=ExtResource("13_ap7yk")]

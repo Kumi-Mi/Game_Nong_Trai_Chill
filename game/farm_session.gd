@@ -28,6 +28,7 @@ const US_PER_MINUTE := 750000
 const Calendar := preload("res://calendar.gd")
 
 const Recipes := preload("res://recipes.gd")
+var soup_seconds := 0.0
 var meals: Dictionary[String, int] = {}
 var garden := Garden.new()
 var coins := 40
@@ -108,6 +109,9 @@ static func minute_at(microseconds: int) -> int:
 func advance_time(seconds: float) -> bool:
 	if finished or not is_finite(seconds) or seconds < 0.0:
 		return false
+	# Làm tròn phần dư nhỏ hơn độ phân giải micro giây của save.
+	if soup_seconds > 0:
+		soup_seconds = 0.0 if soup_seconds - seconds < 0.0000005 else soup_seconds - seconds
 	active_seconds = minf(DAY_SECONDS, active_seconds + seconds)
 	return not playable
 
@@ -659,6 +663,18 @@ func cook(recipe: int, heat: float) -> bool:
 		if items[item] == 0:
 			items.erase(item)
 	meals[key] = meals.get(key, 0) + 1
+	return true
+
+func eat_soup(id: int, replace := false) -> bool:
+	if not continuous or not playable or line != null or id < 0 or id >= Recipes.SOUP_SECONDS.size():
+		return false
+	var key := str(id)
+	if meals.get(key, 0) <= 0 or (soup_seconds > 0 and not replace):
+		return false
+	meals[key] -= 1
+	if meals[key] == 0:
+		meals.erase(key)
+	soup_seconds = Recipes.SOUP_SECONDS[id]
 	return true
 
 func sell_meal(id: int, amount: int) -> bool:

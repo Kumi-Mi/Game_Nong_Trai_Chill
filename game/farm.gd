@@ -38,6 +38,8 @@ var cell := Garden.HOME + Vector2i.DOWN
 var facing := Vector2i.UP
 var tool := -1
 var tree_seed := &"forest_seed"
+var _soup_id := -1
+var _replace_soup := false
 var _seed: StringName = &""
 var panel := ""
 var market_row := -1
@@ -83,6 +85,7 @@ func _ready() -> void:
 	$Ground.bind(session)
 	$Interior/Stove.visible = session.continuous
 	kitchen.bind(self)
+	kitchen.eating.connect(_start_eating)
 	kitchen.finished.connect(_cook)
 	kitchen.selling.connect(_sell_meal)
 	$Screen/Overlay/Dialogs/Bag/Meals.pressed.connect(_open_meals)
@@ -675,7 +678,9 @@ func _dispatch(event: InputEvent) -> void:
 				panel = "Sổ cá"
 			_refresh()
 		elif panel in [Kitchen.STOVE, Kitchen.CHEF, Kitchen.BAG]:
-			if event.is_action_pressed("back") and not kitchen.running:
+			if kitchen.replacing and event.is_action_pressed("back"):
+				kitchen.cancel_replace()
+			elif event.is_action_pressed("back") and not kitchen.running:
 				panel = "Túi đồ" if panel == Kitchen.BAG else ""
 			elif event.is_action_pressed("confirm"):
 				kitchen.act()
@@ -986,9 +991,10 @@ func _interact(p: Vector2i) -> void:
 		_start_work(&"harvest", board.plots[p].crop)
 
 func _working() -> bool:
-	return $Farmer.action in [&"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill", &"chop", &"plant_tree", &"uproot"]
+	return $Farmer.action in [&"eat", &"hoe", &"water", &"sow", &"harvest", &"cover", &"rake", &"fill", &"chop", &"plant_tree", &"uproot"]
 
 func _stop_motion() -> void:
+	_soup_id = -1
 	$Farmer.stop_action()
 	$Angling.hide()
 	_seed = &""
@@ -1007,7 +1013,11 @@ func _contact(name: StringName) -> void:
 		_work_soil(p)
 	else:
 		var before := _snapshot()
-		if tool == 5 and name in [&"plant_tree", &"uproot"]:
+		if name == &"eat":
+			if session.eat_soup(_soup_id, _replace_soup) and _save(before):
+				notice = "Canh rau củ   ·   Đi nhanh hơn 20%"
+			_soup_id = -1
+		elif tool == 5 and name in [&"plant_tree", &"uproot"]:
 			if not session.toggle_fence(p, cell):
 				notice = "Cần giữ lối đi quanh vườn"
 			elif _save(before):
@@ -1196,6 +1206,16 @@ func _open_meals() -> void:
 		kitchen.open(panel, session)
 		_refresh()
 
+func _start_eating(id: int, replace: bool) -> void:
+	if panel != Kitchen.BAG or save_message != "" or not _focused or _suspended:
+		return
+	if _working() or _remaining > 0 or session.line != null or not session.meals.has(str(id)):
+		return
+	_soup_id = id
+	_replace_soup = replace
+	_start_work(&"eat")
+	_refresh()
+
 func _cook(recipe: int, heat: float) -> void:
 	if panel != Kitchen.STOVE or save_message != "" or not $Interior.visible:
 		return
@@ -1240,7 +1260,12 @@ func _physics_process(delta: float) -> void:
 			kitchen.advance(delta)
 		return
 	var minute := session.minute_of_day
+	var previous := session.soup_seconds
 	var at_end := session.advance_time(delta)
+	if ceili(previous) != ceili(session.soup_seconds):
+		$Screen/Overlay.update_soup()
+	# _remaining tính bằng thời gian đi thường. Chỉ tăng quãng đường trong phần còn hiệu lực.
+	var travel := delta + minf(delta, previous) * FarmSession.Recipes.SPEED_BONUS
 	if at_end and session.line == null:
 		_end_day()
 		return
@@ -1248,7 +1273,7 @@ func _physics_process(delta: float) -> void:
 		$Ground.advance(delta)
 	var busy := _working()
 	var hit: StringName = $Farmer.advance_action(delta)
-	$Farmer.advance(delta)
+	$Farmer.advance(travel if _remaining > 0 else delta)
 	if hit != &"":
 		_contact(hit)
 		if save_message != "":
@@ -1279,7 +1304,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if _remaining <= 0:
 		return
-	_remaining = maxf(0, _remaining - delta)
+	var spare := maxf(0.0, travel - _remaining)
+	_remaining = maxf(0, _remaining - travel)
 	var progress := 1.0 - _remaining / (STEP * Vector2(facing).length())
 	$Farmer.position = (Vector2(cell) * 16.0 - Vector2(facing) * (1.0 - progress) * 16.0).round()
 	$Ground.reveal_player($Farmer.position)
@@ -1287,6 +1313,8 @@ func _physics_process(delta: float) -> void:
 		_remaining = 0.0
 		if not _held.is_empty():
 			_step(_direction(_held))
+			if previous > 0 and spare < _remaining:
+				_remaining -= spare
 		else:
 			if _turn_after_step != Vector2i.ZERO:
 				facing = _turn_after_step

@@ -5,12 +5,14 @@ const Session := preload("res://farm_session.gd")
 const STOVE := "Bếp nhà"
 const CHEF := "Quán cô Sen"
 const BAG := "Món ăn"
+signal eating(id: int, replace: bool)
 signal finished(recipe: int, heat: float)
 signal selling(id: int, amount: int)
 
 var mode := ""
 var selected := 0
 var amount := 1
+var replacing := false
 var running := false
 var assisted := false
 var heat := 0.0
@@ -26,9 +28,12 @@ func bind(farm: Node) -> void:
 	$Assist.pressed.connect(_assist)
 	$Step.pressed.connect(_step)
 	$Action.pressed.connect(act)
+	$Cancel.pressed.connect(cancel_replace)
+	$Replace.pressed.connect(_eat.bind(true))
 
 func open(page: String, active: Session) -> void:
 	mode = page
+	replacing = false
 	session = active
 	running = false
 	assisted = false
@@ -59,10 +64,27 @@ func _step() -> void:
 	if running and assisted:
 		_advance_to(snappedf(heat + 0.1, 0.1))
 
+func cancel_replace() -> void:
+	replacing = false
+	refresh()
+
+func _eat(replace: bool) -> void:
+	if mode != BAG or replacing != replace or selected >= Recipes.SOUP_SECONDS.size():
+		return
+	if not replace and session.soup_seconds > 0:
+		replacing = true
+		refresh()
+		return
+	eating.emit(selected, replace)
+
 func act() -> void:
 	if controller.panel != mode or not controller._focused or controller._suspended or controller.save_message != "":
 		return
-	if mode == CHEF:
+	if replacing:
+		cancel_replace()
+	elif mode == BAG:
+		_eat(false)
+	elif mode == CHEF:
 		selling.emit(selected, amount)
 	elif mode == STOVE and running:
 		running = false
@@ -86,7 +108,7 @@ func refresh() -> void:
 	var sale := mode == CHEF
 	$Title.text = mode
 	$Wallet.text = "%d xu" % session.coins
-	$Close.visible = not running
+	$Close.visible = not running and not replacing
 	$Close.text = "Về túi" if mode == BAG else "Đóng"
 	$Heading.text = "CÔNG THỨC" if stove else "MÓN ĐÃ NẤU     ·     TRONG TÚI"
 	for i in Recipes.COUNT:
@@ -94,7 +116,7 @@ func refresh() -> void:
 		row.visible = not stove or i < Recipes.PAIRS.size()
 		if not row.visible:
 			continue
-		row.disabled = running
+		row.disabled = running or replacing
 		var title: String = Recipes.NAMES[i if stove else Recipes.recipe(i)]
 		if not stove:
 			title += "  ·  %s  ×%d" % [Recipes.GRADES[i%3], session.meals.get(str(i),0)]
@@ -113,6 +135,8 @@ func refresh() -> void:
 	$Minus.visible = sale
 	$Plus.visible = sale
 	$Quantity.visible = sale
+	$Cancel.visible = replacing
+	$Replace.visible = replacing
 	$Action.visible = mode != BAG
 	if stove:
 		$Info.size.y = 46
@@ -140,3 +164,12 @@ func refresh() -> void:
 		$Quote.text = "Nhận %d xu   ·   Ví mới %d xu" % [amount*price, session.coins+amount*price] if sale and stock else "Cô Sen mua cạnh sạp Dì Mận"
 		if sale and not stock:
 			$Quote.text = "Nấu tại bếp trong nhà"
+		if mode == BAG and recipe == 0:
+			var duration := Recipes.duration(Recipes.SOUP_SECONDS[selected])
+			$Action.visible = stock > 0 and not replacing
+			$Action.disabled = controller._remaining > 0 or session.line != null
+			$Action.text = "Ăn một phần" if not $Action.disabled else "Đợi đứng yên"
+			$Quote.text = "Đi nhanh hơn 20%   ·   " + duration
+			if replacing:
+				$Title.text = "Thay hiệu lực canh?"
+				$Quote.text = "Còn %s   →   Thay bằng %s" % [Recipes.duration(session.soup_seconds),duration]
