@@ -16,6 +16,8 @@ const THANKS := "Dì Mận cảm ơn bạn đã sửa quầy!"
 const TRIAL_IDS := ["trial-empty", "trial-full"]
 const TRIAL_NAMES := ["Bãi trống", "Bãi đầy"]
 const SEED_CHOICES := [&"carrot_seed", &"cabbage_seed", &"corn_seed", &"pumpkin_seed", &"tomato_seed"]
+const Kitchen := preload("res://kitchen.gd")
+@onready var kitchen: Kitchen = $Screen/Overlay/Dialogs/Kitchen
 const CONFIRM_WORK := {"Lấp luống?": &"fill", "Trồng cây rừng?": &"plant_tree", "Nhổ cây non?": &"uproot"}
 const P0_GOODS := [&"carrot", &"cabbage", &"perch", &"crucian", &"carrot_seed", &"cabbage_seed"]
 const GOODS := P0_GOODS + FarmSession.Catalog.NEW_GOODS + [&"forest_seed"] + FarmSession.Catalog.ORCHARD
@@ -79,6 +81,11 @@ var _turn_after_step := Vector2i.ZERO
 func _ready() -> void:
 	$Ground.daylight_changed.connect(_update_player_light)
 	$Ground.bind(session)
+	$Interior/Stove.visible = session.continuous
+	kitchen.bind(self)
+	kitchen.finished.connect(_cook)
+	kitchen.selling.connect(_sell_meal)
+	$Screen/Overlay/Dialogs/Bag/Meals.pressed.connect(_open_meals)
 	$Screen/Overlay.bind(self)
 	$Screen/Overlay/Dialogs/Contributions.transfer_requested.connect(_transfer_fund)
 	$Screen/Overlay/Dialogs/Contributions/Design.requested.connect(_save_stall)
@@ -385,6 +392,8 @@ func target() -> String:
 		return ""
 	if $Interior.visible:
 		return $Interior.target(cell + facing)
+	if session.continuous and cell + facing == Vector2i($Ground/Shop/Chef.position / 16):
+		return Kitchen.CHEF
 	return board.targets.get(cell + facing, "")
 
 func rake_hint() -> String:
@@ -564,6 +573,15 @@ func _pointer(event: InputEventMouseButton) -> void:
 		_mouse_cast(point)
 		return
 	var dir := Vector2i((point / 16.0).floor()) - cell
+	# Nắp nồi và đầu bếp nhô lên ô phía trên. Vẫn kiểm tra tầm với ở chân.
+	if session.continuous and $Interior.visible:
+		var stove: Rect2 = $Interior/Stove.get_rect()
+		if stove.grow_side(SIDE_TOP, 12).has_point(point):
+			dir = Vector2i((point / 16.0).floor().x, stove.position.y / 16) - cell
+	elif session.continuous and (right or tool < 0):
+		var cook: Sprite2D = $Ground/Shop/Chef/Cook
+		if cook.get_rect().grow_side(SIDE_LEFT,-6).grow_side(SIDE_RIGHT,-6).has_point(cook.to_local(point)):
+			dir = Vector2i($Ground/Shop/Chef.position / 16) - cell
 	if not Garden.adjacent(dir):
 		notice = "Đến gần ô cần dùng"
 		_refresh()
@@ -656,6 +674,12 @@ func _dispatch(event: InputEvent) -> void:
 			elif event.is_action_pressed("back") or event.is_action_pressed("confirm"):
 				panel = "Sổ cá"
 			_refresh()
+		elif panel in [Kitchen.STOVE, Kitchen.CHEF, Kitchen.BAG]:
+			if event.is_action_pressed("back") and not kitchen.running:
+				panel = "Túi đồ" if panel == Kitchen.BAG else ""
+			elif event.is_action_pressed("confirm"):
+				kitchen.act()
+			_refresh()
 		elif panel == "Giường":
 			_home_input(event)
 			_refresh()
@@ -716,6 +740,9 @@ func _dispatch(event: InputEvent) -> void:
 			if event.is_action_pressed("interact"):
 				if target() == "Ra sân":
 					_show_room(false)
+				elif target() == Kitchen.STOVE:
+					panel = Kitchen.STOVE
+					kitchen.open(panel, session)
 				elif target() == "Giường":
 					panel = "Giường"
 					sleep_selected = false
@@ -781,7 +808,7 @@ func _dispatch(event: InputEvent) -> void:
 				panel = target()
 				sleep_selected = false
 				hold_selected = false
-				if event.is_action_pressed("interact"):
+				if panel == Kitchen.CHEF or event.is_action_pressed("interact"):
 					_interact(p)
 	if panel != "":
 		_held.clear()
@@ -947,7 +974,9 @@ func improve_soil() -> void:
 	_refresh()
 
 func _interact(p: Vector2i) -> void:
-	if p == Garden.MARKET:
+	if panel == Kitchen.CHEF:
+		kitchen.open(panel, session)
+	elif p == Garden.MARKET:
 		market_row = 0
 		quantity = 1
 	elif board.plots.has(p) and board.plots[p].can_sow(session.day, session.gate):
@@ -1161,6 +1190,30 @@ func _tick_crops() -> void:
 		$Screen/Overlay.refresh()
 	$Ground.update_clocks(now)
 
+func _open_meals() -> void:
+	if panel == "Túi đồ" and session.continuous and save_message == "":
+		panel = Kitchen.BAG
+		kitchen.open(panel, session)
+		_refresh()
+
+func _cook(recipe: int, heat: float) -> void:
+	if panel != Kitchen.STOVE or save_message != "" or not $Interior.visible:
+		return
+	var before := _snapshot()
+	if session.cook(recipe, heat) and _save(before):
+		notice = "%s   ·   %s" % [FarmSession.Recipes.NAMES[recipe], FarmSession.Recipes.GRADES[FarmSession.Recipes.grade(heat)]]
+		panel = ""
+	_refresh()
+
+func _sell_meal(id: int, amount: int) -> void:
+	if panel != Kitchen.CHEF or save_message != "" or $Interior.visible:
+		return
+	var before := _snapshot()
+	if session.sell_meal(id, amount) and _save(before):
+		notice = "Đã bán %d phần   ·   +%d xu" % [amount, session.coins - int(before.coins)]
+		panel = ""
+	_refresh()
+
 func _physics_process(delta: float) -> void:
 	if $Screen/StartMenu.visible:
 		if _focused and not _suspended:
@@ -1175,13 +1228,17 @@ func _physics_process(delta: float) -> void:
 			$Ground.sync_grass(now)
 			if tool == 3:
 				$Screen/Overlay.refresh()
-	if _suspended or not _focused or panel != "" or session.finished:
+	if _suspended or not _focused or session.finished:
 		return
 	if _resuming:
 		_resuming = false
 		# Bỏ bước thời gian tăng đột ngột khi hệ điều hành vừa trả quyền chạy.
 		if delta > 0.25:
 			return
+	if panel != "":
+		if panel == Kitchen.STOVE:
+			kitchen.advance(delta)
+		return
 	var minute := session.minute_of_day
 	var at_end := session.advance_time(delta)
 	if at_end and session.line == null:

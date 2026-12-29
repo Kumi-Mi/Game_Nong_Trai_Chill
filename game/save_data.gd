@@ -6,7 +6,7 @@ const Garden := preload("res://garden.gd")
 const VERSION := 4
 const WORLD := "home"
 const P1A := "farm-p1a"
-const P1A_VERSION := 20
+const P1A_VERSION := 21
 # JSON của Godot đọc số thành float. Không làm tròn số nguyên lớn khi tải.
 const SAFE_INT := Session.SAVE_LIMIT
 
@@ -56,6 +56,7 @@ static func capture(s: Session, cell: Vector2i, facing: Vector2i, utc: int, seri
 			snapshot.duckweed = {"day":s.day,"cell":[s.weed.cell.x,s.weed.cell.y],"fish":String(s.weed.fish),"used":s.weed.used}
 		snapshot.harvested = s.harvested.duplicate()
 		snapshot.wide_can = s.wide_can
+		snapshot.meals = s.meals.duplicate()
 		snapshot.apple_ages = s.apple_ages.duplicate()
 		snapshot.trees = []
 		snapshot.improved = []
@@ -120,6 +121,9 @@ static func apply(data: Dictionary, s: Session) -> void:
 	for item: String in data.items:
 		s.items[StringName(item)] = int(data.items[item])
 	if data.world == P1A:
+		s.meals.clear()
+		for key: String in data.get("meals", {}):
+			s.meals[key] = int(data.meals[key])
 		s.apple_ages.clear()
 		for age: Variant in data.get("apple_ages", []):
 			s.apple_ages.append(int(age))
@@ -283,6 +287,16 @@ static func valid(d: Dictionary, world: String = WORLD, land: Garden.Land = null
 			return false
 		if not _integer(d.items[key], 1, SAFE_INT):
 			return false
+	if d.version >= 21:
+		if not d.get("meals") is Dictionary:
+			return false
+		for key: Variant in d.meals:
+			if not key is String or key != str(int(key)) or int(key) < 0 or int(key) >= Session.Recipes.COUNT:
+				return false
+			if not _integer(d.meals[key], 1, SAFE_INT):
+				return false
+	elif d.get("meals", {}) != {}:
+		return false
 	if d.version >= 20:
 		if not d.get("apple_ages") is Array or d.apple_ages.size() > d.items.get("apple_tree", 0):
 			return false

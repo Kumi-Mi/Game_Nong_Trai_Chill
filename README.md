@@ -1,6 +1,10 @@
 # Nông Trại Chill
 
-**[P1b-09 · Vườn táo](P1b.md)** · Mở `build/Apple/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v19 và ghi v20. Nếu cần quay lại P1b-08, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+**[P1b-10 · Bếp nhà và quán cô Sen](P1b.md)** · Mở `build/Kitchen/Windows/NongTraiChill.exe`. F5 và EXE dùng chung `user://farm-p1b`. Bản này đọc v20 và ghi v21. Nếu cần quay lại P1b-09, sao lưu cả thư mục trước khi mở vườn cũ. Các gói xuất nằm ngoài Git.
+
+**Bếp nhà** · Bấm nồi bên phải trong nhà. Canh rau củ dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Bấm **Bắt đầu nấu**, rồi **Tắt bếp** khi kim chạm vùng xanh. Có thể bật **Hỗ trợ từng bước** trước khi nấu để tự tăng nhiệt. Xem thành phẩm trong **Túi đồ → Món ăn**. Cô Sen đứng bên trái Dì Mận, mua từng hạng theo giá nguyên liệu ngày bán. Tính năng ăn món thuộc mốc sau.
+
+Chỉnh [bảng nấu và bán](game/kitchen.tscn), [bếp](game/stove.tscn) và [chủ quán](game/chef.tscn) trong Godot. Dữ liệu món ở [recipes.gd](game/recipes.gd).
 
 **Vườn táo** · Mở **Sạp Dì Mận → Vườn táo** để mua cây 30 xu hoặc bán táo 3 xu/quả. Chọn tay không và bấm ô cỏ trống bên cạnh. Nếu mang cả hạt rừng, bấm **Chọn táo** rồi **Trồng tại đây**. Sau 3 đêm hoặc 12 giờ nghỉ, cây trưởng thành. Từ sáng kế tiếp vào mùa Hạ và Thu, cây thêm 2 quả mỗi ngày, giữ tối đa 6. Bấm vào gốc bằng tay không để hái hết. Bấm khi hết quả để bứng về túi. Cây trong túi giữ tuổi và ngừng lớn. Xem cây ở **Vật tư**, táo ở **Nông sản**. Chỉnh vị trí quả trong [apples.tscn](game/apples.tscn).
 
@@ -82,7 +86,7 @@ Game tự lưu khi cà chua chín, sau mỗi nhát rìu, trồng hoặc nhổ c�
 
 ## Kiểm tra P1b, P1a-12 và hồi quy P0
 
-[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v20.
+[P1b-01](P1b-01.md) dùng bốn vườn riêng để đối chiếu với P1a-12. Bản gốc v13 có thể tạo lại ở commit `ea68bfb`. Chạy bài đối chứng trên nhánh hiện tại sẽ tạo bản theo định dạng v21.
 
 Mở PowerShell tại thư mục gốc. Ví dụ này giả định `godot` là lệnh Godot 4.8 trên PATH. Trên Windows có thể thay `godot` bằng `& 'đường-dẫn-đến-Godot_console.exe'`.
 

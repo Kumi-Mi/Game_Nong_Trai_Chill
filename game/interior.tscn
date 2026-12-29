@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c0t77qmh67fla"]
 
+[ext_resource type="PackedScene" path="res://stove.tscn" id="3_h30bc"]
 [ext_resource type="Script" uid="uid://bqombrfh88enx" path="res://interior.gd" id="1_2gnvx"]
 [ext_resource type="Texture2D" uid="uid://dmsq2q8ng2q3l" path="res://art/props.png" id="2_h30bc"]
 
@@ -2099,3 +2100,5 @@ region_rect = Rect2(64, 0, 16, 16)
 
 [node name="Entrance" type="Marker2D" parent="." unique_id=1934238770]
 position = Vector2(304, 256)
+
+[node name="Stove" parent="." unique_id=1125171286 instance=ExtResource("3_h30bc")]

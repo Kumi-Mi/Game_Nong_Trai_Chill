@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://di45u73j2wsi"]
+
+[ext_resource type="Texture2D" path="res://art/kitchen.svg" id="1_qigfl"]
+
+[node name="Chef" type="Node2D" unique_id=2027045277]
+position = Vector2(80, 192)
+
+[node name="Cook" type="Sprite2D" parent="." unique_id=444450934]
+position = Vector2(11, -9)
+texture = ExtResource("1_qigfl")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Cloth" type="ColorRect" parent="." unique_id=1040289505]
+offset_left = -5.0
+offset_top = 6.0
+offset_right = 21.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.14509805, 0.38431373, 0.3137255, 1)
+
+[node name="Hem" type="ColorRect" parent="." unique_id=112465234]
+offset_left = -5.0
+offset_top = 11.0
+offset_right = 21.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.8117647, 0.39607844, 1)
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=1506059107]
+position = Vector2(8, 4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_qigfl")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)

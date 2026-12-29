@@ -215,7 +215,9 @@ Dì Mận đang mua rau, cá và bán hạt. Giữ nguyên quầy này để ng�
 
 **Một lượt nấu.** Tại bếp ở nhà, chọn công thức rồi xem số nguyên liệu đang có, giá trị bán thô, khoảng giá món và tác dụng khi ăn. Chọn thời điểm tắt bếp trên một thanh nhiệt có vùng chín rộng và tâm hoàn hảo. Có chế độ hỗ trợ nhấn từng bước. Hủy trước khi bắt đầu giữ nguyên đồ. Khi hoàn tất, trừ nguyên liệu và nhận đúng một phần ăn trong cùng lần lưu. Lưu từng loại món theo cả công thức và hạng. Một phần chỉ được ăn hoặc bán một lần.
 
-**Thử giá.** Lấy tổng giá bán nguyên liệu trong ngày làm mốc. Thử ba hạng lệch lửa, vừa chín và hoàn hảo lần lượt bằng 90%, 110% và 130%, làm tròn xuống một lần cuối. Ví dụ với giá gốc P0, 1 cá rô và 1 cà rốt bán thô được 14 xu. Nấu thành cá kho cà rốt bán được 12, 15 hoặc 18 xu. Nếu nấu luôn có lợi áp đảo, điều chỉnh thưởng trước khi thêm nguyên liệu hiếm. Giá món không tự cộng vào ví.
+**P1b-10** · Bếp bên phải trong nhà, cô Sen bên trái Dì Mận. Canh dùng 1 cà rốt và 1 bắp cải. Cá kho dùng 1 cá rô và 1 cà rốt. Thanh nhiệt chạy 4 giây hoặc tăng 10% mỗi lần bấm ở chế độ hỗ trợ. Vùng 25–75% cho món vừa chín, vùng 45–55% cho món hoàn hảo. Hết giờ vẫn nhận món lệch lửa. Hiện chỉ nấu, cất và bán.
+
+**Giá món** · Lấy tổng giá nguyên liệu ngày bán làm mốc. Ba hạng lệch lửa, vừa chín và hoàn hảo lần lượt bằng 90%, 110% và 130%, làm tròn xuống một lần cuối. Ví dụ với giá gốc P0, 1 cá rô và 1 cà rốt bán thô được 14 xu. Nấu thành cá kho cà rốt bán được 12, 15 hoặc 18 xu. Nếu nấu luôn có lợi áp đảo, điều chỉnh thưởng trước khi thêm nguyên liệu hiếm. Giá món không tự cộng vào ví.
 
 | Món thử | Nguyên liệu | Tác dụng khi ăn |
 |---|---|---|
@@ -240,7 +242,7 @@ Khi đã mở tuyến, tự do quay lại bản đồ 1 mà không trả thêm x
 
 ### Lộ trình chung
 
-Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Khai hoang, bếp, nâng cấp, chăn nuôi và chèo thuyền vẫn chờ các mốc bên dưới.
+Các mốc sau là kế hoạch. P0 đã có cảnh trong nhà và hoạt ảnh làm vườn, câu cá. Đến P1b-10 đã có khai hoang, nâng cấp đất, táo và bếp. Chăn nuôi và chèo thuyền thuộc các mốc sau.
 
 | Mốc | Hệ thống liên kết | Lý do mới để chơi |
 |---|---|---|

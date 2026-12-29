@@ -84,6 +84,12 @@ func lake_at(point: Vector2) -> bool:
 func bind(active: Session) -> void:
 	session = active
 	board = active.garden
+	$Shop/Chef.visible = active.continuous
+	$Shop/Carrot.visible = not active.continuous
+	if active.continuous:
+		var idle := $Shop/Chef.create_tween().set_loops()
+		idle.tween_property($Shop/Chef/Cook, "position:y", -10.0, 0.8)
+		idle.tween_property($Shop/Chef/Cook, "position:y", -9.0, 0.8)
 	if active.continuous:
 		var land := Land.new($Rules/Elevation, $Rules/Obstacles, $Rules/Protected, $Terrain, $Water, $Paths)
 		for step in $Terrace.get_children():

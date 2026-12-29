@@ -36,6 +36,7 @@ func bind(controller: Node) -> void:
 		for slot: Button in strip.get_children():
 			slot.pressed.connect(farm.select_tool.bind(slot.get_index()))
 	$Dialogs/Bag.bind(farm.BAG_ITEMS)
+	$Dialogs/Bag/Meals.visible = farm.session.continuous
 	$Dialogs/Contributions.bind(farm)
 	$Dialogs/Shop/Orchard.pressed.connect(_toggle_orchard)
 	$Dialogs/PlantTree/Switch.pressed.connect(farm.switch_tree)
@@ -220,7 +221,7 @@ func _hints() -> void:
 	var name_here: String = farm.target()
 	if farm.get_node("Interior").visible:
 		$HUD/Hints/Action.text = name_here if name_here != "" else "Trong nhà"
-		$HUD/Hints/Detail.text = "Giường bên trái   ·   Cửa phía dưới"
+		$HUD/Hints/Detail.text = "Giường trái   ·   Bếp phải   ·   Cửa dưới" if farm.session.continuous else "Giường bên trái   ·   Cửa phía dưới"
 		return
 	var p: Vector2i = farm.cell + farm.facing
 	if farm.tool == 5:
@@ -283,7 +284,7 @@ func _hints() -> void:
 				heading = "Phủ rơm"
 			elif plot.needs_water(farm.session.day, farm.session.gate):
 				heading = "Tưới"
-		var detail := _detail(p)
+		var detail := "Thu mua món đã nấu" if name_here == farm.Kitchen.CHEF else _detail(p)
 		if farm.session.continuous and farm.board.plots.has(p):
 			var plant: Garden.Plot = farm.board.plots[p]
 			if plant.ripe_at:
@@ -423,6 +424,9 @@ func _dialog() -> Panel:
 		return $Dialogs/Results
 	if farm.panel == "":
 		return null
+	if farm.panel in [farm.Kitchen.STOVE, farm.Kitchen.CHEF, farm.Kitchen.BAG]:
+		farm.kitchen.refresh()
+		return farm.kitchen
 	if farm.panel == "Giường":
 		_home($Dialogs/Home)
 		return $Dialogs/Home

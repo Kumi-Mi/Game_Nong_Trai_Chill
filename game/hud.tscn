@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dpku87ao5p8k6"]
 
+[ext_resource type="PackedScene" path="res://meal_tab.tscn" id="16_pw7dr"]
+[ext_resource type="PackedScene" path="res://kitchen.tscn" id="18_ap7yk"]
 [ext_resource type="PackedScene" path="res://fence.tscn" id="1_fence"]
 [ext_resource type="FontFile" uid="uid://d27st2juboq6y" path="res://art/BeVietnamPro-Bold.ttf" id="1_rftc2"]
 [ext_resource type="Script" uid="uid://fq0ghx64xnlx" path="res://overlay.gd" id="2_61f8s"]
@@ -8176,3 +8178,7 @@ offset_right = 10.0
 offset_bottom = 38.0
 mouse_filter = 2
 color = Color(1, 0.93, 0.72, 1)
+
+[node name="Kitchen" parent="Dialogs" unique_id=746939290 instance=ExtResource("18_ap7yk")]
+
+[node name="Meals" parent="Dialogs/Bag" unique_id=1741192716 instance=ExtResource("16_pw7dr")]

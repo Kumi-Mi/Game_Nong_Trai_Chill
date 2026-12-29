@@ -27,6 +27,8 @@ const REST_LIMIT := 8 * 3600
 const US_PER_MINUTE := 750000
 const Calendar := preload("res://calendar.gd")
 
+const Recipes := preload("res://recipes.gd")
+var meals: Dictionary[String, int] = {}
 var garden := Garden.new()
 var coins := 40
 var apple_ages: Array[int] = [] # Chỉ lưu tuổi cây đã bứng, cây mua mới luôn bắt đầu từ 0.
@@ -628,6 +630,49 @@ func refund_all() -> bool:
 	for item in fund.held:
 		items[item] = items.get(item,0) + fund.held[item]
 	fund.held.clear()
+	return true
+
+func meal_price(id: int) -> int:
+	if id < 0 or id >= Recipes.COUNT:
+		return 0
+	var pair: Array = Recipes.PAIRS[Recipes.recipe(id)]
+	var raw := sell_price(pair[0]) + sell_price(pair[1])
+	@warning_ignore("integer_division")
+	return raw * Recipes.RATES[id % 3] / 100
+
+func can_cook(recipe: int) -> bool:
+	if not continuous or not playable or line != null or recipe < 0 or recipe >= Recipes.PAIRS.size():
+		return false
+	for item: StringName in Recipes.PAIRS[recipe]:
+		if items.get(item, 0) < 1:
+			return false
+	return true
+
+func cook(recipe: int, heat: float) -> bool:
+	if not can_cook(recipe) or not is_finite(heat) or heat < 0 or heat > 1:
+		return false
+	var key := str(recipe * 3 + Recipes.grade(heat))
+	if meals.get(key, 0) >= SAVE_LIMIT:
+		return false
+	for item: StringName in Recipes.PAIRS[recipe]:
+		items[item] -= 1
+		if items[item] == 0:
+			items.erase(item)
+	meals[key] = meals.get(key, 0) + 1
+	return true
+
+func sell_meal(id: int, amount: int) -> bool:
+	var price := meal_price(id)
+	var key := str(id)
+	if not continuous or not playable or line != null or price <= 0 or amount <= 0 or amount > meals.get(key, 0):
+		return false
+	@warning_ignore("integer_division")
+	if amount > (SAVE_LIMIT - coins) / price:
+		return false
+	coins += price * amount
+	meals[key] -= amount
+	if meals[key] == 0:
+		meals.erase(key)
 	return true
 
 func sell(item: StringName, amount: int) -> bool:
